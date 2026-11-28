@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-11-27T21:51:33+05:30",
+ "REFRESHED": "2026-11-28T21:51:31+05:30",
  "SIGNALS": [
   {
    "id": "2126071506144747536",
@@ -22,14 +22,14 @@
    "summary": "Post reports MeitY Secretary S. Krishnan defended Sarvam AI after criticism that it offers Chinese models on its Token Factory while being a government-selected indigenous model builder."
   },
   {
-   "id": "2125700224119402855",
-   "handle": "chinmay",
-   "name": "Chinmay A. Singh",
-   "url": "https://x.com/chinmay/status/2125700224119402855",
-   "posted": "2026-11-26T02:46:41+05:30",
+   "id": "2125850956948729963",
+   "handle": "OfficialINDIAai",
+   "name": "IndiaAI",
+   "url": "https://x.com/OfficialINDIAai/status/2125850956948729963",
+   "posted": "2026-11-26T12:45:39+05:30",
    "topic": "India",
-   "kind": "Report",
-   "summary": "Commentary on the Sarvam debate: India needs sovereign AI and also needs data kept locally when non-sovereign AI is used, and one company is unlikely to deliver both."
+   "kind": "Official",
+   "summary": "IndiaAI says the India AI Mission-supported Chariot-1 foundation models have launched, with a focus on multilingual language processing and speech generation built in India."
   },
   {
    "id": "2125589468786909510",
@@ -70,6 +70,26 @@
    "topic": "Research",
    "kind": "Official",
    "summary": "OpenAI shares a preprint with lab validation of protein design by its GPT-6 family. Of 322 proteins tested with a partner, 35 showed binding evidence, with binders for all five targets."
+  },
+  {
+   "id": "2125078537619304768",
+   "handle": "The_Cyber_News",
+   "name": "Cyber Security News",
+   "url": "https://x.com/The_Cyber_News/status/2125078537619304768",
+   "posted": "2026-11-24T09:36:20+05:30",
+   "topic": "Tech",
+   "kind": "Report",
+   "summary": "Reports OpenAI and Cisco launched Shirudo on November 23, an open-source tool meant to block specific exploits on running Linux servers."
+  },
+  {
+   "id": "2124922133545714160",
+   "handle": "OpenAI",
+   "name": "OpenAI",
+   "url": "https://x.com/OpenAI/status/2124922133545714160",
+   "posted": "2026-11-23T23:14:50+05:30",
+   "topic": "AI",
+   "kind": "Official",
+   "summary": "OpenAI announces OpenWorks, a program that funds local AI experts to help small businesses build AI tools and skills at no cost to the businesses."
   }
  ]
 }

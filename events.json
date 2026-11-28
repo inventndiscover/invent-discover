@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-11-27T22:29:16+05:30",
+ "REFRESHED": "2026-11-28T22:28:34+05:30",
  "EVENTS_RAW": [
   {
    "id": "devsparks-mumbai-2026",
@@ -336,6 +336,33 @@
    "desc": "A talk on how emojis, stickers, GIFs and AI are moving communication from words to images and reactions. Ages 16+, photo ID needed."
   },
   {
+   "id": "pop-culture-panchayat-ngma",
+   "title": "Pop Culture Panchayat, Episode 01: Who Wants to Run a Film Festival?",
+   "cat": "Culture",
+   "tags": [
+    "Film",
+    "Panel",
+    "Pop culture"
+   ],
+   "area": "Fort",
+   "venue": "NGMA, Jahangir Public Hall, Fort",
+   "start": "2026-12-10",
+   "end": null,
+   "timeNote": "Start time not stated on the page",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free entry; RSVP with host approval, limited seats",
+   "aud": [
+    "Creator",
+    "Student"
+   ],
+   "src": "Luma",
+   "url": "https://luma.com/iuoed0qm",
+   "org": "Alt Bollywood",
+   "access": "approval",
+   "desc": "A live panel conversation on what it takes to run a film festival, covering programming, funding and building audiences, with people from several Mumbai festivals."
+  },
+  {
    "tags": [
     "Pitch",
     "Hackathon",
@@ -389,6 +416,33 @@
    "org": "E-Cell IIT Bombay",
    "access": "open",
    "desc": "A hands-on workshop guided by Google Cloud on using generative AI to learn faster and build practical things. Aimed at students, creators and working professionals."
+  },
+  {
+   "id": "claude-in-action-mumbai",
+   "title": "Claude in Action: A Hands-on AI Workshop",
+   "cat": "AI",
+   "tags": [
+    "Claude",
+    "AI Workshop",
+    "Productivity"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue shared with registered attendees",
+   "start": "2026-12-12T10:00",
+   "end": "13:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free entry",
+   "aud": [
+    "Student",
+    "Professional",
+    "Developer"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/claude-in-action-a-hands-on-ai-workshop/4700031093432810",
+   "org": "Community-driven initiative",
+   "access": "open",
+   "desc": "A free in-person, hands-on introduction to using Claude for everyday work, with Claude Code, Artifacts, Projects and agent workflows. Attendees should bring a laptop; no prior experience needed."
   },
   {
    "id": "genai-unleashed-iitb-26",
@@ -496,33 +550,6 @@
    "org": "Business Viewpoint Magazine",
    "access": "open",
    "desc": "A one-day conclave on AI's role in Indian business, with transformation sessions, an innovation showcase, networking and an awards segment."
-  },
-  {
-   "id": "pop-culture-panchayat-ngma",
-   "title": "Pop Culture Panchayat, Episode 01: Who Wants to Run a Film Festival?",
-   "cat": "Culture",
-   "tags": [
-    "Film",
-    "Panel",
-    "Pop culture"
-   ],
-   "area": "Fort",
-   "venue": "NGMA, Jahangir Public Hall, Fort",
-   "start": "2026-12-10",
-   "end": null,
-   "timeNote": "Start time not stated on the page",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free entry; RSVP with host approval, limited seats",
-   "aud": [
-    "Creator",
-    "Student"
-   ],
-   "src": "Luma",
-   "url": "https://luma.com/iuoed0qm",
-   "org": "Alt Bollywood",
-   "access": "approval",
-   "desc": "A live panel conversation on what it takes to run a film festival, covering programming, funding and building audiences, with people from several Mumbai festivals."
   }
  ],
  "QUEUE_RAW": [
@@ -1120,53 +1147,53 @@
  "RUNS": [
   {
    "src": "Luma",
-   "what": "luma.com/mumbai listing plus 6 event pages",
-   "found": 11,
-   "pub": 1,
-   "review": 1,
-   "dup": 2,
-   "skip": 7,
-   "note": "Pages loaded. Added Pop Culture Panchayat (date 10 Dec confirmed on its page). HackerFab lecture now says 5 December with no year, so it stays queued with an updated hint. Mumbai Meets AI 06 was 10 Oct (past). UNBOXED STEM page has no date and targets school children, so skipped."
+   "what": "luma.com/mumbai listing (20 events, no dates shown)",
+   "found": 20,
+   "pub": 0,
+   "review": 0,
+   "dup": 0,
+   "skip": 0,
+   "note": "Page loaded but shows no dates; event pages not re-opened this run, queue items kept."
   },
   {
    "src": "AllEvents",
-   "what": "AI, data-science and entrepreneurship category pages",
-   "found": 40,
-   "pub": 0,
+   "what": "artificial-intelligence category page plus 1 event page",
+   "found": 15,
+   "pub": 1,
    "review": 0,
-   "dup": 6,
-   "skip": 34,
-   "note": "All pages loaded; the listings were mostly older or already-published items. Skipped finance summits, paid NP Venue courses, STEM expo, furniture expo and out-of-city items."
+   "dup": 9,
+   "skip": 5,
+   "note": "Pages loaded. Added Claude in Action (12 Dec, free). Skipped finance, STEM expo and banking events."
   },
   {
    "src": "dev.events",
-   "what": "Mumbai listing and meetups page, DevFest page",
-   "found": 12,
+   "what": "Mumbai and Mumbai/tech listing pages",
+   "found": 8,
    "pub": 0,
    "review": 0,
    "dup": 2,
-   "skip": 7,
-   "note": "Pages loaded. StackConnect and DevFest (5 Dec) already published; two masterclasses stay queued; listed meetups are online-only; DrupalAsia Jan 2027 is outside the 45-day window."
+   "skip": 6,
+   "note": "Pages loaded. Two masterclasses stay queued (no venue/format); the rest fall after the 45-day window."
   },
   {
    "src": "hiddenevents",
-   "what": "site search",
+   "what": "search only",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search did not surface hiddenevents.online, so it was not opened."
+   "note": "Search did not surface the site; not fetched."
   },
   {
    "src": "web search",
-   "what": "dev.events, AllEvents, Luma and Mumbai AI meetup December searches",
-   "found": 60,
+   "what": "site: searches for dev.events, allevents, luma",
+   "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 60,
-   "note": "Searches ran; results were mostly Meetup links (not opened), older pages and generic listings. No published events had ended; most existing events were not individually re-checked this run."
+   "skip": 0,
+   "note": "Searches worked; Meetup results ignored."
   }
  ],
  "COMMUNITIES": [

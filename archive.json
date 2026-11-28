@@ -330,6 +330,34 @@
   "desc": "A two-hour laptop-free Saturday meetup for the Claude community, with intros, workflow sharing and a live Q&A on Claude and Claude Code. Seats are very limited and need approval.",
   "firstSeen": "2026-11-25"
  },
+ "claude-in-action-mumbai": {
+  "id": "claude-in-action-mumbai",
+  "title": "Claude in Action: A Hands-on AI Workshop",
+  "cat": "AI",
+  "tags": [
+   "Claude",
+   "AI Workshop",
+   "Productivity"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue shared with registered attendees",
+  "start": "2026-12-12T10:00",
+  "end": "13:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free entry",
+  "aud": [
+   "Student",
+   "Professional",
+   "Developer"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/claude-in-action-a-hands-on-ai-workshop/4700031093432810",
+  "org": "Community-driven initiative",
+  "access": "open",
+  "desc": "A free in-person, hands-on introduction to using Claude for everyday work, with Claude Code, Artifacts, Projects and agent workflows. Attendees should bring a laptop; no prior experience needed.",
+  "firstSeen": "2026-11-28"
+ },
  "climate-panchayat": {
   "id": "climate-panchayat",
   "title": "Climate Panchayat: solutions for marginalised Mumbaikars",
