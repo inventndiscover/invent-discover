@@ -1,173 +1,6 @@
 {
- "REFRESHED": "2026-11-28T22:28:34+05:30",
+ "REFRESHED": "2026-11-29T22:29:10+05:30",
  "EVENTS_RAW": [
-  {
-   "id": "devsparks-mumbai-2026",
-   "title": "DevSparks 2026: Mumbai Edition",
-   "cat": "Tech",
-   "tags": [
-    "Agentic AI",
-    "GenAI",
-    "Developers"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue not stated",
-   "start": "2026-11-28",
-   "end": null,
-   "timeNote": "Time not shown",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Ticketing not shown on the page",
-   "aud": [
-    "Developer",
-    "Founder",
-    "Professional"
-   ],
-   "src": "The Peoples Board",
-   "url": "https://www.thepeoplesboard.com/event/devsparks-2026-mumbai-edition/",
-   "org": "YourStory",
-   "access": "open",
-   "desc": "A developer-ecosystem event in Mumbai focused on coding agents, agentic AI and generative-AI productivity tools."
-  },
-  {
-   "id": "elastic-ai-connect-mumbai",
-   "title": "AI Connect: Mumbai (Elastic)",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "Search",
-    "Observability",
-    "Meetup"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue not stated (Mumbai)",
-   "start": "2026-11-28",
-   "end": null,
-   "timeNote": "Listing shows 10:00-14:00 tagged UTC; local time unclear, confirm on the page",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free (reservation required)",
-   "aud": [
-    "Developer",
-    "Professional"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/ai-connect-mumbai/4700031093436251",
-   "org": "Elastic Mumbai",
-   "access": "open",
-   "desc": "A community meetup on AI agents, retrieval and search relevance, and how observability and security fit into AI apps. Speakers are yet to be announced."
-  },
-  {
-   "id": "claude-coffee-mumbai-28nov",
-   "title": "Claude & Coffee Mumbai",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "Claude",
-    "Community",
-    "Meetup"
-   ],
-   "area": "BKC",
-   "venue": "Cafe in BKC (exact venue shared on approval)",
-   "start": "2026-11-28",
-   "end": null,
-   "timeNote": "Listing shows 10:00-12:00 tagged UTC; local time unclear, confirm on the page",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free, coffee provided",
-   "aud": [
-    "Developer",
-    "Professional",
-    "Creator"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/mumbai-claude-and-coffee/4700031093437201",
-   "org": "Claude Community Mumbai",
-   "access": "approval",
-   "desc": "A two-hour laptop-free Saturday meetup for the Claude community, with intros, workflow sharing and a live Q&A on Claude and Claude Code. Seats are very limited and need approval."
-  },
-  {
-   "id": "open-source-ai-builders-mumbai",
-   "title": "Open-Source AI for Builders - Mumbai Edition",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "Open Source",
-    "Workshop"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue shared with confirmed participants (Mumbai)",
-   "start": "2026-11-28",
-   "end": null,
-   "timeNote": "Listing shows 16:00-18:00 tagged UTC; local time unclear, confirm on the page",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Ticket range starts at 0; RSVP required",
-   "aud": [
-    "Developer",
-    "Founder",
-    "Student"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/open-source-ai-for-builders-mumbai-edition/4700031097377735",
-   "org": "Airtribe (organiser not clearly stated)",
-   "access": "open",
-   "desc": "A hands-on in-person workshop on how open-source AI models work and how to build applications and workflows with them. Spots are limited."
-  },
-  {
-   "id": "print-reality-iict",
-   "title": "PRINT//REALITY: 3D Printing meets AR",
-   "cat": "XR",
-   "tags": [
-    "AR",
-    "3D printing",
-    "Spatial computing"
-   ],
-   "area": "Cumballa Hill",
-   "venue": "Indian Institute of Creative Technologies (IICT), NFDC Campus",
-   "start": "2026-11-28",
-   "end": null,
-   "timeNote": "Time not listed on the page",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; request to join, host approval needed",
-   "aud": [
-    "Designer",
-    "Developer",
-    "Student",
-    "Creator"
-   ],
-   "src": "Luma",
-   "url": "https://luma.com/lohj3khp",
-   "org": "XDG मुंBAI",
-   "access": "approval",
-   "desc": "A meetup on turning digital designs into physical objects with 3D printing and making them interactive with AR. Open to beginners and experienced makers discussing XR and spatial computing."
-  },
-  {
-   "cat": "Startup",
-   "area": "Mumbai",
-   "venue": "Venue not stated (Mumbai)",
-   "end": "20:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free (registration required)",
-   "src": "startupgrantsindia (listing)",
-   "access": "open",
-   "org": "DevFest Mumbai",
-   "id": "predevfest-founders-mixer",
-   "title": "[Pre-DevFest] Startup Founders' Mixer",
-   "tags": [
-    "Founders",
-    "Networking",
-    "DevFest"
-   ],
-   "start": "2026-11-28T17:00",
-   "aud": [
-    "Founder"
-   ],
-   "url": "https://www.startupgrantsindia.com/events/pre-devfest-startup-founders-mixer",
-   "desc": "An informal roundtable meetup for early-stage founders and builders, with no pitches or investors, ahead of DevFest Mumbai."
-  },
   {
    "id": "deeptech-builders-bombay",
    "title": "DeepTech Builders of Bombay",
@@ -550,6 +383,61 @@
    "org": "Business Viewpoint Magazine",
    "access": "open",
    "desc": "A one-day conclave on AI's role in Indian business, with transformation sessions, an innovation showcase, networking and an awards segment."
+  },
+  {
+   "id": "voice-ai-60db-mumbai",
+   "title": "Let's Discuss Voice AI by 60db.ai",
+   "cat": "AI",
+   "tags": [
+    "Voice AI",
+    "Developers",
+    "Workshop"
+   ],
+   "area": "Mumbai",
+   "venue": "Mumbai (venue shared on approval)",
+   "start": "2026-12-13T11:00",
+   "end": "14:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Appears free; not stated explicitly",
+   "aud": [
+    "Developer",
+    "Founder",
+    "Professional"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/lets-discuss-voice-ai-by-60dbai/4700031093433619",
+   "org": "60db.ai",
+   "access": "approval",
+   "desc": "A three-hour interactive session on building low-latency voice AI, taking it from prototype to production, and selling it. Includes live demos and open Q&A."
+  },
+  {
+   "id": "cafe-compute-mumbai",
+   "title": "Cafe Compute Meetup: Mumbai",
+   "cat": "AI",
+   "tags": [
+    "AI",
+    "Developers",
+    "Meetup"
+   ],
+   "area": "Mumbai",
+   "venue": "Mumbai (venue not stated)",
+   "start": "2026-12-12",
+   "end": null,
+   "timeNote": "Listing shows 5:00-7:30 pm but its time zone is unclear; confirm on the page",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free; attendees get Cerebras credits",
+   "aud": [
+    "Developer",
+    "Founder",
+    "Student"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/cafe-compute-meetup-mumbai/4700031093436557",
+   "org": "Cerebras",
+   "access": "open",
+   "desc": "A relaxed in-person meetup with a Cerebras demo and Q&A, hands-on building on laptops, and community show-and-tell. Bring a laptop."
   }
  ],
  "QUEUE_RAW": [
@@ -1147,53 +1035,53 @@
  "RUNS": [
   {
    "src": "Luma",
-   "what": "luma.com/mumbai listing (20 events, no dates shown)",
-   "found": 20,
+   "what": "Searches surfaced Mumbai Meets AI and other event pages; none re-opened",
+   "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Page loaded but shows no dates; event pages not re-opened this run, queue items kept."
+   "note": "Search worked; Luma pages not fetched this run (no dates shown on them), queue kept."
   },
   {
    "src": "AllEvents",
-   "what": "artificial-intelligence category page plus 1 event page",
+   "what": "/artificial-intelligence category page (15 listings)",
    "found": 15,
-   "pub": 1,
+   "pub": 2,
    "review": 0,
    "dup": 9,
-   "skip": 5,
-   "note": "Pages loaded. Added Claude in Action (12 Dec, free). Skipped finance, STEM expo and banking events."
+   "skip": 4,
+   "note": "Page loaded. 2 new (Voice AI, Cafe Compute); skipped finance/wealth/STEM-expo/cybersecurity items."
   },
   {
    "src": "dev.events",
-   "what": "Mumbai and Mumbai/tech listing pages",
+   "what": "/AS/IN/Mumbai and /meetups/AS/IN/Mumbai",
    "found": 8,
    "pub": 0,
    "review": 0,
-   "dup": 2,
-   "skip": 6,
-   "note": "Pages loaded. Two masterclasses stay queued (no venue/format); the rest fall after the 45-day window."
+   "dup": 3,
+   "skip": 3,
+   "note": "Pages loaded (one partial server error). Principal Dev and Clean Architecture stay queued; far-future and online items skipped."
   },
   {
    "src": "hiddenevents",
-   "what": "search only",
+   "what": "Not searched",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search did not surface the site; not fetched."
+   "note": "Skipped to finish before the sync."
   },
   {
    "src": "web search",
-   "what": "site: searches for dev.events, allevents, luma",
+   "what": "Mumbai AI meetup December 2026",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Searches worked; Meetup results ignored."
+   "note": "Returned mostly Meetup pages (blocked) and past editions; nothing new confirmed."
   }
  ],
  "COMMUNITIES": [

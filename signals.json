@@ -1,6 +1,16 @@
 {
- "REFRESHED": "2026-11-28T21:51:31+05:30",
+ "REFRESHED": "2026-11-29T21:51:59+05:30",
  "SIGNALS": [
+  {
+   "id": "2126657014986346689",
+   "handle": "pankajkumar_dev",
+   "name": "Pankaj Kumar",
+   "url": "https://x.com/pankajkumar_dev/status/2126657014986346689",
+   "posted": "2026-11-28T18:08:38+05:30",
+   "topic": "Models",
+   "kind": "Leak",
+   "summary": "A leak post says Google's Nano Banana Pro 2 image model is due next week, after a delay last week blamed on heavy compute use. Unconfirmed by Google."
+  },
   {
    "id": "2126071506144747536",
    "handle": "CodeByNZ",
@@ -70,16 +80,6 @@
    "topic": "Research",
    "kind": "Official",
    "summary": "OpenAI shares a preprint with lab validation of protein design by its GPT-6 family. Of 322 proteins tested with a partner, 35 showed binding evidence, with binders for all five targets."
-  },
-  {
-   "id": "2125078537619304768",
-   "handle": "The_Cyber_News",
-   "name": "Cyber Security News",
-   "url": "https://x.com/The_Cyber_News/status/2125078537619304768",
-   "posted": "2026-11-24T09:36:20+05:30",
-   "topic": "Tech",
-   "kind": "Report",
-   "summary": "Reports OpenAI and Cisco launched Shirudo on November 23, an open-source tool meant to block specific exploits on running Linux servers."
   },
   {
    "id": "2124922133545714160",

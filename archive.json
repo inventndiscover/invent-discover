@@ -300,6 +300,35 @@
   "desc": "A small café meetup for early builders and founders, hosted with ATLAS Online and a startup-partnerships lead from Google India. Seats are confirmed from a waitlist.",
   "firstSeen": "2026-10-16"
  },
+ "cafe-compute-mumbai": {
+  "id": "cafe-compute-mumbai",
+  "title": "Cafe Compute Meetup: Mumbai",
+  "cat": "AI",
+  "tags": [
+   "AI",
+   "Developers",
+   "Meetup"
+  ],
+  "area": "Mumbai",
+  "venue": "Mumbai (venue not stated)",
+  "start": "2026-12-12",
+  "end": null,
+  "timeNote": "Listing shows 5:00-7:30 pm but its time zone is unclear; confirm on the page",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free; attendees get Cerebras credits",
+  "aud": [
+   "Developer",
+   "Founder",
+   "Student"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/cafe-compute-meetup-mumbai/4700031093436557",
+  "org": "Cerebras",
+  "access": "open",
+  "desc": "A relaxed in-person meetup with a Cerebras demo and Q&A, hands-on building on laptops, and community show-and-tell. Bring a laptop.",
+  "firstSeen": "2026-11-29"
+ },
  "claude-coffee-mumbai-28nov": {
   "id": "claude-coffee-mumbai-28nov",
   "title": "Claude & Coffee Mumbai",
@@ -2200,6 +2229,34 @@
   "access": "open",
   "desc": "A paid, hands-on afternoon session on investigating and researching user experience problems, hosted at the Paytm office.",
   "firstSeen": "2026-11-21"
+ },
+ "voice-ai-60db-mumbai": {
+  "id": "voice-ai-60db-mumbai",
+  "title": "Let's Discuss Voice AI by 60db.ai",
+  "cat": "AI",
+  "tags": [
+   "Voice AI",
+   "Developers",
+   "Workshop"
+  ],
+  "area": "Mumbai",
+  "venue": "Mumbai (venue shared on approval)",
+  "start": "2026-12-13T11:00",
+  "end": "14:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Appears free; not stated explicitly",
+  "aud": [
+   "Developer",
+   "Founder",
+   "Professional"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/lets-discuss-voice-ai-by-60dbai/4700031093433619",
+  "org": "60db.ai",
+  "access": "approval",
+  "desc": "A three-hour interactive session on building low-latency voice AI, taking it from prototype to production, and selling it. Includes live demos and open Q&A.",
+  "firstSeen": "2026-11-29"
  },
  "we-founders-collab-oct10": {
   "id": "we-founders-collab-oct10",
