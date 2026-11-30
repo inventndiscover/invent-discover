@@ -164,7 +164,7 @@
       <canvas id="qr"></canvas>
       <p><b>On a computer?</b><br>Scan with your phone to see Bhau in your room.</p>
     </div>
-    <p id="credit"></p>
+    <footer><p id="credit">Avatar made with <a href="https://avaturn.me" target="_blank" rel="noopener">Avaturn (avaturn.me)</a>, modified. Avaturn does not endorse this site.</p></footer>
   </div>
 </div>
 
@@ -182,7 +182,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const BUILD = 'Mumbai Local · v1.1 (build s)';
+const BUILD = 'Mumbai Local · v1.2 (build t)';
 const $ = (id) => document.getElementById(id);
 $('stamp').textContent = BUILD;
 $('stamp-home').textContent = BUILD;
@@ -453,9 +453,8 @@ const MODEL = /^[\w-]+\.glb$/.test(asked) ? asked : 'bhau03-slim.glb';
    Avaturn asked for: credit + link, a note that it was modified, and no implied endorsement.
    Rocketbox's MIT licence asks for the copyright notice to travel with it. */
 const CREDITS = {
-  avaturn: 'Avatar made with <a href="https://avaturn.me" target="_blank" rel="noopener">Avaturn</a>, ' +
-           'modified for this experience (hologram style, pose). Used with permission for educational purposes. ' +
-           'Avaturn does not endorse this site.',
+  // build t: Sergei (Avaturn) asked for this exact line, written into the page itself (not only added by code)
+  avaturn: 'Avatar made with <a href="https://avaturn.me" target="_blank" rel="noopener">Avaturn (avaturn.me)</a>, modified. Avaturn does not endorse this site.',
   rocketbox: 'Avatar from the <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a> ' +
              'library, © Microsoft, MIT licence. Modified for this experience (hologram style, pose, trimmed face shapes).'
 };
