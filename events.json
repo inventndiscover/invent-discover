@@ -1,34 +1,6 @@
 {
- "REFRESHED": "2026-11-29T22:29:10+05:30",
+ "REFRESHED": "2026-11-30T22:28:42+05:30",
  "EVENTS_RAW": [
-  {
-   "id": "deeptech-builders-bombay",
-   "title": "DeepTech Builders of Bombay",
-   "cat": "Tech",
-   "tags": [
-    "DeepTech",
-    "Builders",
-    "Meetup"
-   ],
-   "area": "Versova, Mumbai",
-   "venue": "Love & Latte, Versova",
-   "start": "2026-11-29",
-   "end": null,
-   "timeNote": "AllEvents lists 2:00-5:00 pm but labels it UTC; local time unconfirmed",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Price not shown",
-   "aud": [
-    "Founder",
-    "Developer"
-   ],
-   "src": "AllEvents",
-   "also": "Luma",
-   "url": "https://allevents.in/mumbai/deeptech-builders-of-bombay/4700031086697943",
-   "org": "DeepTech Builders of Bombay",
-   "access": "open",
-   "desc": "A casual afternoon meetup for people building deep-tech products and companies in Mumbai."
-  },
   {
    "id": "stackconnect-mumbai-2026",
    "title": "StackConnect World Tour: Mumbai",
@@ -900,7 +872,7 @@
    "src": "dev.events",
    "url": "https://principal.dev",
    "access": "open",
-   "why": "dev.events lists 3-4 Dec 2026 under Mumbai but gives no venue or format.",
+   "why": "dev.events lists Dec 3-4 for Mumbai, but no venue is stated and the organiser page was not opened, so place is unconfirmed.",
    "conf": {
     "date": 70,
     "place": 40,
@@ -916,7 +888,7 @@
    "src": "dev.events",
    "url": "https://clean.re",
    "access": "open",
-   "why": "dev.events lists 10-11 Dec 2026 under Mumbai but gives no venue or format.",
+   "why": "dev.events lists Dec 10-11 for Mumbai, but no venue is stated and the organiser page was not opened, so place is unconfirmed.",
    "conf": {
     "date": 70,
     "place": 40,
@@ -1001,22 +973,6 @@
    "hint": "2026-12-05"
   },
   {
-   "qid": "q-flutterflow-mumbai",
-   "title": "Build With FlutterFlow: Mumbai",
-   "cat": "Tech",
-   "area": "Mumbai",
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/build-with-flutterflow-mumbai/4700031093433924",
-   "access": "open",
-   "why": "Page conflicts with itself: listing says 28 Nov, text says 21 Nov at Paytm office; date unconfirmed.",
-   "conf": {
-    "date": 30,
-    "place": 70,
-    "category": 85
-   },
-   "hint": "2026-11-28"
-  },
-  {
    "qid": "q-predevfest-buildathon",
    "title": "[Pre-DevFest] The \"Touch Grass\" Buildathon",
    "cat": "Tech",
@@ -1035,53 +991,53 @@
  "RUNS": [
   {
    "src": "Luma",
-   "what": "Searches surfaced Mumbai Meets AI and other event pages; none re-opened",
-   "found": 0,
+   "what": "luma.com/mumbai listing, luma.com/aimumbai, and 3 event pages (Mumbai Meets AI 06, MumbAI Sundowner, OpenClaw meetup)",
+   "found": 23,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 0,
-   "note": "Search worked; Luma pages not fetched this run (no dates shown on them), queue kept."
+   "skip": 3,
+   "note": "Pages loaded, but the listing and event pages show no dates, so the existing queue items stay queued. Mumbai Meets AI 06 was Oct 10 (past); Sundowner and OpenClaw meetup have no date and registration is closed (skipped). aimumbai calendar loaded empty."
   },
   {
    "src": "AllEvents",
-   "what": "/artificial-intelligence category page (15 listings)",
-   "found": 15,
-   "pub": 2,
+   "what": "/mumbai/artificial-intelligence, /data-science, /entrepreneurship",
+   "found": 41,
+   "pub": 0,
    "review": 0,
    "dup": 9,
-   "skip": 4,
-   "note": "Page loaded. 2 new (Voice AI, Cafe Compute); skipped finance/wealth/STEM-expo/cybersecurity items."
+   "skip": 32,
+   "note": "All three category pages loaded. 9 already-published events re-confirmed with the same dates. Skipped past events and off-topic ones (finance summits, trade expos, STEM expo for schools, cybersecurity talk, health meetup, property expos)."
   },
   {
    "src": "dev.events",
-   "what": "/AS/IN/Mumbai and /meetups/AS/IN/Mumbai",
-   "found": 8,
+   "what": "/AS/IN/Mumbai and /meetups/AS/IN/Mumbai (+/startup)",
+   "found": 13,
    "pub": 0,
-   "review": 0,
-   "dup": 3,
-   "skip": 3,
-   "note": "Pages loaded (one partial server error). Principal Dev and Clean Architecture stay queued; far-future and online items skipped."
+   "review": 2,
+   "dup": 2,
+   "skip": 9,
+   "note": "Pages loaded. StackConnect (Dec 2) and DevFest (Dec 5) re-confirmed. The Principal Dev and Clean Architecture masterclasses have dates but no Mumbai venue, so they stay in the queue. Other rows were online-only."
   },
   {
    "src": "hiddenevents",
-   "what": "Not searched",
+   "what": "site:hiddenevents.online search",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Skipped to finish before the sync."
+   "note": "Search did not surface any hiddenevents.online page, so it could not be fetched this run."
   },
   {
    "src": "web search",
-   "what": "Mumbai AI meetup December 2026",
-   "found": 0,
+   "what": "Meetup/AI meetup searches, AI Tinkerers, eChai, StartupGrantsIndia",
+   "found": 8,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 0,
-   "note": "Returned mostly Meetup pages (blocked) and past editions; nothing new confirmed."
+   "skip": 8,
+   "note": "AI Tinkerers Mumbai page loaded with no upcoming events. eChai dates look like 2025 and carry no year. StartupGrantsIndia webinars are online grant sessions and skipped. Meetup pages were not opened."
   }
  ],
  "COMMUNITIES": [
