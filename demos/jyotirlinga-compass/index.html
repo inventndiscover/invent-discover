@@ -74,6 +74,31 @@
   .shrines .pl{display:block;font-size:11px;color:var(--muted);margin-top:6px;line-height:1.3}
   .shrines .km{display:block;font-size:13px;color:var(--blue);margin-top:3px;font-weight:500}
 
+  /* ---------- "i" toggles: extra text stays folded until tapped ---------- */
+  /* A <details> box: tap the chip and the notes open; tap again to fold them. */
+  .more{margin:10px 0 0}
+  .more summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;list-style:none;font-size:12.5px;color:var(--blue);
+    padding:5px 12px 5px 6px;border:1px solid rgba(76,201,255,.35);border-radius:999px;-webkit-user-select:none;user-select:none}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::before{content:"i";display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;
+    border:1px solid currentColor;font:italic 700 11px Georgia,serif}
+  .more summary::after{content:"▾";font-size:10px;opacity:.8}
+  .more[open] summary::after{content:"▴"}
+  .more .note:first-of-type{margin-top:8px}
+  #dialcard .more .note{text-align:left}
+
+  /* On a phone the shrines scroll sideways in one row, so the page stays short.
+     Each card is 42% wide: two and a bit show, which tells you there is more. */
+  @media (max-width:479px){
+    .shrines{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -14px;padding:2px 14px 8px;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .shrines::-webkit-scrollbar{display:none}
+    .shrines li{flex:0 0 42%;scroll-snap-align:start}
+    .shrines img{height:170px}
+  }
+  .swipe{float:right;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted)}
+  @media (min-width:480px){ .swipe{display:none} }
+
   /* ---------- The dial ---------- */
   #dialcard{text-align:center}
   #dialwrap{position:relative;width:calc(100% + 28px);max-width:430px;margin:0 -14px}
@@ -171,7 +196,9 @@
     <button class="btn main" id="b-loc">Use my location</button>
     <button class="btn" id="b-compass" hidden>Tap to enable compass</button>
     <p id="err"></p>
+    <details class="more"><summary>Your privacy</summary>
     <p class="note" id="locnote"><b>Your location stays on your phone.</b> It is read by the browser, used in this page to work out a direction and a distance, and never stored, never sent anywhere and never logged. Close the tab and it is gone.</p>
+    </details>
   </div>
 
   <div class="card" id="dialcard" hidden>
@@ -246,33 +273,37 @@
       <button type="button" class="chip snd" id="b-snd" aria-pressed="true">Sound <b>On</b></button>
     </div>
     <p class="flat" id="flatnote" hidden>No compass on this device, so the dial is held with north upwards and the arrow shows the bearing from true north. On a phone the arrow turns as you turn.</p>
+    <details class="more"><summary>Sounds, directions &amp; tips</summary>
     <p class="note"><b>डमरू (damaru)</b> sounds while the trishul swings to a new direction, and you can tap it to hear it. When the trishul comes to rest, the घंटी (pooja bell) rings once. Both sounds are made by the page itself, not recordings: the damaru from two drum skins tuned a little apart, struck in turn by the beads on its cords; the bell from a bright brass note and its shimmering overtones. Switch them off with the button above.</p>
     <p class="note"><b>दस दिशाएँ (the ten directions).</b> The dial shows eight: the four main ones and the four कोण (corners): ईशान (NE), आग्नेय (SE), नैऋत्य (SW) and वायव्य (NW). Tradition counts two more, ऊर्ध्व (upward) and अधो (downward), which a flat compass cannot show.</p>
     <p class="note"><b>If the arrow wanders:</b> wave the phone in a figure 8 a few times to calibrate it. Indoors, in a lift, in a car, or near a fridge, speakers, a laptop or steel furniture, the magnetic reading drifts and can be wrong by a long way. Step outside, away from metal, for a steadier reading.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>Step 2 · Choose a shrine <span class="swipe">swipe ›</span></h2>
+    <ul class="shrines" id="list"></ul>
+    <p class="note">In the order of the Dwadasha Jyotirlinga Stotram, from सोमनाथ (Somnath) to घृष्णेश्वर (Grishneshwar).</p>
+    <details class="more"><summary>Where traditions differ</summary>
+    <p class="note" id="trad"></p>
+    </details>
   </div>
 
   <div class="card" id="arcard" hidden>
     <h2>Step 3 · In front of you</h2>
-    <p class="sub">See the compass on a lotus seat (कमल आसन) in front of you, the trishul pointing the way to <b id="arcard-name"></b>.</p>
+    <p class="sub">The compass on a कमल आसन (lotus seat) before you, pointing to <b id="arcard-name"></b>.</p>
     <button type="button" class="btn main" id="b-ar" hidden>Place it before me (AR)</button>
     <button type="button" class="btn" id="b-camv" hidden>Open the camera view</button>
+    <details class="more"><summary>How it works &amp; privacy</summary>
     <p class="note" id="arcard-how"></p>
     <p class="note"><b>The camera picture stays on your phone.</b> Nothing is recorded, stored or sent.</p>
-  </div>
-
-  <div class="card">
-    <h2>Step 2 · Choose a shrine</h2>
-    <ul class="shrines" id="list"></ul>
-    <p class="note">Listed in the traditional order of the Dwadasha Jyotirlinga Stotram, which begins at Somnath and ends at Grishneshwar.</p>
-  </div>
-
-  <div class="card">
-    <h2>Where traditions differ</h2>
-    <p class="sub" id="trad"></p>
+    </details>
   </div>
 
   <div class="card">
     <h2>Rights &amp; Credits</h2>
+    <p class="sub">Artwork made with Google Gemini, sounds made in code, shrine positions from Wikipedia.</p>
+    <details class="more"><summary>The full table</summary>
     <div class="scroll">
     <table class="rc">
       <tr><th>Asset</th><th>Licence</th><th>Link</th><th>Checked</th><th>Action needed</th></tr>
@@ -292,6 +323,7 @@
     </table>
     </div>
     <p class="note">The temple pictures are AI-generated impressions in an isometric neon style. They are not architectural drawings and are not to scale.</p>
+    </details>
   </div>
 
   <p id="stamp"></p>
@@ -303,7 +335,7 @@
    Jyotirlinga Compass — Level A (web compass, no AR)
    One file, no build step, no libraries.
    ===================================================================== */
-const BUILD = 'Jyotirlinga Compass · Level A + B · 1 Dec 2026 · r10';
+const BUILD = 'Jyotirlinga Compass · Level A + B · 1 Dec 2026 · r11';
 const $ = id => document.getElementById(id);
 $('stamp').textContent = BUILD;
 
@@ -433,6 +465,10 @@ list.addEventListener('click', e => {
   St.pick = +b.dataset.i;
   draw();
   if (window.levelB) window.levelB.names();
+  // The dial sits just above this list. If its top has scrolled off the
+  // screen, bring it back so you can see the trishul swing.
+  const dc = $('dialcard');
+  if (!dc.hidden && dc.getBoundingClientRect().top < 0) dc.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 /* Draw the 24 dial ticks once (every 15 degrees; cardinals longer) */
@@ -486,6 +522,14 @@ function draw(){
   // Highlight the chosen row
   list.querySelectorAll('button[data-i]').forEach(b =>
     b.classList.toggle('on', +b.dataset.i === St.pick));
+  // In the sideways strip, slide the chosen shrine into view (only sideways,
+  // so the page itself does not jump). Example: ▶ in AR to shrine 7 -> the strip
+  // is already showing shrine 7 when you come back.
+  const li = list.children[St.pick];
+  if (li && list.scrollWidth > list.clientWidth){
+    const l = li.offsetLeft - list.offsetLeft, r = l + li.offsetWidth;
+    if (l < list.scrollLeft || r > list.scrollLeft + list.clientWidth) list.scrollTo({ left: l - 14, behavior: 'smooth' });
+  }
 
   // Which traditions differ for this shrine
   $('trad').textContent = OTHER_TRADITIONS[s.en] ||
@@ -527,7 +571,6 @@ function draw(){
     placeLabels(St.heading);
   }
 }
-
 
 /* ---------------------------------------------------------------------
    PART 6b — The swing, and the damaru
@@ -637,7 +680,6 @@ const Damaru = {
     shakeDamaru(dur);
   }
 };
-
 
 /* The pooja bell (घंटी), also made in the browser, no recording.
    A small brass hand bell rings with one bright note plus several higher
