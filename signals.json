@@ -1,6 +1,56 @@
 {
- "REFRESHED": "2026-11-30T21:51:15+05:30",
+ "REFRESHED": "2026-12-01T21:51:37+05:30",
  "SIGNALS": [
+  {
+   "id": "2127729804036182385",
+   "handle": "dummerspast39",
+   "name": "Binkg",
+   "url": "https://x.com/dummerspast39/status/2127729804036182385",
+   "posted": "2026-12-01T17:11:31+05:30",
+   "topic": "Models",
+   "kind": "Leak",
+   "summary": "Unconfirmed claim that Anthropic's Opus 5.6 is finished and due this week, with Sonnet 5.6 before Christmas; tied to a delay for an internal model."
+  },
+  {
+   "id": "2127723323496812973",
+   "handle": "firstadopter",
+   "name": "tae kim",
+   "url": "https://x.com/firstadopter/status/2127723323496812973",
+   "posted": "2026-12-01T16:45:46+05:30",
+   "topic": "Open models",
+   "kind": "Report",
+   "summary": "Reports that NVIDIA announced at GTC Washington, D.C. new open models and tools, with its Nemotron 4 Super model due in early 2027."
+  },
+  {
+   "id": "2127596482391941192",
+   "handle": "itspdfu",
+   "name": "pdfu",
+   "url": "https://x.com/itspdfu/status/2127596482391941192",
+   "posted": "2026-12-01T08:21:44+05:30",
+   "topic": "Tech",
+   "kind": "Report",
+   "summary": "Says that from iOS 27.3 beta 3, Siri Classic fallback replies such as 'I didn't catch that' are replaced by prompts to enable Siri AI on supported devices."
+  },
+  {
+   "id": "2127533026573992437",
+   "handle": "ViC305",
+   "name": "Cruz",
+   "url": "https://x.com/ViC305/status/2127533026573992437",
+   "posted": "2026-12-01T04:09:35+05:30",
+   "topic": "Open models",
+   "kind": "Leak",
+   "summary": "Claims a pulled SGLang pull request revealed Qwen4-35B-A3B, a 3B-active-parameter model with strong math and science benchmark scores. Unconfirmed."
+  },
+  {
+   "id": "2127476452559884510",
+   "handle": "Cointelegraph",
+   "name": "Cointelegraph",
+   "url": "https://x.com/Cointelegraph/status/2127476452559884510",
+   "posted": "2026-12-01T00:24:47+05:30",
+   "topic": "Policy",
+   "kind": "Report",
+   "summary": "Reports OpenAI is calling for global limits on superintelligence, proposing shared safety standards before models pass certain capability thresholds."
+  },
   {
    "id": "2127395419156046172",
    "handle": "RupertLowe10",
@@ -22,6 +72,16 @@
    "summary": "Reports that AWS unveiled Quick Docs, Sheets and Slides, AI-native apps for documents, spreadsheets and presentations, positioned as alternatives to Word, Excel and PowerPoint."
   },
   {
+   "id": "2127335657353969688",
+   "handle": "Alibaba_Qwen",
+   "name": "Qwen",
+   "url": "https://x.com/Alibaba_Qwen/status/2127335657353969688",
+   "posted": "2026-11-30T15:05:19+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Qwen introduces Qwen-Audio-3.1-Live, a full-duplex real-time speech model for live conversations, with support for custom backend models and agent integration."
+  },
+  {
    "id": "2126985213569802296",
    "handle": "AGTPinsights",
    "name": "AGTP",
@@ -30,66 +90,6 @@
    "topic": "India",
    "kind": "Report",
    "summary": "Reports Surat-based AI vibe-coding startup Rocket New, formerly DhiWise, emailed users on Nov 28 that it will shut down on Dec 31, 2026, with new sign-ups paused."
-  },
-  {
-   "id": "2126657014986346689",
-   "handle": "pankajkumar_dev",
-   "name": "Pankaj Kumar",
-   "url": "https://x.com/pankajkumar_dev/status/2126657014986346689",
-   "posted": "2026-11-28T18:08:38+05:30",
-   "topic": "Models",
-   "kind": "Leak",
-   "summary": "A leak post says Google's Nano Banana Pro 2 image model is due next week, after a delay last week blamed on heavy compute use. Unconfirmed by Google."
-  },
-  {
-   "id": "2126071506144747536",
-   "handle": "CodeByNZ",
-   "name": "NZ",
-   "url": "https://x.com/CodeByNZ/status/2126071506144747536",
-   "posted": "2026-11-27T03:22:02+05:30",
-   "topic": "Models",
-   "kind": "Report",
-   "summary": "A post says the name Helium has appeared in Gemini's model dropdown beside Argon, Carbon, Hydrogen and Neon, and guesses it may be a cheaper, faster Gemini 4 tier."
-  },
-  {
-   "id": "2125886383587803599",
-   "handle": "AnshMehraaa",
-   "name": "Ansh Mehra",
-   "url": "https://x.com/AnshMehraaa/status/2125886383587803599",
-   "posted": "2026-11-26T15:06:25+05:30",
-   "topic": "India",
-   "kind": "Report",
-   "summary": "Post reports MeitY Secretary S. Krishnan defended Sarvam AI after criticism that it offers Chinese models on its Token Factory while being a government-selected indigenous model builder."
-  },
-  {
-   "id": "2125850956948729963",
-   "handle": "OfficialINDIAai",
-   "name": "IndiaAI",
-   "url": "https://x.com/OfficialINDIAai/status/2125850956948729963",
-   "posted": "2026-11-26T12:45:39+05:30",
-   "topic": "India",
-   "kind": "Official",
-   "summary": "IndiaAI says the India AI Mission-supported Chariot-1 foundation models have launched, with a focus on multilingual language processing and speech generation built in India."
-  },
-  {
-   "id": "2125589468786909510",
-   "handle": "AndrewCurran_",
-   "name": "Andrew Curran",
-   "url": "https://x.com/AndrewCurran_/status/2125589468786909510",
-   "posted": "2026-11-25T19:26:35+05:30",
-   "topic": "Research",
-   "kind": "Leak",
-   "summary": "Relays a rumor, also mentioned on Scott Aaronson's blog, that Anthropic and OpenAI may have math results that could crack RSA. Unconfirmed."
-  },
-  {
-   "id": "2125334383490105601",
-   "handle": "OpenAI",
-   "name": "OpenAI",
-   "url": "https://x.com/OpenAI/status/2125334383490105601",
-   "posted": "2026-11-25T02:32:58+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "OpenAI shares a preprint with lab validation of protein design by its GPT-6 family. Of 322 proteins tested with a partner, 35 showed binding evidence, with binders for all five targets."
   }
  ]
 }
