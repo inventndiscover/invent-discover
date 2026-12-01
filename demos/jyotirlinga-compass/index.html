@@ -125,6 +125,21 @@
   table.rc th{color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
   table.rc a{color:var(--blue)}
   .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  /* On a phone, when the table is opened, each row becomes a small card:
+     the asset in bold, then "Licence:", "Link:", "Checked:", "Action:" lines.
+     No sideways scrolling and no cut-off columns. */
+  @media (max-width:479px){
+    table.rc,table.rc tbody,table.rc tr,table.rc td{display:block;width:auto}
+    table.rc tr:first-child{display:none}
+    table.rc tr{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+    table.rc td{border:0;padding:2px 0}
+    table.rc td:first-child{font-weight:600;color:var(--text);padding-bottom:4px}
+    table.rc td:nth-child(n+2)::before{color:var(--muted)}
+    table.rc td:nth-child(2)::before{content:"Licence: "}
+    table.rc td:nth-child(3)::before{content:"Link: "}
+    table.rc td:nth-child(4)::before{content:"Checked: "}
+    table.rc td:nth-child(5)::before{content:"Action: "}
+  }
   #stamp{font-size:10.5px;color:var(--muted);text-align:center;margin:0 0 14px}
   #err{color:var(--no);font-size:13px;margin:8px 0 0;min-height:1em}
   [hidden]{display:none !important}
@@ -335,7 +350,7 @@
    Jyotirlinga Compass — Level A (web compass, no AR)
    One file, no build step, no libraries.
    ===================================================================== */
-const BUILD = 'Jyotirlinga Compass · Level A + B · 1 Dec 2026 · r11';
+const BUILD = 'Jyotirlinga Compass · Level A + B · 1 Dec 2026 · r12';
 const $ = id => document.getElementById(id);
 $('stamp').textContent = BUILD;
 
