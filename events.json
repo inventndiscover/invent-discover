@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-01T22:28:38+05:30",
+ "REFRESHED": "2026-12-02T22:29:18+05:30",
  "EVENTS_RAW": [
   {
    "id": "stackconnect-mumbai-2026",
@@ -865,22 +865,6 @@
    }
   },
   {
-   "qid": "q-principal-dev",
-   "title": "The Principal Dev – Masterclass for Tech Leads",
-   "cat": "Tech",
-   "area": "Mumbai",
-   "src": "dev.events",
-   "url": "https://principal.dev",
-   "access": "open",
-   "why": "dev.events lists Dec 3-4 for Mumbai, but no venue is stated and the organiser page was not opened, so place is unconfirmed.",
-   "conf": {
-    "date": 70,
-    "place": 40,
-    "category": 80
-   },
-   "hint": "2026-12-03"
-  },
-  {
    "qid": "q-clean-arch",
    "title": "Clean Architecture Masterclass",
    "cat": "Tech",
@@ -888,7 +872,7 @@
    "src": "dev.events",
    "url": "https://clean.re",
    "access": "open",
-   "why": "dev.events lists Dec 10-11 for Mumbai, but no venue is stated and the organiser page was not opened, so place is unconfirmed.",
+   "why": "dev.events lists Dec 10-11, 2026 but gives no venue or city detail; organiser page needed to confirm Mumbai venue.",
    "conf": {
     "date": 70,
     "place": 40,
@@ -990,44 +974,44 @@
  ],
  "RUNS": [
   {
-   "src": "Luma",
-   "what": "luma.com/mumbai listing (20 events)",
-   "found": 20,
+   "src": "dev.events",
+   "what": "Mumbai conferences and meetups listing pages",
+   "found": 8,
    "pub": 0,
-   "review": 0,
-   "dup": 0,
-   "skip": 0,
-   "note": "Search surfaced the page and it loaded, but no event shows a date, so all stay in the queue. Individual Luma event pages were not re-opened this run."
+   "review": 1,
+   "dup": 3,
+   "skip": 4,
+   "note": "Pages loaded. Confirmed StackConnect (Dec 2) and DevFest (Dec 5) dates; Clean Architecture Dec 10-11 has no venue so stays in queue; Principal Dev is May 2027 so dropped from queue; meetups were online-only or non-Mumbai."
   },
   {
    "src": "AllEvents",
-   "what": "/mumbai/artificial-intelligence, /mumbai/data-science",
-   "found": 12,
-   "pub": 0,
-   "review": 0,
-   "dup": 0,
-   "skip": 12,
-   "note": "Both pages loaded. Only listings found were a school-oriented STEM expo and long-running paid training courses (Nov 2026 to Aug 2027) at one venue, so all were skipped. Existing AllEvents entries were not re-opened this run."
-  },
-  {
-   "src": "dev.events",
-   "what": "/AS/IN/Mumbai and /meetups/AS/IN/Mumbai",
-   "found": 13,
+   "what": "Mumbai artificial-intelligence and data-science category pages",
+   "found": 20,
    "pub": 0,
    "review": 0,
    "dup": 2,
-   "skip": 10,
-   "note": "Both pages loaded. StackConnect (Dec 2) and DevFest (Dec 5) re-confirmed. Clean Architecture Masterclass (Dec 10-11) has no Mumbai venue, so it stays queued. Meetup rows were all online and not Mumbai-specific."
+   "skip": 18,
+   "note": "Pages loaded but showed mostly stale Oct/Nov or paid trade-summit listings; nothing new and relevant for Dec-Jan."
   },
   {
-   "src": "hiddenevents",
-   "what": "site:hiddenevents.online search",
+   "src": "Luma",
+   "what": "Search surfaced Mumbai Meets AI and other Luma pages",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search did not surface any hiddenevents.online page, so it could not be fetched."
+   "note": "Event pages were not fetched this run for time; search results only. Queue left unchanged."
+  },
+  {
+   "src": "hiddenevents",
+   "what": "Search for Luma mirror",
+   "found": 0,
+   "pub": 0,
+   "review": 0,
+   "dup": 0,
+   "skip": 0,
+   "note": "Search returned no hiddenevents.online pages, so source was not reachable via search."
   },
   {
    "src": "web search",
@@ -1037,7 +1021,7 @@
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Results were mostly Meetup pages (blocked) and past Luma editions, so nothing new could be confirmed."
+   "note": "Results were Meetup.com pages only (blocked for fetching); no new dated events."
   }
  ],
  "COMMUNITIES": [

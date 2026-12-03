@@ -1,6 +1,16 @@
 {
- "REFRESHED": "2026-12-01T21:51:37+05:30",
+ "REFRESHED": "2026-12-02T21:52:15+05:30",
  "SIGNALS": [
+  {
+   "id": "2128152203898626343",
+   "handle": "dnvolz",
+   "name": "Dustin Volz",
+   "url": "https://x.com/dnvolz/status/2128152203898626343",
+   "posted": "2026-12-02T21:09:59+05:30",
+   "topic": "Policy",
+   "kind": "Report",
+   "summary": "Reports a joint NSA, CISA and ONCD statement judging that recent cryptography advances by frontier AI labs do not pose an immediate, widespread threat to encryption."
+  },
   {
    "id": "2127729804036182385",
    "handle": "dummerspast39",
@@ -22,24 +32,14 @@
    "summary": "Reports that NVIDIA announced at GTC Washington, D.C. new open models and tools, with its Nemotron 4 Super model due in early 2027."
   },
   {
-   "id": "2127596482391941192",
-   "handle": "itspdfu",
-   "name": "pdfu",
-   "url": "https://x.com/itspdfu/status/2127596482391941192",
-   "posted": "2026-12-01T08:21:44+05:30",
-   "topic": "Tech",
-   "kind": "Report",
-   "summary": "Says that from iOS 27.3 beta 3, Siri Classic fallback replies such as 'I didn't catch that' are replaced by prompts to enable Siri AI on supported devices."
-  },
-  {
-   "id": "2127533026573992437",
-   "handle": "ViC305",
-   "name": "Cruz",
-   "url": "https://x.com/ViC305/status/2127533026573992437",
-   "posted": "2026-12-01T04:09:35+05:30",
-   "topic": "Open models",
-   "kind": "Leak",
-   "summary": "Claims a pulled SGLang pull request revealed Qwen4-35B-A3B, a 3B-active-parameter model with strong math and science benchmark scores. Unconfirmed."
+   "id": "2127538548119339339",
+   "handle": "AnthropicAI",
+   "name": "Anthropic",
+   "url": "https://x.com/AnthropicAI/status/2127538548119339339",
+   "posted": "2026-12-01T04:31:32+05:30",
+   "topic": "Research",
+   "kind": "Official",
+   "summary": "Anthropic released theoretical papers on lattice cryptography, part of its work evaluating its models and strengthening cryptographic security."
   },
   {
    "id": "2127476452559884510",
@@ -50,6 +50,16 @@
    "topic": "Policy",
    "kind": "Report",
    "summary": "Reports OpenAI is calling for global limits on superintelligence, proposing shared safety standards before models pass certain capability thresholds."
+  },
+  {
+   "id": "2127405079850271079",
+   "handle": "MistralAI",
+   "name": "Mistral AI",
+   "url": "https://x.com/MistralAI/status/2127405079850271079",
+   "posted": "2026-11-30T19:41:10+05:30",
+   "topic": "Open models",
+   "kind": "Official",
+   "summary": "Mistral introduces Mistral Multimodal Embed (Clipstral), a 1.2B-parameter open-weight model that embeds images, video and multilingual text in one shared space."
   },
   {
    "id": "2127395419156046172",
@@ -80,16 +90,6 @@
    "topic": "Models",
    "kind": "Official",
    "summary": "Qwen introduces Qwen-Audio-3.1-Live, a full-duplex real-time speech model for live conversations, with support for custom backend models and agent integration."
-  },
-  {
-   "id": "2126985213569802296",
-   "handle": "AGTPinsights",
-   "name": "AGTP",
-   "url": "https://x.com/AGTPinsights/status/2126985213569802296",
-   "posted": "2026-11-29T15:52:47+05:30",
-   "topic": "India",
-   "kind": "Report",
-   "summary": "Reports Surat-based AI vibe-coding startup Rocket New, formerly DhiWise, emailed users on Nov 28 that it will shut down on Dec 31, 2026, with new sign-ups paused."
   }
  ]
 }
