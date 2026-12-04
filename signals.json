@@ -1,6 +1,36 @@
 {
- "REFRESHED": "2026-12-03T21:51:54+05:30",
+ "REFRESHED": "2026-12-04T21:51:49+05:30",
  "SIGNALS": [
+  {
+   "id": "2128672205282435077",
+   "handle": "Alibaba_Qwen",
+   "name": "Qwen",
+   "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077",
+   "posted": "2026-12-04T07:36:17+05:30",
+   "topic": "Open models",
+   "kind": "Official",
+   "summary": "Qwen released Qwen4-35B-A3B under Apache 2.0, a multimodal model with 35B total and 3B activated parameters and a native context of 1 million tokens."
+  },
+  {
+   "id": "2128536778009108496",
+   "handle": "GoogleDeepMind",
+   "name": "Google DeepMind",
+   "url": "https://x.com/GoogleDeepMind/status/2128536778009108496",
+   "posted": "2026-12-03T22:38:08+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Google DeepMind introduced MedGemma 2, an open multimodal model built on Gemma 4 to help developers create health apps with clinical oversight and verifiable care guidelines."
+  },
+  {
+   "id": "2128508504067436763",
+   "handle": "MiniMax_AI",
+   "name": "MiniMax (official)",
+   "url": "https://x.com/MiniMax_AI/status/2128508504067436763",
+   "posted": "2026-12-03T20:45:47+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "MiniMax introduced M4, a model with 2.74T parameters, 66B active and a 1M-token context. Its new design relies less on high-bandwidth memory and targets a wider range of chips."
+  },
   {
    "id": "2128507514912407674",
    "handle": "claudeai",
@@ -22,14 +52,24 @@
    "summary": "Mistral introduces Crash Dynamics (Crashtral), its first physics foundation model, which predicts a vehicle's full crash trajectory in seconds."
   },
   {
-   "id": "2128207254822519192",
-   "handle": "ChatGPT",
-   "name": "ChatGPT",
-   "url": "https://x.com/ChatGPT/status/2128207254822519192",
-   "posted": "2026-12-03T00:48:44+05:30",
-   "topic": "AI",
+   "id": "2128466787305984062",
+   "handle": "Analyticsindiam",
+   "name": "AIM",
+   "url": "https://x.com/Analyticsindiam/status/2128466787305984062",
+   "posted": "2026-12-03T18:00:01+05:30",
+   "topic": "Policy",
+   "kind": "Report",
+   "summary": "Reports that DeepSeek published documents on its training principles and risk management, including restrictions on which future models it will release with open weights."
+  },
+  {
+   "id": "2128328091781226844",
+   "handle": "AnthropicAI",
+   "name": "Anthropic",
+   "url": "https://x.com/AnthropicAI/status/2128328091781226844",
+   "posted": "2026-12-03T08:48:54+05:30",
+   "topic": "Policy",
    "kind": "Official",
-   "summary": "Dots, ChatGPT's assistant that can answer and do work for users, is now fully rolled out to Plus, Pro, Business and Enterprise users worldwide."
+   "summary": "Anthropic shared a joint statement with Amazon, Apple, Google, Microsoft, OpenAI and others backing U.S. government guidance to move to post-quantum cryptography."
   },
   {
    "id": "2128176059686248660",
@@ -42,16 +82,6 @@
    "summary": "Google DeepMind released two audio models: Gemini 4 Live for natural voice conversations, and Gemini 4 Live Translate for spoken translation across more than 70 languages."
   },
   {
-   "id": "2128152203898626343",
-   "handle": "dnvolz",
-   "name": "Dustin Volz",
-   "url": "https://x.com/dnvolz/status/2128152203898626343",
-   "posted": "2026-12-02T21:09:59+05:30",
-   "topic": "Policy",
-   "kind": "Report",
-   "summary": "Reports a joint NSA, CISA and ONCD statement judging that recent cryptography advances by frontier AI labs do not pose an immediate, widespread threat to encryption."
-  },
-  {
    "id": "2128090552453521722",
    "handle": "Analyticsindiam",
    "name": "AIM",
@@ -60,36 +90,6 @@
    "topic": "India",
    "kind": "Report",
    "summary": "Reports that Entire, from ex-GitHub CEO Thomas Dohmke, has partnered with Sarvam AI to offer India-hosted AI coding agents, with Sarvam models in preview on its Trails platform."
-  },
-  {
-   "id": "2127891087670878264",
-   "handle": "AWSOpen",
-   "name": "AWS Open Source",
-   "url": "https://x.com/AWSOpen/status/2127891087670878264",
-   "posted": "2026-12-02T03:52:24+05:30",
-   "topic": "Open models",
-   "kind": "Official",
-   "summary": "Amazon introduces Ergo, an open-weight model for software engineering and agent workflows, with weights on Hugging Face. Amazon reports it leads U.S. open models on coding tests."
-  },
-  {
-   "id": "2127873158245998930",
-   "handle": "NVIDIAAI",
-   "name": "NVIDIA AI",
-   "url": "https://x.com/NVIDIAAI/status/2127873158245998930",
-   "posted": "2026-12-02T02:41:09+05:30",
-   "topic": "Open models",
-   "kind": "Official",
-   "summary": "NVIDIA announced Nemotron 4 Super for coding and enterprise agents, expected in early 2027, along with new open models and tools for areas including finance and robotics."
-  },
-  {
-   "id": "2127810443485851867",
-   "handle": "GoogleDeepMind",
-   "name": "Google DeepMind",
-   "url": "https://x.com/GoogleDeepMind/status/2127810443485851867",
-   "posted": "2026-12-01T22:31:57+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "Google DeepMind is releasing CellGemma, an open model built on Gemma 4 that predicts how human cells react to medicines, so treatments can be screened virtually before lab work."
   }
  ]
 }

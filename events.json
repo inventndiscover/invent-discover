@@ -1,66 +1,6 @@
 {
- "REFRESHED": "2026-12-03T22:28:42+05:30",
+ "REFRESHED": "2026-12-04T22:28:52+05:30",
  "EVENTS_RAW": [
-  {
-   "id": "devfest-mumbai-2026",
-   "title": "DevFest Mumbai 2026",
-   "cat": "Tech",
-   "tags": [
-    "Android",
-    "Firebase",
-    "AI/ML",
-    "Web"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue to be announced",
-   "start": "2026-12-05",
-   "timeNote": "Time not listed",
-   "end": null,
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; register on the official event site",
-   "aud": [
-    "Developer",
-    "Student",
-    "Designer",
-    "Founder"
-   ],
-   "src": "StartupGrantsIndia",
-   "url": "https://www.startupgrantsindia.com/events/devfest-mumbai-2026",
-   "org": "GDG Mumbai",
-   "access": "open",
-   "desc": "A one-day community developer conference with talks and workshops on Android, Flutter, Firebase, Google Cloud, AI/ML and web technologies.",
-   "also": "dev.events"
-  },
-  {
-   "id": "mumbai-community-year-end-meetup",
-   "title": "Mumbai Community Year End Meet-Up",
-   "cat": "Tech",
-   "tags": [
-    "Community",
-    "Meetup",
-    "Networking"
-   ],
-   "area": "Nariman Point, Mumbai",
-   "venue": "Yashwantrao Chavan Centre",
-   "start": "2026-12-05",
-   "end": null,
-   "timeNote": "AllEvents lists 10:00 am-3:30 pm but labels it UTC; local time unconfirmed",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Price not shown",
-   "aud": [
-    "Developer",
-    "Founder",
-    "Creator"
-   ],
-   "src": "AllEvents",
-   "also": "Luma",
-   "url": "https://allevents.in/mumbai/mumbai-community-year-end-meet-up-in-person/4700031086699150",
-   "org": "Mumbai Community",
-   "access": "open",
-   "desc": "A year-end in-person gathering of Mumbai's tech and builder communities."
-  },
   {
    "id": "enterprise-ai-summit-mumbai-2026",
    "title": "Enterprise AI Summit Mumbai 2026",
@@ -87,6 +27,36 @@
    "access": "open",
    "desc": "A summit on scaling autonomous AI systems on India's digital public infrastructure.",
    "timeNote": "Time not shown"
+  },
+  {
+   "id": "devfest-mumbai-2026",
+   "title": "DevFest Mumbai 2026",
+   "cat": "Tech",
+   "tags": [
+    "Android",
+    "Firebase",
+    "AI/ML",
+    "Web"
+   ],
+   "area": "Fort, Mumbai",
+   "venue": "The Ballard Pier, Ballard Estate",
+   "start": "2026-12-05T08:00",
+   "end": "18:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free; official site says sold out, Luma page still takes join requests",
+   "aud": [
+    "Developer",
+    "Student",
+    "Designer",
+    "Founder"
+   ],
+   "src": "Official event site",
+   "url": "https://devfestmumbai.com/",
+   "org": "GDG Mumbai",
+   "access": "approval",
+   "desc": "A one-day community developer conference with talks and workshops on Android, Flutter, Firebase, Google Cloud, AI/ML and web technologies.",
+   "also": "Luma"
   },
   {
    "id": "iitb-prompt-engineering-dec5",
@@ -230,12 +200,11 @@
    ],
    "area": "Fort",
    "venue": "NGMA, Jahangir Public Hall, Fort",
-   "start": "2026-12-10",
+   "start": "2026-12-10T18:00",
    "end": null,
-   "timeNote": "Start time not stated on the page",
    "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free entry; RSVP with host approval, limited seats",
+   "price": 99,
+   "priceNote": "₹99 on BookMyShow, per organiser page",
    "aud": [
     "Creator",
     "Student"
@@ -244,7 +213,8 @@
    "url": "https://luma.com/iuoed0qm",
    "org": "Alt Bollywood",
    "access": "approval",
-   "desc": "A live panel conversation on what it takes to run a film festival, covering programming, funding and building audiences, with people from several Mumbai festivals."
+   "desc": "A live panel conversation on what it takes to run a film festival, covering programming, funding and building audiences, with people from several Mumbai festivals.",
+   "also": "Alt Bollywood"
   },
   {
    "tags": [
@@ -325,8 +295,9 @@
    "src": "AllEvents",
    "url": "https://allevents.in/mumbai/claude-in-action-a-hands-on-ai-workshop/4700031093432810",
    "org": "Community-driven initiative",
-   "access": "open",
-   "desc": "A free in-person, hands-on introduction to using Claude for everyday work, with Claude Code, Artifacts, Projects and agent workflows. Attendees should bring a laptop; no prior experience needed."
+   "access": "approval",
+   "desc": "A free in-person, hands-on introduction to using Claude for everyday work, with Claude Code, Artifacts, Projects and agent workflows. Attendees should bring a laptop; no prior experience needed.",
+   "also": "Luma"
   },
   {
    "id": "genai-unleashed-iitb-26",
@@ -437,6 +408,32 @@
    "desc": "A two-day hands-on workshop on building internet-of-things projects with Arduino or Raspberry Pi at IIT Bombay."
   },
   {
+   "id": "observability-hackathon-grafana-dec19",
+   "title": "Observability Hackathon 2026 (Grafana & Friends Mumbai)",
+   "cat": "Tech",
+   "tags": [
+    "Hackathon",
+    "Observability",
+    "DevOps"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue to be announced",
+   "start": "2026-12-19T09:00",
+   "end": "17:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free; RSVP via the organiser page",
+   "aud": [
+    "Developer",
+    "Student"
+   ],
+   "src": "Organiser site",
+   "url": "https://www.grafanafriendsmumbai.in/",
+   "org": "Grafana & Friends Mumbai",
+   "access": "open",
+   "desc": "A one-day hackathon on monitoring and observability for developers, SRE and DevOps engineers, with students welcome."
+  },
+  {
    "id": "bharat-2-conclave-ai-edition",
    "title": "BHARAT 2.0 Conclave: AI Edition – Bharat and the Age of Intelligence",
    "cat": "AI",
@@ -543,6 +540,33 @@
    "endDate": "2026-12-23"
   },
   {
+   "id": "iitb-genai-agentic-2day-dec22",
+   "title": "Mastering Generative and Agentic AI: 2-Day Workshop at IIT Bombay",
+   "cat": "AI",
+   "tags": [
+    "Generative AI",
+    "Agents",
+    "Workshop"
+   ],
+   "start": "2026-12-22T10:00",
+   "endDate": "2026-12-23",
+   "end": "17:00",
+   "price": 2800,
+   "priceNote": "From ₹2,800; ages 15+",
+   "url": "https://www.district.in/events/mastering-generative-agentic-ai-2-days-workshop-at-iit-bombay-dec22-2026-buy-tickets",
+   "desc": "A two-day paid workshop on generative and agentic AI; basic Python is recommended.",
+   "area": "Powai, Mumbai",
+   "venue": "IIT Bombay",
+   "fmt": "Offline",
+   "aud": [
+    "Student",
+    "Developer"
+   ],
+   "src": "District",
+   "org": "District workshop listing",
+   "access": "open"
+  },
+  {
    "id": "iitb-claude-tech-dec23",
    "title": "Claude AI for Tech: 1-Day Workshop at IIT Bombay",
    "cat": "AI",
@@ -566,6 +590,58 @@
    "org": "District workshop listing",
    "access": "open",
    "desc": "Coding, debugging and automation with Claude; basic Python or JavaScript needed."
+  },
+  {
+   "id": "iitb-agentic-workflow-dec23",
+   "title": "Agentic AI and Workflow Automation: 1-Day Workshop at IIT Bombay",
+   "cat": "AI",
+   "tags": [
+    "Agents",
+    "Automation",
+    "Workshop"
+   ],
+   "start": "2026-12-23T10:00",
+   "end": "18:00",
+   "price": 1500,
+   "priceNote": "From ₹1,500; ages 16+",
+   "url": "https://www.district.in/events/agentic-ai-workflow-automation-1-day-workshop-at-iit-bombay-dec23-2026-buy-tickets",
+   "desc": "A one-day paid workshop on building AI agents and automated workflows; Python and LLM basics help.",
+   "area": "Powai, Mumbai",
+   "venue": "IIT Bombay",
+   "fmt": "Offline",
+   "aud": [
+    "Student",
+    "Developer"
+   ],
+   "src": "District",
+   "org": "District workshop listing",
+   "access": "open"
+  },
+  {
+   "id": "grand-ecom-ai-summit-jan16",
+   "title": "Grand E-com AI Summit 2027",
+   "cat": "Startup",
+   "tags": [
+    "E-commerce",
+    "AI",
+    "Summit"
+   ],
+   "area": "Andheri East, Mumbai",
+   "venue": "Radisson Mumbai Andheri MIDC",
+   "start": "2027-01-16T09:00",
+   "end": null,
+   "fmt": "Offline",
+   "price": 4995,
+   "priceNote": "From ₹4,995",
+   "aud": [
+    "Founder",
+    "Creator"
+   ],
+   "src": "District",
+   "url": "https://www.district.in/events/grand-ecom-ai-summit-2026-mumbai-jan16-2027-buy-tickets",
+   "org": "PROSYNC INFOTECH PRIVATE LIMITED",
+   "access": "open",
+   "desc": "A paid one-day summit on using AI in e-commerce businesses."
   }
  ],
  "QUEUE_RAW": [
@@ -687,21 +763,6 @@
     "date": 0,
     "place": 85,
     "category": 85
-   }
-  },
-  {
-   "qid": "q-agent-builders",
-   "title": "Agent Builders Meet Mumbai (UiPath workshop)",
-   "cat": "AI",
-   "area": "Andheri East",
-   "src": "Luma",
-   "url": "https://luma.com/sogt7uq2",
-   "access": "open",
-   "why": "No date on the page and registration is currently closed.",
-   "conf": {
-    "date": 0,
-    "place": 95,
-    "category": 90
    }
   },
   {
@@ -932,37 +993,6 @@
    }
   },
   {
-   "qid": "q-semiconductor-hackerfab",
-   "title": "Semiconductor Deep Dive: Lecture by HackerFab",
-   "cat": "Tech",
-   "area": "Kurla (ATLAS SkillTech University)",
-   "src": "Luma",
-   "url": "https://luma.com/qjs01ta3",
-   "access": "approval",
-   "why": "Page now says 5th December at ATLAS SkillTech University (approval needed) but gives no year or time.",
-   "conf": {
-    "date": 80,
-    "place": 98,
-    "category": 85
-   },
-   "hint": "2026-12-05"
-  },
-  {
-   "qid": "q-predevfest-buildathon",
-   "title": "[Pre-DevFest] The \"Touch Grass\" Buildathon",
-   "cat": "Tech",
-   "area": "Matunga",
-   "src": "Luma",
-   "url": "https://luma.com/rofymmm3",
-   "access": "approval",
-   "why": "No date on the page; 2-hour outdoor MVP sprint, sign-ups currently closed.",
-   "conf": {
-    "date": 0,
-    "place": 70,
-    "category": 88
-   }
-  },
-  {
    "qid": "q-cafe-compute",
    "title": "Cafe Compute Meetup: Mumbai",
    "cat": "AI",
@@ -1024,38 +1054,118 @@
     "category": 80
    },
    "hint": "2026-12-05"
+  },
+  {
+   "qid": "q-lakehouse-dec12",
+   "title": "Lakehouse, Lagers & Legends (Databricks Lakebase)",
+   "cat": "Tech",
+   "area": "Mumbai",
+   "src": "Luma",
+   "url": "https://luma.com/sm1b6co3",
+   "access": "open",
+   "why": "Luma page shows no date; only Techsnap says 12 Dec.",
+   "hint": "2026-12-12",
+   "conf": {
+    "date": 55,
+    "place": 50,
+    "category": 85
+   }
+  },
+  {
+   "qid": "q-build-codex-dec13",
+   "title": "Build with Codex – Mumbai",
+   "cat": "AI",
+   "area": "Mumbai",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/events/build-with-codex-mumbai-9ef26abb",
+   "access": "open",
+   "why": "Only an aggregator states 13 Dec; organiser page not reachable.",
+   "hint": "2026-12-13",
+   "conf": {
+    "date": 50,
+    "place": 50,
+    "category": 85
+   }
+  },
+  {
+   "qid": "q-hacknova-dec11",
+   "title": "Hacknova'27 2.0 (Bharati Vidyapeeth)",
+   "cat": "Education",
+   "area": "Kharghar, Navi Mumbai",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/hackathons/hacknova-27-2-0-15164151",
+   "access": "open",
+   "why": "Aggregator says it opens 11 Dec (apply by 10 Dec); the Unstop page could not be read.",
+   "hint": "2026-12-11",
+   "conf": {
+    "date": 55,
+    "place": 50,
+    "category": 85
+   }
+  },
+  {
+   "qid": "q-entrepreneur-mixer-dec19",
+   "title": "Entrepreneur's Mixer (Mumbai)",
+   "cat": "Startup",
+   "area": "Mumbai",
+   "src": "StartupGrantsIndia",
+   "url": "https://www.startupgrantsindia.com/events/entrepreneurs-mixer-mumbai-12",
+   "access": "open",
+   "why": "Aggregator says 19 Dec, ₹800; ticket page not confirmed.",
+   "hint": "2026-12-19",
+   "conf": {
+    "date": 60,
+    "place": 50,
+    "category": 85
+   }
+  },
+  {
+   "qid": "q-startup-mixer-dec19",
+   "title": "Startup Mixer (Mumbai)",
+   "cat": "Startup",
+   "area": "Mumbai",
+   "src": "StartupGrantsIndia",
+   "url": "https://www.startupgrantsindia.com/events/startup-mixer-mumbai-10",
+   "access": "open",
+   "why": "Aggregator says 19 Dec, free; ticket page not confirmed.",
+   "hint": "2026-12-19",
+   "conf": {
+    "date": 60,
+    "place": 50,
+    "category": 85
+   }
   }
  ],
  "RUNS": [
   {
    "src": "dev.events",
-   "what": "Mumbai conference, meetup, tech, startup and WordPress listings",
-   "found": 10,
+   "what": "Mumbai conference and meetup listings",
+   "found": 7,
    "pub": 0,
-   "review": 1,
-   "dup": 1,
-   "skip": 8,
-   "note": "Pages loaded (some showed a server-error banner). DevFest still 5 Dec; other Mumbai items are beyond 45 days, online or without a Mumbai venue."
+   "review": 0,
+   "dup": 2,
+   "skip": 5,
+   "note": "Pages loaded (one showed an error banner). Other Mumbai items fall beyond 45 days or lack a venue."
   },
   {
    "src": "AllEvents",
-   "what": "AI, data science, entrepreneurship, technology categories and event pages",
-   "found": 17,
-   "pub": 2,
+   "what": "AI, data science, technology, entrepreneurship, business and writing pages",
+   "found": 15,
+   "pub": 0,
    "review": 0,
-   "dup": 9,
-   "skip": 6,
-   "note": "Category pages loaded. Added Build over Coffee and Taghash coffee; data science, entrepreneurship and technology pages were mostly stale."
+   "dup": 11,
+   "skip": 4,
+   "note": "Category pages loaded; only the AI page was current, the others were mostly stale."
   },
   {
    "src": "Luma",
-   "what": "Mumbai city page, event pages and queued items",
-   "found": 20,
-   "pub": 1,
-   "review": 2,
-   "dup": 2,
-   "skip": 15,
-   "note": "Most pages loaded, usually with no date. Added Enterprise AI Summit; Cafe Compute moved to review over a date conflict; some URLs refused."
+   "what": "Mumbai city page, calendar and event pages",
+   "found": 9,
+   "pub": 0,
+   "review": 1,
+   "dup": 4,
+   "skip": 4,
+   "note": "Pages loaded, mostly without dates. Two events show registration closed and were removed. Cybersecurity listing not opened."
   },
   {
    "src": "hiddenevents",
@@ -1069,13 +1179,13 @@
   },
   {
    "src": "web search",
-   "what": "District workshops, aggregators and dated searches",
+   "what": "Organiser sites, District, aggregators",
    "found": 11,
-   "pub": 5,
-   "review": 2,
+   "pub": 4,
+   "review": 4,
    "dup": 0,
-   "skip": 4,
-   "note": "District pages loaded (5 IIT Bombay-venue workshops added). Techsnap-only dates sent to review. Meetup.com not opened."
+   "skip": 3,
+   "note": "Added Observability Hackathon, two IIT Bombay workshops and an e-commerce AI summit. Unstop gave no content; the Commudle page was refused."
   }
  ],
  "COMMUNITIES": [
@@ -1278,6 +1388,17 @@
    ],
    "area": "Mumbai",
    "url": "https://www.startupgrantsindia.com/events/devfest-mumbai-2026"
+  },
+  {
+   "id": "grafana-friends-mumbai",
+   "name": "Grafana & Friends Mumbai",
+   "org": "Grafana & Friends Mumbai",
+   "focus": "Community meetups and hackathons on observability and DevOps.",
+   "cats": [
+    "Tech"
+   ],
+   "area": "Mumbai",
+   "url": "https://www.grafanafriendsmumbai.in/"
   }
  ]
 }

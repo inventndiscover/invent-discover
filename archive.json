@@ -410,8 +410,9 @@
   "src": "AllEvents",
   "url": "https://allevents.in/mumbai/claude-in-action-a-hands-on-ai-workshop/4700031093432810",
   "org": "Community-driven initiative",
-  "access": "open",
+  "access": "approval",
   "desc": "A free in-person, hands-on introduction to using Claude for everyday work, with Claude Code, Artifacts, Projects and agent workflows. Attendees should bring a laptop; no prior experience needed.",
+  "also": "Luma",
   "firstSeen": "2026-11-28"
  },
  "climate-panchayat": {
@@ -589,26 +590,25 @@
    "AI/ML",
    "Web"
   ],
-  "area": "Mumbai",
-  "venue": "Venue to be announced",
-  "start": "2026-12-05",
-  "timeNote": "Time not listed",
-  "end": null,
+  "area": "Fort, Mumbai",
+  "venue": "The Ballard Pier, Ballard Estate",
+  "start": "2026-12-05T08:00",
+  "end": "18:00",
   "fmt": "Offline",
   "price": 0,
-  "priceNote": "Free; register on the official event site",
+  "priceNote": "Free; official site says sold out, Luma page still takes join requests",
   "aud": [
    "Developer",
    "Student",
    "Designer",
    "Founder"
   ],
-  "src": "StartupGrantsIndia",
-  "url": "https://www.startupgrantsindia.com/events/devfest-mumbai-2026",
+  "src": "Official event site",
+  "url": "https://devfestmumbai.com/",
   "org": "GDG Mumbai",
-  "access": "open",
+  "access": "approval",
   "desc": "A one-day community developer conference with talks and workshops on Android, Flutter, Firebase, Google Cloud, AI/ML and web technologies.",
-  "also": "dev.events",
+  "also": "Luma",
   "firstSeen": "2026-10-28"
  },
  "devsparks-mumbai-2026": {
@@ -1261,6 +1261,33 @@
   "desc": "A no-agenda networking evening after the Startup Buildathon regional showcase, bringing together AI builders, early AI startups, investors and enterprise leaders.",
   "firstSeen": "2026-11-23"
  },
+ "grand-ecom-ai-summit-jan16": {
+  "id": "grand-ecom-ai-summit-jan16",
+  "title": "Grand E-com AI Summit 2027",
+  "cat": "Startup",
+  "tags": [
+   "E-commerce",
+   "AI",
+   "Summit"
+  ],
+  "area": "Andheri East, Mumbai",
+  "venue": "Radisson Mumbai Andheri MIDC",
+  "start": "2027-01-16T09:00",
+  "end": null,
+  "fmt": "Offline",
+  "price": 4995,
+  "priceNote": "From ₹4,995",
+  "aud": [
+   "Founder",
+   "Creator"
+  ],
+  "src": "District",
+  "url": "https://www.district.in/events/grand-ecom-ai-summit-2026-mumbai-jan16-2027-buy-tickets",
+  "org": "PROSYNC INFOTECH PRIVATE LIMITED",
+  "access": "open",
+  "desc": "A paid one-day summit on using AI in e-commerce businesses.",
+  "firstSeen": "2026-12-05"
+ },
  "growsphere-mcp-security": {
   "id": "growsphere-mcp-security",
   "title": "GrowSphere | Prompt Injection & MCP Security",
@@ -1454,6 +1481,33 @@
   "desc": "A two-day creative festival with talks, classes and showcases from about 150 artists across film, music, design, writing, photography and performance. Student passes are cheaper.",
   "firstSeen": "2026-09-30"
  },
+ "iitb-agentic-workflow-dec23": {
+  "id": "iitb-agentic-workflow-dec23",
+  "title": "Agentic AI and Workflow Automation: 1-Day Workshop at IIT Bombay",
+  "cat": "AI",
+  "tags": [
+   "Agents",
+   "Automation",
+   "Workshop"
+  ],
+  "start": "2026-12-23T10:00",
+  "end": "18:00",
+  "price": 1500,
+  "priceNote": "From ₹1,500; ages 16+",
+  "url": "https://www.district.in/events/agentic-ai-workflow-automation-1-day-workshop-at-iit-bombay-dec23-2026-buy-tickets",
+  "desc": "A one-day paid workshop on building AI agents and automated workflows; Python and LLM basics help.",
+  "area": "Powai, Mumbai",
+  "venue": "IIT Bombay",
+  "fmt": "Offline",
+  "aud": [
+   "Student",
+   "Developer"
+  ],
+  "src": "District",
+  "org": "District workshop listing",
+  "access": "open",
+  "firstSeen": "2026-12-05"
+ },
  "iitb-claude-nontech-dec22": {
   "id": "iitb-claude-nontech-dec22",
   "title": "Claude AI for Non-Tech: 1-Day Workshop at IIT Bombay",
@@ -1505,6 +1559,34 @@
   "access": "open",
   "desc": "Coding, debugging and automation with Claude; basic Python or JavaScript needed.",
   "firstSeen": "2026-12-04"
+ },
+ "iitb-genai-agentic-2day-dec22": {
+  "id": "iitb-genai-agentic-2day-dec22",
+  "title": "Mastering Generative and Agentic AI: 2-Day Workshop at IIT Bombay",
+  "cat": "AI",
+  "tags": [
+   "Generative AI",
+   "Agents",
+   "Workshop"
+  ],
+  "start": "2026-12-22T10:00",
+  "endDate": "2026-12-23",
+  "end": "17:00",
+  "price": 2800,
+  "priceNote": "From ₹2,800; ages 15+",
+  "url": "https://www.district.in/events/mastering-generative-agentic-ai-2-days-workshop-at-iit-bombay-dec22-2026-buy-tickets",
+  "desc": "A two-day paid workshop on generative and agentic AI; basic Python is recommended.",
+  "area": "Powai, Mumbai",
+  "venue": "IIT Bombay",
+  "fmt": "Offline",
+  "aud": [
+   "Student",
+   "Developer"
+  ],
+  "src": "District",
+  "org": "District workshop listing",
+  "access": "open",
+  "firstSeen": "2026-12-05"
  },
  "iitb-generative-ai-dec22": {
   "id": "iitb-generative-ai-dec22",
@@ -1841,6 +1923,33 @@
   "desc": "The sixth Mumbai Meets AI: a keynote, a fireside chat with practitioners, and networking. Seats count only if you register on Luma, even though it is also listed on Meetup.",
   "firstSeen": "2026-09-28"
  },
+ "observability-hackathon-grafana-dec19": {
+  "id": "observability-hackathon-grafana-dec19",
+  "title": "Observability Hackathon 2026 (Grafana & Friends Mumbai)",
+  "cat": "Tech",
+  "tags": [
+   "Hackathon",
+   "Observability",
+   "DevOps"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue to be announced",
+  "start": "2026-12-19T09:00",
+  "end": "17:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free; RSVP via the organiser page",
+  "aud": [
+   "Developer",
+   "Student"
+  ],
+  "src": "Organiser site",
+  "url": "https://www.grafanafriendsmumbai.in/",
+  "org": "Grafana & Friends Mumbai",
+  "access": "open",
+  "desc": "A one-day hackathon on monitoring and observability for developers, SRE and DevOps engineers, with students welcome.",
+  "firstSeen": "2026-12-05"
+ },
  "open-source-ai-builders-mumbai": {
   "id": "open-source-ai-builders-mumbai",
   "title": "Open-Source AI for Builders - Mumbai Edition",
@@ -1937,12 +2046,11 @@
   ],
   "area": "Fort",
   "venue": "NGMA, Jahangir Public Hall, Fort",
-  "start": "2026-12-10",
+  "start": "2026-12-10T18:00",
   "end": null,
-  "timeNote": "Start time not stated on the page",
   "fmt": "Offline",
-  "price": 0,
-  "priceNote": "Free entry; RSVP with host approval, limited seats",
+  "price": 99,
+  "priceNote": "₹99 on BookMyShow, per organiser page",
   "aud": [
    "Creator",
    "Student"
@@ -1952,6 +2060,7 @@
   "org": "Alt Bollywood",
   "access": "approval",
   "desc": "A live panel conversation on what it takes to run a film festival, covering programming, funding and building audiences, with people from several Mumbai festivals.",
+  "also": "Alt Bollywood",
   "firstSeen": "2026-11-28"
  },
  "predevfest-founders-mixer": {
