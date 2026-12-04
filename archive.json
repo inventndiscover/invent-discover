@@ -273,6 +273,33 @@
   "desc": "Build a small drone, learn how it flies, then take part in a flying challenge. For beginners aged 10 and up.",
   "firstSeen": "2026-09-28"
  },
+ "build-over-coffee-powerskill": {
+  "id": "build-over-coffee-powerskill",
+  "title": "Build over Coffee: AI and Leadership",
+  "cat": "AI",
+  "tags": [
+   "AI",
+   "Leadership",
+   "Careers"
+  ],
+  "area": "Oshiwara",
+  "venue": "Sage Cafe | Pantry",
+  "start": "2026-12-05T16:00",
+  "end": "18:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free; 25 seats, registration joins a waitlist",
+  "aud": [
+   "Professional",
+   "Founder"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/build-over-coffee/4700031161247841",
+  "org": "PowerSkills Community Meetup",
+  "access": "approval",
+  "desc": "A small table discussion on how AI is changing leadership and careers.",
+  "firstSeen": "2026-12-04"
+ },
  "buildup-over-coffee": {
   "id": "buildup-over-coffee",
   "title": "Buildup over Coffee",
@@ -812,6 +839,34 @@
   "desc": "A three-day summit on running autonomous AI systems on top of India's digital public infrastructure, aimed at enterprise leaders and technologists.",
   "also": "StartupGrantsIndia",
   "firstSeen": "2026-09-28"
+ },
+ "enterprise-ai-summit-mumbai-2026": {
+  "id": "enterprise-ai-summit-mumbai-2026",
+  "title": "Enterprise AI Summit Mumbai 2026",
+  "cat": "AI",
+  "tags": [
+   "AI",
+   "Enterprise"
+  ],
+  "area": "BKC",
+  "venue": "Jio World Convention Centre",
+  "start": "2026-12-05",
+  "end": null,
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Pricing not shown on the page",
+  "aud": [
+   "Professional",
+   "Founder",
+   "Developer"
+  ],
+  "src": "Luma",
+  "url": "https://luma.com/y2o1cuts",
+  "org": "stage-x",
+  "access": "open",
+  "desc": "A summit on scaling autonomous AI systems on India's digital public infrastructure.",
+  "timeNote": "Time not shown",
+  "firstSeen": "2026-12-04"
  },
  "esummit-genai-workshop-iitb": {
   "id": "esummit-genai-workshop-iitb",
@@ -1398,6 +1453,141 @@
   "access": "open",
   "desc": "A two-day creative festival with talks, classes and showcases from about 150 artists across film, music, design, writing, photography and performance. Student passes are cheaper.",
   "firstSeen": "2026-09-30"
+ },
+ "iitb-claude-nontech-dec22": {
+  "id": "iitb-claude-nontech-dec22",
+  "title": "Claude AI for Non-Tech: 1-Day Workshop at IIT Bombay",
+  "cat": "AI",
+  "tags": [
+   "AI",
+   "No-code"
+  ],
+  "area": "Powai",
+  "venue": "IIT Bombay",
+  "start": "2026-12-22T10:00",
+  "end": "18:00",
+  "fmt": "Offline",
+  "price": 1500,
+  "priceNote": "From ₹1,500; ages 15+",
+  "aud": [
+   "Professional",
+   "Student"
+  ],
+  "src": "District",
+  "url": "https://www.district.in/events/claude-ai-for-non-tech-1-day-workshop-at-iit-bombay-dec22-2026-buy-tickets",
+  "org": "District workshop listing",
+  "access": "open",
+  "desc": "A no-coding, hands-on introduction to using Claude for everyday work.",
+  "firstSeen": "2026-12-04"
+ },
+ "iitb-claude-tech-dec23": {
+  "id": "iitb-claude-tech-dec23",
+  "title": "Claude AI for Tech: 1-Day Workshop at IIT Bombay",
+  "cat": "AI",
+  "tags": [
+   "AI",
+   "Coding"
+  ],
+  "area": "Powai",
+  "venue": "IIT Bombay",
+  "start": "2026-12-23T10:00",
+  "end": "18:00",
+  "fmt": "Offline",
+  "price": 1500,
+  "priceNote": "From ₹1,500; ages 15+",
+  "aud": [
+   "Student",
+   "Developer"
+  ],
+  "src": "District",
+  "url": "https://www.district.in/events/claude-ai-for-tech-1-day-workshop-at-iit-bombay-dec23-2026-buy-tickets",
+  "org": "District workshop listing",
+  "access": "open",
+  "desc": "Coding, debugging and automation with Claude; basic Python or JavaScript needed.",
+  "firstSeen": "2026-12-04"
+ },
+ "iitb-generative-ai-dec22": {
+  "id": "iitb-generative-ai-dec22",
+  "title": "Generative AI: 1-Day Workshop at IIT Bombay",
+  "cat": "AI",
+  "tags": [
+   "AI",
+   "LLM",
+   "RAG"
+  ],
+  "area": "Powai",
+  "venue": "IIT Bombay",
+  "start": "2026-12-22T10:00",
+  "end": "18:00",
+  "fmt": "Offline",
+  "price": 1500,
+  "priceNote": "From ₹1,500; ages 15+",
+  "aud": [
+   "Student",
+   "Developer",
+   "Professional"
+  ],
+  "src": "District",
+  "url": "https://www.district.in/events/generative-ai-1-day-workshop-at-iit-bombay-dec22-2026-buy-tickets",
+  "org": "District workshop listing",
+  "access": "open",
+  "desc": "Covers language models, prompting, retrieval-augmented generation and building LLM apps.",
+  "firstSeen": "2026-12-04"
+ },
+ "iitb-iot-robotics-ros-dec22": {
+  "id": "iitb-iot-robotics-ros-dec22",
+  "title": "IoT, Robotics and ROS: 2-Day Workshop at IIT Bombay",
+  "cat": "Tech",
+  "tags": [
+   "Robotics",
+   "IoT",
+   "Computer vision"
+  ],
+  "area": "Powai",
+  "venue": "IIT Bombay",
+  "start": "2026-12-22T10:00",
+  "end": "17:00",
+  "fmt": "Offline",
+  "price": 2800,
+  "priceNote": "From ₹2,800",
+  "aud": [
+   "Student",
+   "Developer",
+   "Professional"
+  ],
+  "src": "District",
+  "url": "https://www.district.in/events/iotroboticsros-2-days-workshop-at-iit-bombay-dec22-2026-buy-tickets",
+  "org": "District workshop listing",
+  "access": "open",
+  "desc": "Hands-on electronics, robot assembly, computer vision and ROS, ending in a robot project.",
+  "endDate": "2026-12-23",
+  "firstSeen": "2026-12-04"
+ },
+ "iitb-prompt-engineering-dec5": {
+  "id": "iitb-prompt-engineering-dec5",
+  "title": "AI Prompt Engineering with Claude and ChatGPT",
+  "cat": "AI",
+  "tags": [
+   "AI",
+   "Workshop"
+  ],
+  "area": "Powai",
+  "venue": "IIT Bombay",
+  "start": "2026-12-05T10:30",
+  "end": "16:30",
+  "fmt": "Offline",
+  "price": 3499,
+  "priceNote": "From ₹3,499",
+  "aud": [
+   "Student",
+   "Professional"
+  ],
+  "src": "District",
+  "url": "https://www.district.in/events/ai-prompt-engineering-with-claude-chatgpt-dec5-2026-buy-tickets",
+  "org": "Webrigo Business Solutions",
+  "access": "open",
+  "desc": "A paid one-day workshop on writing prompts for Claude and ChatGPT.",
+  "firstSeen": "2026-12-04"
  },
  "india-blockchain-week": {
   "id": "india-blockchain-week",
@@ -2093,6 +2283,33 @@
   "desc": "A community meetup for Swift and Apple-platform developers at ATLAS SkillTech University. Registration closes once venue capacity is reached.",
   "firstSeen": "2026-10-16"
  },
+ "taghash-sunday-coffee": {
+  "id": "taghash-sunday-coffee",
+  "title": "Sunday Coffee Catch-up with Taghash",
+  "cat": "Startup",
+  "tags": [
+   "Founders",
+   "VC",
+   "Networking"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue not stated on the listing",
+  "start": "2026-12-06T10:30",
+  "end": "12:30",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free; 25 spots",
+  "aud": [
+   "Founder",
+   "Professional"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/sunday-coffee-catch-up-w-taghash/4700031181420158",
+  "org": "Taghash",
+  "access": "open",
+  "desc": "A casual morning meet-up for fundraising founders and venture investors, with no pitches or fixed agenda.",
+  "firstSeen": "2026-12-04"
+ },
  "techfest-iot-workshop-2026": {
   "id": "techfest-iot-workshop-2026",
   "title": "Techfest IoT using Arduino or Raspberry Pi Workshop",
@@ -2228,6 +2445,7 @@
   "org": "UX Investigation Lab",
   "access": "open",
   "desc": "A paid, hands-on afternoon session on investigating and researching user experience problems, hosted at the Paytm office.",
+  "timeNote": "Listing shows 5 Dec but its description says 6 Dec; ticket availability unclear, so confirm before booking",
   "firstSeen": "2026-11-21"
  },
  "voice-ai-60db-mumbai": {

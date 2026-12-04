@@ -1,6 +1,46 @@
 {
- "REFRESHED": "2026-12-02T21:52:15+05:30",
+ "REFRESHED": "2026-12-03T21:51:54+05:30",
  "SIGNALS": [
+  {
+   "id": "2128507514912407674",
+   "handle": "claudeai",
+   "name": "Claude",
+   "url": "https://x.com/claudeai/status/2128507514912407674",
+   "posted": "2026-12-03T20:41:51+05:30",
+   "topic": "AI",
+   "kind": "Official",
+   "summary": "Claude is now on Apple Watch: users can start a voice conversation from the wrist or continue a recent one. It is available on all plans after updating the iPhone app."
+  },
+  {
+   "id": "2128490064321679480",
+   "handle": "MistralAI",
+   "name": "Mistral AI",
+   "url": "https://x.com/MistralAI/status/2128490064321679480",
+   "posted": "2026-12-03T19:32:31+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Mistral introduces Crash Dynamics (Crashtral), its first physics foundation model, which predicts a vehicle's full crash trajectory in seconds."
+  },
+  {
+   "id": "2128207254822519192",
+   "handle": "ChatGPT",
+   "name": "ChatGPT",
+   "url": "https://x.com/ChatGPT/status/2128207254822519192",
+   "posted": "2026-12-03T00:48:44+05:30",
+   "topic": "AI",
+   "kind": "Official",
+   "summary": "Dots, ChatGPT's assistant that can answer and do work for users, is now fully rolled out to Plus, Pro, Business and Enterprise users worldwide."
+  },
+  {
+   "id": "2128176059686248660",
+   "handle": "GoogleDeepMind",
+   "name": "Google DeepMind",
+   "url": "https://x.com/GoogleDeepMind/status/2128176059686248660",
+   "posted": "2026-12-02T22:44:46+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Google DeepMind released two audio models: Gemini 4 Live for natural voice conversations, and Gemini 4 Live Translate for spoken translation across more than 70 languages."
+  },
   {
    "id": "2128152203898626343",
    "handle": "dnvolz",
@@ -12,84 +52,44 @@
    "summary": "Reports a joint NSA, CISA and ONCD statement judging that recent cryptography advances by frontier AI labs do not pose an immediate, widespread threat to encryption."
   },
   {
-   "id": "2127729804036182385",
-   "handle": "dummerspast39",
-   "name": "Binkg",
-   "url": "https://x.com/dummerspast39/status/2127729804036182385",
-   "posted": "2026-12-01T17:11:31+05:30",
-   "topic": "Models",
-   "kind": "Leak",
-   "summary": "Unconfirmed claim that Anthropic's Opus 5.6 is finished and due this week, with Sonnet 5.6 before Christmas; tied to a delay for an internal model."
-  },
-  {
-   "id": "2127723323496812973",
-   "handle": "firstadopter",
-   "name": "tae kim",
-   "url": "https://x.com/firstadopter/status/2127723323496812973",
-   "posted": "2026-12-01T16:45:46+05:30",
-   "topic": "Open models",
+   "id": "2128090552453521722",
+   "handle": "Analyticsindiam",
+   "name": "AIM",
+   "url": "https://x.com/Analyticsindiam/status/2128090552453521722",
+   "posted": "2026-12-02T17:05:00+05:30",
+   "topic": "India",
    "kind": "Report",
-   "summary": "Reports that NVIDIA announced at GTC Washington, D.C. new open models and tools, with its Nemotron 4 Super model due in early 2027."
+   "summary": "Reports that Entire, from ex-GitHub CEO Thomas Dohmke, has partnered with Sarvam AI to offer India-hosted AI coding agents, with Sarvam models in preview on its Trails platform."
   },
   {
-   "id": "2127538548119339339",
-   "handle": "AnthropicAI",
-   "name": "Anthropic",
-   "url": "https://x.com/AnthropicAI/status/2127538548119339339",
-   "posted": "2026-12-01T04:31:32+05:30",
+   "id": "2127891087670878264",
+   "handle": "AWSOpen",
+   "name": "AWS Open Source",
+   "url": "https://x.com/AWSOpen/status/2127891087670878264",
+   "posted": "2026-12-02T03:52:24+05:30",
+   "topic": "Open models",
+   "kind": "Official",
+   "summary": "Amazon introduces Ergo, an open-weight model for software engineering and agent workflows, with weights on Hugging Face. Amazon reports it leads U.S. open models on coding tests."
+  },
+  {
+   "id": "2127873158245998930",
+   "handle": "NVIDIAAI",
+   "name": "NVIDIA AI",
+   "url": "https://x.com/NVIDIAAI/status/2127873158245998930",
+   "posted": "2026-12-02T02:41:09+05:30",
+   "topic": "Open models",
+   "kind": "Official",
+   "summary": "NVIDIA announced Nemotron 4 Super for coding and enterprise agents, expected in early 2027, along with new open models and tools for areas including finance and robotics."
+  },
+  {
+   "id": "2127810443485851867",
+   "handle": "GoogleDeepMind",
+   "name": "Google DeepMind",
+   "url": "https://x.com/GoogleDeepMind/status/2127810443485851867",
+   "posted": "2026-12-01T22:31:57+05:30",
    "topic": "Research",
    "kind": "Official",
-   "summary": "Anthropic released theoretical papers on lattice cryptography, part of its work evaluating its models and strengthening cryptographic security."
-  },
-  {
-   "id": "2127476452559884510",
-   "handle": "Cointelegraph",
-   "name": "Cointelegraph",
-   "url": "https://x.com/Cointelegraph/status/2127476452559884510",
-   "posted": "2026-12-01T00:24:47+05:30",
-   "topic": "Policy",
-   "kind": "Report",
-   "summary": "Reports OpenAI is calling for global limits on superintelligence, proposing shared safety standards before models pass certain capability thresholds."
-  },
-  {
-   "id": "2127405079850271079",
-   "handle": "MistralAI",
-   "name": "Mistral AI",
-   "url": "https://x.com/MistralAI/status/2127405079850271079",
-   "posted": "2026-11-30T19:41:10+05:30",
-   "topic": "Open models",
-   "kind": "Official",
-   "summary": "Mistral introduces Mistral Multimodal Embed (Clipstral), a 1.2B-parameter open-weight model that embeds images, video and multilingual text in one shared space."
-  },
-  {
-   "id": "2127395419156046172",
-   "handle": "RupertLowe10",
-   "name": "Rupert Lowe MP",
-   "url": "https://x.com/RupertLowe10/status/2127395419156046172",
-   "posted": "2026-11-30T19:02:47+05:30",
-   "topic": "Policy",
-   "kind": "Report",
-   "summary": "UK MP Rupert Lowe says his party, Restore Britain, is calling for an internationally coordinated pause in frontier AI development, citing risk of losing control."
-  },
-  {
-   "id": "2127364333294235765",
-   "handle": "AGTPinsights",
-   "name": "AGTP",
-   "url": "https://x.com/AGTPinsights/status/2127364333294235765",
-   "posted": "2026-11-30T16:59:16+05:30",
-   "topic": "Tech",
-   "kind": "Report",
-   "summary": "Reports that AWS unveiled Quick Docs, Sheets and Slides, AI-native apps for documents, spreadsheets and presentations, positioned as alternatives to Word, Excel and PowerPoint."
-  },
-  {
-   "id": "2127335657353969688",
-   "handle": "Alibaba_Qwen",
-   "name": "Qwen",
-   "url": "https://x.com/Alibaba_Qwen/status/2127335657353969688",
-   "posted": "2026-11-30T15:05:19+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Qwen introduces Qwen-Audio-3.1-Live, a full-duplex real-time speech model for live conversations, with support for custom backend models and agent integration."
+   "summary": "Google DeepMind is releasing CellGemma, an open model built on Gemma 4 that predicts how human cells react to medicines, so treatments can be screened virtually before lab work."
   }
  ]
 }
