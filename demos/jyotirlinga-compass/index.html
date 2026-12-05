@@ -142,6 +142,8 @@
   }
   #stamp{font-size:10.5px;color:var(--muted);text-align:center;margin:0 0 14px}
   #err{color:var(--no);font-size:13px;margin:8px 0 0;min-height:1em}
+  #ar-err{color:var(--no);font-size:13.5px;margin:10px 0 0;line-height:1.45}
+  #ar-err:empty{display:none}
   [hidden]{display:none !important}
 
   /* ---------- Level B: the compass in front of you ---------- */
@@ -308,7 +310,8 @@
     <h2>Step 3 · In front of you</h2>
     <p class="sub">The compass on a कमल आसन (lotus seat) before you, pointing to <b id="arcard-name"></b>.</p>
     <button type="button" class="btn main" id="b-ar" hidden>Place it before me (AR)</button>
-    <button type="button" class="btn" id="b-camv" hidden>Open the camera view</button>
+    <button type="button" class="btn main" id="b-camv" hidden>Open the camera view</button>
+    <p class="err" id="ar-err" role="alert"></p>
     <details class="more"><summary>How it works &amp; privacy</summary>
     <p class="note" id="arcard-how"></p>
     <p class="note"><b>The camera picture stays on your phone.</b> Nothing is recorded, stored or sent.</p>
@@ -350,7 +353,7 @@
    Jyotirlinga Compass — Level A (web compass, no AR)
    One file, no build step, no libraries.
    ===================================================================== */
-const BUILD = 'Jyotirlinga Compass · Level A + B · 1 Dec 2026 · r12';
+const BUILD = 'Jyotirlinga Compass · Level A + B · 5 Dec 2026 · r13';
 const $ = id => document.getElementById(id);
 $('stamp').textContent = BUILD;
 
@@ -934,10 +937,9 @@ async function ready(){
   try { canXR = !!(navigator.xr && await navigator.xr.isSessionSupported('immersive-ar')); } catch (e) { canXR = false; }
   const canCam = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && window.isSecureContext;
   $('b-ar').hidden = !canXR; $('b-camv').hidden = !canCam;
-  $('b-camv').classList.toggle('main', !canXR);
   $('arcard-how').textContent = canXR
-    ? 'Real AR: tap a table and the lotus seat rests on it; tap the floor and it rises to chest height. It stays there as you walk round it.'
-    : 'Camera view: the compass floats on its lotus seat at chest height, a step ahead. It stays put as you turn the phone; it cannot follow you walking.';
+    ? 'Place it before me: real AR. Tap a table and the lotus seat rests on it; tap the floor and it rises to chest height. Walk round it and it stays put. Camera view: the compass stays in the middle of your screen as you turn.'
+    : 'Camera view: the compass stays in the middle of your screen, seen from the top. Turn round and उत्तर keeps to the north while the trishul points the way.';
   $('arcard').hidden = !(canXR || canCam);
   names();
   if (canXR || canCam) loading = load3D();          // start fetching three.js now, so the tap is instant
@@ -964,7 +966,7 @@ window.levelB = { ready, names,
 
 /* ---------- The 3D scene ---------- */
 let T, renderer, scene, camera, root, trishul, damG, disc, labels = [], reticle;
-const B = { mode: null, placed: false, shown: 0, offset: null, labelYaw: 0, samples: 0, quality: '', last: 0, hud: 0, session: null, hit: null, stream: null };
+const B = { mode: null, placed: false, shown: 0, offset: null, labelYaw: 0, samples: 0, sx: 0, sy: 0, locked: false, quality: '', last: 0, hud: 0, session: null, hit: null, stream: null };
 // One fixed size that fits on a phone screen: the whole wreath is 0.6 m across
 // (2.675 model units x 0.225). Example: from 1.3 m away a phone held upright sees
 // about 0.75 m across, so the wreath fits with room to spare.
@@ -1127,9 +1129,12 @@ function sampleOffset(q, allowOld){
   if (Math.hypot(dv.x, dv.z) < 0.5) return;
   const hx = norm(toDeg(Math.atan2(dv.x, -dv.z)));
   const sample = norm(he - hx);
-  if (B.offset == null){ B.offset = sample; B.samples = 1; return; }
-  const k = B.samples < 40 ? 0.15 : 0.03;
-  B.offset = norm(B.offset + shortest(sample - B.offset) * k); B.samples++;
+  // Average about 1.5 s of readings (90 frames), then LOCK north so it can't drift.
+  // The average of angles is taken on a circle: add up (cos, sin) of each one.
+  // Example: 359° and 1° average to 0°, not 180°.
+  B.sx += Math.cos(toRad(sample)); B.sy += Math.sin(toRad(sample)); B.samples++;
+  B.offset = norm(toDeg(Math.atan2(B.sy, B.sx)));
+  if (B.samples >= 90) B.locked = true;
 }
 
 /* ---------- Every frame ---------- */
@@ -1159,16 +1164,37 @@ function loop(time, frame){
       camera.quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 0, 1), -so));
     }
     q = camera.quaternion; _p.x = 0; _p.y = 1.35; _p.z = 0;
-    if (!B.placed && r && B.offset != null) placeAhead();
+    holdInCentre();
   }
   qNow = q;
-  sampleOffset(q, B.offset == null);
+  if (!B.locked) sampleOffset(q, B.offset == null);
 
   // where the camera is looking, on the level (for the damaru, and the labels when placed)
   const f = new T.Vector3(0, 0, -1).applyQuaternion(q);
   const camYaw = norm(toDeg(Math.atan2(f.x, -f.z)));
 
-  if (B.placed){
+  if (B.placed && B.mode === 'cam'){
+    // Camera view: the dial faces you like the page dial. "Up the screen" is the way
+    // you are facing; the dial turns so उत्तर shows where north really is.
+    // Example: facing east (90°) -> उत्तर is drawn on the left, 90° anticlockwise.
+    const up = new T.Vector3(0, 1, 0).applyQuaternion(q);
+    const scrYaw = norm(toDeg(Math.atan2(f.x + up.x, -(f.z + up.z))));   // where the top of the screen points, on the level
+    if (B.offset != null){
+      const s = SHRINES[St.pick];
+      const target = norm(bearingDeg(St.here.lat, St.here.lon, s.lat, s.lon) - B.offset);
+      const diff = shortest(target - B.shown);
+      if (Math.abs(diff) > 12) Damaru.swing(Math.abs(diff));
+      B.shown = norm(B.shown + diff * (1 - Math.pow(0.91, dt * 60)));
+      if (Math.abs(diff) < 0.15 && Damaru.rolled){ Damaru.rolled = false; Ghanti.ring(); }
+      disc.rotation.y = toRad(scrYaw + B.offset);
+    }
+    trishul.rotation.y = -toRad(B.shown - scrYaw);
+    labels.forEach(l => { l.rotation.y = -disc.rotation.y; });        // words stay upright on the screen
+    const now = performance.now();
+    let wob = 0;
+    if (now < Damaru.busyUntil){ const tt = now / 1000; wob = 11 * Math.sin(2 * Math.PI * 7 * tt) * Math.min(1, (Damaru.busyUntil - now) / 250); }
+    damG.rotation.y = toRad(wob);
+  } else if (B.placed){
     // the trishul's aim: the shrine's bearing, shifted into the room's frame
     if (B.offset != null){
       const s = SHRINES[St.pick];
@@ -1193,13 +1219,20 @@ function loop(time, frame){
 
 /* the yaw the trishul starts from when placed: where you are facing, so it swings round to the shrine */
 function startYaw(){ const f = new T.Vector3(0, 0, -1).applyQuaternion(qNow || camera.quaternion); return norm(toDeg(Math.atan2(f.x, -f.z))); }
-function placeAhead(){
-  const f = new T.Vector3(0, 0, -1).applyQuaternion(camera.quaternion); f.y = 0;
-  if (f.length() < 0.2) f.set(0, 0, -1); f.normalize();
-  // 1.3 m ahead, 0.5 m below the eyes: about chest height, and the whole wreath fits on screen
-  root.position.set(f.x * 1.3, 1.35 - 0.5, f.z * 1.3);
-  root.scale.setScalar(SCALE); root.visible = true;
-  B.shown = startYaw(); B.labelYaw = B.shown; B.placed = true; Damaru.rolled = false;
+/* Camera view: the compass rides 1 m in front of the lens, in the middle of the
+   screen, seen from the top. Its size is worked out from the screen so it always fits.
+   Example: a 390 x 844 phone at 1 m sees about 0.55 m across, so the 3-unit
+   seat (petal tip to petal tip) is scaled to 0.9 x 0.55 / 3 = 0.165. */
+let _q90 = null;   // a quarter turn that lays the dial facing the lens (made once three.js has loaded)
+function holdInCentre(){
+  const f = new T.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+  root.position.copy(camera.position).addScaledVector(f, 1.0);
+  if (!_q90) _q90 = new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), Math.PI / 2);
+  root.quaternion.copy(camera.quaternion).multiply(_q90);
+  const h = 2 * Math.tan(toRad(camera.fov / 2)), w = h * camera.aspect;
+  root.scale.setScalar(Math.min(w * 0.9, h * 0.6) / 3.0);
+  if (!B.placed){ B.shown = startYaw(); B.placed = true; Damaru.rolled = false; }
+  root.visible = true;
 }
 
 /* ---------- The controls on top ---------- */
@@ -1210,17 +1243,16 @@ function hud(){
   $('ar-info').innerHTML = `<b>${Math.round(km).toLocaleString('en-IN')} km</b> · ${Math.round(bear)}° ${compassWord(bear)}`;
   let h;
   if (!St.raw) h = 'No compass reading yet. Wave the phone in a figure 8.';
-  else if (B.offset == null) h = 'Finding north… hold the phone steady for a moment.';
+  else if (!B.locked) h = 'Finding north… hold the phone steady for a moment.';
   else if (B.mode === 'xr' && !B.placed) h = 'Point at a table, or the floor a step ahead. When the gold ring appears, tap. On a table the lotus seat rests there; on the floor it rises to chest height.';
-  else if (B.mode === 'cam' && !St.raw.abs && St.iosC == null) h = 'Tip: hold the phone flat for a second, then raise it towards the compass. That helps it find true north.';
-  else h = `The trishul points the way to ${s.dv} (${s.en}). ` + (B.mode === 'xr' ? 'Walk round it; it stays put.' : 'Turn and it stays put. Use ◀ ▶ for another shrine.');
+  else h = `The trishul points the way to ${s.dv} (${s.en}). ` + (B.mode === 'xr' ? 'Walk round it; it stays put.' : 'Turn round: उत्तर keeps to the north.');
   $('ar-hint').textContent = h;
   $('ar-snd').querySelector('b').textContent = Damaru.on ? 'On' : 'Off';
   if (DEBUG){
     $('ar-debug').hidden = false;
     const r = St.raw;
     $('ar-debug').textContent = `mode ${B.mode}  placed ${B.placed}\nraw ${r ? `a${r.a.toFixed(0)} b${r.b.toFixed(0)} g${r.g.toFixed(0)} age ${(performance.now() - r.t).toFixed(0)}ms abs ${r.abs}` : '—'}\n`
-      + `iosC ${St.iosC == null ? '—' : St.iosC.toFixed(1)}  offset ${B.offset == null ? '—' : B.offset.toFixed(1)}  n ${B.samples}\n${B.quality}`;
+      + `iosC ${St.iosC == null ? '—' : St.iosC.toFixed(1)}  offset ${B.offset == null ? '—' : B.offset.toFixed(1)}  n ${B.samples} ${B.locked ? 'locked' : ''}\n${B.quality}`;
   }
 }
 
@@ -1231,9 +1263,11 @@ function show(on){
   St.ar = on;
   if (on) fitTitle();
 }
-function reset(){ B.placed = false; B.offset = null; B.samples = 0; root.visible = false; Damaru.rolled = false; names(); }
+function refindNorth(){ B.offset = null; B.samples = 0; B.sx = 0; B.sy = 0; B.locked = false; }
+function reset(){ B.placed = false; refindNorth(); root.visible = false; Damaru.rolled = false; names(); }
 
 async function startXR(){
+  $('ar-err').textContent = '';
   try {
     Damaru.unlock();
     await (loading || load3D());
@@ -1243,9 +1277,10 @@ async function startXR(){
     renderer.xr.setReferenceSpaceType('local');
     await renderer.xr.setSession(session);
     B.session = session; B.mode = 'xr'; reset(); show(true);
+    $('ar-move').textContent = 'Move';
     B.hit = await session.requestHitTestSource({ space: await session.requestReferenceSpace('viewer') });
     session.addEventListener('select', () => {
-      if (B.placed || !reticle.visible || B.offset == null) return;
+      if (B.placed || !reticle.visible || !B.locked) return;
       const p = new T.Vector3().setFromMatrixPosition(reticle.matrix);
       // A table is within about 1 m below the eyes. Anything lower is the floor:
       // then lift the seat to chest height (0.45 m below the eyes) so it floats.
@@ -1255,10 +1290,25 @@ async function startXR(){
       reticle.visible = false; B.shown = startYaw(); B.labelYaw = B.shown; B.placed = true; Damaru.rolled = false;
     });
     session.addEventListener('end', () => { B.session = null; B.hit = null; B.mode = null; reticle.visible = false; show(false); draw(); });
-  } catch (e) { show(false); B.mode = null; $('err').textContent = 'Could not start AR: ' + e.message; }
+  } catch (e) { show(false); B.mode = null; arError(e, 'AR'); }
 }
 
+/* Say what went wrong right under the buttons, in plain words.
+   Example: camera blocked earlier -> "NotAllowedError" -> how to allow it again. */
+function arError(e, what){
+  const n = (e && e.name) || '';
+  let m = `Could not open the ${what} view (${n || 'error'}${e && e.message ? ': ' + e.message : ''}).`;
+  if (n === 'NotAllowedError' || n === 'SecurityError')
+    m = 'The camera is blocked for this site. Tap the icon left of the web address → Permissions → Camera → Allow, then try again.';
+  else if (n === 'NotReadableError' || n === 'AbortError')
+    m = 'The camera is busy. Close other apps or tabs using it (or the AR view), then try again.';
+  else if (n === 'NotFoundError' || n === 'OverconstrainedError')
+    m = 'No back camera was found on this device.';
+  $('ar-err').textContent = m;
+  $('ar-err').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 async function startCam(){
+  $('ar-err').textContent = ''; $('b-camv').textContent = 'Opening the camera…'; $('b-camv').disabled = true;
   // iPhone: compass access must be asked for inside the tap itself
   const DOE = window.DeviceOrientationEvent;
   const ask = (DOE && typeof DOE.requestPermission === 'function' && !St.raw) ? DOE.requestPermission().catch(() => 'denied') : null;
@@ -1270,7 +1320,9 @@ async function startCam(){
     const v = $('cam'); v.srcObject = B.stream; v.style.display = 'block'; await v.play();
     camera.position.set(0, 1.35, 0);
     B.mode = 'cam'; reset(); show(true);
-  } catch (e) { stopCam(); $('err').textContent = 'Camera not available: ' + e.message; }
+    $('ar-move').textContent = 'Find north';
+  } catch (e) { stopCam(); B.mode = null; show(false); arError(e, 'camera'); }
+  finally { $('b-camv').textContent = 'Open the camera view'; $('b-camv').disabled = false; }
 }
 function stopCam(){
   if (B.stream) B.stream.getTracks().forEach(t => t.stop()); B.stream = null;
@@ -1286,8 +1338,8 @@ $('b-camv').addEventListener('click', startCam);
 $('ar-exit').addEventListener('click', exit);
 $('ar-snd').addEventListener('click', () => { $('b-snd').click(); hud(); });
 $('ar-move').addEventListener('click', () => {
+  refindNorth();
   if (B.mode === 'xr'){ B.placed = false; root.visible = false; }
-  else { B.placed = false; placeAhead(); }
 });
 function stepShrine(d){ St.pick = (St.pick + d + SHRINES.length) % SHRINES.length; names(); draw(); Damaru.unlock(); }
 $('ar-prev').addEventListener('click', () => stepShrine(-1));
