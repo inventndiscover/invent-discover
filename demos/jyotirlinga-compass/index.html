@@ -353,7 +353,7 @@
    Jyotirlinga Compass — Level A (web compass, no AR)
    One file, no build step, no libraries.
    ===================================================================== */
-const BUILD = 'Jyotirlinga Compass · Level A + B · 5 Dec 2026 · r13';
+const BUILD = 'Jyotirlinga Compass · Level A + B · 6 Dec 2026 · r14';
 const $ = id => document.getElementById(id);
 $('stamp').textContent = BUILD;
 
@@ -938,8 +938,8 @@ async function ready(){
   const canCam = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && window.isSecureContext;
   $('b-ar').hidden = !canXR; $('b-camv').hidden = !canCam;
   $('arcard-how').textContent = canXR
-    ? 'Place it before me: real AR. Tap a table and the lotus seat rests on it; tap the floor and it rises to chest height. Walk round it and it stays put. Camera view: the compass stays in the middle of your screen as you turn.'
-    : 'Camera view: the compass stays in the middle of your screen, seen from the top. Turn round and उत्तर keeps to the north while the trishul points the way.';
+    ? 'Place it before me: real AR. Tap a table and the lotus seat rests on it; tap the floor and it rises to chest height. Walk round it and it stays put. Camera view: keep the phone flat, screen up, like a compass.'
+    : 'Camera view: keep the phone flat, screen up, like a compass. The compass stays in the middle of your screen; turn round and उत्तर keeps to the north.';
   $('arcard').hidden = !(canXR || canCam);
   names();
   if (canXR || canCam) loading = load3D();          // start fetching three.js now, so the tap is instant
@@ -1243,9 +1243,9 @@ function hud(){
   $('ar-info').innerHTML = `<b>${Math.round(km).toLocaleString('en-IN')} km</b> · ${Math.round(bear)}° ${compassWord(bear)}`;
   let h;
   if (!St.raw) h = 'No compass reading yet. Wave the phone in a figure 8.';
-  else if (!B.locked) h = 'Finding north… hold the phone steady for a moment.';
+  else if (!B.locked) h = B.mode === 'cam' ? 'Finding north… hold the phone flat, screen up, and keep it still.' : 'Finding north… hold the phone steady for a moment.';
   else if (B.mode === 'xr' && !B.placed) h = 'Point at a table, or the floor a step ahead. When the gold ring appears, tap. On a table the lotus seat rests there; on the floor it rises to chest height.';
-  else h = `The trishul points the way to ${s.dv} (${s.en}). ` + (B.mode === 'xr' ? 'Walk round it; it stays put.' : 'Turn round: उत्तर keeps to the north.');
+  else h = `The trishul points the way to ${s.dv} (${s.en}). ` + (B.mode === 'xr' ? 'Walk round it; it stays put.' : 'Keep the phone flat, screen up, like a compass.');
   $('ar-hint').textContent = h;
   $('ar-snd').querySelector('b').textContent = Damaru.on ? 'On' : 'Off';
   if (DEBUG){
