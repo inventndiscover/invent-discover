@@ -1,6 +1,6 @@
 # Invent + Discover: Mumbai
 
-The home page of **inventndiscover.com**, served by GitHub Pages. The blog lives at [blog.inventndiscover.com](https://blog.inventndiscover.com) on WordPress.com.
+The home page of **inventndiscover.com**, served by GitHub Pages. The journal (formerly the blog) lives at [journal.inventndiscover.com](https://journal.inventndiscover.com) on WordPress.com.
 
 ## How the pieces fit
 

@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#05060A">
 <script>document.documentElement.classList.add("js")</script>
 <style>.js .seo-static{display:none}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://inventndiscover.com/#site","name":"Invent + Discover","alternateName":"Invent and Discover","url":"https://inventndiscover.com/","inLanguage":"en-IN","description":"Mumbai tech, AI, design and startup events checked daily, plus product demos, communities and AI news.","publisher":{"@id":"https://inventndiscover.com/#org"}},{"@type":"Organization","@id":"https://inventndiscover.com/#org","name":"Invent + Discover","url":"https://inventndiscover.com/","logo":"https://inventndiscover.com/images/share.jpg","email":"hello@inventndiscover.com","areaServed":{"@type":"City","name":"Mumbai"},"founder":{"@type":"Person","name":"Mohit Bhardwaj"},"sameAs":["https://blog.inventndiscover.com/"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://inventndiscover.com/#site","name":"Invent + Discover","alternateName":"Invent and Discover","url":"https://inventndiscover.com/","inLanguage":"en-IN","description":"Mumbai tech, AI, design and startup events checked daily, plus product demos, communities and AI news.","publisher":{"@id":"https://inventndiscover.com/#org"}},{"@type":"Organization","@id":"https://inventndiscover.com/#org","name":"Invent + Discover","url":"https://inventndiscover.com/","logo":"https://inventndiscover.com/images/share.jpg","email":"hello@inventndiscover.com","areaServed":{"@type":"City","name":"Mumbai"},"founder":{"@type":"Person","name":"Mohit Bhardwaj"},"sameAs":["https://journal.inventndiscover.com/"]}]}</script>
 <meta name="google-site-verification" content="xJOGBZDT6iMTjybBBWeEdHB26CJV-LyQ5EFeQ3urpLY">
 <script>window.goatcounter={path:function(p){var h=location.hash.slice(1);return /^(invent|discover|learn|tools|insights|communities|submit)$/.test(h)?"/#"+h:p}}</script>
 <!--ANALYTICS--><script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!--/ANALYTICS-->
@@ -597,6 +597,8 @@ footer{margin-top:110px;border-top:1px solid var(--hair);padding-block:40px 52px
 .photo-credit a{color:rgba(255,255,255,.75);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
 .photo-credit a:hover{color:#fff;border-color:#fff}
 .page-head .photo-credit{bottom:12px}
+/* Phones: the 6 menu items sit in 2 rows of 3, so none is hidden off-screen */
+@media (max-width:560px){.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;overflow:visible}.nav a{flex:none;padding:8px 6px}}
 @media (max-width:600px){.photo-credit{right:14px;left:14px;text-align:right;bottom:10px;font-size:9px}}
 
 /* ---------- all-caps display titles ---------- */
@@ -856,6 +858,7 @@ body,.btn,.mx-v,.door,.card{transition-property:background-color,color,box-shado
       <a href="#learn" data-go="learn"><span class="en">Learn</span></a>
       <a href="#tools" data-go="tools"><span class="en">Tools</span></a>
       <a href="#insights" data-go="insights"><span class="en">Insights</span></a>
+      <a href="https://journal.inventndiscover.com/" target="_blank" rel="noopener"><span class="en">Journal ↗</span></a>
     </nav>
     <div class="actions">
       <form class="hsearch" data-sentence role="search" autocomplete="off">
@@ -878,7 +881,7 @@ body,.btn,.mx-v,.door,.card{transition-property:background-color,color,box-shado
 <p><a href="/events/">All 11 upcoming events</a> · 2 this weekend: <a href="/mumbai/tech-events-this-weekend/">see the weekend list</a></p>
 <h2>Browse by topic</h2><ul><li><a href="/mumbai/ai-events/">AI events in Mumbai</a></li><li><a href="/mumbai/free-tech-events/">Free tech events in Mumbai</a></li><li><a href="/mumbai/tech-events-this-weekend/">Tech events in Mumbai this weekend</a></li><li><a href="/mumbai/hackathons/">Hackathons in Mumbai</a></li><li><a href="/mumbai/events-for-students/">Tech events for students in Mumbai</a></li><li><a href="/mumbai/startup-events/">Startup events in Mumbai</a></li><li><a href="/weekly/">Weekly roundups</a></li></ul>
 <h2>AI and tech news this week</h2><ul><li><a href="https://x.com/Google/status/2118390406316728555">Google</a>: Google announced Gemini Omni 1.2 Flash, an updated video generation model from DeepMind with better consistency, more creative control, and 30% lower cost.</li><li><a href="https://x.com/OpenAI/status/2118390190246879554">OpenAI</a>: OpenAI introduced GPT-6 Cyber, a model for security research. It says the model powered its Linux kernel research and is being used by teams at Mozilla, Palo Alto Networks and Cisco.</li><li><a href="https://x.com/OpenAI/status/2118124966055223755">OpenAI</a>: OpenAI says Images 2.6 is now in ChatGPT and Codex on all tiers, with GPT-Image-2.6 Flare and Sunburst also available in the API.</li><li><a href="https://x.com/Trecopo1/status/2117921571364847904">Trecopo</a>: A post says Mistral released the weights of Mistral Large 4, a 1T-parameter model with 52B active, on Hugging Face on October 29, after a public preview on October 6.</li><li><a href="https://x.com/appleinsider/status/2117874543893074141">AppleInsider</a>: AppleInsider shares a hands-on look at the iOS 27.3 beta, covering Safari, Siri AI and vertical tabs.</li><li><a href="https://x.com/heyshrutimishra/status/2117807808338923772">Shruti</a>: Sarvam released an open model called Prism, built on its 105B model, that answers fixed-option questions such as approve or reject in about 44 milliseconds.</li></ul>
-<p><a href="/about/">About Invent + Discover</a> · Contact: <a href="mailto:hello@inventndiscover.com">hello@inventndiscover.com</a> · <a href="https://blog.inventndiscover.com/">Blog</a></p>
+<p><a href="/about/">About Invent + Discover</a> · Contact: <a href="mailto:hello@inventndiscover.com">hello@inventndiscover.com</a> · <a href="https://journal.inventndiscover.com/">Journal</a></p>
 </div><!--/STATIC--></main>
 
 <footer>
@@ -894,6 +897,7 @@ body,.btn,.mx-v,.door,.card{transition-property:background-color,color,box-shado
         <li><a href="#learn" data-go="learn">Learn: tutorials</a></li>
         <li><a href="#tools" data-go="tools">Tools: ideas, sketching, careers, 3D</a></li>
         <li><a href="#insights" data-go="insights">Insights</a></li>
+        <li><a href="https://journal.inventndiscover.com/" target="_blank" rel="noopener">Journal ↗</a></li>
         <li><a href="#communities" data-go="communities">Communities</a></li>
       </ul></div>
       <div><h4>Contribute</h4><ul>
@@ -912,7 +916,6 @@ body,.btn,.mx-v,.door,.card{transition-property:background-color,color,box-shado
       </ul></div>
       <div><h4>Team</h4><ul>
         <li><a href="/about/">About</a></li>
-        <li><a href="https://blog.inventndiscover.com/" target="_blank" rel="noopener">Blog ↗</a></li>
       </ul></div>
     </div>
     <p class="proto photo-thanks">Photos by <a href="https://unsplash.com/@samuelprevin?utm_source=inventndiscover&utm_medium=referral" target="_blank" rel="noopener">Previn Samuel</a>, <a href="https://unsplash.com/@enginakyurt?utm_source=inventndiscover&utm_medium=referral" target="_blank" rel="noopener">engin akyurt</a>, <a href="https://unsplash.com/@satyajeetm?utm_source=inventndiscover&utm_medium=referral" target="_blank" rel="noopener">Satyajeet Mazumdar</a> and others on <a href="https://unsplash.com/?utm_source=inventndiscover&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>, colour-graded for each time of day. <a href="/about/#photos">Photo credits</a></p>
