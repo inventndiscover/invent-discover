@@ -94,8 +94,8 @@
   "start": "2026-12-14T18:00",
   "end": "19:30",
   "fmt": "Offline",
-  "price": null,
-  "priceNote": "Ticket price not shown on the page",
+  "price": 200,
+  "priceNote": "₹200 registration (NCPA page)",
   "aud": [
    "Creator",
    "Professional"
@@ -105,6 +105,7 @@
   "org": "WZCC",
   "access": "open",
   "desc": "A workshop led by a tech trainer on using simple AI tools for writing, research and creative work, with live demos aimed at musicians and performers.",
+  "also": "NCPA",
   "firstSeen": "2026-11-17"
  },
  "ai-leadership-playbook": {
@@ -726,6 +727,32 @@
   "desc": "A panel of founders and operators on early wins, go-to-market, hiring and fundraising, followed by informal networking. Open to anyone curious about startups.",
   "firstSeen": "2026-09-29"
  },
+ "edtech-founders-mixer-dec23": {
+  "id": "edtech-founders-mixer-dec23",
+  "title": "EdTech Founders Mixer (Mumbai)",
+  "cat": "Startup",
+  "tags": [
+   "EdTech",
+   "Founders",
+   "Mixer"
+  ],
+  "area": "Andheri East",
+  "venue": "Oshiwara area (exact venue shared after approval)",
+  "start": "2026-12-23T16:00",
+  "end": "19:00",
+  "fmt": "Offline",
+  "price": 800,
+  "priceNote": "₹800, paid after approval; fees may apply",
+  "aud": [
+   "Founder"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/edtech-founders-mixer-mumbai-tickets/80002647278725",
+  "org": "Entrepreneurs Arch",
+  "access": "approval",
+  "desc": "An application-based small mixer for founders and investors in education technology and skilling.",
+  "firstSeen": "2026-12-06"
+ },
  "elastic-ai-connect-mumbai": {
   "id": "elastic-ai-connect-mumbai",
   "title": "AI Connect: Mumbai (Elastic)",
@@ -782,6 +809,32 @@
   "access": "open",
   "desc": "Elastic's one-day community conference for developers, SREs and security analysts, with technical tracks, hands-on breakouts and demos on search, observability and agentic AI.",
   "firstSeen": "2026-09-29"
+ },
+ "eminence-founders-dinner-dec10": {
+  "id": "eminence-founders-dinner-dec10",
+  "title": "Eminence Founders' Dinner",
+  "cat": "Startup",
+  "tags": [
+   "Founders",
+   "Dinner",
+   "Networking"
+  ],
+  "area": "Andheri West",
+  "venue": "Andheri West (venue shared with selected guests)",
+  "start": "2026-12-10T17:00",
+  "end": "20:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free entry; food and drinks at own cost",
+  "aud": [
+   "Founder"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/eminence-founders-dinner-tickets/80003218612320",
+  "org": "Eminence Founders Club",
+  "access": "approval",
+  "desc": "A small curated dinner for Mumbai founders, with no pitches or selling.",
+  "firstSeen": "2026-12-06"
  },
  "emojis-ai-words-nmacc": {
   "id": "emojis-ai-words-nmacc",
@@ -980,6 +1033,32 @@
   "access": "approval",
   "desc": "A 24-hour hackathon for 50 to 60 builders that judges teams on real user traction rather than slides. The winning team gets an investor screening with Venture Catalysts, plus a ₹1 lakh prize pool.",
   "firstSeen": "2026-09-28"
+ },
+ "founders-investors-d2c-dec6": {
+  "id": "founders-investors-d2c-dec6",
+  "title": "The Founders X Investors Pitch: D2C Edition",
+  "cat": "Startup",
+  "tags": [
+   "D2C",
+   "Pitch",
+   "Networking"
+  ],
+  "area": "Vile Parle West",
+  "venue": "Atal Incubation Centre, NMIMS, Vile Parle West",
+  "start": "2026-12-06T16:00",
+  "end": "20:00",
+  "fmt": "Offline",
+  "price": 699,
+  "priceNote": "From ₹699 (startup attendee); fees may apply",
+  "aud": [
+   "Founder"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/the-founders-x-investors-pitch-d2c-06th-december-mumbai-nmims-tickets/80001874113177",
+  "org": "The Founders",
+  "access": "open",
+  "desc": "A pitch forum for direct-to-consumer founders and investors, with curated pitches and open networking.",
+  "firstSeen": "2026-12-06"
  },
  "founders-meetup-mumbai-oct23": {
   "id": "founders-meetup-mumbai-oct23",
@@ -1979,6 +2058,32 @@
   "desc": "A hands-on in-person workshop on how open-source AI models work and how to build applications and workflows with them. Spots are limited.",
   "firstSeen": "2026-11-25"
  },
+ "opensearch-mumbai-dec19": {
+  "id": "opensearch-mumbai-dec19",
+  "title": "OpenSearch Mumbai User Group: December Meetup",
+  "cat": "Tech",
+  "tags": [
+   "OpenSearch",
+   "Search",
+   "Open source"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue shared on RSVP",
+  "start": "2026-12-19T15:00",
+  "end": "17:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free (per a listing of the meetup)",
+  "aud": [
+   "Developer"
+  ],
+  "src": "Official event site",
+  "url": "https://opensearch.org/event/mumbai-user-group-december-19-2026/",
+  "org": "OpenSearch Project Mumbai",
+  "access": "open",
+  "desc": "A community meetup on using OpenSearch for search, analytics, observability and AI applications.",
+  "firstSeen": "2026-12-06"
+ },
  "opentechsummit-india-2026": {
   "id": "opentechsummit-india-2026",
   "title": "OpenTechSummit India 2026",
@@ -2146,6 +2251,62 @@
   "access": "approval",
   "desc": "A meetup on turning digital designs into physical objects with 3D printing and making them interactive with AR. Open to beginners and experienced makers discussing XR and spatial computing.",
   "firstSeen": "2026-11-26"
+ },
+ "rca-meet-mumbai-dec12": {
+  "id": "rca-meet-mumbai-dec12",
+  "title": "Meet the Royal College of Art in Mumbai",
+  "cat": "Education",
+  "tags": [
+   "Design",
+   "Art",
+   "Postgraduate study"
+  ],
+  "area": "Andheri East",
+  "venue": "ICONIQA Hotel Mumbai International Airport",
+  "start": "2026-12-12T17:00",
+  "end": "20:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free; pre-booking essential",
+  "aud": [
+   "Student",
+   "Creator"
+  ],
+  "src": "Official event site",
+  "url": "https://www.rca.ac.uk/news-and-events/events/meet-the-royal-college-of-art-Mumbai/",
+  "org": "Royal College of Art",
+  "access": "open",
+  "desc": "An in-person session for people considering postgraduate study in art and design at the RCA, with a presentation, questions and a creative workshop. For ages 18 and over.",
+  "firstSeen": "2026-12-06"
+ },
+ "saqc-2027-vjti-jan8": {
+  "id": "saqc-2027-vjti-jan8",
+  "title": "SAQC 2027: Conference on Supercomputing, AI and Quantum Computing",
+  "cat": "Education",
+  "tags": [
+   "Supercomputing",
+   "AI",
+   "Quantum"
+  ],
+  "area": "Matunga East",
+  "venue": "VJTI, Matunga East",
+  "start": "2027-01-08",
+  "end": null,
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Fee unclear on the page; check with organisers",
+  "aud": [
+   "Student",
+   "Professional"
+  ],
+  "src": "Official event site",
+  "url": "https://vjti.ac.in/?p=38124",
+  "org": "VJTI",
+  "access": "open",
+  "desc": "A two-day AICTE-linked conference for faculty, researchers, postgraduate students and industry professionals.",
+  "endDate": "2027-01-09",
+  "timeNote": "Daily timings not stated",
+  "firstSeen": "2026-12-06"
  },
  "servicenow-world-forum-mumbai": {
   "id": "servicenow-world-forum-mumbai",
@@ -2584,6 +2745,33 @@
   "access": "approval",
   "desc": "A three-hour interactive session on building low-latency voice AI, taking it from prototype to production, and selling it. Includes live demos and open Q&A.",
   "firstSeen": "2026-11-29"
+ },
+ "voice-ai-day-mumbai-dec10": {
+  "id": "voice-ai-day-mumbai-dec10",
+  "title": "Voice AI Day Mumbai",
+  "cat": "AI",
+  "tags": [
+   "Voice AI",
+   "Community",
+   "Networking"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue shared with approved guests",
+  "start": "2026-12-10T18:30",
+  "end": "21:30",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free",
+  "aud": [
+   "Developer",
+   "Founder"
+  ],
+  "src": "Voice AI Space",
+  "url": "https://www.voiceaispace.com/events/voice-ai-day-mumbai",
+  "org": "Voice AI Space",
+  "access": "approval",
+  "desc": "A casual in-person evening for people building or exploring voice AI, held as part of a multi-city Voice AI Day.",
+  "firstSeen": "2026-12-06"
  },
  "we-founders-collab-oct10": {
   "id": "we-founders-collab-oct10",

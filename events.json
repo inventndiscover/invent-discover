@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-04T22:28:52+05:30",
+ "REFRESHED": "2026-12-05T22:28:44+05:30",
  "EVENTS_RAW": [
   {
    "id": "enterprise-ai-summit-mumbai-2026",
@@ -163,6 +163,31 @@
    "desc": "A casual morning meet-up for fundraising founders and venture investors, with no pitches or fixed agenda."
   },
   {
+   "id": "founders-investors-d2c-dec6",
+   "title": "The Founders X Investors Pitch: D2C Edition",
+   "cat": "Startup",
+   "tags": [
+    "D2C",
+    "Pitch",
+    "Networking"
+   ],
+   "area": "Vile Parle West",
+   "venue": "Atal Incubation Centre, NMIMS, Vile Parle West",
+   "start": "2026-12-06T16:00",
+   "end": "20:00",
+   "fmt": "Offline",
+   "price": 699,
+   "priceNote": "From ₹699 (startup attendee); fees may apply",
+   "aud": [
+    "Founder"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/the-founders-x-investors-pitch-d2c-06th-december-mumbai-nmims-tickets/80001874113177",
+   "org": "The Founders",
+   "access": "open",
+   "desc": "A pitch forum for direct-to-consumer founders and investors, with curated pitches and open networking."
+  },
+  {
    "id": "emojis-ai-words-nmacc",
    "title": "Are Emojis & AI Killing Words? (Kommune lecture)",
    "cat": "Culture",
@@ -190,6 +215,31 @@
    "desc": "A talk on how emojis, stickers, GIFs and AI are moving communication from words to images and reactions. Ages 16+, photo ID needed."
   },
   {
+   "id": "eminence-founders-dinner-dec10",
+   "title": "Eminence Founders' Dinner",
+   "cat": "Startup",
+   "tags": [
+    "Founders",
+    "Dinner",
+    "Networking"
+   ],
+   "area": "Andheri West",
+   "venue": "Andheri West (venue shared with selected guests)",
+   "start": "2026-12-10T17:00",
+   "end": "20:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free entry; food and drinks at own cost",
+   "aud": [
+    "Founder"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/eminence-founders-dinner-tickets/80003218612320",
+   "org": "Eminence Founders Club",
+   "access": "approval",
+   "desc": "A small curated dinner for Mumbai founders, with no pitches or selling."
+  },
+  {
    "id": "pop-culture-panchayat-ngma",
    "title": "Pop Culture Panchayat, Episode 01: Who Wants to Run a Film Festival?",
    "cat": "Culture",
@@ -215,6 +265,32 @@
    "access": "approval",
    "desc": "A live panel conversation on what it takes to run a film festival, covering programming, funding and building audiences, with people from several Mumbai festivals.",
    "also": "Alt Bollywood"
+  },
+  {
+   "id": "voice-ai-day-mumbai-dec10",
+   "title": "Voice AI Day Mumbai",
+   "cat": "AI",
+   "tags": [
+    "Voice AI",
+    "Community",
+    "Networking"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue shared with approved guests",
+   "start": "2026-12-10T18:30",
+   "end": "21:30",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free",
+   "aud": [
+    "Developer",
+    "Founder"
+   ],
+   "src": "Voice AI Space",
+   "url": "https://www.voiceaispace.com/events/voice-ai-day-mumbai",
+   "org": "Voice AI Space",
+   "access": "approval",
+   "desc": "A casual in-person evening for people building or exploring voice AI, held as part of a multi-city Voice AI Day."
   },
   {
    "tags": [
@@ -328,6 +404,32 @@
    "also": "AllEvents (E-Summit workshop listing)"
   },
   {
+   "id": "rca-meet-mumbai-dec12",
+   "title": "Meet the Royal College of Art in Mumbai",
+   "cat": "Education",
+   "tags": [
+    "Design",
+    "Art",
+    "Postgraduate study"
+   ],
+   "area": "Andheri East",
+   "venue": "ICONIQA Hotel Mumbai International Airport",
+   "start": "2026-12-12T17:00",
+   "end": "20:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free; pre-booking essential",
+   "aud": [
+    "Student",
+    "Creator"
+   ],
+   "src": "Official event site",
+   "url": "https://www.rca.ac.uk/news-and-events/events/meet-the-royal-college-of-art-Mumbai/",
+   "org": "Royal College of Art",
+   "access": "open",
+   "desc": "An in-person session for people considering postgraduate study in art and design at the RCA, with a presentation, questions and a creative workshop. For ages 18 and over."
+  },
+  {
    "id": "voice-ai-60db-mumbai",
    "title": "Let's Discuss Voice AI by 60db.ai",
    "cat": "AI",
@@ -368,8 +470,8 @@
    "start": "2026-12-14T18:00",
    "end": "19:30",
    "fmt": "Offline",
-   "price": null,
-   "priceNote": "Ticket price not shown on the page",
+   "price": 200,
+   "priceNote": "₹200 registration (NCPA page)",
    "aud": [
     "Creator",
     "Professional"
@@ -378,7 +480,8 @@
    "url": "https://allevents.in/mumbai/ai-for-the-performing-arts/3900031055193452",
    "org": "WZCC",
    "access": "open",
-   "desc": "A workshop led by a tech trainer on using simple AI tools for writing, research and creative work, with live demos aimed at musicians and performers."
+   "desc": "A workshop led by a tech trainer on using simple AI tools for writing, research and creative work, with live demos aimed at musicians and performers.",
+   "also": "NCPA"
   },
   {
    "id": "techfest-iot-workshop-2026",
@@ -432,6 +535,31 @@
    "org": "Grafana & Friends Mumbai",
    "access": "open",
    "desc": "A one-day hackathon on monitoring and observability for developers, SRE and DevOps engineers, with students welcome."
+  },
+  {
+   "id": "opensearch-mumbai-dec19",
+   "title": "OpenSearch Mumbai User Group: December Meetup",
+   "cat": "Tech",
+   "tags": [
+    "OpenSearch",
+    "Search",
+    "Open source"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue shared on RSVP",
+   "start": "2026-12-19T15:00",
+   "end": "17:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free (per a listing of the meetup)",
+   "aud": [
+    "Developer"
+   ],
+   "src": "Official event site",
+   "url": "https://opensearch.org/event/mumbai-user-group-december-19-2026/",
+   "org": "OpenSearch Project Mumbai",
+   "access": "open",
+   "desc": "A community meetup on using OpenSearch for search, analytics, observability and AI applications."
   },
   {
    "id": "bharat-2-conclave-ai-edition",
@@ -618,6 +746,59 @@
    "access": "open"
   },
   {
+   "id": "edtech-founders-mixer-dec23",
+   "title": "EdTech Founders Mixer (Mumbai)",
+   "cat": "Startup",
+   "tags": [
+    "EdTech",
+    "Founders",
+    "Mixer"
+   ],
+   "area": "Andheri East",
+   "venue": "Oshiwara area (exact venue shared after approval)",
+   "start": "2026-12-23T16:00",
+   "end": "19:00",
+   "fmt": "Offline",
+   "price": 800,
+   "priceNote": "₹800, paid after approval; fees may apply",
+   "aud": [
+    "Founder"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/edtech-founders-mixer-mumbai-tickets/80002647278725",
+   "org": "Entrepreneurs Arch",
+   "access": "approval",
+   "desc": "An application-based small mixer for founders and investors in education technology and skilling."
+  },
+  {
+   "id": "saqc-2027-vjti-jan8",
+   "title": "SAQC 2027: Conference on Supercomputing, AI and Quantum Computing",
+   "cat": "Education",
+   "tags": [
+    "Supercomputing",
+    "AI",
+    "Quantum"
+   ],
+   "area": "Matunga East",
+   "venue": "VJTI, Matunga East",
+   "start": "2027-01-08",
+   "end": null,
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Fee unclear on the page; check with organisers",
+   "aud": [
+    "Student",
+    "Professional"
+   ],
+   "src": "Official event site",
+   "url": "https://vjti.ac.in/?p=38124",
+   "org": "VJTI",
+   "access": "open",
+   "desc": "A two-day AICTE-linked conference for faculty, researchers, postgraduate students and industry professionals.",
+   "endDate": "2027-01-09",
+   "timeNote": "Daily timings not stated"
+  },
+  {
    "id": "grand-ecom-ai-summit-jan16",
    "title": "Grand E-com AI Summit 2027",
    "cat": "Startup",
@@ -691,21 +872,6 @@
    }
   },
   {
-   "qid": "q-cypherpunk",
-   "title": "Ethereum Cypherpunk Congress #3",
-   "cat": "Tech",
-   "area": "Nariman Point",
-   "src": "Luma",
-   "url": "https://luma.com/spsnos9t",
-   "access": "open",
-   "why": "No date or time on the page; venue is Yashwantrao Chavan Centre. Privacy and digital-rights festival.",
-   "conf": {
-    "date": 0,
-    "place": 95,
-    "category": 80
-   }
-  },
-  {
    "qid": "q-klaudepod",
    "title": "KlaudePod 10: Coffee, AI & Unfinished Ideas",
    "cat": "AI",
@@ -748,36 +914,6 @@
     "date": 0,
     "place": 95,
     "category": 85
-   }
-  },
-  {
-   "qid": "q-durable-devops",
-   "title": "Durable DevOps Tech Meetup (Merge & Rise × Temporal)",
-   "cat": "Tech",
-   "area": "Andheri East",
-   "src": "Luma",
-   "url": "https://luma.com/uvc7v42g",
-   "access": "open",
-   "why": "Page shows a 6 PM start at Bhim Nagar, Andheri East, open registration, but no date.",
-   "conf": {
-    "date": 0,
-    "place": 85,
-    "category": 85
-   }
-  },
-  {
-   "qid": "q-gemma4",
-   "title": "Hands-on Workshop: On-device AI with Gemma 4",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "Luma",
-   "url": "https://luma.com/w8n2jaa4",
-   "access": "approval",
-   "why": "Free, approval-only workshop (10:30-13:00); the page shows no calendar date.",
-   "conf": {
-    "date": 0,
-    "place": 20,
-    "category": 92
    }
   },
   {
@@ -1134,38 +1270,102 @@
     "place": 50,
     "category": 85
    }
+  },
+  {
+   "qid": "q-compute-energy-dec6",
+   "title": "Mumbai Compute & Energy Meetup",
+   "cat": "Tech",
+   "area": "Andheri East",
+   "src": "Luma",
+   "url": "https://luma.com/bitcoi-0f8d",
+   "access": "open",
+   "why": "Luma page shows no date; only an aggregator says 6 Dec.",
+   "hint": "2026-12-06",
+   "conf": {
+    "date": 55,
+    "place": 95,
+    "category": 70
+   }
+  },
+  {
+   "qid": "q-fetchai-dec13",
+   "title": "Fetch.ai Mumbai Meetup",
+   "cat": "AI",
+   "area": "Mumbai",
+   "src": "Web search",
+   "url": "https://moments.community/event/c227eccc-b8db-431e-a1ab-4be56f4ac8fa",
+   "access": "open",
+   "why": "Only an aggregator states 13 Dec, with conflicting end times.",
+   "hint": "2026-12-13",
+   "conf": {
+    "date": 60,
+    "place": 60,
+    "category": 90
+   }
+  },
+  {
+   "qid": "q-2nd-brain-dec6",
+   "title": "Build Your 2nd Brain with AI",
+   "cat": "AI",
+   "area": "Mumbai",
+   "src": "Web search",
+   "url": "https://allai.events/event/build-your-2nd-brain-with-ai",
+   "access": "open",
+   "why": "Only an aggregator states 6 Dec, and it conflicts on whether the event is free.",
+   "hint": "2026-12-06",
+   "conf": {
+    "date": 55,
+    "place": 40,
+    "category": 80
+   }
+  },
+  {
+   "qid": "q-payout-api-dec9",
+   "title": "Cybersecurity: Inside the 2026 Payout API Attacks",
+   "cat": "Tech",
+   "area": "Mumbai",
+   "src": "Luma",
+   "url": "https://luma.com/bloofocus-ok8e",
+   "access": "open",
+   "why": "Luma shows no date; only aggregators list 9 Dec.",
+   "hint": "2026-12-09",
+   "conf": {
+    "date": 50,
+    "place": 70,
+    "category": 75
+   }
   }
  ],
  "RUNS": [
   {
    "src": "dev.events",
-   "what": "Mumbai conference and meetup listings",
-   "found": 7,
+   "what": "Mumbai conference, meetup and AI listings",
+   "found": 6,
    "pub": 0,
    "review": 0,
    "dup": 2,
-   "skip": 5,
-   "note": "Pages loaded (one showed an error banner). Other Mumbai items fall beyond 45 days or lack a venue."
+   "skip": 4,
+   "note": "Pages loaded (one showed an error banner). Other Mumbai items are beyond 45 days or lack a location."
   },
   {
    "src": "AllEvents",
-   "what": "AI, data science, technology, entrepreneurship, business and writing pages",
-   "found": 15,
-   "pub": 0,
+   "what": "Mumbai city page, category pages and event pages",
+   "found": 8,
+   "pub": 3,
    "review": 0,
-   "dup": 11,
-   "skip": 4,
-   "note": "Category pages loaded; only the AI page was current, the others were mostly stale."
+   "dup": 4,
+   "skip": 1,
+   "note": "Pages loaded. Category pages were stale (October); the Mumbai city page was current and gave three new events."
   },
   {
    "src": "Luma",
-   "what": "Mumbai city page, calendar and event pages",
-   "found": 9,
+   "what": "Mumbai city page and event pages",
+   "found": 8,
    "pub": 0,
-   "review": 1,
-   "dup": 4,
-   "skip": 4,
-   "note": "Pages loaded, mostly without dates. Two events show registration closed and were removed. Cybersecurity listing not opened."
+   "review": 2,
+   "dup": 3,
+   "skip": 3,
+   "note": "Pages loaded, mostly without dates."
   },
   {
    "src": "hiddenevents",
@@ -1179,13 +1379,13 @@
   },
   {
    "src": "web search",
-   "what": "Organiser sites, District, aggregators",
+   "what": "Organiser sites and aggregators",
    "found": 11,
    "pub": 4,
-   "review": 4,
-   "dup": 0,
+   "review": 2,
+   "dup": 2,
    "skip": 3,
-   "note": "Added Observability Hackathon, two IIT Bombay workshops and an e-commerce AI summit. Unstop gave no content; the Commudle page was refused."
+   "note": "Added RCA, OpenSearch, Voice AI Day and the VJTI conference. One design-event page (lovethatdesign) was refused; meetup.com not opened."
   }
  ],
  "COMMUNITIES": [
@@ -1399,6 +1599,17 @@
    ],
    "area": "Mumbai",
    "url": "https://www.grafanafriendsmumbai.in/"
+  },
+  {
+   "id": "opensearch-mumbai",
+   "name": "OpenSearch Project Mumbai",
+   "org": "OpenSearch Project Mumbai",
+   "focus": "Community meetups on the open-source OpenSearch search and analytics project.",
+   "cats": [
+    "Tech"
+   ],
+   "area": "Mumbai",
+   "url": "https://opensearch.org/event/mumbai-user-group-december-19-2026/"
   }
  ]
 }

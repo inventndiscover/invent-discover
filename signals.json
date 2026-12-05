@@ -1,6 +1,26 @@
 {
- "REFRESHED": "2026-12-04T21:51:49+05:30",
+ "REFRESHED": "2026-12-05T21:52:07+05:30",
  "SIGNALS": [
+  {
+   "id": "2128932614069444731",
+   "handle": "AnthropicAI",
+   "name": "Anthropic",
+   "url": "https://x.com/AnthropicAI/status/2128932614069444731",
+   "posted": "2026-12-05T00:51:03+05:30",
+   "topic": "Research",
+   "kind": "Official",
+   "summary": "Anthropic shared the pretraining loss trend for its models, with Chief Science Officer Jared Kaplan discussing the pros and cons of using loss to pace frontier AI."
+  },
+  {
+   "id": "2128730946472157352",
+   "handle": "Analyticsindiam",
+   "name": "AIM",
+   "url": "https://x.com/Analyticsindiam/status/2128730946472157352",
+   "posted": "2026-12-04T11:29:42+05:30",
+   "topic": "India",
+   "kind": "Report",
+   "summary": "Reports that Tech Mahindra is expanding its Google Cloud partnership to bring Gemini Enterprise to 50,000 employees across engineering, corporate and operations teams."
+  },
   {
    "id": "2128672205282435077",
    "handle": "Alibaba_Qwen",
@@ -10,6 +30,16 @@
    "topic": "Open models",
    "kind": "Official",
    "summary": "Qwen released Qwen4-35B-A3B under Apache 2.0, a multimodal model with 35B total and 3B activated parameters and a native context of 1 million tokens."
+  },
+  {
+   "id": "2128670932797739061",
+   "handle": "rajanpatel",
+   "name": "Rajan Patel",
+   "url": "https://x.com/rajanpatel/status/2128670932797739061",
+   "posted": "2026-12-04T07:31:13+05:30",
+   "topic": "AI",
+   "kind": "Official",
+   "summary": "Google is bringing Gemini 4 Neon to Search for complex questions. It is rolling out to Google AI Pro and Ultra subscribers globally."
   },
   {
    "id": "2128536778009108496",
@@ -32,16 +62,6 @@
    "summary": "MiniMax introduced M4, a model with 2.74T parameters, 66B active and a 1M-token context. Its new design relies less on high-bandwidth memory and targets a wider range of chips."
   },
   {
-   "id": "2128507514912407674",
-   "handle": "claudeai",
-   "name": "Claude",
-   "url": "https://x.com/claudeai/status/2128507514912407674",
-   "posted": "2026-12-03T20:41:51+05:30",
-   "topic": "AI",
-   "kind": "Official",
-   "summary": "Claude is now on Apple Watch: users can start a voice conversation from the wrist or continue a recent one. It is available on all plans after updating the iPhone app."
-  },
-  {
    "id": "2128490064321679480",
    "handle": "MistralAI",
    "name": "Mistral AI",
@@ -50,16 +70,6 @@
    "topic": "Models",
    "kind": "Official",
    "summary": "Mistral introduces Crash Dynamics (Crashtral), its first physics foundation model, which predicts a vehicle's full crash trajectory in seconds."
-  },
-  {
-   "id": "2128466787305984062",
-   "handle": "Analyticsindiam",
-   "name": "AIM",
-   "url": "https://x.com/Analyticsindiam/status/2128466787305984062",
-   "posted": "2026-12-03T18:00:01+05:30",
-   "topic": "Policy",
-   "kind": "Report",
-   "summary": "Reports that DeepSeek published documents on its training principles and risk management, including restrictions on which future models it will release with open weights."
   },
   {
    "id": "2128328091781226844",
@@ -72,24 +82,14 @@
    "summary": "Anthropic shared a joint statement with Amazon, Apple, Google, Microsoft, OpenAI and others backing U.S. government guidance to move to post-quantum cryptography."
   },
   {
-   "id": "2128176059686248660",
-   "handle": "GoogleDeepMind",
-   "name": "Google DeepMind",
-   "url": "https://x.com/GoogleDeepMind/status/2128176059686248660",
-   "posted": "2026-12-02T22:44:46+05:30",
-   "topic": "Models",
+   "id": "2128280613883162826",
+   "handle": "claudeai",
+   "name": "Claude",
+   "url": "https://x.com/claudeai/status/2128280613883162826",
+   "posted": "2026-12-03T05:40:14+05:30",
+   "topic": "AI",
    "kind": "Official",
-   "summary": "Google DeepMind released two audio models: Gemini 4 Live for natural voice conversations, and Gemini 4 Live Translate for spoken translation across more than 70 languages."
-  },
-  {
-   "id": "2128090552453521722",
-   "handle": "Analyticsindiam",
-   "name": "AIM",
-   "url": "https://x.com/Analyticsindiam/status/2128090552453521722",
-   "posted": "2026-12-02T17:05:00+05:30",
-   "topic": "India",
-   "kind": "Report",
-   "summary": "Reports that Entire, from ex-GitHub CEO Thomas Dohmke, has partnered with Sarvam AI to offer India-hosted AI coding agents, with Sarvam models in preview on its Trails platform."
+   "summary": "Claude is now available on premises through AWS AI Factories in approved regions, so organisations can run it in their own data centres with prompts and outputs kept there."
   }
  ]
 }
