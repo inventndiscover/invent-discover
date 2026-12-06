@@ -1,141 +1,6 @@
 {
- "REFRESHED": "2026-12-05T22:28:44+05:30",
+ "REFRESHED": "2026-12-06T22:28:45+05:30",
  "EVENTS_RAW": [
-  {
-   "id": "enterprise-ai-summit-mumbai-2026",
-   "title": "Enterprise AI Summit Mumbai 2026",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "Enterprise"
-   ],
-   "area": "BKC",
-   "venue": "Jio World Convention Centre",
-   "start": "2026-12-05",
-   "end": null,
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Pricing not shown on the page",
-   "aud": [
-    "Professional",
-    "Founder",
-    "Developer"
-   ],
-   "src": "Luma",
-   "url": "https://luma.com/y2o1cuts",
-   "org": "stage-x",
-   "access": "open",
-   "desc": "A summit on scaling autonomous AI systems on India's digital public infrastructure.",
-   "timeNote": "Time not shown"
-  },
-  {
-   "id": "devfest-mumbai-2026",
-   "title": "DevFest Mumbai 2026",
-   "cat": "Tech",
-   "tags": [
-    "Android",
-    "Firebase",
-    "AI/ML",
-    "Web"
-   ],
-   "area": "Fort, Mumbai",
-   "venue": "The Ballard Pier, Ballard Estate",
-   "start": "2026-12-05T08:00",
-   "end": "18:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; official site says sold out, Luma page still takes join requests",
-   "aud": [
-    "Developer",
-    "Student",
-    "Designer",
-    "Founder"
-   ],
-   "src": "Official event site",
-   "url": "https://devfestmumbai.com/",
-   "org": "GDG Mumbai",
-   "access": "approval",
-   "desc": "A one-day community developer conference with talks and workshops on Android, Flutter, Firebase, Google Cloud, AI/ML and web technologies.",
-   "also": "Luma"
-  },
-  {
-   "id": "iitb-prompt-engineering-dec5",
-   "title": "AI Prompt Engineering with Claude and ChatGPT",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "Workshop"
-   ],
-   "area": "Powai",
-   "venue": "IIT Bombay",
-   "start": "2026-12-05T10:30",
-   "end": "16:30",
-   "fmt": "Offline",
-   "price": 3499,
-   "priceNote": "From ₹3,499",
-   "aud": [
-    "Student",
-    "Professional"
-   ],
-   "src": "District",
-   "url": "https://www.district.in/events/ai-prompt-engineering-with-claude-chatgpt-dec5-2026-buy-tickets",
-   "org": "Webrigo Business Solutions",
-   "access": "open",
-   "desc": "A paid one-day workshop on writing prompts for Claude and ChatGPT."
-  },
-  {
-   "id": "ux-investigation-lab-paytm",
-   "title": "UX Investigation Lab (Paytm office)",
-   "cat": "UX",
-   "tags": [
-    "UX",
-    "Research",
-    "Workshop"
-   ],
-   "area": "Mumbai",
-   "venue": "Paytm office, Mumbai",
-   "start": "2026-12-05T11:00",
-   "end": "16:00",
-   "fmt": "Offline",
-   "price": 415,
-   "priceNote": "Tickets ₹415–₹599 via AllEvents",
-   "aud": [
-    "Designer",
-    "Student"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/ux-investigation-lab-tickets/80002851941492",
-   "org": "UX Investigation Lab",
-   "access": "open",
-   "desc": "A paid, hands-on afternoon session on investigating and researching user experience problems, hosted at the Paytm office.",
-   "timeNote": "Listing shows 5 Dec but its description says 6 Dec; ticket availability unclear, so confirm before booking"
-  },
-  {
-   "id": "build-over-coffee-powerskill",
-   "title": "Build over Coffee: AI and Leadership",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "Leadership",
-    "Careers"
-   ],
-   "area": "Oshiwara",
-   "venue": "Sage Cafe | Pantry",
-   "start": "2026-12-05T16:00",
-   "end": "18:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; 25 seats, registration joins a waitlist",
-   "aud": [
-    "Professional",
-    "Founder"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/build-over-coffee/4700031161247841",
-   "org": "PowerSkills Community Meetup",
-   "access": "approval",
-   "desc": "A small table discussion on how AI is changing leadership and careers."
-  },
   {
    "id": "taghash-sunday-coffee",
    "title": "Sunday Coffee Catch-up with Taghash",
@@ -213,6 +78,33 @@
    "org": "Kommune",
    "access": "open",
    "desc": "A talk on how emojis, stickers, GIFs and AI are moving communication from words to images and reactions. Ages 16+, photo ID needed."
+  },
+  {
+   "id": "clean-architecture-masterclass-dec10",
+   "title": "Clean Architecture Masterclass",
+   "cat": "Tech",
+   "tags": [
+    "Software architecture",
+    "Masterclass",
+    "Developers"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue not listed",
+   "start": "2026-12-10",
+   "end": null,
+   "endDate": "2026-12-11",
+   "timeNote": "Time and venue not listed",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Paid; amount not listed",
+   "aud": [
+    "Developer"
+   ],
+   "src": "dev.events",
+   "url": "https://clean.re",
+   "org": "Clean Architecture Masterclass",
+   "access": "open",
+   "desc": "A two-day masterclass for software developers on clean architecture practices, listed for Mumbai."
   },
   {
    "id": "eminence-founders-dinner-dec10",
@@ -1068,22 +960,6 @@
    }
   },
   {
-   "qid": "q-clean-arch",
-   "title": "Clean Architecture Masterclass",
-   "cat": "Tech",
-   "area": "Mumbai",
-   "src": "dev.events",
-   "url": "https://clean.re",
-   "access": "open",
-   "why": "dev.events lists Dec 10-11, 2026 but gives no venue or city detail; organiser page needed to confirm Mumbai venue.",
-   "conf": {
-    "date": 70,
-    "place": 40,
-    "category": 75
-   },
-   "hint": "2026-12-10"
-  },
-  {
    "qid": "q-indie-builders-dinner",
    "title": "Indie Builders Dinner w/ Harkirat Singh",
    "cat": "Startup",
@@ -1176,22 +1052,6 @@
    "hint": "2026-12-19"
   },
   {
-   "qid": "q-wp-meetup-dec5",
-   "title": "Mumbai WordPress Meetup",
-   "cat": "Tech",
-   "area": "Goregaon East",
-   "src": "Meetup (search result)",
-   "url": "https://techsnap.in/events/mumbai-wordpress-meetup-d397a164",
-   "access": "open",
-   "why": "Only an aggregator citing Meetup states 5 Dec.",
-   "conf": {
-    "date": 65,
-    "place": 85,
-    "category": 80
-   },
-   "hint": "2026-12-05"
-  },
-  {
    "qid": "q-lakehouse-dec12",
    "title": "Lakehouse, Lagers & Legends (Databricks Lakebase)",
    "cat": "Tech",
@@ -1272,22 +1132,6 @@
    }
   },
   {
-   "qid": "q-compute-energy-dec6",
-   "title": "Mumbai Compute & Energy Meetup",
-   "cat": "Tech",
-   "area": "Andheri East",
-   "src": "Luma",
-   "url": "https://luma.com/bitcoi-0f8d",
-   "access": "open",
-   "why": "Luma page shows no date; only an aggregator says 6 Dec.",
-   "hint": "2026-12-06",
-   "conf": {
-    "date": 55,
-    "place": 95,
-    "category": 70
-   }
-  },
-  {
    "qid": "q-fetchai-dec13",
    "title": "Fetch.ai Mumbai Meetup",
    "cat": "AI",
@@ -1301,22 +1145,6 @@
     "date": 60,
     "place": 60,
     "category": 90
-   }
-  },
-  {
-   "qid": "q-2nd-brain-dec6",
-   "title": "Build Your 2nd Brain with AI",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "Web search",
-   "url": "https://allai.events/event/build-your-2nd-brain-with-ai",
-   "access": "open",
-   "why": "Only an aggregator states 6 Dec, and it conflicts on whether the event is free.",
-   "hint": "2026-12-06",
-   "conf": {
-    "date": 55,
-    "place": 40,
-    "category": 80
    }
   },
   {
@@ -1339,33 +1167,33 @@
  "RUNS": [
   {
    "src": "dev.events",
-   "what": "Mumbai conference, meetup and AI listings",
-   "found": 6,
-   "pub": 0,
+   "what": "Mumbai conference and meetup listings",
+   "found": 11,
+   "pub": 1,
    "review": 0,
-   "dup": 2,
-   "skip": 4,
-   "note": "Pages loaded (one showed an error banner). Other Mumbai items are beyond 45 days or lack a location."
+   "dup": 0,
+   "skip": 10,
+   "note": "Pages loaded (meetup page was a stored copy). Clean Architecture Masterclass promoted from the queue; DrupalAsia Connect (28 Jan) and WordCamp Mumbai (13 Feb) are beyond 45 days; rest online or non-Mumbai."
   },
   {
    "src": "AllEvents",
-   "what": "Mumbai city page, category pages and event pages",
-   "found": 8,
-   "pub": 3,
+   "what": "AI and data-science category pages",
+   "found": 0,
+   "pub": 0,
    "review": 0,
-   "dup": 4,
-   "skip": 1,
-   "note": "Pages loaded. Category pages were stale (October); the Mumbai city page was current and gave three new events."
+   "dup": 0,
+   "skip": 0,
+   "note": "Pages loaded but were stale copies from October; nothing new and current."
   },
   {
    "src": "Luma",
-   "what": "Mumbai city page and event pages",
-   "found": 8,
+   "what": "Search for Mumbai AI meetup pages",
+   "found": 0,
    "pub": 0,
-   "review": 2,
-   "dup": 3,
-   "skip": 3,
-   "note": "Pages loaded, mostly without dates."
+   "review": 0,
+   "dup": 0,
+   "skip": 0,
+   "note": "Search surfaced pages, but the queued Luma pages I tried were refused as not surfaced by search, so no new dates were confirmed."
   },
   {
    "src": "hiddenevents",
@@ -1379,13 +1207,13 @@
   },
   {
    "src": "web search",
-   "what": "Organiser sites and aggregators",
-   "found": 11,
-   "pub": 4,
-   "review": 2,
-   "dup": 2,
-   "skip": 3,
-   "note": "Added RCA, OpenSearch, Voice AI Day and the VJTI conference. One design-event page (lovethatdesign) was refused; meetup.com not opened."
+   "what": "Mumbai AI meetup December 2026",
+   "found": 0,
+   "pub": 0,
+   "review": 0,
+   "dup": 0,
+   "skip": 0,
+   "note": "Results were meetup.com and older Luma pages without dates; nothing added. Existing events were not re-verified individually this run (short evening run)."
   }
  ],
  "COMMUNITIES": [

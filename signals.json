@@ -1,6 +1,16 @@
 {
- "REFRESHED": "2026-12-05T21:52:07+05:30",
+ "REFRESHED": "2026-12-06T21:51:26+05:30",
  "SIGNALS": [
+  {
+   "id": "2129266700269068584",
+   "handle": "AndrewCurran_",
+   "name": "Andrew Curran",
+   "url": "https://x.com/AndrewCurran_/status/2129266700269068584",
+   "posted": "2026-12-05T22:58:35+05:30",
+   "topic": "Policy",
+   "kind": "Report",
+   "summary": "Reports a joint statement from Anthropic and OpenAI, saying each lab separately made a cryptography breakthrough and voluntarily disclosed it to the government."
+  },
   {
    "id": "2128932614069444731",
    "handle": "AnthropicAI",
@@ -10,6 +20,16 @@
    "topic": "Research",
    "kind": "Official",
    "summary": "Anthropic shared the pretraining loss trend for its models, with Chief Science Officer Jared Kaplan discussing the pros and cons of using loss to pace frontier AI."
+  },
+  {
+   "id": "2128874428620505359",
+   "handle": "GoogleAI",
+   "name": "Google AI",
+   "url": "https://x.com/GoogleAI/status/2128874428620505359",
+   "posted": "2026-12-04T20:59:51+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Google AI's weekly recap lists CellGemma, MedGemma 2 (both open models built on Gemma 4), and the new Gemini 4 Live and Gemini 4 Live Translate."
   },
   {
    "id": "2128730946472157352",
@@ -50,46 +70,6 @@
    "topic": "Models",
    "kind": "Official",
    "summary": "Google DeepMind introduced MedGemma 2, an open multimodal model built on Gemma 4 to help developers create health apps with clinical oversight and verifiable care guidelines."
-  },
-  {
-   "id": "2128508504067436763",
-   "handle": "MiniMax_AI",
-   "name": "MiniMax (official)",
-   "url": "https://x.com/MiniMax_AI/status/2128508504067436763",
-   "posted": "2026-12-03T20:45:47+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "MiniMax introduced M4, a model with 2.74T parameters, 66B active and a 1M-token context. Its new design relies less on high-bandwidth memory and targets a wider range of chips."
-  },
-  {
-   "id": "2128490064321679480",
-   "handle": "MistralAI",
-   "name": "Mistral AI",
-   "url": "https://x.com/MistralAI/status/2128490064321679480",
-   "posted": "2026-12-03T19:32:31+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Mistral introduces Crash Dynamics (Crashtral), its first physics foundation model, which predicts a vehicle's full crash trajectory in seconds."
-  },
-  {
-   "id": "2128328091781226844",
-   "handle": "AnthropicAI",
-   "name": "Anthropic",
-   "url": "https://x.com/AnthropicAI/status/2128328091781226844",
-   "posted": "2026-12-03T08:48:54+05:30",
-   "topic": "Policy",
-   "kind": "Official",
-   "summary": "Anthropic shared a joint statement with Amazon, Apple, Google, Microsoft, OpenAI and others backing U.S. government guidance to move to post-quantum cryptography."
-  },
-  {
-   "id": "2128280613883162826",
-   "handle": "claudeai",
-   "name": "Claude",
-   "url": "https://x.com/claudeai/status/2128280613883162826",
-   "posted": "2026-12-03T05:40:14+05:30",
-   "topic": "AI",
-   "kind": "Official",
-   "summary": "Claude is now available on premises through AWS AI Factories in approved regions, so organisations can run it in their own data centres with prompts and outputs kept there."
   }
  ]
 }

@@ -416,6 +416,34 @@
   "also": "Luma",
   "firstSeen": "2026-11-28"
  },
+ "clean-architecture-masterclass-dec10": {
+  "id": "clean-architecture-masterclass-dec10",
+  "title": "Clean Architecture Masterclass",
+  "cat": "Tech",
+  "tags": [
+   "Software architecture",
+   "Masterclass",
+   "Developers"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue not listed",
+  "start": "2026-12-10",
+  "end": null,
+  "endDate": "2026-12-11",
+  "timeNote": "Time and venue not listed",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Paid; amount not listed",
+  "aud": [
+   "Developer"
+  ],
+  "src": "dev.events",
+  "url": "https://clean.re",
+  "org": "Clean Architecture Masterclass",
+  "access": "open",
+  "desc": "A two-day masterclass for software developers on clean architecture practices, listed for Mumbai.",
+  "firstSeen": "2026-12-06"
+ },
  "climate-panchayat": {
   "id": "climate-panchayat",
   "title": "Climate Panchayat: solutions for marginalised Mumbaikars",
