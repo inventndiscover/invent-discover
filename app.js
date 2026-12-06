@@ -686,6 +686,11 @@ function photoCredit(k){const c=PHOTO_CREDIT[k];if(!c)return"";
    Display: storiesBlock() shows live stories as a big card (newest) plus small cards on Home
    and Discover. Each also needs img (1280x720 jpg in media/stories/), alt and read. */
 const STORIES=[
+{id:"bidri-and-the-damascene-chip",added:"2026-12-07T12:30:00+05:30",title:"Bidri and the Damascene Chip",board:"BIDRI CHIP",
+  line:"In Bidar, artisans cut a pattern into dark metal, hammer silver into the grooves and file it flat. Chipmakers wire copper the same way: etch, fill, polish. They even named it after inlay: damascene.",
+  url:"discover/bidri-and-the-damascene-chip/", img:"media/stories/bidri-and-the-damascene-chip.jpg",
+  alt:"A round black Bidri plate with a silver rosette, brass lattice and silver flowers, beside a cut-away of a chip with copper wires inlaid in its layers",
+  read:"6 min read"},
 {id:"two-halves-of-a-secret",added:"2026-11-30T12:30:00+05:30",title:"Two Halves of a Secret",board:"PATOLA SECRET",
   line:"A Patan patola is woven in double ikat: warp and weft are dyed with the design before weaving, and the picture appears only when they line up. Visual cryptography does the same with secrets.",
   url:"discover/two-halves-of-a-secret/", img:"media/stories/two-halves-of-a-secret.jpg",
