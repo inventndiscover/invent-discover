@@ -22,6 +22,7 @@ the latest events.json. The home page's own share picture (images/share.jpg) is
 made once with:   python3 tools/build_pages.py --home-image
 """
 import html, json, os, re, shutil, sys
+from urllib.parse import quote
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,6 +60,77 @@ def when_words(e):
 
 def price_words(e):
     return e.get("priceNote") or ("Free" if e.get("price") == 0 else "Paid")
+
+
+# ---------------------------------------------------------------- demos and tools, for cross-links
+def read_catalogue():
+    """Reads the DEMOS and TOOLS lists from app.js, so the links on event pages always match the main site.
+    Returns (demos, tools): each a list of dicts with id, name, line, url, cat, added. Newest first."""
+    try:
+        src = open(os.path.join(ROOT, "app.js"), encoding="utf-8").read()
+    except OSError:
+        return [], []
+
+    def entries(const):
+        m = re.search(r"const\s+" + const + r"\s*=\s*\[(.*?)\n\s*\];", src, re.S)
+        if not m: return []
+        out = []
+        for chunk in re.split(r"\n\s*\{id:", m.group(1)):
+            chunk = "id:" + chunk.lstrip("{").removeprefix("id:")
+            item = {}
+            for k, v in re.findall(r'\b(id|name|line|url|cat|added|kind)\s*:\s*"((?:[^"\\]|\\.)*)"', chunk):
+                item.setdefault(k, v.replace('\\"', '"'))
+            if item.get("id") and item.get("name") and item.get("url"): out.append(item)
+        return sorted(out, key=lambda x: x.get("added", ""), reverse=True)
+
+    demos = [d for d in entries("DEMOS") if d["url"].startswith("demos/") and d.get("kind") != "tutorial"
+             and os.path.exists(os.path.join(ROOT, d["url"], "index.html"))]
+    for d in demos: d["url"] = "/" + d["url"]
+    tools = [t for t in entries("TOOLS") if t["url"].startswith("/toolkit/")]
+    return demos, tools
+
+
+DEMOS, TOOLS = read_catalogue()
+# which tools suit which kind of event (falls back to the newest tools)
+TOOLS_FOR = {"AI": ["glb-studio", "crazy-8s", "how-might-we"], "Tech": ["glb-studio", "impact-effort", "scamper"],
+             "Startup": ["business-model-canvas", "value-proposition-canvas", "impact-effort"],
+             "XR": ["glb-studio", "crazy-8s"], "Design": ["empathy-map", "journey-map", "affinity-map"],
+             "UX": ["journey-map", "empathy-map", "affinity-map"], "Education": ["pshe", "scamper", "crazy-8s"]}
+
+
+def pick(seq, n, seed):
+    """n items from seq, rotated by a stable seed so different pages show different picks."""
+    if not seq: return []
+    k = sum(map(ord, seed)) % len(seq)
+    return (seq[k:] + seq[:k])[:n]
+
+
+def card_grid(items, cta):
+    return '<ul class="tiles">' + "".join(
+        f'<li><a href="{esc(x["url"])}"><span class="lab">{esc(x.get("cat") or "Tool")}</span><b>{esc(x["name"])}</b>'
+        f'<span>{esc(x.get("line"))}</span><i>{esc(cta)} →</i></a></li>' for x in items) + "</ul>"
+
+
+def while_here(seed, cat=None):
+    """'While you're here' block: two free tools and two browser demos."""
+    by_id = {t["id"]: t for t in TOOLS}
+    tools = [by_id[i] for i in TOOLS_FOR.get(cat, []) if i in by_id]
+    tools = (pick(tools, 1, seed) + [t for t in pick(TOOLS, 3, seed) if t not in tools])[:2] if tools else pick(TOOLS, 2, seed)
+    demos = pick(DEMOS[:10], 2, seed[::-1])  # rotate among the ten newest
+    items = tools + demos
+    if not items: return ""
+    return (f'<h2>While you\'re here</h2><p class="sub" style="font-size:16px">Free design tools and browser XR demos from Invent + Discover. '
+            f'Nothing to install. <a href="/#tools">All tools</a> · <a href="/#invent">All demos</a></p>'
+            + '<ul class="tiles">' + "".join(
+                f'<li><a href="{esc(x["url"])}"><span class="lab">{"Free tool" if x in tools else "Try the demo · " + esc(x.get("cat"))}</span>'
+                f'<b>{esc(x["name"])}</b><span>{esc(x.get("line"))}</span></a></li>' for x in items) + "</ul>")
+
+
+def next_up(e, upcoming, n=4):
+    """Upcoming events to offer on a past event's page: same category first, then the soonest."""
+    same = [x for x in upcoming if x.get("cat") == e.get("cat") and x["id"] != e["id"]]
+    rest = [x for x in upcoming if x not in same and x["id"] != e["id"]]
+    return (same + rest)[:n]
 
 
 # ---------------------------------------------------------------- share images
@@ -135,6 +207,13 @@ h2{font-size:22px;letter-spacing:-.02em;margin:44px 0 0}
 .sitefoot{border-top:1px solid var(--hair);margin-top:40px;padding:28px 0 60px;color:var(--ink3);font-size:14px}
 .sitefoot a{color:var(--ink2);margin-right:14px;display:inline-block;margin-bottom:6px}
 .list a:hover{border-color:var(--acc)}.list b{display:block;font-size:17px}.list span{color:var(--ink2);font-size:14px}
+.ended{margin:32px 0 0;padding:22px 22px 8px;border-radius:18px;border:1px solid rgba(255,178,63,.5);background:linear-gradient(180deg,rgba(255,178,63,.12),rgba(255,178,63,.03))}
+.ended p.head{margin:0;font-size:20px;font-weight:700;color:#FFD58A}.ended p.head+p{margin:6px 0 0;color:var(--ink2)}
+.ended .list{margin:16px 0 10px}.ended .btns{margin:6px 0 14px}
+.tiles{list-style:none;padding:0;margin:18px 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.tiles a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px;border:1px solid var(--hair);border-radius:14px;background:#10131A;text-decoration:none}
+.tiles a:hover{border-color:var(--acc);box-shadow:0 0 24px rgba(165,139,255,.18)}.tiles b{font-size:16px;line-height:1.3}
+.tiles span:not(.lab){color:var(--ink2);font-size:13.5px;line-height:1.45}.tiles i{font-style:normal;color:var(--acc);font-size:13px;margin-top:auto;padding-top:6px}
 """
 
 
@@ -200,18 +279,26 @@ def event_schema(e, url, status="upcoming"):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
-def event_page(e, status="upcoming"):
-    """status: upcoming, ended (the date has passed) or unlisted (dropped from the list before its date)."""
+def event_page(e, status="upcoming", upcoming=()):
+    """status: upcoming, ended (the date has passed) or unlisted (dropped from the list before its date).
+    Past and unlisted pages still get Google traffic, so they lead with what's coming up next."""
     url = f"{SITE}/events/{e['id']}/"
     when, entry = when_words(e), price_words(e)
     title = f"{e['title']} · {day_words(e['start'])[:-5]} · Mumbai"
     desc = f"{when} at {e.get('venue') or e.get('area')}. {entry}. {e.get('desc', '')}"[:300]
     act = "Apply" if e.get("access") == "approval" else "Register"
-    share_text = f"{e['title']} · {when} · {e.get('area')}\n{url}"
-    banner = {"ended": f'<p class="banner">This event has ended. <a href="/events/">See what\'s coming up in Mumbai</a>.</p>',
-              "unlisted": f'<p class="banner">This event is no longer on our list: it may have moved or been cancelled. Check the organiser\'s page, or <a href="/events/">see what\'s coming up</a>.</p>'}.get(status, "")
+    share_text = f"{e['title']} · {when} · {e.get('area')}\n{url}?utm_source=whatsapp"
+    banner = ""
     if status != "upcoming":
         title = f"{e['title']} · {day_words(e['start'])} · Mumbai"
+        head_line, sub = {"ended": ("This event has ended", f"It took place on {day_words(e['start'])}. Here's what's coming up in Mumbai instead."),
+                          "unlisted": ("This event is no longer on our list", "It may have moved or been cancelled: check the organiser's page. Meanwhile, here's what's coming up in Mumbai.")}[status]
+        nxt = next_up(e, list(upcoming))
+        banner = (f'<section class="ended" aria-label="{esc(head_line)}"><p class="head">⏱ {esc(head_line)}</p><p>{esc(sub)}</p>'
+                  + (f'<ul class="list">{event_items(nxt)}</ul>' if nxt else "")
+                  + f'<div class="btns"><a class="btn main" href="/events/">See all upcoming events →</a>'
+                  + (f'<a class="btn" href="/mumbai/{TOPIC_FOR_CAT[e.get("cat")]}/">More {esc(e.get("cat"))} events</a>' if e.get("cat") in TOPIC_FOR_CAT else "")
+                  + "</div></section>")
     body = f"""<main class="wrap">{banner}
 <p class="eyebrow">{esc(e.get('cat'))} · {esc(e.get('area'))}</p>
 <h1>{esc(e['title'])}</h1>
@@ -224,9 +311,10 @@ def event_page(e, status="upcoming"):
 </div>
 <div class="btns">
  <a class="btn{'' if status != 'upcoming' else ' main'}" href="{esc(e['url'])}" rel="noopener">{act if status == 'upcoming' else 'Event page'} on {esc(e.get('src'))} ↗</a>
- <a class="btn" href="https://wa.me/?text={esc(share_text).replace(chr(10), '%0A').replace(' ', '%20')}" rel="noopener">Share on WhatsApp</a>
+ <a class="btn" href="https://wa.me/?text={quote(share_text)}" rel="noopener">Share on WhatsApp</a>
  <a class="btn" href="/#discover">More Mumbai events</a>
 </div>
+{while_here(e['id'], e.get('cat'))}
 <p class="note">Listed by Invent + Discover from {esc(e.get('src'))}. Details can change: confirm on the organiser's page before you go.
 Part of <a href="/weekly/{monday(e['start'])}/">the roundup for the week of {short_date(monday(e['start']))}</a>.</p>
 </main>{site_foot()}</body></html>"""
@@ -238,7 +326,7 @@ def index_page(events):
     items = "".join(f'<li><a href="/events/{esc(e["id"])}/"><b>{esc(e["title"])}</b><span>{esc(when_words(e))} · {esc(e.get("area"))} · {esc(price_words(e))}</span></a></li>' for e in events)
     body = f"""<main class="wrap"><p class="eyebrow">Mumbai · upcoming</p><h1>Tech, design and startup events in Mumbai</h1>
 <p style="color:var(--ink2)">{len(events)} upcoming events, checked on each organiser's page and updated every day. <a href="/#discover">Filter them on the main site</a>.</p>
-<ul class="list">{items}</ul></main>{site_foot()}</body></html>"""
+<ul class="list">{items}</ul>{while_here("events-index")}</main>{site_foot()}</body></html>"""
     return head("Upcoming tech events in Mumbai · Invent + Discover",
                 "AI, design, XR and startup events around Mumbai, checked daily. Find something to attend this week.",
                 url, f"{SITE}/images/share.jpg") + body
@@ -264,7 +352,29 @@ TOPICS = [
     ("startup-events", "Startup events in Mumbai", "Startups",
      "Founder meetups, investor mixers and startup summits around Mumbai.",
      lambda e: e.get("cat") == "Startup"),
+    ("xr-events", "XR, VR and AR events in Mumbai", "XR & VR",
+     "Virtual reality, augmented reality, 3D and spatial computing meetups, workshops and showcases around Mumbai.",
+     lambda e: e.get("cat") == "XR" or re.search(r"\b(XR|VR|AR|WebXR|3D|Metaverse|Unity|Unreal|Vision Pro|Meta Quest|game dev|gaming|spatial computing|(virtual|augmented|mixed) reality)\b",
+                                                 " ".join([e.get("title", "")] + e.get("tags", [])), re.I)),
+    ("design-events", "Design and UX events in Mumbai", "Design & UX",
+     "UX, UI, product and service design meetups, portfolio reviews and workshops around Mumbai.",
+     lambda e: e.get("cat") in ("Design", "UX") or re.search(r"\b(UX|UI|Figma|design thinking|product design|service design|interaction design|designers?)\b",
+                                                             " ".join([e.get("title", "")] + e.get("tags", [])), re.I)),
 ]
+TOPIC_FOR_CAT = {"AI": "ai-events", "Startup": "startup-events", "XR": "xr-events", "Design": "design-events", "UX": "design-events"}
+
+
+def topic_extra(slug):
+    """Evergreen 'try it now' sections, so niche topic pages are useful even when few events are listed."""
+    if slug == "xr-events":
+        xr = [d for d in DEMOS if d.get("cat") in ("XR", "AR")][:8]
+        return ("<h2>Try XR in your browser now</h2><p class=\"sub\" style=\"font-size:16px\">Walks, flights and AR games made in Mumbai by Invent + Discover. "
+                "They run on a phone or laptop, and in VR on a Meta Quest. Nothing to install.</p>" + card_grid(xr, "Open the demo")) if xr else ""
+    if slug == "design-events":
+        tools = TOOLS[:8]
+        return ("<h2>Free design tools to use today</h2><p class=\"sub\" style=\"font-size:16px\">Design-thinking methods you can run in the browser, alone or with your team, "
+                "each with a printable A4 sheet. Nothing to sign up for.</p>" + card_grid(tools, "Open the tool")) if tools else ""
+    return ""
 
 
 def last_day(e):
@@ -308,8 +418,15 @@ def topic_page(slug, title, label, intro, upcoming, recent, extra_note=""):
         body = f'<p class="sub">{esc(intro)} {len(upcoming)} coming up{esc(extra_note)}.</p><ul class="list">{event_items(upcoming)}</ul>'
     else:
         body = f'<p class="sub">{esc(intro)}</p><p class="banner">Nothing listed right now{esc(extra_note)}. New events are added every morning: see <a href="/events/">everything coming up in Mumbai</a>.</p>'
+    extra_html = topic_extra(slug)
+    if extra_html and not upcoming:
+        body += extra_html  # nothing listed: lead with what people can do right now
     if recent:
         body += f'<h2>Recently in Mumbai</h2><ul class="list">{event_items(recent)}</ul>'
+    if extra_html and upcoming:
+        body += extra_html
+    elif not extra_html:
+        body += while_here(slug, {"ai-events": "AI", "startup-events": "Startup", "hackathons": "Tech", "events-for-students": "Education"}.get(slug))
     items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/events/{e['id']}/", "name": e["title"]} for i, e in enumerate(upcoming)]
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url, "description": intro,
           "isPartOf": {"@id": f"{SITE}/#site"}, "mainEntity": {"@type": "ItemList", "itemListElement": items}}
@@ -426,7 +543,7 @@ def main():
     out = os.path.join(ROOT, "events"); os.makedirs(out)
     for e in everything:
         d = os.path.join(out, e["id"]); os.makedirs(d)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(event_page(e, status(e)))
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(event_page(e, status(e), upcoming))
         short = day_words(e["start"]) + (f" to {day_words(e['endDate'])}" if e.get("endDate") else "") + (f", {t12(e['start'][11:16])}" if len(e["start"]) > 10 else "")
         lines = [short, f"{e.get('area')} · {price_words(e)}"]
         share_image(os.path.join(d, "share.jpg"), f"{e.get('cat')} event · Mumbai", e["title"], lines,
