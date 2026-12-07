@@ -53,6 +53,17 @@
   .steps .n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;
     border:1px solid var(--wood);color:#ffe2b0;box-shadow:0 0 8px rgba(217,166,107,.4)}
   .steps .dv{font-family:var(--deva);color:#ffe2b0}
+  .seg{display:flex;gap:6px;margin:0 0 16px}
+  .seg button{flex:1;padding:8px 2px;border-radius:10px;border:1px solid rgba(155,107,255,.4);background:transparent;
+    color:var(--text);font:500 12px Geist,system-ui,sans-serif;cursor:pointer}
+  .seg button .dv{display:block;font-family:var(--deva);font-size:15px;color:#ffe2b0}
+  .seg button.on{border-color:var(--wood);background:rgba(217,166,107,.12);box-shadow:0 0 14px rgba(217,166,107,.4)}
+  /* little swatches of each set, drawn with CSS gradients */
+  .sw{display:block;width:34px;height:9px;margin:2px auto 5px;border-radius:9px}
+  .sw.desi{background:repeating-linear-gradient(90deg,#c9965c 0 5px,#a9763f 5px 7px);clip-path:polygon(0 50%,22% 0,78% 0,100% 50%,78% 100%,22% 100%)}
+  .sw.rangeen{background:linear-gradient(90deg,#e6c99c 0 18%,#d4161c 18% 28%,#e6c99c 28% 45%,#13804a 45% 55%,#e6c99c 55% 72%,#d4161c 72% 82%,#e6c99c 82%);clip-path:polygon(0 50%,25% 0,75% 0,100% 50%,75% 100%,25% 100%)}
+  .sw.sagwan{background:linear-gradient(180deg,#e8b874,#b5773a 60%,#6b3c16);border-radius:50%}
+  .sw.khilona{background:linear-gradient(180deg,#b98060,#8c5534 55%,#5c321c);border-radius:50%}
   .checks{list-style:none;margin:0 0 16px;padding:0;font-size:13.5px}
   .checks li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
   .yes{color:var(--ok)} .noo{color:var(--no)} .wait{color:var(--muted)}
@@ -217,6 +228,13 @@
         <li><span class="n">4</span><span><b>Field</b> <span class="dv">लौटाओ</span>: after each hit, the other player aims at the hole and flicks. Hit the danda across the hole and the striker is out.</span></li>
       </ol>
 
+      <div class="label">Pick your set</div>
+      <div class="seg sets" id="sets">
+        <button data-k="desi" class="on"><i class="sw desi"></i><span class="dv">देसी</span>Hand-cut</button>
+        <button data-k="rangeen"><i class="sw rangeen"></i><span class="dv">रंगीन</span>Painted</button>
+        <button data-k="sagwan"><i class="sw sagwan"></i><span class="dv">सागौन</span>Teak</button>
+        <button data-k="khilona"><i class="sw khilona"></i><span class="dv">खिलौना</span>Toy</button>
+      </div>
       <ul class="checks">
         <li><span>Secure page (https)</span><span id="c-secure">…</span></li>
         <li><span>Real AR (gilli on your floor)</span><span id="c-ar">…</span></li>
@@ -255,8 +273,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-const BUILD = 'Gilli-Danda · v1 · Build 7 Dec 2026';
+const BUILD = 'Gilli-Danda · v2 · Build 7 Dec 2026';
 const $ = (id) => document.getElementById(id);
 $('stamp').textContent = BUILD;
 $('stamp-home').textContent = BUILD;
@@ -394,39 +413,121 @@ function shadowBlob(rx, rz, opacity) {
 /* =====================================================================
    PART 4 — The gilli, the danda and the hole (guchchi)
    ===================================================================== */
-// GILLI: 7.5 cm long, about 2.2 cm thick in the middle, carved to a point at both ends.
-// LatheGeometry spins a side profile (radius at each point along the length) into a solid,
-// like wood turned on a lathe. Only 9 sides, so it looks whittled with a knife, not machine-made.
+// Four sets to choose from, all drawn in code (no photos):
+//   desi    → hand-cut: whittled with a knife, rough and faceted (the street classic)
+//   rangeen → painted: smooth turned wood with red and green bands
+//   sagwan  → teak: a polished spindle gilli with a carved ring round the middle
+//   khilona → toy: satin brown plastic, ribbed grip, flat danda
+// Every gilli is 7.5 cm long and every danda 60 cm, so scoring is the same for all.
+//
+// HOW THE SHAPES ARE MADE: LatheGeometry spins a side profile (the radius at each
+// point along the length) into a solid, like wood turned on a lathe.
+// Example: radius 1.1 cm in the middle, shrinking to 0.2 cm at each end = a gilli.
+// Fewer sides (9) look whittled; more sides (32) look machine-turned.
 const GILLI_L = 0.075;
-function makeGilli() {
+function latheAlong(n, len, radiusAt, sides) {       // points from one end (t=0) to the other (t=1)
   const pts = [];
-  for (let i = 0; i <= 24; i++) {
-    const t = i / 24, y = (t - 0.5) * GILLI_L, e = Math.abs(t - 0.5) * 2;        // e: 0 at the middle, 1 at the tips
-    const r = e < 0.42 ? 0.011 : 0.011 * (1 - Math.pow((e - 0.42) / 0.58, 1.15)) + 0.0016;
-    pts.push(new THREE.Vector2(Math.max(0.0012, r * (1 + rand(-0.04, 0.04))), y));
-  }
-  const geo = new THREE.LatheGeometry(pts, 9);
-  geo.rotateZ(Math.PI / 2);                                                        // lie along X
-  const w = woodTextures('#c9965c', '92,58,28', '255,230,190', 1, false);
-  const mat = new THREE.MeshStandardMaterial({ map: w.map, bumpMap: w.bump, bumpScale: 0.6, roughness: 0.78, metalness: 0, flatShading: true });
-  const m = new THREE.Mesh(geo, mat); return m;
+  for (let i = 0; i <= n; i++) { const t = i / n; pts.push(new THREE.Vector2(Math.max(0.0008, radiusAt(t)), (t - 0.5) * len)); }
+  return new THREE.LatheGeometry(pts, sides);
 }
-// DANDA: 60 cm, a little bent and uneven, bark scraped off, dark polished grip
-function makeDanda() {
-  const geo = new THREE.CylinderGeometry(0.0135, 0.0165, T.DANDA, 12, 24, false);
-  const p = geo.attributes.position, v = new THREE.Vector3();
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
-    const t = v.y / T.DANDA + 0.5, bend = Math.sin(t * Math.PI) * 0.006;            // a gentle natural curve
-    const bump = 1 + Math.sin(t * 37) * 0.02 + Math.sin(t * 91 + v.x * 300) * 0.015;
-    p.setXYZ(i, v.x * bump + bend, v.y, v.z * bump);
-  }
-  geo.computeVertexNormals();
-  geo.translate(0, -T.DANDA / 2, 0);                                                // grip at the origin, tip at -60 cm on Y
-  const w = woodTextures('#b9844c', '80,48,22', '255,225,180', 3, true);
-  return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: w.map, bumpMap: w.bump, bumpScale: 0.8, roughness: 0.7, metalness: 0 }));
+// Painted bands go across the stick: in the texture, v runs along the length,
+// so a band is a horizontal stripe at that v. Example: {v:0.5, h:0.06} = a band in the middle.
+function bandTex(base, grain, bands) {
+  return canvasTex(256, 512, (g, W, H) => {
+    g.fillStyle = base; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(${grain},${rand(0.05, 0.16)})`; g.lineWidth = rand(0.5, 1.6); const x = rand(0, W), ph = rand(0, 6);
+      g.beginPath(); for (let y = 0; y <= H; y += 8) { const xx = x + Math.sin(y / 70 + ph) * 3; y ? g.lineTo(xx, y) : g.moveTo(xx, y); } g.stroke(); }
+    for (const b of bands) { g.fillStyle = b.c; g.fillRect(0, (1 - b.v) * H - b.h * H / 2, W, b.h * H);
+      for (let i = 0; i < 60; i++) { g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(rand(0, W), (1 - b.v) * H + rand(-1, 1) * b.h * H / 2, rand(1, 4), 1); } }   // worn paint
+  });
 }
-const gilli = makeGilli(); scene.add(gilli); gilli.visible = false;
+// Teak: golden brown with dark wavy streaks and a lighter heartwood patch, polished
+function teakTex(rings) {
+  return canvasTex(256, 512, (g, W, H) => {
+    g.fillStyle = '#8f5424'; g.fillRect(0, 0, W, H);
+    const hw = g.createRadialGradient(W * 0.55, H * 0.45, 10, W * 0.55, H * 0.45, H * 0.4); hw.addColorStop(0, 'rgba(226,170,95,.45)'); hw.addColorStop(1, 'rgba(226,170,95,0)');
+    g.fillStyle = hw; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(52,26,8,${rand(0.15, 0.55)})`; g.lineWidth = rand(0.6, 3); const x = rand(0, W), ph = rand(0, 6), a = rand(4, 14);
+      g.beginPath(); for (let y = 0; y <= H; y += 6) { const xx = x + Math.sin(y / 90 + ph) * a; y ? g.lineTo(xx, y) : g.moveTo(xx, y); } g.stroke(); }
+    for (const v of rings) { g.fillStyle = 'rgba(50,25,8,.85)'; g.fillRect(0, (1 - v) * H - 2, W, 4); }   // carved groove lines
+  });
+}
+const SETS = {
+  desi: { en: 'Hand-cut', dv: 'देसी', snd: 1,
+    gilli() {
+      const geo = latheAlong(24, GILLI_L, (t) => { const e = Math.abs(t - 0.5) * 2; return (e < 0.42 ? 0.011 : 0.011 * (1 - Math.pow((e - 0.42) / 0.58, 1.15)) + 0.0016) * (1 + rand(-0.04, 0.04)); }, 9);
+      const w = woodTextures('#c9965c', '92,58,28', '255,230,190', 1, false);
+      return [new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: w.map, bumpMap: w.bump, bumpScale: 0.6, roughness: 0.78, flatShading: true }))];
+    },
+    danda() {   // a little bent and uneven, bark scraped off, dark polished grip
+      const geo = new THREE.CylinderGeometry(0.0135, 0.0165, T.DANDA, 12, 24, false);
+      const p = geo.attributes.position, v = new THREE.Vector3();
+      for (let i = 0; i < p.count; i++) {
+        v.fromBufferAttribute(p, i);
+        const t = v.y / T.DANDA + 0.5, bend = Math.sin(t * Math.PI) * 0.006;
+        const bump = 1 + Math.sin(t * 37) * 0.02 + Math.sin(t * 91 + v.x * 300) * 0.015;
+        p.setXYZ(i, v.x * bump + bend, v.y, v.z * bump);
+      }
+      geo.computeVertexNormals();
+      const w = woodTextures('#b9844c', '80,48,22', '255,225,180', 3, true);
+      return [new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: w.map, bumpMap: w.bump, bumpScale: 0.8, roughness: 0.7 }))];
+    } },
+  rangeen: { en: 'Painted', dv: 'रंगीन', snd: 1.08,
+    gilli() {   // a straight middle and cone-shaped ends with small flat tips
+      const geo = latheAlong(40, GILLI_L, (t) => { const e = Math.abs(t - 0.5) * 2; return e < 0.3 ? 0.0105 : 0.0105 - (e - 0.3) / 0.7 * 0.0078; }, 32);
+      const map = bandTex('#c99a62', '120,75,35', [{ v: 0.2, h: 0.08, c: '#d4161c' }, { v: 0.5, h: 0.08, c: '#13804a' }, { v: 0.8, h: 0.08, c: '#d4161c' }]);
+      return [new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.4 }))];
+    },
+    danda() {   // a straight, smooth rod with rounded ends
+      const geo = latheAlong(64, T.DANDA, (t) => { const e = Math.min(t, 1 - t) * T.DANDA; return e < 0.016 ? Math.sqrt(Math.max(0, 0.016 * 0.016 - (0.016 - e) ** 2)) : 0.016; }, 32);
+      const map = bandTex('#c99a62', '120,75,35', [{ v: 0.07, h: 0.035, c: '#d4161c' }, { v: 0.36, h: 0.035, c: '#13804a' }, { v: 0.64, h: 0.035, c: '#13804a' }, { v: 0.93, h: 0.035, c: '#d4161c' }]);
+      return [new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.4 }))];
+    } },
+  sagwan: { en: 'Teak', dv: 'सागौन', snd: 0.92,
+    gilli() {   // a fat spindle (like a seed pod), with a carved ring a little off the middle
+      const geo = latheAlong(60, GILLI_L, (t) => { const e = Math.abs(t - 0.5) * 2; const groove = Math.abs(t - 0.53) < 0.012 ? 0.0012 : 0;
+        return 0.0125 * Math.pow(1 - e * e, 0.75) + 0.0007 - groove; }, 36);
+      return [new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: teakTex([0.53]), roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.25 }))];
+    },
+    danda() {   // polished teak, slightly thicker at the hitting end, with a carved ring at the grip
+      const geo = latheAlong(64, T.DANDA, (t) => { const e = Math.min(t, 1 - t) * T.DANDA, r = 0.0145 + (1 - t) * 0.002;
+        const groove = Math.abs(t - 0.8) < 0.004 ? 0.0012 : 0; return (e < 0.012 ? r * Math.sqrt(e / 0.012) : r) - groove; }, 32);
+      return [new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: teakTex([0.8]), roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.25 }))];
+    } },
+  khilona: { en: 'Toy', dv: 'खिलौना', snd: 1.45,
+    mat: () => new THREE.MeshPhysicalMaterial({ color: 0x8c5534, roughness: 0.38, metalness: 0.2, clearcoat: 0.3 }),
+    gilli() {   // a moulded spindle with three ribs near the middle
+      const geo = latheAlong(80, GILLI_L, (t) => { const e = Math.abs(t - 0.5) * 2; const rib = [0.4, 0.45, 0.5].some((c) => Math.abs(t - c) < 0.008) ? 0.0008 : 0;
+        return 0.012 * Math.pow(1 - Math.pow(e, 2.2), 0.6) + 0.0006 + rib; }, 32);
+      return [new THREE.Mesh(geo, this.mat())];
+    },
+    danda() {   // a ribbed round grip + a flat blade with rounded edges (two parts)
+      const m = this.mat();
+      const grip = new THREE.Mesh(latheAlong(60, 0.17, (t) => (t > 0.96 ? 0.016 : 0.0145) - (Math.sin(t * 70) > 0.6 ? 0.0012 : 0), 28), m);
+      grip.position.y = T.DANDA / 2 - 0.085;
+      const blade = new THREE.Mesh(new RoundedBoxGeometry(0.046, 0.43, 0.017, 3, 0.007), m);
+      blade.position.y = T.DANDA / 2 - 0.17 - 0.215;
+      return [grip, blade];
+    } },
+};
+let setKey = 'desi';
+// gilli and dandas are empty "holders"; applySet() puts the chosen set's pieces inside them.
+// The danda is built standing up and centred; we shift it so the grip end sits at the holder's origin
+// and the tip at -60 cm (that's where your hand holds it).
+const gilli = new THREE.Group(); scene.add(gilli); gilli.visible = false;
+const handDanda = new THREE.Group(); scene.add(handDanda); handDanda.visible = false;
+const laidDanda = new THREE.Group(); scene.add(laidDanda); laidDanda.visible = false;
+function fill(holder, parts, dy) {
+  holder.children.slice().forEach((c) => { holder.remove(c); c.geometry.dispose(); });
+  parts.forEach((m) => { if (m.geometry.type === 'LatheGeometry' && holder === gilli) m.geometry.rotateZ(Math.PI / 2); m.position.y += dy; holder.add(m); });
+}
+function applySet(key) {
+  setKey = SETS[key] ? key : 'desi'; const S0 = SETS[setKey];
+  fill(gilli, S0.gilli(), 0);
+  fill(handDanda, S0.danda(), -T.DANDA / 2);
+  fill(laidDanda, S0.danda(), -T.DANDA / 2);
+}
+applySet('desi');
 const gilliShadow = shadowBlob(0.05, 0.02, 0.55); scene.add(gilliShadow); gilliShadow.visible = false;
 
 // THE HOLE: an oblong pit dug into the floor. The trick for a hole in AR:
@@ -466,10 +567,7 @@ const soilTex = canvasTex(256, 256, (g, w) => {
   pit.scale.set(1.6, 1, 1);           // oblong, like a real guchchi (its long side points at the striker; the gilli lies across it)
 }
 // The danda lying across the hole (when the fielder throws back)
-const laidDanda = makeDanda(); laidDanda.visible = false; scene.add(laidDanda);
 const laidShadow = shadowBlob(0.32, 0.03, 0.45); laidShadow.visible = false; scene.add(laidShadow);
-// The danda in your hand (it IS your phone): drawn from the bottom of the screen into the scene
-const handDanda = makeDanda(); scene.add(handDanda); handDanda.visible = false;
 
 // Floor ring that shows where a tap will dig the hole (AR)
 const reticle = new THREE.Group();
@@ -546,11 +644,13 @@ function tone(freq, gain, dur, delay = 0, type = 'sine', drop = 1) {
   o.connect(g); g.connect(A.master); o.start(t); o.stop(t + dur + 0.05);
 }
 // Wood sounds are short and "hollow": a click of noise plus two quick resonant tones.
-const tock = (v = 1) => { burst({ type: 'bandpass', freq: 1500, q: 3, gain: 0.35 * v, dur: 0.05 }); tone(820, 0.28 * v, 0.07); tone(1340, 0.12 * v, 0.05); };
+// Each set sounds a bit different: teak is deeper, plastic is higher and clickier (snd = pitch multiplier)
+const snd = () => SETS[setKey].snd;
+const tock = (v = 1) => { const k = snd(); burst({ type: 'bandpass', freq: 1500 * k, q: 3, gain: 0.35 * v, dur: 0.05 }); tone(820 * k, 0.28 * v, 0.07 / k); tone(1340 * k, 0.12 * v, 0.05); };
 const crackHit = (v = 1) => {   // the danda meeting the gilli at speed: sharp and bright
   burst({ type: 'highpass', freq: 2400, gain: 0.5 * v, attack: 0.001, dur: 0.06 });
   burst({ type: 'bandpass', freq: 1200, q: 2.5, gain: 0.45 * v, attack: 0.001, dur: 0.12 });
-  tone(1050, 0.3 * v, 0.12, 0, 'triangle', 0.85); tone(1720, 0.16 * v, 0.08);
+  tone(1050 * snd(), 0.3 * v, 0.12, 0, 'triangle', 0.85); tone(1720 * snd(), 0.16 * v, 0.08);
 };
 const thud = (v = 1) => { burst({ type: 'lowpass', freq: 380, gain: 0.35 * v, attack: 0.003, dur: 0.16 }); tone(110, 0.22 * v, 0.12, 0, 'sine', 0.7); };
 const clackDanda = () => { tock(1.2); tone(560, 0.25, 0.18, 0.02, 'triangle'); };
@@ -1034,6 +1134,10 @@ function fillFinale() {
 }
 $('exit').addEventListener('click', () => backHome(false));
 $('again').addEventListener('click', () => document.querySelector('.card').classList.remove('after'));
+document.querySelectorAll('#sets button').forEach((btn) => btn.addEventListener('click', () => {
+  document.querySelectorAll('#sets button').forEach((x) => x.classList.toggle('on', x === btn));
+  applySet(btn.dataset.k); ensureAudio(); tock(0.7);   // you hear the new set's knock
+}));
 $('b-ar').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startAR(); });
 $('b-cam').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startCamera(); });
 
@@ -1096,7 +1200,7 @@ window.GD = { G, P, T, setState, get state() { return G.state; }, camera, gilli,
   flick: (rot, acc = 0) => { inject.rot = rot; inject.acc = acc; },
   look: (pitchDeg, yawDeg = 0) => { camera.rotation.set(pitchDeg * D2R, yawDeg * D2R, 0); },
   startTest: () => { mode = 'test'; resetGame(); enterViewing(); camera.position.set(0, EYE, 0); hole.set(0, 0, -0.9); holeAxis.set(0, 0, 1); placePit(); setState('turn'); },
-  bg: (c) => { renderer.setClearColor(c, 1); } };
+  bg: (c) => { renderer.setClearColor(c, 1); }, applySet, layDanda, restGilli };
 </script>
 </body>
 </html>
