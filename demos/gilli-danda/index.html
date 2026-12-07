@@ -214,6 +214,7 @@
         <li><span class="n">1</span><span><b>Tap</b> <span class="dv">उछालो</span>: point at the gilli and give a short, gentle flick down. It pops up.</span></li>
         <li><span class="n">2</span><span><b>Swing</b> <span class="dv">मारो</span>: swing while it's in the air. A smooth, quick swing goes further. The way the phone faces is the way it flies.</span></li>
         <li><span class="n">3</span><span><b>Score</b> <span class="dv">गिनो</span>: 1 point for every danda length (60 cm) it travels. Three misses in a row and you're out.</span></li>
+        <li><span class="n">×2</span><span><b>Double hit</b> <span class="dv">दोहरी मार</span>: while it's up, give it a light tap to bump it up again, then swing. Double points!</span></li>
         <li><span class="n">4</span><span><b>Field</b> <span class="dv">लौटाओ</span>: after each hit, the other player aims at the hole and flicks. Hit the danda across the hole and the striker is out.</span></li>
       </ol>
 
@@ -233,7 +234,7 @@
       <summary>Know the game · खेल के बारे में</summary>
       <p>Gilli-Danda is played with two sticks: a short gilli, tapered at both ends (about 3 in / 7.5 cm), and a longer danda (sources give 1.5 to 2 ft; we use 60 cm). It is one of South Asia's oldest street games and is often linked to the ancient game <i>ghaṭikā</i>; its age is commonly put at around 2,500 years.</p>
       <p>It goes by many names: Viti-Dandu in Marathi, Chinni-Dandu in Kannada, Kitti-Pul in Tamil, Gooti-Billa in Telugu, Dangguli in Bengali, Dandi Biyo in Nepal, and Tip-cat in English. Rules change from street to street. Points are commonly counted in danda lengths, and in some versions hitting the gilli twice in the air doubles the score.</p>
-      <p>Our version is one-on-one with one phone. Catching the gilli in the air is left out, because the phone stays in your hand.</p>
+      <p>Our version is one-on-one with one phone, with the double-hit bonus. Catching the gilli in the air is left out, because the phone stays in your hand.</p>
     </details>
     <div id="qrbox" hidden>
       <canvas id="qr"></canvas>
@@ -256,7 +257,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
 
-const BUILD = 'Gilli-Danda · v3 · Build 7 Dec 2026';
+const BUILD = 'Gilli-Danda · v4 · Build 7 Dec 2026';
 const $ = (id) => document.getElementById(id);
 $('stamp').textContent = BUILD;
 $('stamp-home').textContent = BUILD;
@@ -302,6 +303,7 @@ const T = {
   fullRot: 800, fullAcc: 20,         // full power at this (smooth, not wild)
   hardRot: 1100, hardAcc: 28,        // too hard: not counted + warning
   pop: [2.3, 3.3],                   // pop-up speed (m/s): soft → firm tap
+  bump: 2.6,                         // double hit: a light tap in the air sends it up again at this speed (m/s)
   slow: 0.42,                        // slow motion while the gilli is in the air (1 = real time)
   launch: [7, 22],                   // hit speed (m/s): weakest → best swing (≈ 4 m → 45 m)
   DANDA: 0.60,                       // one danda length = 60 cm = 1 point
@@ -675,7 +677,7 @@ function setState(s) {
     act('तैयार', 'Ready');
   }
   if (s === 'ready') { restGilli(); bigMsg('', ''); hint('Point at the gilli and give a short, gentle flick down to pop it up.'); }
-  if (s === 'air') { hint('Swing now! मारो!'); }
+  if (s === 'air') { hint(G.bumped ? 'Swing now for double points! मारो!' : 'Swing now! मारो! (or a light tap first to bump it up: ×2)'); }
   if (s === 'flight') { hint('Shot! शाबाश!'); }
   if (s === 'scored') { hint(`${fielder().en}, take the phone carefully. Your turn to throw it back.`); act('आगे', `Pass the phone to ${fielder().en}`); }
   if (s === 'field') {
@@ -763,16 +765,23 @@ function tryTap(rot, acc) {
   const vy = T.pop[0] + (T.pop[1] - T.pop[0]) * s;
   G.gv.set(0, vy, 0).addScaledVector(holeAxis, rand(0.05, 0.25));     // pops up and a little towards you
   G.spin.set(rand(-4, 4), rand(-3, 3), rand(14, 22));                  // it flips end over end
-  G.apex = vy * vy / (2 * 9.81); G.inAir = true; G.freeze = false; G.timeScale = T.slow;
+  G.bumped = false; G.apex = vy * vy / (2 * 9.81); G.inAir = true; G.freeze = false; G.timeScale = T.slow;
   G.tapAnim = 1; tock(0.8 + 0.4 * s); dustPuff(gilli.position.clone().setY(pit.position.y + 0.005), 4, 0.04);
   setState('air');
 }
 // 2) SWING: hit it while it's in the air
 function trySwing(rot, acc, aim) {
   const h = G.h0;                                   // how high the gilli was when the swing started
-  if (rot < T.swingRot && acc < T.swingAcc) {       // too soft: a fresh-air swing
+  if (rot < T.swingRot && acc < T.swingAcc) {       // not a full swing
     G.freeze = false;
     if (BR.early) return;                            // just the tail of the tap: ignore it
+    // DOUBLE HIT: a light tap while it's up (once) bumps it up again; the swing after that scores ×2
+    // Example: pop → light tap (bump) → swing → 12 danda becomes 24 points
+    if (!G.bumped && h >= 0.03 && (rot >= T.tapRot || acc >= T.tapAcc)) {
+      G.bumped = true; G.gv.set(rand(-0.05, 0.05), T.bump, rand(-0.05, 0.05)); G.apex = (G.gp.y - pit.position.y) + T.bump * T.bump / (2 * 9.81);
+      G.spin.set(rand(-4, 4), rand(-3, 3), rand(16, 24)); tock(0.9); G.tapAnim = 1;
+      bigMsg('×2', 'Bumped! Now swing for double'); hint('Swing now for double points! मारो!'); return;
+    }
     whoosh(0.4); hint('Too soft! Swing a bit quicker (smoothly).'); return;
   }
   if (h < 0.03) { G.freeze = false; whoosh(0.6); return; }   // it had already come down
@@ -847,9 +856,9 @@ function updateGilli(dt) {
     G.flightD = Math.hypot(G.gp.x - pit.position.x, G.gp.z - pit.position.z);
     if (G.gp.y <= y0 + 0.01 && G.gv.y < 0) {
       G.gp.y = y0 + 0.01; thud(clamp(3 / Math.max(1, G.flightD), 0.15, 1)); dustPuff(G.gp.clone(), 10, 0.12);
-      const pts = Math.floor(G.flightD / T.DANDA); G.lastPts = pts;
-      bat().pts += pts; bat().best = Math.max(bat().best, G.flightD);
-      bigMsg(`+${pts}`, `${G.flightD.toFixed(1)} m = ${pts} danda`); if (pts >= 20) cheer();
+      const n = Math.floor(G.flightD / T.DANDA), x = G.bumped ? 2 : 1, pts = n * x; G.lastPts = pts;
+      bat().pts += pts; bat().best = Math.max(bat().best, G.flightD); if (x === 2) bat().doubles = (bat().doubles || 0) + 1;
+      bigMsg(`+${pts}`, `${G.flightD.toFixed(1)} m = ${n} danda${x === 2 ? ' × 2 (double hit!)' : ''}`); if (pts >= 20 || x === 2) cheer();
       setState('scored');
     }
   } else if (G.state === 'throw') {
@@ -929,7 +938,7 @@ $('stamp').addEventListener('click', () => { const r = $('readout'); r.style.dis
    PART 10 — Starting each mode
    ===================================================================== */
 function resetGame() {
-  P.forEach((p) => Object.assign(p, { pts: 0, hits: 0, best: 0, out: false }));
+  P.forEach((p) => Object.assign(p, { pts: 0, hits: 0, best: 0, out: false, doubles: 0 }));
   G.bat = 0; G.misses = 0; G.flightD = 0; pit.visible = false; gilli.visible = false; gilliShadow.visible = false;
   laidDanda.visible = laidShadow.visible = false; bigMsg('', ''); $('warn').classList.remove('on');
 }
@@ -1019,7 +1028,7 @@ function fillFinale() {
   if (win < 0) { $('fin-dv').textContent = 'बराबरी!'; $('fin-en').textContent = "It's a tie"; }
   else { $('fin-dv').textContent = `${P[win].dv} जीता!`; $('fin-en').textContent = `${P[win].en} wins`; cheer(); }
   $('fin-table').innerHTML = '<tr><th>Player</th><th class="r">Hits</th><th class="r">Longest</th><th class="r">Points</th></tr>' +
-    P.map((p, i) => `<tr><td class="${i === win ? 'win' : ''}">${p.en} <span style="font-family:var(--deva);color:var(--muted)">${p.dv}</span></td><td class="r">${p.hits}</td><td class="r">${p.best ? p.best.toFixed(1) + ' m' : '–'}</td><td class="r ${i === win ? 'win' : ''}">${p.pts}</td></tr>`).join('');
+    P.map((p, i) => `<tr><td class="${i === win ? 'win' : ''}">${p.en} <span style="font-family:var(--deva);color:var(--muted)">${p.dv}</span></td><td class="r">${p.hits}${p.doubles ? ` (${p.doubles}×2)` : ''}</td><td class="r">${p.best ? p.best.toFixed(1) + ' m' : '–'}</td><td class="r ${i === win ? 'win' : ''}">${p.pts}</td></tr>`).join('');
   $('fin-tip').textContent = 'Tip: a smooth, quick swing near the top of the pop goes furthest. Wild swings are not counted.';
 }
 $('exit').addEventListener('click', () => backHome(false));
