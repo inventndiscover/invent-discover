@@ -241,7 +241,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
 
-const BUILD = 'Gilli-Danda · v9 · Build 8 Dec 2026';
+const BUILD = 'Gilli-Danda · v10 · Build 8 Dec 2026';
 const $ = (id) => document.getElementById(id);
 $('stamp').textContent = BUILD;
 $('stamp-home').textContent = BUILD;
@@ -492,7 +492,7 @@ function ensureAudio() {
       A.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
       const d = A.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
-    A.ctx.resume(); loadSwing();
+    A.ctx.resume();
   } catch (e) {}
 }
 function burst({ type = 'lowpass', freq = 900, q = 0.7, gain = 0.3, attack = 0.004, dur = 0.3, delay = 0, sweep = 0 }) {
@@ -527,27 +527,33 @@ const clackDanda = () => { tock(1.2); tone(560, 0.25, 0.18, 0.02, 'triangle'); }
 const whoosh = (v = 1) => burst({ type: 'bandpass', freq: 500, q: 1.2, gain: 0.25 * v, attack: 0.04, dur: 0.3, sweep: 5 });
 // SWISH: the sound of a stick cutting the air. Noise through a filter that sweeps from high to low;
 // a faster swing is louder and brighter. Example: 300°/s → soft "fff"; 900°/s → sharp "SHWOOP".
-// The swing sound is a real recording (swing.mp3, 0.4 s, from Pixabay). We load it once into memory
-// and play a copy on every swing. A faster swing plays it louder and a little higher/quicker.
-// Example: 300°/s → quiet, slightly slow "whoosh"; 900°/s → loud, sharp "SWOOSH".
-// If the file can't load, we fall back to a swish made from filtered noise.
-function loadSwing() {
-  if (A.swingTried) return; A.swingTried = true;
-  fetch('swing.mp3').then((r) => r.arrayBuffer())
-    .then((b) => A.ctx.decodeAudioData(b, (buf) => { A.swing = buf; }, () => {}))
-    .catch(() => {});
-}
+// SWING SOUND, made live in the browser (no audio file).
+// A stick cutting the air sounds like a "whoosh" that rises and falls as it passes your ear.
+// We copy that: white noise → a band-pass filter whose pitch sweeps UP then DOWN, with the volume
+// swelling and fading at the same time; a soft low layer adds the "body" of the air, and the sound
+// pans left → right like the stick moving past.
+// v = how fast the swing was (0.25 to 1). Faster = louder, higher and quicker.
+// Example: v 0.3 → soft, slow "fwoosh" (≈0.33 s); v 1 → sharp, quick "SWISH" (≈0.24 s).
 function swish(v = 1) {
   if (!A.ctx) return;
-  if (A.swing) {
-    const src = A.ctx.createBufferSource(); src.buffer = A.swing;
-    src.playbackRate.value = 0.88 + 0.3 * v;
-    const g = A.ctx.createGain(); g.gain.value = 0.35 + 0.75 * v;
-    src.connect(g); g.connect(A.master); src.start();
-    return;
-  }
-  burst({ type: 'bandpass', freq: 1400 + 1600 * v, q: 0.9, gain: 0.18 + 0.32 * v, attack: 0.015, dur: 0.16 + 0.1 * v, sweep: 0.3 });
-  burst({ type: 'lowpass', freq: 500 + 500 * v, gain: 0.12 + 0.18 * v, attack: 0.02, dur: 0.22 });
+  const ctx = A.ctx, t = ctx.currentTime, dur = 0.34 - 0.1 * v, peak = t + dur * 0.42;
+  const src = ctx.createBufferSource(); src.buffer = A.noise;
+  // high, airy layer with the pitch sweep
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.6;
+  const f0 = 450 + 250 * v, f1 = 1600 + 2400 * v;
+  bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, peak); bp.frequency.exponentialRampToValueAtTime(f0 * 0.7, t + dur);
+  const g1 = ctx.createGain(); g1.gain.setValueAtTime(0.0001, t);
+  g1.gain.exponentialRampToValueAtTime(0.22 + 0.55 * v, peak); g1.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  // low, soft "body" of moving air
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(220 + 260 * v, t);
+  const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.0001, t);
+  g2.gain.exponentialRampToValueAtTime(0.18 + 0.3 * v, peak); g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.1);
+  // left → right pan (if the phone's browser supports it)
+  let out = A.master;
+  if (ctx.createStereoPanner) { const pan = ctx.createStereoPanner(); pan.pan.setValueAtTime(-0.6, t); pan.pan.linearRampToValueAtTime(0.6, t + dur); pan.connect(A.master); out = pan; }
+  src.connect(bp); bp.connect(g1); g1.connect(out);
+  src.connect(lp); lp.connect(g2); g2.connect(out);
+  src.start(t, Math.random()); src.stop(t + dur * 1.15);
 }
 function whistle(len = 0.6) {   // a pea whistle for "OUT!"
   if (!A.ctx) return; const ctx = A.ctx, t = ctx.currentTime;
