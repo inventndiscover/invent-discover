@@ -274,7 +274,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
 
-const BUILD = 'Gilli-Danda · v7 · Build 8 Dec 2026';
+const BUILD = 'Gilli-Danda · v8 · Build 8 Dec 2026';
 const $ = (id) => document.getElementById(id);
 $('stamp').textContent = BUILD;
 $('stamp-home').textContent = BUILD;
@@ -525,7 +525,7 @@ function ensureAudio() {
       A.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
       const d = A.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
-    A.ctx.resume();
+    A.ctx.resume(); loadSwing();
   } catch (e) {}
 }
 function burst({ type = 'lowpass', freq = 900, q = 0.7, gain = 0.3, attack = 0.004, dur = 0.3, delay = 0, sweep = 0 }) {
@@ -560,7 +560,25 @@ const clackDanda = () => { tock(1.2); tone(560, 0.25, 0.18, 0.02, 'triangle'); }
 const whoosh = (v = 1) => burst({ type: 'bandpass', freq: 500, q: 1.2, gain: 0.25 * v, attack: 0.04, dur: 0.3, sweep: 5 });
 // SWISH: the sound of a stick cutting the air. Noise through a filter that sweeps from high to low;
 // a faster swing is louder and brighter. Example: 300°/s → soft "fff"; 900°/s → sharp "SHWOOP".
+// The swing sound is a real recording (swing.mp3, 0.4 s, from Pixabay). We load it once into memory
+// and play a copy on every swing. A faster swing plays it louder and a little higher/quicker.
+// Example: 300°/s → quiet, slightly slow "whoosh"; 900°/s → loud, sharp "SWOOSH".
+// If the file can't load, we fall back to a swish made from filtered noise.
+function loadSwing() {
+  if (A.swingTried) return; A.swingTried = true;
+  fetch('swing.mp3').then((r) => r.arrayBuffer())
+    .then((b) => A.ctx.decodeAudioData(b, (buf) => { A.swing = buf; }, () => {}))
+    .catch(() => {});
+}
 function swish(v = 1) {
+  if (!A.ctx) return;
+  if (A.swing) {
+    const src = A.ctx.createBufferSource(); src.buffer = A.swing;
+    src.playbackRate.value = 0.88 + 0.3 * v;
+    const g = A.ctx.createGain(); g.gain.value = 0.35 + 0.75 * v;
+    src.connect(g); g.connect(A.master); src.start();
+    return;
+  }
   burst({ type: 'bandpass', freq: 1400 + 1600 * v, q: 0.9, gain: 0.18 + 0.32 * v, attack: 0.015, dur: 0.16 + 0.1 * v, sweep: 0.3 });
   burst({ type: 'lowpass', freq: 500 + 500 * v, gain: 0.12 + 0.18 * v, attack: 0.02, dur: 0.22 });
 }
@@ -899,13 +917,40 @@ function renderPlayers() {
   $('newname').placeholder = P.length ? 'Add another name' : 'Your name';
   showStart();
 }
+// iPhone keeps the typing history for the WHOLE page, so a shake still offered "Undo/Redo Typing".
+// The sure fix: after a name is added, quietly reload the page. The name is already saved on the
+// phone, and a freshly loaded page has no typing history, so shaking has nothing to undo.
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let typed = false;
 function addPlayer() {
   const n = $('newname').value.trim().slice(0, 14); if (!n || P.length >= MAXP) return;
-  P.push({ name: n, best: 0, hits: 0 }); G.cur = P.length - 1; savePlayers(); freshNameBox(); renderPlayers();
+  P.push({ name: n, best: 0, hits: 0 }); G.cur = P.length - 1; savePlayers(); typed = false;
+  if (isIOS) { cleanReload('added'); return; }
+  freshNameBox(); renderPlayers();
+}
+function cleanReload(why) {
+  try { sessionStorage.setItem('gd-reload', JSON.stringify({ why, y: $('home').scrollTop })); } catch (e) {}
+  $('newname').blur(); location.reload();
+}
+// After the quiet reload: scroll back to where you were and say what to do next
+function afterReload() {
+  let r = null; try { r = JSON.parse(sessionStorage.getItem('gd-reload') || 'null'); sessionStorage.removeItem('gd-reload'); } catch (e) {}
+  if (!r) return;
+  $('home').scrollTop = r.y || 0;
+  $('err').style.color = 'var(--ok)';
+  $('err').textContent = r.why === 'start' ? 'Name saved. Now tap Start again.' : 'Name saved.';
+}
+// on iPhone, if there is typing that hasn't been cleared yet, starting the game first does the quiet reload
+function needsClean() {
+  if (!isIOS || !typed) return false;
+  const n = $('newname').value.trim();
+  if (n && P.length < MAXP) { P.push({ name: n.slice(0, 14), best: 0, hits: 0 }); G.cur = P.length - 1; savePlayers(); }
+  cleanReload('start'); return true;
 }
 $('addbtn').addEventListener('click', addPlayer);
 function onNameKey(e) { if (e.key === 'Enter') addPlayer(); }
 $('newname').addEventListener('keydown', onNameKey);
+document.addEventListener('input', (e) => { if (e.target && e.target.id === 'newname') typed = true; });
 // iPhone "Shake to Undo": after typing in a box, shaking the phone makes Safari pop up
 // "Undo Typing?". That popup freezes the game, so swings never arrive.
 // Fix: swap the text box for a fresh, identical one. The new box has no typing history,
@@ -1007,8 +1052,8 @@ function backHome(showFinale) {
   $('home').scrollTop = 0;
 }
 $('exit').addEventListener('click', () => backHome(false));
-$('b-ar').addEventListener('click', () => { freshNameBox(); askMotion(); ensureAudio(); $('err').textContent = ''; startAR(); });
-$('b-cam').addEventListener('click', () => { freshNameBox(); askMotion(); ensureAudio(); $('err').textContent = ''; startCamera(); });
+$('b-ar').addEventListener('click', () => { if (needsClean()) return; freshNameBox(); askMotion(); ensureAudio(); $('err').textContent = ''; startAR(); });
+$('b-cam').addEventListener('click', () => { if (needsClean()) return; freshNameBox(); askMotion(); ensureAudio(); $('err').textContent = ''; startCamera(); });
 
 function makeQR() {
   if (typeof qrcode === 'undefined') return;
@@ -1019,7 +1064,7 @@ function makeQR() {
   $('qrbox').hidden = false;
 }
 if (isDesk) makeQR();
-loadPlayers(); renderPlayers();
+loadPlayers(); renderPlayers(); afterReload();
 
 /* =====================================================================
    PART 11 — Every frame
