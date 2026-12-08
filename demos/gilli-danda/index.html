@@ -53,21 +53,10 @@
   .steps .n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;
     border:1px solid var(--wood);color:#ffe2b0;box-shadow:0 0 8px rgba(217,166,107,.4)}
   .steps .dv{font-family:var(--deva);color:#ffe2b0}
+  .bestline{margin:0 0 14px;padding:10px 12px;border-radius:12px;border:1px solid rgba(217,166,107,.5);background:rgba(217,166,107,.08);font-size:14px;color:#ffe2b0}
+  .bestline:empty{display:none}
+  .bestline button{float:right;background:none;border:0;color:var(--muted);font:12px Geist,system-ui,sans-serif;cursor:pointer;text-decoration:underline}
   .label .lite{letter-spacing:0;text-transform:none;color:var(--muted);opacity:.8;margin-left:4px}
-  /* Saved players: tap a name to pick it; × deletes (tap twice) */
-  #plist{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}
-  .prow2{display:flex;gap:6px}
-  .prow2 .pick{flex:1;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid rgba(155,107,255,.4);
-    background:transparent;color:var(--text);font:500 15px Geist,system-ui,sans-serif;cursor:pointer;text-align:left}
-  .prow2 .pick b{font:600 13.5px ui-monospace,Geist,monospace;color:#ffe2b0}
-  .prow2 .pick.on{border-color:var(--wood);background:rgba(217,166,107,.12);box-shadow:0 0 14px rgba(217,166,107,.4)}
-  .prow2 .del{width:42px;border-radius:10px;border:1px solid rgba(255,107,138,.45);background:transparent;color:#ffc0cc;font:500 15px Geist,system-ui,sans-serif;cursor:pointer}
-  .prow2 .del.sure{width:78px;background:rgba(255,79,106,.18);font-size:12.5px}
-  .addrow{display:flex;gap:6px;margin:0 0 14px}
-  .addrow[hidden]{display:none}
-  .addrow input{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid rgba(155,107,255,.45);background:rgba(5,6,10,.6);color:var(--text);font:500 15px Geist,system-ui,sans-serif;outline:none}
-  .addrow input:focus{border-color:var(--pink);box-shadow:0 0 12px rgba(255,79,216,.35)}
-  .addrow button{padding:0 16px;border-radius:10px;border:1px solid var(--violet);background:rgba(155,107,255,.25);color:var(--text);font:500 15px Geist,system-ui,sans-serif;cursor:pointer}
   .checks{list-style:none;margin:0 0 16px;padding:0;font-size:13.5px}
   .checks li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
   .yes{color:var(--ok)} .noo{color:var(--no)} .wait{color:var(--muted)}
@@ -115,18 +104,6 @@
   .stats{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
   .stats b{display:block;font:700 17px/1.2 ui-monospace,Geist,monospace;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
   .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-  #act2{pointer-events:auto;padding:13px 18px;border-radius:14px;font:600 15px Geist,system-ui,sans-serif;color:#fff;cursor:pointer;background:rgba(5,6,10,.75);border:1px solid var(--blue);box-shadow:0 0 16px rgba(76,201,255,.4)}
-  #act2[hidden]{display:none}
-  #act2 .dv{font-family:var(--deva);font-size:17px;margin-right:6px}
-  #picker{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));pointer-events:auto;padding:14px;border-radius:16px;
-    background:rgba(5,6,10,.92);border:1px solid var(--violet);box-shadow:0 0 26px rgba(155,107,255,.45);display:flex;flex-direction:column;gap:8px;max-width:440px;margin:0 auto}
-  #picker[hidden]{display:none}
-  #picker .ptitle{font-weight:600;font-size:15px}
-  #picker .ptitle .dv{font-family:var(--deva);color:#ffe2b0;font-weight:400;margin-right:6px}
-  #pickList{display:flex;flex-direction:column;gap:6px}
-  #pickList button{display:flex;justify-content:space-between;padding:11px 12px;border-radius:10px;border:1px solid rgba(155,107,255,.45);background:transparent;color:var(--text);font:500 15px Geist,system-ui,sans-serif;cursor:pointer}
-  #pickList button b{font:600 13.5px ui-monospace,monospace;color:#ffe2b0}
-  #pickList button.on{border-color:var(--wood)}
   .prow.bat{color:var(--text)}
   .prow.bat .role{border-color:var(--wood);color:#ffe2b0;box-shadow:0 0 8px rgba(217,166,107,.45)}
   .prow.bat .pts{text-shadow:0 0 12px rgba(217,166,107,.7)}
@@ -191,8 +168,8 @@
     <button id="exit" class="pill">Exit</button>
   </div>
   <div id="board">
-    <div class="prow bat"><span class="who" id="pname">–</span><span class="role">batting</span></div>
-    <div class="stats"><span>This hit <b id="plast">–</b></span><span>Your best <b id="pbest">–</b></span><span>🏆 <b id="ptop">–</b></span></div>
+    <div class="prow bat"><span class="who">Gilli-Danda <span class="dv">गिल्ली-डंडा</span></span><span class="role">batting</span></div>
+    <div class="stats"><span>This hit <b id="plast">–</b></span><span>Your best <b id="pbest">–</b></span><span>Hits <b id="phits">0</b></span></div>
   </div>
   <div id="dist"></div>
   <div id="power"><div class="track"><div class="fill" id="pfill"></div></div><div class="lbl" id="plbl"></div></div>
@@ -203,12 +180,7 @@
   <div id="bottom">
     <button id="fallback" class="pill" hidden>Use camera view instead</button>
     <div id="hint"></div>
-    <div class="acts"><button id="act" hidden></button><button id="act2" hidden></button></div>
-  </div>
-  <div id="picker" hidden>
-    <div class="ptitle"><span class="dv">अगला खिलाड़ी</span> Who plays next?</div>
-    <div id="pickList"></div>
-    <button class="pill" id="pickCancel">Cancel</button>
+    <div class="acts"><button id="act" hidden></button></div>
   </div>
 </div>
 
@@ -225,15 +197,10 @@
         <li><span class="n">1</span><span><b>Place</b> <span class="dv">रखो</span>: point at the floor and tap to put the gilli down, about 1 m in front of you.</span></li>
         <li><span class="n">2</span><span><b>Bounce</b> <span class="dv">उछालो</span>: point at the gilli and swing the phone <b>up</b>. The gilli bounces into the air.</span></li>
         <li><span class="n">3</span><span><b>Hit</b> <span class="dv">मारो</span>: while it's up, swing the phone <b>sideways</b>. The faster the swing, the farther it flies.</span></li>
-        <li><span class="n">4</span><span><b>Beat your best</b> <span class="dv">रिकॉर्ड तोड़ो</span>: we measure how far it went from the start. Keep hitting to beat your best, or hand the phone to the next player. Long hits are hard!</span></li>
+        <li><span class="n">4</span><span><b>Beat your best</b> <span class="dv">रिकॉर्ड तोड़ो</span>: we measure how far it went from the start. Keep hitting to beat your best. Long hits are hard!</span></li>
       </ol>
 
-      <div class="label">Who's playing? <span class="lite">Up to 5 names, saved on this phone</span></div>
-      <div id="plist"></div>
-      <div class="addrow" id="addrow">
-        <input id="newname" maxlength="14" placeholder="Add a name" autocomplete="off">
-        <button id="addbtn">Add</button>
-      </div>
+      <div class="bestline" id="bestline"></div>
 
       <ul class="checks">
         <li><span>Secure page (https)</span><span id="c-secure">…</span></li>
@@ -246,7 +213,7 @@
       <button class="btn" id="b-cam" hidden>Open camera view</button>
       <p id="err"></p>
     </div>
-    <div class="safety">⚠️ <b>Notice before you begin.</b> Your phone is the danda, so: <b>hold it firmly</b> (use a wrist strap if you have one), <b>clear the space around you</b>, keep others <b>an arm's length away</b>, <b>swing gently</b>, and <b>never throw or let go of the phone</b>. A small, smooth wrist swing is all it takes; swings that are too hard don't count. Camera and motion data stay on your phone and are never stored or sent. Player names and best distances are saved only on this phone; you can delete them any time. Best with sound on. Educational demo. Made for learning and research, not for commercial use.</div>
+    <div class="safety">⚠️ <b>Notice before you begin.</b> Your phone is the danda, so: <b>hold it firmly</b> (use a wrist strap if you have one), <b>clear the space around you</b>, keep others <b>an arm's length away</b>, <b>swing gently</b>, and <b>never throw or let go of the phone</b>. A small, smooth wrist swing is all it takes; swings that are too hard don't count. Camera and motion data stay on your phone and are never stored or sent. Your best distance is saved only on this phone. Best with sound on. Educational demo. Made for learning and research, not for commercial use.</div>
     <details class="know">
       <summary>Know the game · खेल के बारे में</summary>
       <p>Gilli-Danda is played with two sticks: a short gilli, tapered at both ends (about 3 in / 7.5 cm), and a longer danda (sources give 1.5 to 2 ft; we use 60 cm). It is one of South Asia's oldest street games and is often linked to the ancient game <i>ghaṭikā</i>; its age is commonly put at around 2,500 years.</p>
@@ -274,7 +241,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
 
-const BUILD = 'Gilli-Danda · v8 · Build 8 Dec 2026';
+const BUILD = 'Gilli-Danda · v9 · Build 8 Dec 2026';
 const $ = (id) => document.getElementById(id);
 $('stamp').textContent = BUILD;
 $('stamp-home').textContent = BUILD;
@@ -690,24 +657,23 @@ const EYE = 1.35;                                                            // 
      flight → gilli flies off; the distance counts up
      landed → distance shown; hit again, or pick the next player
    A bounce that is never hit just lands again: no penalty, try again.      */
-const P = [];                                     // saved players (max 5): { name, best, hits }
+const ME = { best: 0, hits: 0 };                  // your record on this phone: best distance (m) and number of hits
 const G = { state: 'idle', stateT: 0, cur: 0, last: null, gp: new THREE.Vector3(), gv: new THREE.Vector3(), spin: new THREE.Vector3(),
   apex: 0, h0: 0, flightD: 0, inAir: false, freeze: false, timeScale: 1, hardWarnT: 0, swingAnim: 0, tapAnim: 0 };
-const cur = () => P[G.cur];
+const cur = () => ME;
 const GILLI_R = 0.0105;                           // the gilli's radius: lying flat, its centre is this high off the floor
 
 function setState(s) {
   G.state = s; G.stateT = 0;
-  $('act').hidden = true; $('act2').hidden = true; $('picker').hidden = true; $('hint').style.visibility = '';
+  $('act').hidden = true;
   handDanda.visible = ['ready', 'air', 'flight'].includes(s);
   if (s === 'place') hint('Point your phone at the floor. When the ring appears, tap to put the gilli down about 1 m in front of you.');
-  if (s === 'ready') { restGilli(); hint(`${cur().name}: point at the gilli and swing the phone UP to bounce it.`); }
+  if (s === 'ready') { restGilli(); hint('Point at the gilli and swing the phone UP to bounce it.'); }
   if (s === 'air') { bigMsg('', ''); hint('Now swing SIDEWAYS to hit it far! मारो!'); }
   if (s === 'flight') hint('Shot! शाबाश!');
   if (s === 'landed') {
-    hint(P.length > 1 ? 'Hit again to beat your best, or hand the phone (gently!) to the next player.' : 'Hit again to beat your best!');
+    hint('Hit again to beat your best!');
     act('फिर से', 'Hit again');
-    if (P.length > 1) { $('act2').innerHTML = '<span class="dv">अगला</span>Next player'; $('act2').hidden = false; }
   }
   updateHUD();
 }
@@ -716,24 +682,6 @@ $('act').addEventListener('click', () => {
   ensureAudio(); tick();
   if (G.state === 'landed') { if (mode !== 'ar') putSpotAhead(); bigMsg('', ''); setState('ready'); }   // same player, same start spot
 });
-// NEXT PLAYER: show the saved names; tapping one makes them the batter. The gilli goes back to the same start spot.
-$('act2').addEventListener('click', () => {
-  ensureAudio(); tick(); const L = $('pickList'); L.textContent = '';
-  P.forEach((p, i) => {
-    const b = document.createElement('button'); if (i === G.cur) b.className = 'on';
-    b.append(p.name); const v = document.createElement('b'); v.textContent = p.best ? `${p.best.toFixed(1)} m` : 'new'; b.append(v);
-    b.addEventListener('click', () => {
-      tick(); G.cur = i; G.last = null; savePlayers(i);
-      if (mode !== 'ar') putSpotAhead();
-      bigMsg(p.name, 'your turn'); setTimeout(() => { if (G.state === 'ready') bigMsg('', ''); }, 1600);
-      setState('ready');
-    });
-    L.append(b);
-  });
-  $('act').hidden = true; $('act2').hidden = true; $('picker').hidden = false; $('hint').style.visibility = 'hidden';
-});
-$('pickCancel').addEventListener('click', () => { $('picker').hidden = true; $('hint').style.visibility = ''; $('act').hidden = false; $('act2').hidden = false; });
-
 function putSpotAhead() { spot.copy(camPos).addScaledVector(fwdH, 0.9); spot.y = floorY; spotAxis.copy(fwdH).negate(); }
 // Gilli at rest: lying flat on the floor, across your view (left to right). Nothing under it.
 function restGilli() {
@@ -829,9 +777,9 @@ function updateGilli(dt) {
     if (G.gp.y <= y0 && G.gv.y < 0) {
       G.gp.y = y0; thud(clamp(3 / Math.max(1, G.flightD), 0.15, 1)); dustPuff(G.gp.clone(), 10, 0.12);
       const me = cur(), n = Math.floor(G.flightD / T.DANDA), isBest = G.flightD > (me.best || 0);
-      G.last = G.flightD; me.hits = (me.hits || 0) + 1; if (isBest) me.best = G.flightD; savePlayers(G.cur);
+      G.last = G.flightD; me.hits = (me.hits || 0) + 1; if (isBest) me.best = G.flightD; saveBest();
       if (isBest && me.hits > 1) { bigMsg('नया रिकॉर्ड!', `New best: ${G.flightD.toFixed(1)} m · ${n} danda lengths`); cheer(); }
-      else bigMsg(`${G.flightD.toFixed(1)} m`, `${me.name} · ${n} danda lengths`);
+      else bigMsg(`${G.flightD.toFixed(1)} m`, `${n} danda lengths`);
       setState('landed');
     }
   }
@@ -870,12 +818,9 @@ function bigMsg(dv, en, cls) { $('big-dv').textContent = dv; $('big-en').textCon
 function hint(s) { $('hint').textContent = s; }
 let fpsTxt = '';
 function updateHUD() {
-  const me = cur();
-  $('pname').textContent = me ? me.name : '–';
   $('plast').textContent = G.last != null ? `${G.last.toFixed(1)} m` : '–';
-  $('pbest').textContent = me && me.best ? `${me.best.toFixed(1)} m` : '–';
-  const top = P.reduce((a, p) => (p.best && (!a || p.best > a.best) ? p : a), null);
-  $('ptop').textContent = top ? `${top.name} ${top.best.toFixed(1)} m` : '–';
+  $('pbest').textContent = ME.best ? `${ME.best.toFixed(1)} m` : '–';
+  $('phits').textContent = ME.hits || 0;
   if (G.state === 'flight' || G.state === 'landed') {
     const n = Math.floor(G.flightD / T.DANDA);
     $('dist').innerHTML = `${G.flightD.toFixed(1)} m · ${n} <span class="dv">${n === 1 ? 'डंडा' : 'डंडे'}</span> danda`;
@@ -890,88 +835,35 @@ $('stamp').addEventListener('click', () => { const r = $('readout'); r.style.dis
 /* =====================================================================
    PART 10 — Starting each mode
    ===================================================================== */
-/* ---------- Players: up to 5 names saved on this phone ----------
+/* ---------- Your best, saved on this phone ----------
    localStorage is the browser's small notebook for this site, kept only on this phone.
-   We save a list like [{ name: "Asha", best: 23.4, hits: 7 }, …] and read it back next time.
-   (Wrapped in try/catch because some private-browsing modes refuse it; the game still works.) */
-const STORE = 'gilli-danda-players-v1', MAXP = 5;
-function loadPlayers() {
-  try { const a = JSON.parse(localStorage.getItem(STORE) || '{}'); (a.list || []).slice(0, MAXP).forEach((p) => P.push({ name: String(p.name).slice(0, 14), best: +p.best || 0, hits: +p.hits || 0 })); G.cur = Math.min(+a.cur || 0, Math.max(0, P.length - 1)); } catch (e) {}
-}
-function savePlayers(curI = G.cur) { try { localStorage.setItem(STORE, JSON.stringify({ list: P, cur: curI })); } catch (e) {} }
-function renderPlayers() {
-  const L = $('plist'); L.textContent = '';
-  P.forEach((p, i) => {
-    const row = document.createElement('div'); row.className = 'prow2';
-    const pick = document.createElement('button'); pick.className = 'pick' + (i === G.cur ? ' on' : '');
-    pick.append(p.name); const b = document.createElement('b'); b.textContent = p.best ? `best ${p.best.toFixed(1)} m` : 'new'; pick.append(b);
-    pick.addEventListener('click', () => { G.cur = i; savePlayers(); renderPlayers(); });
-    const del = document.createElement('button'); del.className = 'del'; del.textContent = '×'; del.title = 'Delete';
-    del.addEventListener('click', () => {
-      if (!del.classList.contains('sure')) { del.classList.add('sure'); del.textContent = 'Delete?'; setTimeout(() => { del.classList.remove('sure'); del.textContent = '×'; }, 2500); return; }
-      P.splice(i, 1); if (G.cur >= P.length) G.cur = Math.max(0, P.length - 1); savePlayers(); renderPlayers();
-    });
-    row.append(pick, del); L.append(row);
+   We save just two numbers, e.g. { best: 23.4, hits: 7 }, and read them back next time.
+   No names and no typing anywhere, so the iPhone's "Shake to Undo" popup can never appear.
+   (Wrapped in try/catch because some private-browsing modes refuse storage; the game still works.) */
+const STORE = 'gilli-danda-best-v1';
+function loadBest() { try { const a = JSON.parse(localStorage.getItem(STORE) || '{}'); ME.best = +a.best || 0; ME.hits = +a.hits || 0; } catch (e) {} }
+function saveBest() { try { localStorage.setItem(STORE, JSON.stringify(ME)); } catch (e) {} }
+function renderBest() {
+  const el = $('bestline'); el.textContent = '';
+  if (!ME.best) return;
+  el.append(`🏆 Your best: ${ME.best.toFixed(1)} m (${Math.floor(ME.best / T.DANDA)} danda lengths)`);
+  const r = document.createElement('button'); r.textContent = 'Reset';
+  r.addEventListener('click', () => {   // tap twice to reset, so it isn't wiped by accident
+    if (r.textContent === 'Reset') { r.textContent = 'Tap again to reset'; setTimeout(() => { r.textContent = 'Reset'; }, 2500); return; }
+    ME.best = 0; ME.hits = 0; saveBest(); renderBest();
   });
-  $('addrow').hidden = P.length >= MAXP;
-  $('newname').placeholder = P.length ? 'Add another name' : 'Your name';
-  showStart();
-}
-// iPhone keeps the typing history for the WHOLE page, so a shake still offered "Undo/Redo Typing".
-// The sure fix: after a name is added, quietly reload the page. The name is already saved on the
-// phone, and a freshly loaded page has no typing history, so shaking has nothing to undo.
-const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-let typed = false;
-function addPlayer() {
-  const n = $('newname').value.trim().slice(0, 14); if (!n || P.length >= MAXP) return;
-  P.push({ name: n, best: 0, hits: 0 }); G.cur = P.length - 1; savePlayers(); typed = false;
-  if (isIOS) { cleanReload('added'); return; }
-  freshNameBox(); renderPlayers();
-}
-function cleanReload(why) {
-  try { sessionStorage.setItem('gd-reload', JSON.stringify({ why, y: $('home').scrollTop })); } catch (e) {}
-  $('newname').blur(); location.reload();
-}
-// After the quiet reload: scroll back to where you were and say what to do next
-function afterReload() {
-  let r = null; try { r = JSON.parse(sessionStorage.getItem('gd-reload') || 'null'); sessionStorage.removeItem('gd-reload'); } catch (e) {}
-  if (!r) return;
-  $('home').scrollTop = r.y || 0;
-  $('err').style.color = 'var(--ok)';
-  $('err').textContent = r.why === 'start' ? 'Name saved. Now tap Start again.' : 'Name saved.';
-}
-// on iPhone, if there is typing that hasn't been cleared yet, starting the game first does the quiet reload
-function needsClean() {
-  if (!isIOS || !typed) return false;
-  const n = $('newname').value.trim();
-  if (n && P.length < MAXP) { P.push({ name: n.slice(0, 14), best: 0, hits: 0 }); G.cur = P.length - 1; savePlayers(); }
-  cleanReload('start'); return true;
-}
-$('addbtn').addEventListener('click', addPlayer);
-function onNameKey(e) { if (e.key === 'Enter') addPlayer(); }
-$('newname').addEventListener('keydown', onNameKey);
-document.addEventListener('input', (e) => { if (e.target && e.target.id === 'newname') typed = true; });
-// iPhone "Shake to Undo": after typing in a box, shaking the phone makes Safari pop up
-// "Undo Typing?". That popup freezes the game, so swings never arrive.
-// Fix: swap the text box for a fresh, identical one. The new box has no typing history,
-// so a shake has nothing to undo. Example: type "Mohit" → Add → box is replaced → shake = no popup.
-function freshNameBox() {
-  const old = $('newname'); old.blur();
-  const n = old.cloneNode(false); n.value = ''; old.replaceWith(n);
-  n.addEventListener('keydown', onNameKey);
-  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  el.append(r);
 }
 function showStart() {
-  const ok = P.length > 0;
-  $('b-ar').hidden = !(ok && caps.ar);
-  $('b-cam').hidden = !(ok && caps.cam && caps.secure && !isDesk);
+  $('b-ar').hidden = !caps.ar;
+  $('b-cam').hidden = !(caps.cam && caps.secure && !isDesk);
 }
 function resetGame() {
   G.flightD = 0; G.last = null;
   gilli.visible = false; gilliShadow.visible = false; bigMsg('', ''); $('warn').classList.remove('on');
 }
 function enterViewing() { $('home').style.display = 'none'; $('hud').style.display = 'block'; document.querySelector('.card').classList.remove('after'); }
-function firstTurn() { bigMsg(cur().name, 'your turn'); setTimeout(() => { if (G.state === 'ready') bigMsg('', ''); }, 1800); setState('ready'); }
+function firstTurn() { bigMsg('तैयार?', 'Ready? Bounce it up!'); setTimeout(() => { if (G.state === 'ready') bigMsg('', ''); }, 1800); setState('ready'); }
 let placingTimer = null, switchToCamera = false;
 async function startAR() {
   try {
@@ -1008,7 +900,7 @@ async function startAR() {
     });
   } catch (e) { $('hud').style.display = 'none'; $('err').textContent = 'Could not start AR: ' + e.message; }
 }
-['topbar', 'act', 'act2', 'picker', 'fallback', 'stamp', 'hint'].forEach((id) => $(id).addEventListener('beforexrselect', (e) => e.preventDefault()));
+['topbar', 'act', 'fallback', 'stamp', 'hint'].forEach((id) => $(id).addEventListener('beforexrselect', (e) => e.preventDefault()));
 $('fallback').addEventListener('click', () => { switchToCamera = true; const s = renderer.xr.getSession(); if (s) s.end(); });
 
 // Camera view (iPhone): no floor tracking, so we turn the phone's tilt and compass
@@ -1048,12 +940,12 @@ function backHome(showFinale) {
   stopCamera(); [gilli, gilliShadow, handDanda, reticle, marker].forEach((o) => { o.visible = false; });
   mode = 'home'; G.state = 'idle'; $('hud').style.display = 'none'; $('home').style.display = 'flex'; $('fallback').hidden = true;
   $('act').hidden = true; bigMsg('', ''); $('warn').classList.remove('on');
-  renderPlayers();   // home shows everyone's updated best
+  renderBest();   // home shows your updated best
   $('home').scrollTop = 0;
 }
 $('exit').addEventListener('click', () => backHome(false));
-$('b-ar').addEventListener('click', () => { if (needsClean()) return; freshNameBox(); askMotion(); ensureAudio(); $('err').textContent = ''; startAR(); });
-$('b-cam').addEventListener('click', () => { if (needsClean()) return; freshNameBox(); askMotion(); ensureAudio(); $('err').textContent = ''; startCamera(); });
+$('b-ar').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startAR(); });
+$('b-cam').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startCamera(); });
 
 function makeQR() {
   if (typeof qrcode === 'undefined') return;
@@ -1064,7 +956,7 @@ function makeQR() {
   $('qrbox').hidden = false;
 }
 if (isDesk) makeQR();
-loadPlayers(); renderPlayers(); afterReload();
+loadBest(); renderBest(); showStart();
 
 /* =====================================================================
    PART 11 — Every frame
@@ -1111,7 +1003,7 @@ window.addEventListener('resize', () => {
 });
 
 // For testing on a computer (no sensors): GD.flick(400) pretends a 400°/s flick
-window.GD = { G, P, T, setState, get state() { return G.state; }, camera, gilli, handDanda,
+window.GD = { G, ME, T, setState, get state() { return G.state; }, camera, gilli, handDanda,
   flick: (rot, acc = 0) => { inject.rot = rot; inject.acc = acc; },
   look: (pitchDeg, yawDeg = 0) => { camera.rotation.set(pitchDeg * D2R, yawDeg * D2R, 0); },
   startTest: () => { mode = 'test'; resetGame(); enterViewing(); camera.position.set(0, EYE, 0); spot.set(0, 0, -0.9); spotAxis.set(0, 0, 1); firstTurn(); },
