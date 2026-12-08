@@ -1,15 +1,65 @@
 {
- "REFRESHED": "2026-12-06T21:51:26+05:30",
+ "REFRESHED": "2026-12-07T21:52:17+05:30",
  "SIGNALS": [
   {
-   "id": "2129266700269068584",
-   "handle": "AndrewCurran_",
-   "name": "Andrew Curran",
-   "url": "https://x.com/AndrewCurran_/status/2129266700269068584",
-   "posted": "2026-12-05T22:58:35+05:30",
+   "id": "2129327467144061154",
+   "handle": "omarsar0",
+   "name": "elvis",
+   "url": "https://x.com/omarsar0/status/2129327467144061154",
+   "posted": "2026-12-06T03:00:03+05:30",
+   "topic": "Research",
+   "kind": "Report",
+   "summary": "Highlights a Google DeepMind paper arguing AI systems are better modelled as ecosystems of task-bounded services than as single unified agents."
+  },
+  {
+   "id": "2129264898932899987",
+   "handle": "AnthropicAI",
+   "name": "Anthropic",
+   "url": "https://x.com/AnthropicAI/status/2129264898932899987",
+   "posted": "2026-12-05T22:51:26+05:30",
+   "topic": "Research",
+   "kind": "Official",
+   "summary": "Anthropic published a joint statement from Anthropic and OpenAI about recent advances in cryptography."
+  },
+  {
+   "id": "2129198074043982223",
+   "handle": "Nature",
+   "name": "nature",
+   "url": "https://x.com/Nature/status/2129198074043982223",
+   "posted": "2026-12-05T18:25:54+05:30",
+   "topic": "Research",
+   "kind": "Report",
+   "summary": "Nature reports OpenAI's claim that its AI model has solved the four-dimensional Poincaré conjecture, a famous open problem in topology."
+  },
+  {
+   "id": "2129134960346841599",
+   "handle": "alexwickham",
+   "name": "Alex Wickham",
+   "url": "https://x.com/alexwickham/status/2129134960346841599",
+   "posted": "2026-12-05T14:15:06+05:30",
    "topic": "Policy",
    "kind": "Report",
-   "summary": "Reports a joint statement from Anthropic and OpenAI, saying each lab separately made a cryptography breakthrough and voluntarily disclosed it to the government."
+   "summary": "Reports that the head of MI6 called for crisis hotlines between the West and China to address potentially catastrophic threats from AI."
+  },
+  {
+   "id": "2128981211897110705",
+   "handle": "nealmohan",
+   "name": "Neal Mohan",
+   "url": "https://x.com/nealmohan/status/2128981211897110705",
+   "posted": "2026-12-05T04:04:10+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "YouTube's CEO announced steps on AI and artists, including starting to roll out technology that helps participating artists find AI-generated songs that copy them."
+  },
+  {
+   "id": "2128949346867843393",
+   "handle": "ArtificialAnlys",
+   "name": "Artificial Analysis",
+   "url": "https://x.com/ArtificialAnlys/status/2128949346867843393",
+   "posted": "2026-12-05T01:57:32+05:30",
+   "topic": "Open models",
+   "kind": "Report",
+   "summary": "MiniMax M4 scores 47 on the Artificial Analysis Intelligence Index, matching Kimi K3.1 Pro at less than half the cost per task, the firm reports."
   },
   {
    "id": "2128932614069444731",
@@ -22,54 +72,14 @@
    "summary": "Anthropic shared the pretraining loss trend for its models, with Chief Science Officer Jared Kaplan discussing the pros and cons of using loss to pace frontier AI."
   },
   {
-   "id": "2128874428620505359",
-   "handle": "GoogleAI",
-   "name": "Google AI",
-   "url": "https://x.com/GoogleAI/status/2128874428620505359",
-   "posted": "2026-12-04T20:59:51+05:30",
-   "topic": "Models",
+   "id": "2128922376792670640",
+   "handle": "Publera",
+   "name": "Jesse Dwyer",
+   "url": "https://x.com/Publera/status/2128922376792670640",
+   "posted": "2026-12-05T00:10:22+05:30",
+   "topic": "Tech",
    "kind": "Official",
-   "summary": "Google AI's weekly recap lists CellGemma, MedGemma 2 (both open models built on Gemma 4), and the new Gemini 4 Live and Gemini 4 Live Translate."
-  },
-  {
-   "id": "2128730946472157352",
-   "handle": "Analyticsindiam",
-   "name": "AIM",
-   "url": "https://x.com/Analyticsindiam/status/2128730946472157352",
-   "posted": "2026-12-04T11:29:42+05:30",
-   "topic": "India",
-   "kind": "Report",
-   "summary": "Reports that Tech Mahindra is expanding its Google Cloud partnership to bring Gemini Enterprise to 50,000 employees across engineering, corporate and operations teams."
-  },
-  {
-   "id": "2128672205282435077",
-   "handle": "Alibaba_Qwen",
-   "name": "Qwen",
-   "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077",
-   "posted": "2026-12-04T07:36:17+05:30",
-   "topic": "Open models",
-   "kind": "Official",
-   "summary": "Qwen released Qwen4-35B-A3B under Apache 2.0, a multimodal model with 35B total and 3B activated parameters and a native context of 1 million tokens."
-  },
-  {
-   "id": "2128670932797739061",
-   "handle": "rajanpatel",
-   "name": "Rajan Patel",
-   "url": "https://x.com/rajanpatel/status/2128670932797739061",
-   "posted": "2026-12-04T07:31:13+05:30",
-   "topic": "AI",
-   "kind": "Official",
-   "summary": "Google is bringing Gemini 4 Neon to Search for complex questions. It is rolling out to Google AI Pro and Ultra subscribers globally."
-  },
-  {
-   "id": "2128536778009108496",
-   "handle": "GoogleDeepMind",
-   "name": "Google DeepMind",
-   "url": "https://x.com/GoogleDeepMind/status/2128536778009108496",
-   "posted": "2026-12-03T22:38:08+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Google DeepMind introduced MedGemma 2, an open multimodal model built on Gemma 4 to help developers create health apps with clinical oversight and verifiable care guidelines."
+   "summary": "Says Perplexity found an ongoing hack of Pipedream and has disabled hundreds of connectors in its Computer product while it investigates."
   }
  ]
 }

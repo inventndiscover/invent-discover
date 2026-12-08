@@ -90,22 +90,22 @@
    "Workshop"
   ],
   "area": "Nariman Point",
-  "venue": "Little Theatre, NCPA, Nariman Point",
+  "venue": "Little Theatre Foyer, NCPA",
   "start": "2026-12-14T18:00",
   "end": "19:30",
   "fmt": "Offline",
   "price": 200,
-  "priceNote": "₹200 registration (NCPA page)",
+  "priceNote": "₹200 registration (members and non-members)",
   "aud": [
    "Creator",
    "Professional"
   ],
-  "src": "AllEvents",
-  "url": "https://allevents.in/mumbai/ai-for-the-performing-arts/3900031055193452",
+  "src": "Official event site",
+  "url": "https://www.ncpamumbai.com/event/ai-for-the-performing-arts",
   "org": "WZCC",
   "access": "open",
   "desc": "A workshop led by a tech trainer on using simple AI tools for writing, research and creative work, with live demos aimed at musicians and performers.",
-  "also": "NCPA",
+  "also": "AllEvents",
   "firstSeen": "2026-11-17"
  },
  "ai-leadership-playbook": {
@@ -2030,6 +2030,33 @@
   "desc": "The sixth Mumbai Meets AI: a keynote, a fireside chat with practitioners, and networking. Seats count only if you register on Luma, even though it is also listed on Meetup.",
   "firstSeen": "2026-09-28"
  },
+ "mv-day-healthcare-dec11": {
+  "id": "mv-day-healthcare-dec11",
+  "title": "MV Day 2026: Healthcare Edition",
+  "cat": "Startup",
+  "tags": [
+   "Founders",
+   "HealthTech",
+   "Investors"
+  ],
+  "area": "Powai",
+  "venue": "SINE, IIT Bombay",
+  "start": "2026-12-11T17:30",
+  "end": "21:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free; apply and wait for confirmation",
+  "aud": [
+   "Founder",
+   "Professional"
+  ],
+  "src": "Official event site",
+  "url": "https://malpaniventures.substack.com/p/good-reads-239-mv-day-2026-healthcare",
+  "org": "Malpani Ventures",
+  "access": "approval",
+  "desc": "An evening on healthcare startups hosted by Malpani Ventures with IIT Bombay's incubator SINE. Applications are reviewed before attendance is confirmed.",
+  "firstSeen": "2026-12-08"
+ },
  "observability-hackathon-grafana-dec19": {
   "id": "observability-hackathon-grafana-dec19",
   "title": "Observability Hackathon 2026 (Grafana & Friends Mumbai)",
@@ -2852,5 +2879,33 @@
   "access": "open",
   "desc": "An interactive exhibition built from a 30-day diary kept by women and gender-marginalised urban professionals facing climate impacts at work, with room installations and games.",
   "firstSeen": "2026-09-28"
+ },
+ "webathon-3-mhsscoe-2027": {
+  "id": "webathon-3-mhsscoe-2027",
+  "title": "Webathon 3.0 Hackathon (M.H. Saboo Siddik College)",
+  "cat": "Tech",
+  "tags": [
+   "Hackathon",
+   "Web",
+   "Students"
+  ],
+  "area": "Byculla",
+  "venue": "M.H. Saboo Siddik College of Engineering (finale)",
+  "start": "2027-01-02",
+  "end": null,
+  "endDate": "2027-01-21",
+  "timeNote": "Online round 2 Jan; offline finale 21 Jan, reporting 9 AM",
+  "fmt": "Hybrid",
+  "price": 400,
+  "priceNote": "₹400 plus taxes per team; register by 18 Dec",
+  "aud": [
+   "Student"
+  ],
+  "src": "Official event site",
+  "url": "https://webathon.mhsscoe.acm.org",
+  "org": "ACM MHSSCOE",
+  "access": "open",
+  "desc": "A two-round web development hackathon: teams submit an idea online, and shortlisted teams build at the Byculla campus.",
+  "firstSeen": "2026-12-08"
  }
 }
