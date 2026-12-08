@@ -53,23 +53,21 @@
   .steps .n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;
     border:1px solid var(--wood);color:#ffe2b0;box-shadow:0 0 8px rgba(217,166,107,.4)}
   .steps .dv{font-family:var(--deva);color:#ffe2b0}
-  .seg{display:flex;gap:8px;margin:0 0 10px}
-  .seg button{flex:1;padding:9px 4px;border-radius:12px;border:1px solid rgba(155,107,255,.4);background:transparent;color:var(--text);font:500 13.5px Geist,system-ui,sans-serif;cursor:pointer}
-  .seg button .dv{display:block;font-family:var(--deva);font-size:16px;color:#ffe2b0}
-  .seg button.on{border-color:var(--wood);background:rgba(217,166,107,.12);box-shadow:0 0 14px rgba(217,166,107,.4)}
-  .names{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
-  .names input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(155,107,255,.45);background:rgba(5,6,10,.6);color:var(--text);font:500 15px Geist,system-ui,sans-serif;outline:none}
-  .names input:focus{border-color:var(--pink);box-shadow:0 0 12px rgba(255,79,216,.35)}
-  .names input[hidden]{display:none}
-  /* The toss coin: two faces back to back; JS spins it on the Y axis */
-  .coinwrap{text-align:center;margin:4px 0 14px;perspective:600px}
-  .coinwrap[hidden]{display:none}
-  .coin{width:104px;height:104px;margin:8px auto;position:relative;transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
-  .coin .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;padding:10px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-    font:700 14px/1.15 Geist,system-ui,sans-serif;color:#2b1806;word-break:break-word;
-    background:radial-gradient(circle at 35% 30%,#ffe9a8,#e7b54a 55%,#a8761c);border:3px solid #ffd77a;box-shadow:0 0 22px rgba(255,171,26,.55), inset 0 0 0 6px rgba(120,70,10,.25)}
-  .coin .f2{transform:rotateY(180deg);background:radial-gradient(circle at 35% 30%,#f3f3f3,#c9c9d6 55%,#7d7d92);border-color:#e9e9ff;box-shadow:0 0 22px rgba(155,107,255,.55), inset 0 0 0 6px rgba(60,60,90,.25)}
-  #tossres{margin:6px 0 0;font-size:14.5px;min-height:1.3em;color:#ffe2b0}
+  .label .lite{letter-spacing:0;text-transform:none;color:var(--muted);opacity:.8;margin-left:4px}
+  /* Saved players: tap a name to pick it; × deletes (tap twice) */
+  #plist{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}
+  .prow2{display:flex;gap:6px}
+  .prow2 .pick{flex:1;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid rgba(155,107,255,.4);
+    background:transparent;color:var(--text);font:500 15px Geist,system-ui,sans-serif;cursor:pointer;text-align:left}
+  .prow2 .pick b{font:600 13.5px ui-monospace,Geist,monospace;color:#ffe2b0}
+  .prow2 .pick.on{border-color:var(--wood);background:rgba(217,166,107,.12);box-shadow:0 0 14px rgba(217,166,107,.4)}
+  .prow2 .del{width:42px;border-radius:10px;border:1px solid rgba(255,107,138,.45);background:transparent;color:#ffc0cc;font:500 15px Geist,system-ui,sans-serif;cursor:pointer}
+  .prow2 .del.sure{width:78px;background:rgba(255,79,106,.18);font-size:12.5px}
+  .addrow{display:flex;gap:6px;margin:0 0 14px}
+  .addrow[hidden]{display:none}
+  .addrow input{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid rgba(155,107,255,.45);background:rgba(5,6,10,.6);color:var(--text);font:500 15px Geist,system-ui,sans-serif;outline:none}
+  .addrow input:focus{border-color:var(--pink);box-shadow:0 0 12px rgba(255,79,216,.35)}
+  .addrow button{padding:0 16px;border-radius:10px;border:1px solid var(--violet);background:rgba(155,107,255,.25);color:var(--text);font:500 15px Geist,system-ui,sans-serif;cursor:pointer}
   .checks{list-style:none;margin:0 0 16px;padding:0;font-size:13.5px}
   .checks li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
   .yes{color:var(--ok)} .noo{color:var(--no)} .wait{color:var(--muted)}
@@ -93,18 +91,6 @@
   #qrbox b{color:var(--text)}
   #stamp-home{margin:12px 0 0;font-size:10.5px;color:var(--muted)}
 
-  /* Result card after a game */
-  #finale{display:none;text-align:center;padding:18px 0 10px}
-  #finale .big{font-family:var(--deva);font-size:34px;color:var(--wood);text-shadow:0 0 18px rgba(217,166,107,.6)}
-  #finale .latin{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#ffe2b0;margin-top:2px;text-shadow:0 0 12px rgba(255,79,216,.45)}
-  #finale table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0;text-align:left}
-  #finale th{font-weight:500;color:var(--muted);font-size:12px;padding:4px 2px;border-bottom:1px solid rgba(255,255,255,.1)}
-  #finale td{padding:7px 2px;border-bottom:1px solid rgba(255,255,255,.06)}
-  #finale th.r,#finale td.r{text-align:right}
-  #finale td.win{color:var(--marigold)}
-  #finale p.tip{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
-  .after #finale{display:block}
-  .after #start{display:none}
 
   /* ---------- HUD (shown while playing; also the AR overlay) ---------- */
   #hud{position:fixed;inset:0;z-index:2;display:none;pointer-events:none}
@@ -126,6 +112,21 @@
   .prow .who .dv{font-family:var(--deva);font-size:14px;margin-left:4px}
   .prow .role{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:99px;border:1px solid rgba(255,255,255,.15)}
   .prow .pts{font:700 20px/1 ui-monospace,Geist,monospace;color:#fff;min-width:44px;text-align:right}
+  .stats{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+  .stats b{display:block;font:700 17px/1.2 ui-monospace,Geist,monospace;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  #act2{pointer-events:auto;padding:13px 18px;border-radius:14px;font:600 15px Geist,system-ui,sans-serif;color:#fff;cursor:pointer;background:rgba(5,6,10,.75);border:1px solid var(--blue);box-shadow:0 0 16px rgba(76,201,255,.4)}
+  #act2[hidden]{display:none}
+  #act2 .dv{font-family:var(--deva);font-size:17px;margin-right:6px}
+  #picker{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));pointer-events:auto;padding:14px;border-radius:16px;
+    background:rgba(5,6,10,.92);border:1px solid var(--violet);box-shadow:0 0 26px rgba(155,107,255,.45);display:flex;flex-direction:column;gap:8px;max-width:440px;margin:0 auto}
+  #picker[hidden]{display:none}
+  #picker .ptitle{font-weight:600;font-size:15px}
+  #picker .ptitle .dv{font-family:var(--deva);color:#ffe2b0;font-weight:400;margin-right:6px}
+  #pickList{display:flex;flex-direction:column;gap:6px}
+  #pickList button{display:flex;justify-content:space-between;padding:11px 12px;border-radius:10px;border:1px solid rgba(155,107,255,.45);background:transparent;color:var(--text);font:500 15px Geist,system-ui,sans-serif;cursor:pointer}
+  #pickList button b{font:600 13.5px ui-monospace,monospace;color:#ffe2b0}
+  #pickList button.on{border-color:var(--wood)}
   .prow.bat{color:var(--text)}
   .prow.bat .role{border-color:var(--wood);color:#ffe2b0;box-shadow:0 0 8px rgba(217,166,107,.45)}
   .prow.bat .pts{text-shadow:0 0 12px rgba(217,166,107,.7)}
@@ -186,8 +187,8 @@
     <button id="exit" class="pill">Exit</button>
   </div>
   <div id="board">
-    <div class="prow" id="row0"><span class="who" id="who0">Player 1</span><span class="role" id="role0"></span><span class="pts" id="pts0">–</span></div>
-    <div class="prow" id="row1"><span class="who" id="who1">Player 2</span><span class="role" id="role1"></span><span class="pts" id="pts1">–</span></div>
+    <div class="prow bat"><span class="who" id="pname">–</span><span class="role">batting</span></div>
+    <div class="stats"><span>This hit <b id="plast">–</b></span><span>Your best <b id="pbest">–</b></span><span>🏆 <b id="ptop">–</b></span></div>
   </div>
   <div id="dist"></div>
   <div id="power"><div class="track"><div class="fill" id="pfill"></div></div><div class="lbl" id="plbl"></div></div>
@@ -197,49 +198,36 @@
   <div id="bottom">
     <button id="fallback" class="pill" hidden>Use camera view instead</button>
     <div id="hint"></div>
-    <button id="act" hidden></button>
+    <div class="acts"><button id="act" hidden></button><button id="act2" hidden></button></div>
+  </div>
+  <div id="picker" hidden>
+    <div class="ptitle"><span class="dv">अगला खिलाड़ी</span> Who plays next?</div>
+    <div id="pickList"></div>
+    <button class="pill" id="pickCancel">Cancel</button>
   </div>
 </div>
 
 <div id="home">
   <div class="card">
-    <div id="finale">
-      <div class="big" id="fin-dv">जीत गए!</div>
-      <div class="latin" id="fin-en">Winner</div>
-      <table id="fin-table"></table>
-      <p class="tip" id="fin-tip"></p>
-      <button class="btn main" id="again">Play again</button>
-      <a class="btn" href="../../">Back to Invent &amp; Discover</a>
-    </div>
     <div id="start">
       <div class="eyebrow" style="margin-top:18px">Invent · AR · Play</div>
       <h1>Gilli-Danda</h1>
       <div class="deva-title">गिल्ली-डंडा</div>
-      <p class="sub">The gali (street) game on your own floor. The gilli lies on the floor and your phone is the danda. Bounce it up, then hit it as far as you can. Play solo, or with a friend on one phone.</p>
+      <p class="sub">The gali (street) game on your own floor. The gilli lies on the floor and your phone is the danda. Bounce it up, then hit it as far as you can, and keep trying to beat your best.</p>
 
       <div class="label">How to play</div>
       <ol class="steps">
         <li><span class="n">1</span><span><b>Place</b> <span class="dv">रखो</span>: point at the floor and tap to put the gilli down, about 1 m in front of you.</span></li>
         <li><span class="n">2</span><span><b>Bounce</b> <span class="dv">उछालो</span>: point at the gilli and swing the phone <b>up</b>. The gilli bounces into the air.</span></li>
         <li><span class="n">3</span><span><b>Hit</b> <span class="dv">मारो</span>: while it's up, swing the phone <b>sideways</b>. The faster the swing, the farther it flies.</span></li>
-        <li><span class="n">4</span><span><b>Win</b> <span class="dv">जीतो</span>: we measure how far it went from the start. With two players, both hit from the same spot and the longer hit wins.</span></li>
+        <li><span class="n">4</span><span><b>Beat your best</b> <span class="dv">रिकॉर्ड तोड़ो</span>: we measure how far it went from the start. Keep hitting to beat your best, or hand the phone to the next player. Long hits are hard!</span></li>
       </ol>
 
-      <div class="label">Players</div>
-      <div class="seg" id="pmode">
-        <button data-n="1" class="on"><span class="dv">अकेले</span>Solo</button>
-        <button data-n="2"><span class="dv">दो खिलाड़ी</span>Two players</button>
-      </div>
-      <div class="names">
-        <input id="n1" maxlength="14" placeholder="Your name" autocomplete="off">
-        <input id="n2" maxlength="14" placeholder="Player 2 name" autocomplete="off" hidden>
-      </div>
-      <div id="tossbox" hidden>
-        <button class="btn main" id="b-toss"><span class="dv" style="font-family:var(--deva)">टॉस</span> Toss the coin</button>
-        <div class="coinwrap" id="coinwrap" hidden>
-          <div class="coin" id="coin"><div class="face f1" id="cf1"></div><div class="face f2" id="cf2"></div></div>
-          <p id="tossres"></p>
-        </div>
+      <div class="label">Who's playing? <span class="lite">Up to 5 names, saved on this phone</span></div>
+      <div id="plist"></div>
+      <div class="addrow" id="addrow">
+        <input id="newname" maxlength="14" placeholder="Add a name" autocomplete="off">
+        <button id="addbtn">Add</button>
       </div>
 
       <ul class="checks">
@@ -253,12 +241,12 @@
       <button class="btn" id="b-cam" hidden>Open camera view</button>
       <p id="err"></p>
     </div>
-    <div class="safety">⚠️ <b>Notice before you begin.</b> Your phone is the danda, so: <b>hold it firmly</b> (use a wrist strap if you have one), <b>clear the space around you</b>, keep others <b>an arm's length away</b>, <b>swing gently</b>, and <b>never throw or let go of the phone</b>. A small, smooth wrist swing is all it takes; swings that are too hard don't count. Camera and motion data stay on your phone; nothing is stored or sent. Best with sound on. Educational demo. Made for learning and research, not for commercial use.</div>
+    <div class="safety">⚠️ <b>Notice before you begin.</b> Your phone is the danda, so: <b>hold it firmly</b> (use a wrist strap if you have one), <b>clear the space around you</b>, keep others <b>an arm's length away</b>, <b>swing gently</b>, and <b>never throw or let go of the phone</b>. A small, smooth wrist swing is all it takes; swings that are too hard don't count. Camera and motion data stay on your phone and are never stored or sent. Player names and best distances are saved only on this phone; you can delete them any time. Best with sound on. Educational demo. Made for learning and research, not for commercial use.</div>
     <details class="know">
       <summary>Know the game · खेल के बारे में</summary>
       <p>Gilli-Danda is played with two sticks: a short gilli, tapered at both ends (about 3 in / 7.5 cm), and a longer danda (sources give 1.5 to 2 ft; we use 60 cm). It is one of South Asia's oldest street games and is often linked to the ancient game <i>ghaṭikā</i>; its age is commonly put at around 2,500 years.</p>
       <p>It goes by many names: Viti-Dandu in Marathi, Chinni-Dandu in Kannada, Kitti-Pul in Tamil, Gooti-Billa in Telugu, Dangguli in Bengali, Dandi Biyo in Nepal, and Tip-cat in English. Rules change from street to street. Points are commonly counted in danda lengths, and in some versions hitting the gilli twice in the air doubles the score.</p>
-      <p>Our version keeps just the heart of the game: bounce the gilli up and hit it as far as you can. With two players, both hit from the same spot and the longer hit wins.</p>
+      <p>Our version keeps just the heart of the game: bounce the gilli up and hit it as far as you can, then try to beat your best.</p>
     </details>
     <div id="qrbox" hidden>
       <canvas id="qr"></canvas>
@@ -281,7 +269,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
 
-const BUILD = 'Gilli-Danda · v5 · Build 8 Dec 2026';
+const BUILD = 'Gilli-Danda · v6 · Build 8 Dec 2026';
 const $ = (id) => document.getElementById(id);
 $('stamp').textContent = BUILD;
 $('stamp-home').textContent = BUILD;
@@ -323,11 +311,12 @@ const T = {
   onRot: 90, onAcc: 3.5,             // a burst starts above these
   tapRot: 130, tapAcc: 4.5,          // a tap (pop-up) needs at least this
   swingRot: 260, swingAcc: 8,        // a swing (hit) needs at least this
-  fullRot: 800, fullAcc: 20,         // full power at this (smooth, not wild)
+  fullRot: 980, fullAcc: 26,         // full power only near this: very fast, still under the too-hard limit
   hardRot: 1100, hardAcc: 28,        // too hard: not counted + warning
   pop: [2.3, 3.3],                   // pop-up speed (m/s): soft → firm tap
   slow: 0.42,                        // slow motion while the gilli is in the air (1 = real time)
-  launch: [7, 22],                   // hit speed (m/s): weakest → best swing (≈ 4 m → 45 m)
+  launch: [4, 21],                   // hit speed (m/s): weakest → best swing (≈ 1.5 m → 40 m)
+  curve: 2.2,                        // power curve: >1 makes long hits HARD (see trySwing)
   DANDA: 0.60,                       // one danda length = 60 cm = 1 point
   reach: 2.0,                        // AR: you must stand this close to the gilli to bounce it (m)
 };
@@ -632,47 +621,51 @@ const EYE = 1.35;                                                            // 
      ready  → gilli lies on the floor; swing the phone UP to bounce it
      air    → gilli in the air (slow motion); swing SIDEWAYS to hit it
      flight → gilli flies off; the distance counts up
-     landed → distance shown; pass the phone (two players) or see the result
-     pass   → next player takes the phone; the gilli is back at the SAME spot
+     landed → distance shown; hit again, or pick the next player
    A bounce that is never hit just lands again: no penalty, try again.      */
-const P = [];                                     // players: { name, dist }
-const G = { state: 'idle', stateT: 0, order: [0], turn: 0, gp: new THREE.Vector3(), gv: new THREE.Vector3(), spin: new THREE.Vector3(),
+const P = [];                                     // saved players (max 5): { name, best, hits }
+const G = { state: 'idle', stateT: 0, cur: 0, last: null, gp: new THREE.Vector3(), gv: new THREE.Vector3(), spin: new THREE.Vector3(),
   apex: 0, h0: 0, flightD: 0, inAir: false, freeze: false, timeScale: 1, hardWarnT: 0, swingAnim: 0, tapAnim: 0 };
-const cur = () => P[G.order[G.turn]];
+const cur = () => P[G.cur];
 const GILLI_R = 0.0105;                           // the gilli's radius: lying flat, its centre is this high off the floor
 
 function setState(s) {
   G.state = s; G.stateT = 0;
-  $('act').hidden = true;
+  $('act').hidden = true; $('act2').hidden = true; $('picker').hidden = true; $('hint').style.visibility = '';
   handDanda.visible = ['ready', 'air', 'flight'].includes(s);
   if (s === 'place') hint('Point your phone at the floor. When the ring appears, tap to put the gilli down about 1 m in front of you.');
   if (s === 'ready') { restGilli(); hint(`${cur().name}: point at the gilli and swing the phone UP to bounce it.`); }
   if (s === 'air') { bigMsg('', ''); hint('Now swing SIDEWAYS to hit it far! मारो!'); }
   if (s === 'flight') hint('Shot! शाबाश!');
   if (s === 'landed') {
-    const more = G.turn < G.order.length - 1;
-    hint(more ? `Pass the phone to ${P[G.order[G.turn + 1]].name}. Hand it over, don't throw it!` : 'All done!');
-    act(more ? 'आगे' : 'नतीजा', more ? `Pass to ${P[G.order[G.turn + 1]].name}` : 'See the result');
-  }
-  if (s === 'pass') {
-    gilli.visible = false; gilliShadow.visible = false;
-    bigMsg(`${cur().name}`, 'your turn');
-    hint('Hold the phone firmly. The gilli goes back to the same starting spot.');
-    act('तैयार', "I'm ready");
+    hint(P.length > 1 ? 'Hit again to beat your best, or hand the phone (gently!) to the next player.' : 'Hit again to beat your best!');
+    act('फिर से', 'Hit again');
+    if (P.length > 1) { $('act2').innerHTML = '<span class="dv">अगला</span>Next player'; $('act2').hidden = false; }
   }
   updateHUD();
 }
 function act(dv, en) { $('act').innerHTML = `<span class="dv">${dv}</span>`; $('act').append(en); $('act').hidden = false; }
 $('act').addEventListener('click', () => {
   ensureAudio(); tick();
-  if (G.state === 'landed') {
-    if (G.turn < G.order.length - 1) { G.turn++; setState('pass'); }
-    else backHome(true);
-  } else if (G.state === 'pass') {
-    if (mode !== 'ar') putSpotAhead();             // camera view: the start spot is always just ahead of you
-    bigMsg('', ''); setState('ready');
-  }
+  if (G.state === 'landed') { if (mode !== 'ar') putSpotAhead(); bigMsg('', ''); setState('ready'); }   // same player, same start spot
 });
+// NEXT PLAYER: show the saved names; tapping one makes them the batter. The gilli goes back to the same start spot.
+$('act2').addEventListener('click', () => {
+  ensureAudio(); tick(); const L = $('pickList'); L.textContent = '';
+  P.forEach((p, i) => {
+    const b = document.createElement('button'); if (i === G.cur) b.className = 'on';
+    b.append(p.name); const v = document.createElement('b'); v.textContent = p.best ? `${p.best.toFixed(1)} m` : 'new'; b.append(v);
+    b.addEventListener('click', () => {
+      tick(); G.cur = i; G.last = null; savePlayers(i);
+      if (mode !== 'ar') putSpotAhead();
+      bigMsg(p.name, 'your turn'); setTimeout(() => { if (G.state === 'ready') bigMsg('', ''); }, 1600);
+      setState('ready');
+    });
+    L.append(b);
+  });
+  $('act').hidden = true; $('act2').hidden = true; $('picker').hidden = false; $('hint').style.visibility = 'hidden';
+});
+$('pickCancel').addEventListener('click', () => { $('picker').hidden = true; $('hint').style.visibility = ''; $('act').hidden = false; $('act2').hidden = false; });
 
 function putSpotAhead() { spot.copy(camPos).addScaledVector(fwdH, 0.9); spot.y = floorY; spotAxis.copy(fwdH).negate(); }
 // Gilli at rest: lying flat on the floor, across your view (left to right). Nothing under it.
@@ -717,7 +710,11 @@ function tryBounce(rot, acc, aim) {
   setState('air');
 }
 // 2) HIT: swing sideways while it's up. Faster swing = faster gilli = farther.
-//    Example: a 400°/s swing → about 14 m; an 800°/s swing → about 45 m.
+//    Long hits are made HARD in two ways:
+//      a) power curve: power = (how fast, 0–1) ^ 2.2, so you have to swing really fast.
+//         Example: 50% of top speed gives only 22% power; 90% gives 79%.
+//      b) timing: hitting near the TOP of the bounce gives full power; early or late loses up to 40%.
+//    Rough guide: a 500°/s swing ≈ 3 m, 700°/s ≈ 9 m, 900°/s at the top of the bounce ≈ 28 m.
 function trySwing(rot, acc, aim) {
   if (rot < T.swingRot && acc < T.swingAcc) {       // not fast enough to be a hit
     G.freeze = false;
@@ -725,7 +722,9 @@ function trySwing(rot, acc, aim) {
     whoosh(0.4); hint('Too soft! Swing sideways a bit quicker (smoothly).'); return;
   }
   if (G.h0 < 0.02) { G.freeze = false; whoosh(0.6); return; }   // it had already come down
-  const p = strength(rot, acc, T.swingRot, T.fullRot, T.swingAcc, T.fullAcc);   // 0 = slowest hit, 1 = fastest
+  const raw = strength(rot, acc, T.swingRot, T.fullRot, T.swingAcc, T.fullAcc);  // 0 = slowest hit, 1 = fastest
+  const q = clamp(0.6 + 0.4 * (G.h0 / Math.max(0.05, G.apex)), 0.6, 1);        // timing: 1 = hit at the top
+  const p = Math.pow(raw, T.curve) * q;
   const speed = T.launch[0] + (T.launch[1] - T.launch[0]) * p;
   const ang = (35 + rand(-3, 3)) * D2R;
   // direction: where the phone was facing when the swing started (top edge counts as "ahead" when pointing down)
@@ -735,7 +734,7 @@ function trySwing(rot, acc, aim) {
   G.spin.set(rand(-20, 20), rand(-10, 10), rand(30, 45));
   G.freeze = false; G.timeScale = 1; G.flightD = 0;
   G.swingAnim = 1; crackHit(0.7 + 0.5 * p); whoosh(0.8);
-  $('pfill').style.width = `${Math.round(100 * p)}%`; $('plbl').textContent = `Swing speed ${Math.round(rot)}°/s · power ${Math.round(100 * p)}%`; $('power').classList.add('on');
+  $('pfill').style.width = `${Math.round(100 * p)}%`; $('plbl').textContent = `Swing ${Math.round(rot)}°/s · timing ${Math.round(100 * q)}% · power ${Math.round(100 * p)}%`; $('power').classList.add('on');
   setState('flight');
 }
 
@@ -760,9 +759,10 @@ function updateGilli(dt) {
     G.flightD = Math.hypot(G.gp.x - spot.x, G.gp.z - spot.z);   // distance from the START spot, along the floor
     if (G.gp.y <= y0 && G.gv.y < 0) {
       G.gp.y = y0; thud(clamp(3 / Math.max(1, G.flightD), 0.15, 1)); dustPuff(G.gp.clone(), 10, 0.12);
-      cur().dist = G.flightD;
-      const n = Math.floor(G.flightD / T.DANDA);
-      bigMsg(`${G.flightD.toFixed(1)} m`, `${cur().name} · ${n} danda lengths`); if (G.flightD >= 15) cheer();
+      const me = cur(), n = Math.floor(G.flightD / T.DANDA), isBest = G.flightD > (me.best || 0);
+      G.last = G.flightD; me.hits = (me.hits || 0) + 1; if (isBest) me.best = G.flightD; savePlayers(G.cur);
+      if (isBest && me.hits > 1) { bigMsg('नया रिकॉर्ड!', `New best: ${G.flightD.toFixed(1)} m · ${n} danda lengths`); cheer(); }
+      else bigMsg(`${G.flightD.toFixed(1)} m`, `${me.name} · ${n} danda lengths`);
       setState('landed');
     }
   }
@@ -801,14 +801,12 @@ function bigMsg(dv, en, cls) { $('big-dv').textContent = dv; $('big-en').textCon
 function hint(s) { $('hint').textContent = s; }
 let fpsTxt = '';
 function updateHUD() {
-  for (let i = 0; i < 2; i++) {
-    const r = $('row' + i); r.style.display = P[i] ? '' : 'none'; if (!P[i]) continue;
-    const now = G.state !== 'idle' && G.order[G.turn] === i;
-    r.className = 'prow' + (now ? ' bat' : ' field');
-    $('who' + i).textContent = P[i].name;
-    $('role' + i).textContent = now ? 'batting' : P[i].dist != null ? 'done' : 'waiting';
-    $('pts' + i).textContent = P[i].dist != null ? `${P[i].dist.toFixed(1)} m` : '–';
-  }
+  const me = cur();
+  $('pname').textContent = me ? me.name : '–';
+  $('plast').textContent = G.last != null ? `${G.last.toFixed(1)} m` : '–';
+  $('pbest').textContent = me && me.best ? `${me.best.toFixed(1)} m` : '–';
+  const top = P.reduce((a, p) => (p.best && (!a || p.best > a.best) ? p : a), null);
+  $('ptop').textContent = top ? `${top.name} ${top.best.toFixed(1)} m` : '–';
   if (G.state === 'flight' || G.state === 'landed') {
     const n = Math.floor(G.flightD / T.DANDA);
     $('dist').innerHTML = `${G.flightD.toFixed(1)} m · ${n} <span class="dv">${n === 1 ? 'डंडा' : 'डंडे'}</span> danda`;
@@ -823,52 +821,50 @@ $('stamp').addEventListener('click', () => { const r = $('readout'); r.style.dis
 /* =====================================================================
    PART 10 — Starting each mode
    ===================================================================== */
-/* ---------- Setup: Solo or two players, names, toss ---------- */
-let nPlayers = 1, tossDone = false, tossWinner = 0;
-const nameOf = (i) => ($('n' + (i + 1)).value.trim() || (nPlayers === 1 ? 'You' : `Player ${i + 1}`));
+/* ---------- Players: up to 5 names saved on this phone ----------
+   localStorage is the browser's small notebook for this site, kept only on this phone.
+   We save a list like [{ name: "Asha", best: 23.4, hits: 7 }, …] and read it back next time.
+   (Wrapped in try/catch because some private-browsing modes refuse it; the game still works.) */
+const STORE = 'gilli-danda-players-v1', MAXP = 5;
+function loadPlayers() {
+  try { const a = JSON.parse(localStorage.getItem(STORE) || '{}'); (a.list || []).slice(0, MAXP).forEach((p) => P.push({ name: String(p.name).slice(0, 14), best: +p.best || 0, hits: +p.hits || 0 })); G.cur = Math.min(+a.cur || 0, Math.max(0, P.length - 1)); } catch (e) {}
+}
+function savePlayers(curI = G.cur) { try { localStorage.setItem(STORE, JSON.stringify({ list: P, cur: curI })); } catch (e) {} }
+function renderPlayers() {
+  const L = $('plist'); L.textContent = '';
+  P.forEach((p, i) => {
+    const row = document.createElement('div'); row.className = 'prow2';
+    const pick = document.createElement('button'); pick.className = 'pick' + (i === G.cur ? ' on' : '');
+    pick.append(p.name); const b = document.createElement('b'); b.textContent = p.best ? `best ${p.best.toFixed(1)} m` : 'new'; pick.append(b);
+    pick.addEventListener('click', () => { G.cur = i; savePlayers(); renderPlayers(); });
+    const del = document.createElement('button'); del.className = 'del'; del.textContent = '×'; del.title = 'Delete';
+    del.addEventListener('click', () => {
+      if (!del.classList.contains('sure')) { del.classList.add('sure'); del.textContent = 'Delete?'; setTimeout(() => { del.classList.remove('sure'); del.textContent = '×'; }, 2500); return; }
+      P.splice(i, 1); if (G.cur >= P.length) G.cur = Math.max(0, P.length - 1); savePlayers(); renderPlayers();
+    });
+    row.append(pick, del); L.append(row);
+  });
+  $('addrow').hidden = P.length >= MAXP;
+  $('newname').placeholder = P.length ? 'Add another name' : 'Your name';
+  showStart();
+}
+function addPlayer() {
+  const n = $('newname').value.trim().slice(0, 14); if (!n || P.length >= MAXP) return;
+  P.push({ name: n, best: 0, hits: 0 }); G.cur = P.length - 1; $('newname').value = ''; savePlayers(); renderPlayers();
+}
+$('addbtn').addEventListener('click', addPlayer);
+$('newname').addEventListener('keydown', (e) => { if (e.key === 'Enter') addPlayer(); });
 function showStart() {
-  const ok = nPlayers === 1 || tossDone;
+  const ok = P.length > 0;
   $('b-ar').hidden = !(ok && caps.ar);
   $('b-cam').hidden = !(ok && caps.cam && caps.secure && !isDesk);
-  $('tossbox').hidden = nPlayers === 1;
-  $('b-toss').hidden = nPlayers === 1 || tossDone;
-}
-document.querySelectorAll('#pmode button').forEach((b) => b.addEventListener('click', () => {
-  nPlayers = +b.dataset.n; tossDone = false; $('coinwrap').hidden = true;
-  document.querySelectorAll('#pmode button').forEach((x) => x.classList.toggle('on', x === b));
-  $('n2').hidden = nPlayers === 1; $('n1').placeholder = nPlayers === 1 ? 'Your name' : 'Player 1 name';
-  showStart();
-}));
-['n1', 'n2'].forEach((id) => $(id).addEventListener('input', () => { if (tossDone) { tossDone = false; $('coinwrap').hidden = true; showStart(); } }));
-// THE TOSS: the coin has a name on each side. We pick the winner at random first,
-// then spin the coin a whole number of turns (+ half a turn if the back side won),
-// so it lands showing the winner. Example: 6 turns = 2160°, back side = 2160° + 180°.
-let coinTurn = 0;
-$('b-toss').addEventListener('click', () => {
-  ensureAudio();
-  $('cf1').textContent = nameOf(0); $('cf2').textContent = nameOf(1);
-  tossWinner = Math.random() < 0.5 ? 0 : 1;
-  coinTurn += 6;
-  $('coinwrap').hidden = false; $('tossres').textContent = 'टॉस… Tossing…'; $('b-toss').hidden = true;
-  $('coin').style.transform = `rotateX(12deg) rotateY(${coinTurn * 360 + (tossWinner ? 180 : 0)}deg)`;
-  for (let k = 0; k < 9; k++) setTimeout(() => tone(1700 + k * 40, 0.05, 0.04), k * 150);
-  setTimeout(() => {
-    tock(1); tossDone = true;
-    $('tossres').textContent = `${nameOf(tossWinner)} wins the toss and bats first!`;
-    showStart();
-  }, 1900);
-});
-function setupPlayers() {
-  P.length = 0;
-  for (let i = 0; i < nPlayers; i++) P.push({ name: nameOf(i), dist: null });
-  G.order = nPlayers === 1 ? [0] : [tossWinner, 1 - tossWinner]; G.turn = 0;
 }
 function resetGame() {
-  setupPlayers(); G.flightD = 0;
+  G.flightD = 0; G.last = null;
   gilli.visible = false; gilliShadow.visible = false; bigMsg('', ''); $('warn').classList.remove('on');
 }
 function enterViewing() { $('home').style.display = 'none'; $('hud').style.display = 'block'; document.querySelector('.card').classList.remove('after'); }
-function firstTurn() { bigMsg(cur().name, nPlayers === 1 ? 'your hit' : 'bats first'); setTimeout(() => { if (G.state === 'ready') bigMsg('', ''); }, 1800); setState('ready'); }
+function firstTurn() { bigMsg(cur().name, 'your turn'); setTimeout(() => { if (G.state === 'ready') bigMsg('', ''); }, 1800); setState('ready'); }
 let placingTimer = null, switchToCamera = false;
 async function startAR() {
   try {
@@ -905,7 +901,7 @@ async function startAR() {
     });
   } catch (e) { $('hud').style.display = 'none'; $('err').textContent = 'Could not start AR: ' + e.message; }
 }
-['topbar', 'act', 'fallback', 'stamp', 'hint'].forEach((id) => $(id).addEventListener('beforexrselect', (e) => e.preventDefault()));
+['topbar', 'act', 'act2', 'picker', 'fallback', 'stamp', 'hint'].forEach((id) => $(id).addEventListener('beforexrselect', (e) => e.preventDefault()));
 $('fallback').addEventListener('click', () => { switchToCamera = true; const s = renderer.xr.getSession(); if (s) s.end(); });
 
 // Camera view (iPhone): no floor tracking, so we turn the phone's tilt and compass
@@ -945,28 +941,10 @@ function backHome(showFinale) {
   stopCamera(); [gilli, gilliShadow, handDanda, reticle].forEach((o) => { o.visible = false; });
   mode = 'home'; G.state = 'idle'; $('hud').style.display = 'none'; $('home').style.display = 'flex'; $('fallback').hidden = true;
   $('act').hidden = true; bigMsg('', ''); $('warn').classList.remove('on');
-  if (showFinale) fillFinale();
-  document.querySelector('.card').classList.toggle('after', !!showFinale);
+  renderPlayers();   // home shows everyone's updated best
   $('home').scrollTop = 0;
 }
-function fillFinale() {
-  const t = $('fin-table'); t.innerHTML = '<tr><th>Player</th><th class="r">Distance</th><th class="r">Danda lengths</th></tr>';
-  let best = -1, tie = false;
-  P.forEach((p, i) => { const d = p.dist || 0; if (best < 0 || d > (P[best].dist || 0) + 0.05) { best = i; tie = false; } else if (Math.abs(d - (P[best].dist || 0)) <= 0.05) tie = true; });
-  if (P.length === 1) { $('fin-dv').textContent = 'शाबाश!'; $('fin-en').textContent = 'Well hit'; }
-  else if (tie) { $('fin-dv').textContent = 'बराबरी!'; $('fin-en').textContent = "It's a tie"; best = -1; }
-  else { $('fin-dv').textContent = 'जीत गए!'; $('fin-en').textContent = `${P[best].name} wins`; }
-  if (best >= 0) cheer();
-  G.order.forEach((i) => {   // rows in batting order; names go in as text, never as HTML
-    const p = P[i], tr = document.createElement('tr'), win = P.length > 1 && i === best;
-    [p.name + (win ? ' 🏆' : ''), p.dist != null ? `${p.dist.toFixed(1)} m` : '–', p.dist != null ? `${Math.floor(p.dist / T.DANDA)}` : '–'].forEach((v, k) => {
-      const td = document.createElement('td'); td.textContent = v; if (k) td.className = 'r'; if (win) td.classList.add('win'); tr.appendChild(td); });
-    t.appendChild(tr);
-  });
-  $('fin-tip').textContent = 'Tip: point at the gilli, a quick swing up to bounce it, then a fast, smooth sideways swing. Wild swings are not counted.';
-}
 $('exit').addEventListener('click', () => backHome(false));
-$('again').addEventListener('click', () => { document.querySelector('.card').classList.remove('after'); tossDone = false; $('coinwrap').hidden = true; showStart(); });
 $('b-ar').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startAR(); });
 $('b-cam').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startCamera(); });
 
@@ -979,7 +957,7 @@ function makeQR() {
   $('qrbox').hidden = false;
 }
 if (isDesk) makeQR();
-showStart();
+loadPlayers(); renderPlayers();
 
 /* =====================================================================
    PART 11 — Every frame
