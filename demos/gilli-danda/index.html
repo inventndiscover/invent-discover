@@ -160,6 +160,10 @@
   #warn.on{display:block}
   #warn .dv{font-family:var(--deva);font-weight:400;margin-right:6px;color:#ffc0cc}
 
+  /* Arrow that points to the gilli after a long hit */
+  #edgeArrow{position:absolute;width:0;height:0;display:none;pointer-events:none;z-index:4}
+  #edgeArrow svg{position:absolute;left:-22px;top:-22px;width:44px;height:44px;filter:drop-shadow(0 0 8px rgba(255,171,26,.9)) drop-shadow(0 0 14px rgba(255,79,216,.6))}
+  #edgeArrow span{position:absolute;left:-40px;top:24px;width:80px;text-align:center;font:600 13px Geist,system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(255,79,216,.8)}
   #readout{position:absolute;bottom:calc(150px + env(safe-area-inset-bottom));z-index:5;left:10px;font:12px/1.45 ui-monospace,monospace;color:var(--ok);
     background:rgba(5,6,10,.75);padding:5px 8px;border-radius:8px;display:none;white-space:pre}
   #bottom{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 14px}
@@ -194,6 +198,7 @@
   <div id="power"><div class="track"><div class="fill" id="pfill"></div></div><div class="lbl" id="plbl"></div></div>
   <div id="big"><div class="dv" id="big-dv"></div><div class="en" id="big-en"></div></div>
   <div id="warn"><span class="dv">आराम से!</span>Easy! Swing, don't throw.</div>
+  <div id="edgeArrow"><svg viewBox="0 0 40 40"><path d="M20 3 L35 30 L20 23 L5 30 Z" fill="#ffab1a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span></span></div>
   <div id="readout"></div>
   <div id="bottom">
     <button id="fallback" class="pill" hidden>Use camera view instead</button>
@@ -269,7 +274,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
 
-const BUILD = 'Gilli-Danda · v6 · Build 8 Dec 2026';
+const BUILD = 'Gilli-Danda · v7 · Build 8 Dec 2026';
 const $ = (id) => document.getElementById(id);
 $('stamp').textContent = BUILD;
 $('stamp-home').textContent = BUILD;
@@ -458,6 +463,44 @@ function updatePuffs(dt) {
   }
 }
 // A neon trail behind the flying gilli (our HUD style, on top of the real-looking wood)
+// WHERE DID IT LAND? A tall neon beam with a pointer at the landing spot (seen even through walls),
+// plus an arrow on the screen edge when the spot is off-screen.
+const marker = new THREE.Group(); marker.visible = false; scene.add(marker);
+{
+  const add = (m) => { m.material.depthTest = false; m.renderOrder = 10; marker.add(m); return m; };
+  const beamTex = canvasTex(8, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,1)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const beam = add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3, 16, 1, true), new THREE.MeshBasicMaterial({ map: beamTex, color: 0xff4fd8, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })));
+  beam.position.y = 1.5;
+  const cone = add(new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.4, 24), new THREE.MeshBasicMaterial({ color: 0xffab1a, transparent: true, opacity: 0.95, toneMapped: false })));
+  cone.rotation.x = Math.PI; cone.position.y = 0.9; marker.userData.cone = cone;
+  const ring = add(new THREE.Mesh(new THREE.RingGeometry(0.35, 0.45, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff4fd8, transparent: true, opacity: 0.8, toneMapped: false, side: THREE.DoubleSide })));
+  ring.position.y = 0.01;
+}
+const _np = new THREE.Vector3();
+function updateArrow(t) {
+  const show = G.state === 'landed' || (G.state === 'flight' && G.flightD > 2.5);
+  marker.visible = G.state === 'landed';
+  if (marker.visible) { marker.position.set(G.gp.x, spot.y, G.gp.z); marker.userData.cone.position.y = 0.9 + Math.sin(t * 4) * 0.12; marker.scale.setScalar(clamp(G.flightD / 6, 1, 4)); }
+  const el = $('edgeArrow');
+  if (!show) { el.style.display = 'none'; return; }
+  // project the gilli's 3D position onto the screen: x,y from -1 to 1 (z > 1 means behind you)
+  _np.copy(G.gp).project(camera);
+  const behind = _np.z > 1; let x = _np.x, y = _np.y; if (behind) { x = -x; y = -y; }
+  const TOP = 0.42, BOT = -0.5, SIDE = 0.85;                                             // keep clear of the score panel and buttons
+  const onScreen = !behind && Math.abs(x) < SIDE && y < TOP && y > BOT;
+  const W = innerWidth, H = innerHeight;
+  let px, py, ang;
+  if (onScreen && G.state === 'landed') { el.style.display = 'none'; return; }        // the beam is in view: no arrow needed
+  if (onScreen) { px = (x + 1) / 2 * W; py = (1 - y) / 2 * H - 46; ang = 180; }          // right above it, pointing down
+  else {
+    const k = 1 / Math.max(Math.abs(x) / SIDE, y > 0 ? y / TOP : -y / -BOT, 1e-3);       // push the point to the screen edge
+    x *= k; y *= k; px = (x + 1) / 2 * W; py = (1 - y) / 2 * H;
+    ang = Math.atan2(x, y) / D2R;                                                         // 0° = up, 90° = right
+  }
+  el.style.display = 'block'; el.style.left = px + 'px'; el.style.top = py + 'px';
+  el.querySelector('svg').style.transform = `rotate(${ang}deg)`;
+  el.querySelector('span').textContent = `${G.flightD.toFixed(1)} m`;
+}
 const trail = [];
 for (let i = 0; i < 18; i++) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: i % 2 ? 0xff4fd8 : 0x9b6bff, transparent: true, opacity: 0,
@@ -515,6 +558,12 @@ const crackHit = (v = 1) => {   // the danda meeting the gilli at speed: sharp a
 const thud = (v = 1) => { burst({ type: 'lowpass', freq: 380, gain: 0.35 * v, attack: 0.003, dur: 0.16 }); tone(110, 0.22 * v, 0.12, 0, 'sine', 0.7); };
 const clackDanda = () => { tock(1.2); tone(560, 0.25, 0.18, 0.02, 'triangle'); };
 const whoosh = (v = 1) => burst({ type: 'bandpass', freq: 500, q: 1.2, gain: 0.25 * v, attack: 0.04, dur: 0.3, sweep: 5 });
+// SWISH: the sound of a stick cutting the air. Noise through a filter that sweeps from high to low;
+// a faster swing is louder and brighter. Example: 300°/s → soft "fff"; 900°/s → sharp "SHWOOP".
+function swish(v = 1) {
+  burst({ type: 'bandpass', freq: 1400 + 1600 * v, q: 0.9, gain: 0.18 + 0.32 * v, attack: 0.015, dur: 0.16 + 0.1 * v, sweep: 0.3 });
+  burst({ type: 'lowpass', freq: 500 + 500 * v, gain: 0.12 + 0.18 * v, attack: 0.02, dur: 0.22 });
+}
 function whistle(len = 0.6) {   // a pea whistle for "OUT!"
   if (!A.ctx) return; const ctx = A.ctx, t = ctx.currentTime;
   const o = ctx.createOscillator(); o.frequency.value = 2900; const lfo = ctx.createOscillator(); lfo.frequency.value = 32; const lg = ctx.createGain(); lg.gain.value = 140;
@@ -684,6 +733,8 @@ function onBurstStart() {
   if (G.state === 'air' && G.inAir) { G.freeze = true; G.h0 = G.gp.y - spot.y - GILLI_R; }
 }
 function onBurst(rot, acc, aim) {
+  // every real swing makes a swish, whether it hits or not
+  if (G.state !== 'idle' && G.state !== 'place' && (rot >= T.tapRot || acc >= T.tapAcc)) swish(clamp(Math.max(rot / 900, acc / 22), 0.25, 1));
   if (tooHard(rot, acc)) { warnHard(); if (G.state === 'air') { G.freeze = false; noBall(); } return; }
   if (G.state === 'ready') tryBounce(rot, acc, aim);
   else if (G.state === 'air') trySwing(rot, acc, aim);
@@ -719,9 +770,9 @@ function trySwing(rot, acc, aim) {
   if (rot < T.swingRot && acc < T.swingAcc) {       // not fast enough to be a hit
     G.freeze = false;
     if (BR.early) return;                            // just the tail of the bounce: ignore it
-    whoosh(0.4); hint('Too soft! Swing sideways a bit quicker (smoothly).'); return;
+    hint('Too soft! Swing sideways a bit quicker (smoothly).'); return;
   }
-  if (G.h0 < 0.02) { G.freeze = false; whoosh(0.6); return; }   // it had already come down
+  if (G.h0 < 0.02) { G.freeze = false; return; }   // it had already come down
   const raw = strength(rot, acc, T.swingRot, T.fullRot, T.swingAcc, T.fullAcc);  // 0 = slowest hit, 1 = fastest
   const q = clamp(0.6 + 0.4 * (G.h0 / Math.max(0.05, G.apex)), 0.6, 1);        // timing: 1 = hit at the top
   const p = Math.pow(raw, T.curve) * q;
@@ -733,7 +784,7 @@ function trySwing(rot, acc, aim) {
   G.gv.copy(f).multiplyScalar(speed * Math.cos(ang)); G.gv.y = speed * Math.sin(ang);
   G.spin.set(rand(-20, 20), rand(-10, 10), rand(30, 45));
   G.freeze = false; G.timeScale = 1; G.flightD = 0;
-  G.swingAnim = 1; crackHit(0.7 + 0.5 * p); whoosh(0.8);
+  G.swingAnim = 1; crackHit(0.7 + 0.5 * p);
   $('pfill').style.width = `${Math.round(100 * p)}%`; $('plbl').textContent = `Swing ${Math.round(rot)}°/s · timing ${Math.round(100 * q)}% · power ${Math.round(100 * p)}%`; $('power').classList.add('on');
   setState('flight');
 }
@@ -850,10 +901,21 @@ function renderPlayers() {
 }
 function addPlayer() {
   const n = $('newname').value.trim().slice(0, 14); if (!n || P.length >= MAXP) return;
-  P.push({ name: n, best: 0, hits: 0 }); G.cur = P.length - 1; $('newname').value = ''; savePlayers(); renderPlayers();
+  P.push({ name: n, best: 0, hits: 0 }); G.cur = P.length - 1; savePlayers(); freshNameBox(); renderPlayers();
 }
 $('addbtn').addEventListener('click', addPlayer);
-$('newname').addEventListener('keydown', (e) => { if (e.key === 'Enter') addPlayer(); });
+function onNameKey(e) { if (e.key === 'Enter') addPlayer(); }
+$('newname').addEventListener('keydown', onNameKey);
+// iPhone "Shake to Undo": after typing in a box, shaking the phone makes Safari pop up
+// "Undo Typing?". That popup freezes the game, so swings never arrive.
+// Fix: swap the text box for a fresh, identical one. The new box has no typing history,
+// so a shake has nothing to undo. Example: type "Mohit" → Add → box is replaced → shake = no popup.
+function freshNameBox() {
+  const old = $('newname'); old.blur();
+  const n = old.cloneNode(false); n.value = ''; old.replaceWith(n);
+  n.addEventListener('keydown', onNameKey);
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+}
 function showStart() {
   const ok = P.length > 0;
   $('b-ar').hidden = !(ok && caps.ar);
@@ -938,15 +1000,15 @@ function backHome(showFinale) {
   G.finishing = true;
   const s = renderer.xr.getSession(); if (s) s.end();
   G.finishing = false;
-  stopCamera(); [gilli, gilliShadow, handDanda, reticle].forEach((o) => { o.visible = false; });
+  stopCamera(); [gilli, gilliShadow, handDanda, reticle, marker].forEach((o) => { o.visible = false; });
   mode = 'home'; G.state = 'idle'; $('hud').style.display = 'none'; $('home').style.display = 'flex'; $('fallback').hidden = true;
   $('act').hidden = true; bigMsg('', ''); $('warn').classList.remove('on');
   renderPlayers();   // home shows everyone's updated best
   $('home').scrollTop = 0;
 }
 $('exit').addEventListener('click', () => backHome(false));
-$('b-ar').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startAR(); });
-$('b-cam').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startCamera(); });
+$('b-ar').addEventListener('click', () => { freshNameBox(); askMotion(); ensureAudio(); $('err').textContent = ''; startAR(); });
+$('b-cam').addEventListener('click', () => { freshNameBox(); askMotion(); ensureAudio(); $('err').textContent = ''; startCamera(); });
 
 function makeQR() {
   if (typeof qrcode === 'undefined') return;
@@ -993,7 +1055,7 @@ function loop(frame) {
   senseMotion(dt); rememberAim(simT); detectBurst(dt, simT);
   if (G.hardWarnT > 0) { G.hardWarnT -= dt; if (G.hardWarnT <= 0) $('warn').classList.remove('on'); }
   else if (G.state !== 'idle' && mSrc === 'sensor' && tooHard(S.rot, S.acc)) warnHard();      // too hard at ANY moment, even between turns
-  updateGilli(dt); updateHandDanda(dt); updatePuffs(dt); fadeTrail(dt);
+  updateGilli(dt); updateHandDanda(dt); updatePuffs(dt); fadeTrail(dt); updateArrow(simT);
   updateHUD();
   fpsAcc += dt; fpsN++; if (fpsAcc > 0.5) { fpsTxt = `${(fpsN / fpsAcc).toFixed(0)} fps${loopErr ? ' · ' + loopErr : ''}`; fpsAcc = 0; fpsN = 0; }
   renderer.render(scene, camera);
