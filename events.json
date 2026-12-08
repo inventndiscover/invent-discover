@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-07T22:28:39+05:30",
+ "REFRESHED": "2026-12-08T22:28:36+05:30",
  "EVENTS_RAW": [
   {
    "id": "emojis-ai-words-nmacc",
@@ -269,6 +269,33 @@
    "access": "open",
    "desc": "A two-hour session on how generative AI tools work and how to get dependable results from them. Shows how to apply them in studies, jobs or startups.",
    "also": "AllEvents (E-Summit workshop listing)"
+  },
+  {
+   "id": "echai-how-founders-use-ai-dec12",
+   "title": "How Founders Use AI (eChai Mumbai)",
+   "cat": "AI",
+   "tags": [
+    "AI",
+    "founders",
+    "meetup"
+   ],
+   "area": "Andheri East",
+   "venue": "DevX Dynasty, Dynasty Business Park, J B Nagar",
+   "start": "2026-12-12T11:00",
+   "end": "13:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free",
+   "aud": [
+    "Student",
+    "Professional",
+    "Developer"
+   ],
+   "src": "Organiser site",
+   "url": "https://echai.ventures/events/how-founders-use-ai-dec-12-2026",
+   "org": "eChai Ventures",
+   "access": "open",
+   "desc": "Founders and operators compare the AI tools they use for coding, product, marketing, sales and operations, including what they have dropped."
   },
   {
    "id": "rca-meet-mumbai-dec12",
@@ -560,6 +587,33 @@
    "src": "District",
    "org": "District workshop listing",
    "access": "open"
+  },
+  {
+   "id": "iitb-ai-filmmaking-dec22",
+   "title": "AI in Film and Video Making: 2-Day Workshop at IIT Bombay",
+   "cat": "AI",
+   "tags": [
+    "AI",
+    "film",
+    "creative tech"
+   ],
+   "start": "2026-12-22T10:00",
+   "end": "17:00",
+   "price": 2800,
+   "priceNote": "From ₹2,800",
+   "url": "https://www.district.in/events/ai-in-filmvideo-making-2-days-workshop-at-iit-bombay-dec22-2026-buy-tickets",
+   "desc": "A hands-on workshop on using AI tools across pre-production, production and post-production of films. Entry is for ages 15 and above.",
+   "area": "Powai, Mumbai",
+   "venue": "IIT Bombay",
+   "fmt": "Offline",
+   "aud": [
+    "Student",
+    "Developer"
+   ],
+   "src": "District",
+   "org": "District workshop listing",
+   "access": "open",
+   "endDate": "2026-12-23"
   },
   {
    "id": "iitb-claude-tech-dec23",
@@ -1014,7 +1068,7 @@
    "src": "Luma",
    "url": "https://luma.com/bu6guzuw",
    "access": "approval",
-   "why": "Luma page shows no date; only an aggregator (Techsnap) says 16 Dec.",
+   "why": "Luma page shows no date; only aggregators say 16 Dec.",
    "conf": {
     "date": 60,
     "place": 95,
@@ -1030,7 +1084,7 @@
    "src": "Techsnap",
    "url": "https://techsnap.in/events/ai-product-management-meetup-2af9e348",
    "access": "approval",
-   "why": "Only an aggregator states 19 Dec; the organiser page was not confirmed.",
+   "why": "Only aggregators state 19 Dec; the organiser page was not confirmed.",
    "conf": {
     "date": 60,
     "place": 30,
@@ -1062,8 +1116,8 @@
    "src": "Techsnap",
    "url": "https://techsnap.in/events/build-with-codex-mumbai-9ef26abb",
    "access": "open",
-   "why": "Only an aggregator states 13 Dec; organiser page not reachable.",
-   "hint": "2026-12-13",
+   "why": "Aggregator now says 20 Dec (earlier 13 Dec); no organiser page found.",
+   "hint": "2026-12-20",
    "conf": {
     "date": 50,
     "place": 50,
@@ -1244,58 +1298,170 @@
     "category": 98
    },
    "hint": "2027-02-22"
+  },
+  {
+   "qid": "q-techfest-iitb-2026",
+   "title": "Techfest 2026, IIT Bombay",
+   "cat": "Tech",
+   "area": "Powai",
+   "src": "Web search",
+   "url": "https://community.oneshopai.com/events/techfest-2026-iit-bombay-2f63c954-41bf-4bc2-b594-8109138d06a9",
+   "access": "open",
+   "why": "Third-party pages give 16-18 Dec; the official Techfest site could not be read.",
+   "conf": {
+    "date": 65,
+    "place": 95,
+    "category": 95
+   },
+   "hint": "2026-12-16"
+  },
+  {
+   "qid": "q-second-nature-nmacc",
+   "title": "Second Nature by Superblue (immersive art and tech exhibition)",
+   "cat": "Art",
+   "area": "BKC",
+   "src": "Web search",
+   "url": "https://www.timeout.com/mumbai/news/at-this-exhibition-at-nmacc-mumbai-you-become-part-of-art-070626",
+   "access": "open",
+   "why": "Running now; Time Out says it ends 10 Jan 2027, but the NMACC page shows no dates.",
+   "conf": {
+    "date": 75,
+    "place": 98,
+    "category": 90
+   },
+   "hint": "2027-01-10"
+  },
+  {
+   "qid": "q-stripe-navimumbai-dec20",
+   "title": "Stripe Community Navi Mumbai launch: Building software in the age of AI",
+   "cat": "Tech",
+   "area": "Navi Mumbai",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/events/city/mumbai",
+   "access": "open",
+   "why": "Only an aggregator states 20 Dec; not on the Stripe Community events page.",
+   "conf": {
+    "date": 45,
+    "place": 40,
+    "category": 90
+   },
+   "hint": "2026-12-20"
+  },
+  {
+   "qid": "q-atlassian-ai-dec19",
+   "title": "Unleash the Power of Atlassian AI",
+   "cat": "Tech",
+   "area": "Mumbai",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/events/city/mumbai",
+   "access": "open",
+   "why": "Only an aggregator states 19 Dec; organiser page showed no listing.",
+   "conf": {
+    "date": 50,
+    "place": 20,
+    "category": 85
+   },
+   "hint": "2026-12-19"
+  },
+  {
+   "qid": "q-elastic-ai-jan16",
+   "title": "AI Build & Connect with Elastic (Mumbai)",
+   "cat": "Tech",
+   "area": "Mumbai",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/events/city/mumbai",
+   "access": "open",
+   "why": "Only an aggregator states 16 Jan; no organiser page found.",
+   "conf": {
+    "date": 50,
+    "place": 20,
+    "category": 90
+   },
+   "hint": "2027-01-16"
+  },
+  {
+   "qid": "q-startup-mixer-navimumbai-dec12",
+   "title": "Startup Mixer (Navi Mumbai)",
+   "cat": "Startup",
+   "area": "Navi Mumbai",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/events/city/mumbai",
+   "access": "open",
+   "why": "Only an aggregator states 12 Dec, free; ticket page not found.",
+   "conf": {
+    "date": 55,
+    "place": 75,
+    "category": 85
+   },
+   "hint": "2026-12-12"
+  },
+  {
+   "qid": "q-klaudepod12-dec20",
+   "title": "Neuralarc KlaudePod 12: Cybersecurity",
+   "cat": "AI",
+   "area": "Oshiwara",
+   "src": "hiddenevents",
+   "url": "https://hiddenevents.online/mumbai/",
+   "access": "approval",
+   "why": "Only the Luma mirror states 20 Dec.",
+   "conf": {
+    "date": 55,
+    "place": 85,
+    "category": 85
+   },
+   "hint": "2026-12-20"
   }
  ],
  "RUNS": [
   {
    "src": "dev.events",
-   "what": "Mumbai conference, meetup and hackathon listings",
+   "what": "Mumbai conference, meetup and tech listings",
    "found": 6,
    "pub": 0,
    "review": 0,
    "dup": 1,
    "skip": 5,
-   "note": "Pages loaded (some stored copies). No new in-person event inside 45 days; DrupalAsia Connect (28 Jan) and later ones are beyond it."
+   "note": "Pages loaded (some stored copies; meetups page mostly online events). Nothing new in person inside 45 days."
   },
   {
    "src": "AllEvents",
-   "what": "AI, data-science, startup and other category pages",
+   "what": "AI, data-science, startup, technology, design and investor pages",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Pages loaded but were stale copies from September-October; nothing new and current."
+   "note": "Pages loaded but were stale October copies; nothing new and current."
   },
   {
    "src": "Luma",
-   "what": "City listing, tech listing and event pages from search",
-   "found": 3,
+   "what": "City and AI listings and event pages from search",
+   "found": 2,
    "pub": 0,
    "review": 0,
    "dup": 1,
-   "skip": 2,
-   "note": "Listings loaded but were October copies without dates. Claude in Action page loaded and confirmed 12 Dec; Enterprise AI Summit (5 Dec) is over."
+   "skip": 1,
+   "note": "Pages loaded; listings were October copies without dates. Claude in Action still confirmed for 12 Dec; an Elastic page was closed."
   },
   {
    "src": "hiddenevents",
-   "what": "Search for Luma mirror",
-   "found": 0,
+   "what": "Mumbai Luma mirror, 9-20 Dec",
+   "found": 19,
    "pub": 0,
-   "review": 0,
-   "dup": 0,
-   "skip": 0,
-   "note": "Search returned no hiddenevents.online pages, so the source could not be opened."
+   "review": 1,
+   "dup": 6,
+   "skip": 12,
+   "note": "Page loaded (stored copy). Used only for hints; one new item queued."
   },
   {
    "src": "web search",
-   "what": "Organiser sites and aggregator calendars",
-   "found": 11,
+   "what": "Organiser sites, District, news and aggregator calendars",
+   "found": 13,
    "pub": 2,
    "review": 6,
    "dup": 0,
-   "skip": 3,
-   "note": "Pages mostly loaded. Added MV Day and Webathon 3.0. DevFest Mumbai (5 Dec) is over; Quasar 5.0 and Global Startup Summit (23 Jan) are beyond 45 days."
+   "skip": 5,
+   "note": "Most pages loaded; ai-day.in failed and Techfest/Unstop pages could not be read. Added eChai meetup and IIT Bombay AI filmmaking workshop."
   }
  ],
  "COMMUNITIES": [

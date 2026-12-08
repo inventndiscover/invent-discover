@@ -1,6 +1,76 @@
 {
- "REFRESHED": "2026-12-07T21:52:17+05:30",
+ "REFRESHED": "2026-12-08T21:52:19+05:30",
  "SIGNALS": [
+  {
+   "id": "2130120241036320868",
+   "handle": "ElissaSlotkin",
+   "name": "Elissa Slotkin",
+   "url": "https://x.com/ElissaSlotkin/status/2130120241036320868",
+   "posted": "2026-12-08T07:30:15+05:30",
+   "topic": "Policy",
+   "kind": "Official",
+   "summary": "US Senator Elissa Slotkin released a plan for AI guardrails, starting with a bipartisan, bicameral congressional committee modelled on the Atomic Energy committee."
+  },
+  {
+   "id": "2130036423755780118",
+   "handle": "OpenAIDevs",
+   "name": "OpenAI Developers",
+   "url": "https://x.com/OpenAIDevs/status/2130036423755780118",
+   "posted": "2026-12-08T01:57:12+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "OpenAI's new Capture plugin lets Codex record an app or project in action, edit the footage and create demos to share with reviewers and teammates."
+  },
+  {
+   "id": "2129988082686476612",
+   "handle": "CBSNews",
+   "name": "CBS News",
+   "url": "https://x.com/CBSNews/status/2129988082686476612",
+   "posted": "2026-12-07T22:45:06+05:30",
+   "topic": "Policy",
+   "kind": "Report",
+   "summary": "CBS News reports that Chinese filings show a 2020 Nvidia agreement with China helped state-controlled firms get around US export controls and buy thousands of its chips."
+  },
+  {
+   "id": "2129983965742485752",
+   "handle": "MTSlive",
+   "name": "MTS",
+   "url": "https://x.com/MTSlive/status/2129983965742485752",
+   "posted": "2026-12-07T22:28:45+05:30",
+   "topic": "AI",
+   "kind": "Report",
+   "summary": "Reports, citing Bloomberg, that Nvidia, Microsoft, OpenAI and Notion are forming a consortium so users can share data and context across different AI agents."
+  },
+  {
+   "id": "2129983905034100982",
+   "handle": "AntLingAGI",
+   "name": "Ant Ling",
+   "url": "https://x.com/AntLingAGI/status/2129983905034100982",
+   "posted": "2026-12-07T22:28:30+05:30",
+   "topic": "Open models",
+   "kind": "Official",
+   "summary": "Ant Ling is open-sourcing Ling-3.2-flash, a multimodal mixture-of-experts model with 560B total parameters, 25B active per token and a 1M-token context window."
+  },
+  {
+   "id": "2129940740986098044",
+   "handle": "Muse",
+   "name": "Muse",
+   "url": "https://x.com/Muse/status/2129940740986098044",
+   "posted": "2026-12-07T19:36:59+05:30",
+   "topic": "AI",
+   "kind": "Official",
+   "summary": "Muse, the AI agent from Meta, is now available in all 27 European Union countries."
+  },
+  {
+   "id": "2129892685666570244",
+   "handle": "THHyderabad",
+   "name": "The Hindu-Hyderabad",
+   "url": "https://x.com/THHyderabad/status/2129892685666570244",
+   "posted": "2026-12-07T16:26:02+05:30",
+   "topic": "India",
+   "kind": "Report",
+   "summary": "Adani Group plans to invest about ₹1 lakh crore in data centres in Telangana over five years through AdaniConneX, announced as the state investment summit opened."
+  },
   {
    "id": "2129327467144061154",
    "handle": "omarsar0",
@@ -20,66 +90,6 @@
    "topic": "Research",
    "kind": "Official",
    "summary": "Anthropic published a joint statement from Anthropic and OpenAI about recent advances in cryptography."
-  },
-  {
-   "id": "2129198074043982223",
-   "handle": "Nature",
-   "name": "nature",
-   "url": "https://x.com/Nature/status/2129198074043982223",
-   "posted": "2026-12-05T18:25:54+05:30",
-   "topic": "Research",
-   "kind": "Report",
-   "summary": "Nature reports OpenAI's claim that its AI model has solved the four-dimensional Poincaré conjecture, a famous open problem in topology."
-  },
-  {
-   "id": "2129134960346841599",
-   "handle": "alexwickham",
-   "name": "Alex Wickham",
-   "url": "https://x.com/alexwickham/status/2129134960346841599",
-   "posted": "2026-12-05T14:15:06+05:30",
-   "topic": "Policy",
-   "kind": "Report",
-   "summary": "Reports that the head of MI6 called for crisis hotlines between the West and China to address potentially catastrophic threats from AI."
-  },
-  {
-   "id": "2128981211897110705",
-   "handle": "nealmohan",
-   "name": "Neal Mohan",
-   "url": "https://x.com/nealmohan/status/2128981211897110705",
-   "posted": "2026-12-05T04:04:10+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "YouTube's CEO announced steps on AI and artists, including starting to roll out technology that helps participating artists find AI-generated songs that copy them."
-  },
-  {
-   "id": "2128949346867843393",
-   "handle": "ArtificialAnlys",
-   "name": "Artificial Analysis",
-   "url": "https://x.com/ArtificialAnlys/status/2128949346867843393",
-   "posted": "2026-12-05T01:57:32+05:30",
-   "topic": "Open models",
-   "kind": "Report",
-   "summary": "MiniMax M4 scores 47 on the Artificial Analysis Intelligence Index, matching Kimi K3.1 Pro at less than half the cost per task, the firm reports."
-  },
-  {
-   "id": "2128932614069444731",
-   "handle": "AnthropicAI",
-   "name": "Anthropic",
-   "url": "https://x.com/AnthropicAI/status/2128932614069444731",
-   "posted": "2026-12-05T00:51:03+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "Anthropic shared the pretraining loss trend for its models, with Chief Science Officer Jared Kaplan discussing the pros and cons of using loss to pace frontier AI."
-  },
-  {
-   "id": "2128922376792670640",
-   "handle": "Publera",
-   "name": "Jesse Dwyer",
-   "url": "https://x.com/Publera/status/2128922376792670640",
-   "posted": "2026-12-05T00:10:22+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "Says Perplexity found an ongoing hack of Pipedream and has disabled hundreds of connectors in its Computer product while it investigates."
   }
  ]
 }

@@ -727,6 +727,34 @@
   "desc": "The sixth Earthshot Prize summit and awards ceremony, held in India for the first time, with finalists competing for climate and nature solutions funding.",
   "firstSeen": "2026-10-07"
  },
+ "echai-how-founders-use-ai-dec12": {
+  "id": "echai-how-founders-use-ai-dec12",
+  "title": "How Founders Use AI (eChai Mumbai)",
+  "cat": "AI",
+  "tags": [
+   "AI",
+   "founders",
+   "meetup"
+  ],
+  "area": "Andheri East",
+  "venue": "DevX Dynasty, Dynasty Business Park, J B Nagar",
+  "start": "2026-12-12T11:00",
+  "end": "13:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free",
+  "aud": [
+   "Student",
+   "Professional",
+   "Developer"
+  ],
+  "src": "Organiser site",
+  "url": "https://echai.ventures/events/how-founders-use-ai-dec-12-2026",
+  "org": "eChai Ventures",
+  "access": "open",
+  "desc": "Founders and operators compare the AI tools they use for coding, product, marketing, sales and operations, including what they have dropped.",
+  "firstSeen": "2026-12-09"
+ },
  "echai-startup-meetup-oct": {
   "id": "echai-startup-meetup-oct",
   "title": "Mumbai Startup Meetup (eChai)",
@@ -1614,6 +1642,34 @@
   "org": "District workshop listing",
   "access": "open",
   "firstSeen": "2026-12-05"
+ },
+ "iitb-ai-filmmaking-dec22": {
+  "id": "iitb-ai-filmmaking-dec22",
+  "title": "AI in Film and Video Making: 2-Day Workshop at IIT Bombay",
+  "cat": "AI",
+  "tags": [
+   "AI",
+   "film",
+   "creative tech"
+  ],
+  "start": "2026-12-22T10:00",
+  "end": "17:00",
+  "price": 2800,
+  "priceNote": "From ₹2,800",
+  "url": "https://www.district.in/events/ai-in-filmvideo-making-2-days-workshop-at-iit-bombay-dec22-2026-buy-tickets",
+  "desc": "A hands-on workshop on using AI tools across pre-production, production and post-production of films. Entry is for ages 15 and above.",
+  "area": "Powai, Mumbai",
+  "venue": "IIT Bombay",
+  "fmt": "Offline",
+  "aud": [
+   "Student",
+   "Developer"
+  ],
+  "src": "District",
+  "org": "District workshop listing",
+  "access": "open",
+  "endDate": "2026-12-23",
+  "firstSeen": "2026-12-09"
  },
  "iitb-claude-nontech-dec22": {
   "id": "iitb-claude-nontech-dec22",
