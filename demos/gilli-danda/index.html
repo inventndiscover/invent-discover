@@ -8,10 +8,10 @@
 <link rel="canonical" href="https://inventndiscover.com/demos/gilli-danda/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Invent + Discover">
 <meta property="og:title" content="Gilli-Danda · Invent + Discover">
-<meta property="og:description" content="The street game Gilli-Danda in AR: the gilli rests on your real floor and your phone is the danda. Flick to pop it up, swing to hit it far, score in danda lengths.">
+<meta property="og:description" content="The street game Gilli-Danda in AR: the gilli lies on your real floor and your phone is the danda. Swing up to bounce it, swing sideways to hit it far. Longest hit wins.">
 <meta property="og:url" content="https://inventndiscover.com/demos/gilli-danda/"><meta property="og:image" content="https://inventndiscover.com/media/gilli-danda-cover.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#05060A">
-<meta name="description" content="Gilli-Danda in AR. A wooden gilli rests over a small hole on your own floor and your phone is the danda: flick down to pop it up, swing to hit it while it is in the air, and score in danda lengths. Two players, one phone.">
+<meta name="description" content="Gilli-Danda in AR. A painted wooden gilli lies on your own floor and your phone is the danda: swing up to bounce it, swing sideways to hit it far. Play solo or with a friend; the longer hit wins.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
@@ -53,6 +53,23 @@
   .steps .n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;
     border:1px solid var(--wood);color:#ffe2b0;box-shadow:0 0 8px rgba(217,166,107,.4)}
   .steps .dv{font-family:var(--deva);color:#ffe2b0}
+  .seg{display:flex;gap:8px;margin:0 0 10px}
+  .seg button{flex:1;padding:9px 4px;border-radius:12px;border:1px solid rgba(155,107,255,.4);background:transparent;color:var(--text);font:500 13.5px Geist,system-ui,sans-serif;cursor:pointer}
+  .seg button .dv{display:block;font-family:var(--deva);font-size:16px;color:#ffe2b0}
+  .seg button.on{border-color:var(--wood);background:rgba(217,166,107,.12);box-shadow:0 0 14px rgba(217,166,107,.4)}
+  .names{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+  .names input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(155,107,255,.45);background:rgba(5,6,10,.6);color:var(--text);font:500 15px Geist,system-ui,sans-serif;outline:none}
+  .names input:focus{border-color:var(--pink);box-shadow:0 0 12px rgba(255,79,216,.35)}
+  .names input[hidden]{display:none}
+  /* The toss coin: two faces back to back; JS spins it on the Y axis */
+  .coinwrap{text-align:center;margin:4px 0 14px;perspective:600px}
+  .coinwrap[hidden]{display:none}
+  .coin{width:104px;height:104px;margin:8px auto;position:relative;transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+  .coin .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;padding:10px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    font:700 14px/1.15 Geist,system-ui,sans-serif;color:#2b1806;word-break:break-word;
+    background:radial-gradient(circle at 35% 30%,#ffe9a8,#e7b54a 55%,#a8761c);border:3px solid #ffd77a;box-shadow:0 0 22px rgba(255,171,26,.55), inset 0 0 0 6px rgba(120,70,10,.25)}
+  .coin .f2{transform:rotateY(180deg);background:radial-gradient(circle at 35% 30%,#f3f3f3,#c9c9d6 55%,#7d7d92);border-color:#e9e9ff;box-shadow:0 0 22px rgba(155,107,255,.55), inset 0 0 0 6px rgba(60,60,90,.25)}
+  #tossres{margin:6px 0 0;font-size:14.5px;min-height:1.3em;color:#ffe2b0}
   .checks{list-style:none;margin:0 0 16px;padding:0;font-size:13.5px}
   .checks li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
   .yes{color:var(--ok)} .noo{color:var(--no)} .wait{color:var(--muted)}
@@ -101,7 +118,7 @@
   #stamp{position:absolute;top:calc(18px + env(safe-area-inset-top));left:12px;font-size:10.5px;color:#c9c6e6;padding:4px 9px;border-radius:999px;background:rgba(5,6,10,.7);
     border:1px solid rgba(155,107,255,.3);pointer-events:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
 
-  /* Scoreboard: two players, who is batting, misses */
+  /* Scoreboard: players, who is batting, distances */
   #board{position:absolute;top:calc(58px + env(safe-area-inset-top));left:10px;right:10px;display:flex;flex-direction:column;gap:6px;
     padding:9px 12px;border-radius:14px;background:rgba(5,6,10,.74);border:1px solid rgba(155,107,255,.4);box-shadow:0 0 12px rgba(155,107,255,.2)}
   .prow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
@@ -114,18 +131,14 @@
   .prow.bat .pts{text-shadow:0 0 12px rgba(217,166,107,.7)}
   .prow.field .role{border-color:var(--blue);color:#bfe9ff}
   .prow.isout{opacity:.55}
-  #misses{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--muted)}
-  #misses .dv{font-family:var(--deva);color:#ffe2b0;font-size:13px}
-  #misses i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:inline-block}
-  #misses i.on{background:var(--no);border-color:var(--no);box-shadow:0 0 8px rgba(255,79,106,.8)}
 
-  #dist{position:absolute;top:calc(156px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;
+  #dist{position:absolute;top:calc(132px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;
     font:500 14px Geist,system-ui,sans-serif;background:rgba(5,6,10,.78);border:1px solid rgba(217,166,107,.6);box-shadow:0 0 12px rgba(217,166,107,.35);white-space:nowrap}
   #dist:empty{display:none}
   #dist .dv{font-family:var(--deva);color:#ffe2b0}
 
   /* Power meter after a swing */
-  #power{position:absolute;top:calc(196px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(70vw,300px);display:none}
+  #power{position:absolute;top:calc(172px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(70vw,300px);display:none}
   #power.on{display:block}
   #power .track{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(155,107,255,.35)}
   #power .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4cc9ff,#9b6bff,#ff4fd8)}
@@ -139,11 +152,9 @@
   #big.bad .dv{color:#ffc0cc;text-shadow:0 0 20px rgba(255,79,106,.8),0 2px 4px rgba(0,0,0,.8)}
 
   /* Fielder's aim: crosshair in the middle of the screen */
-  #aim{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:none;filter:drop-shadow(0 0 6px rgba(76,201,255,.9))}
-  #aim.on{display:block}
 
   /* Safety warning */
-  #warn{position:absolute;left:50%;top:calc(240px + env(safe-area-inset-top));transform:translateX(-50%);padding:9px 16px;border-radius:14px;white-space:nowrap;
+  #warn{position:absolute;left:50%;top:calc(216px + env(safe-area-inset-top));transform:translateX(-50%);padding:9px 16px;border-radius:14px;white-space:nowrap;
     background:rgba(40,4,14,.88);border:1px solid var(--no);box-shadow:0 0 20px rgba(255,79,106,.6);font-weight:600;font-size:15px;display:none}
   #warn.on{display:block}
   #warn .dv{font-family:var(--deva);font-weight:400;margin-right:6px;color:#ffc0cc}
@@ -175,14 +186,11 @@
     <button id="exit" class="pill">Exit</button>
   </div>
   <div id="board">
-    <div class="prow" id="row0"><span class="who">Player 1<span class="dv">खिलाड़ी 1</span></span><span class="role" id="role0"></span><span class="pts" id="pts0">0</span></div>
-    <div class="prow" id="row1"><span class="who">Player 2<span class="dv">खिलाड़ी 2</span></span><span class="role" id="role1"></span><span class="pts" id="pts1">0</span></div>
-    <div id="misses"><span class="dv">चूक</span> Misses <i></i><i></i><i></i></div>
+    <div class="prow" id="row0"><span class="who" id="who0">Player 1</span><span class="role" id="role0"></span><span class="pts" id="pts0">–</span></div>
+    <div class="prow" id="row1"><span class="who" id="who1">Player 2</span><span class="role" id="role1"></span><span class="pts" id="pts1">–</span></div>
   </div>
   <div id="dist"></div>
   <div id="power"><div class="track"><div class="fill" id="pfill"></div></div><div class="lbl" id="plbl"></div></div>
-  <svg id="aim" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="#4cc9ff" stroke-width="2"/>
-    <circle cx="32" cy="32" r="3" fill="#ff4fd8"/><path d="M32 2v14M32 48v14M2 32h14M48 32h14" stroke="#4cc9ff" stroke-width="2" stroke-linecap="round"/></svg>
   <div id="big"><div class="dv" id="big-dv"></div><div class="en" id="big-en"></div></div>
   <div id="warn"><span class="dv">आराम से!</span>Easy! Swing, don't throw.</div>
   <div id="readout"></div>
@@ -207,16 +215,32 @@
       <div class="eyebrow" style="margin-top:18px">Invent · AR · Play</div>
       <h1>Gilli-Danda</h1>
       <div class="deva-title">गिल्ली-डंडा</div>
-      <p class="sub">The gali (street) game, on your own floor. A wooden gilli rests over a small hole and your phone is the danda. Two players, one phone: bat until you are out, then pass the phone.</p>
+      <p class="sub">The gali (street) game on your own floor. The gilli lies on the floor and your phone is the danda. Bounce it up, then hit it as far as you can. Play solo, or with a friend on one phone.</p>
 
       <div class="label">How to play</div>
       <ol class="steps">
-        <li><span class="n">1</span><span><b>Tap</b> <span class="dv">उछालो</span>: point at the gilli and give a short, gentle flick down. It pops up.</span></li>
-        <li><span class="n">2</span><span><b>Swing</b> <span class="dv">मारो</span>: swing while it's in the air. A smooth, quick swing goes further. The way the phone faces is the way it flies.</span></li>
-        <li><span class="n">3</span><span><b>Score</b> <span class="dv">गिनो</span>: 1 point for every danda length (60 cm) it travels. Three misses in a row and you're out.</span></li>
-        <li><span class="n">×2</span><span><b>Double hit</b> <span class="dv">दोहरी मार</span>: while it's up, give it a light tap to bump it up again, then swing. Double points!</span></li>
-        <li><span class="n">4</span><span><b>Field</b> <span class="dv">लौटाओ</span>: after each hit, the other player aims at the hole and flicks. Hit the danda across the hole and the striker is out.</span></li>
+        <li><span class="n">1</span><span><b>Place</b> <span class="dv">रखो</span>: point at the floor and tap to put the gilli down, about 1 m in front of you.</span></li>
+        <li><span class="n">2</span><span><b>Bounce</b> <span class="dv">उछालो</span>: point at the gilli and swing the phone <b>up</b>. The gilli bounces into the air.</span></li>
+        <li><span class="n">3</span><span><b>Hit</b> <span class="dv">मारो</span>: while it's up, swing the phone <b>sideways</b>. The faster the swing, the farther it flies.</span></li>
+        <li><span class="n">4</span><span><b>Win</b> <span class="dv">जीतो</span>: we measure how far it went from the start. With two players, both hit from the same spot and the longer hit wins.</span></li>
       </ol>
+
+      <div class="label">Players</div>
+      <div class="seg" id="pmode">
+        <button data-n="1" class="on"><span class="dv">अकेले</span>Solo</button>
+        <button data-n="2"><span class="dv">दो खिलाड़ी</span>Two players</button>
+      </div>
+      <div class="names">
+        <input id="n1" maxlength="14" placeholder="Your name" autocomplete="off">
+        <input id="n2" maxlength="14" placeholder="Player 2 name" autocomplete="off" hidden>
+      </div>
+      <div id="tossbox" hidden>
+        <button class="btn main" id="b-toss"><span class="dv" style="font-family:var(--deva)">टॉस</span> Toss the coin</button>
+        <div class="coinwrap" id="coinwrap" hidden>
+          <div class="coin" id="coin"><div class="face f1" id="cf1"></div><div class="face f2" id="cf2"></div></div>
+          <p id="tossres"></p>
+        </div>
+      </div>
 
       <ul class="checks">
         <li><span>Secure page (https)</span><span id="c-secure">…</span></li>
@@ -234,7 +258,7 @@
       <summary>Know the game · खेल के बारे में</summary>
       <p>Gilli-Danda is played with two sticks: a short gilli, tapered at both ends (about 3 in / 7.5 cm), and a longer danda (sources give 1.5 to 2 ft; we use 60 cm). It is one of South Asia's oldest street games and is often linked to the ancient game <i>ghaṭikā</i>; its age is commonly put at around 2,500 years.</p>
       <p>It goes by many names: Viti-Dandu in Marathi, Chinni-Dandu in Kannada, Kitti-Pul in Tamil, Gooti-Billa in Telugu, Dangguli in Bengali, Dandi Biyo in Nepal, and Tip-cat in English. Rules change from street to street. Points are commonly counted in danda lengths, and in some versions hitting the gilli twice in the air doubles the score.</p>
-      <p>Our version is one-on-one with one phone, with the double-hit bonus. Catching the gilli in the air is left out, because the phone stays in your hand.</p>
+      <p>Our version keeps just the heart of the game: bounce the gilli up and hit it as far as you can. With two players, both hit from the same spot and the longer hit wins.</p>
     </details>
     <div id="qrbox" hidden>
       <canvas id="qr"></canvas>
@@ -257,7 +281,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
 
-const BUILD = 'Gilli-Danda · v4 · Build 7 Dec 2026';
+const BUILD = 'Gilli-Danda · v5 · Build 8 Dec 2026';
 const $ = (id) => document.getElementById(id);
 $('stamp').textContent = BUILD;
 $('stamp-home').textContent = BUILD;
@@ -279,8 +303,7 @@ function mark(id, ok) { $(id).textContent = ok ? 'Yes' : 'No'; $(id).className =
 const caps = await detect();
 const isDesk = matchMedia('(pointer: fine)').matches && !('ontouchstart' in window);
 mark('c-secure', caps.secure); mark('c-ar', caps.ar); mark('c-cam', caps.cam && caps.secure);
-if (caps.ar) { $('b-ar').hidden = false; $('b-ar').classList.add('main'); }
-if (caps.cam && caps.secure && !isDesk) { $('b-cam').hidden = false; if (!caps.ar) $('b-cam').classList.add('main'); }
+if (caps.ar) $('b-ar').classList.add('main'); else $('b-cam').classList.add('main');
 if (isDesk || (!caps.ar && !(caps.cam && caps.secure))) $('err').textContent = 'This game needs a phone. Scan the QR code below with your phone to play.';
 
 /* =====================================================================
@@ -291,8 +314,8 @@ if (isDesk || (!caps.ar && !(caps.cam && caps.secure))) $('err').textContent = '
      acc = how hard it is speeding up (m/s², gravity removed)
    A flick or a swing is a short "burst" where these jump up and come back.
    We measure each burst's peak and decide what it was:
-     tap   → peak above TAP   (a gentle flick: pops the gilli up)
-     swing → peak above SWING (while the gilli is in the air: hits it)
+     bounce → peak above TAP  (a quick swing up: bounces the gilli into the air)
+     hit    → peak above SWING (a sideways swing while it's in the air)
      too hard → above TOO_HARD: not counted, "Easy! Swing, don't throw."
    Example: a relaxed wrist flick is about 150–300°/s; a smooth swing is
    400–800°/s; above 1100°/s you are flinging the phone.                  */
@@ -303,13 +326,10 @@ const T = {
   fullRot: 800, fullAcc: 20,         // full power at this (smooth, not wild)
   hardRot: 1100, hardAcc: 28,        // too hard: not counted + warning
   pop: [2.3, 3.3],                   // pop-up speed (m/s): soft → firm tap
-  bump: 2.6,                         // double hit: a light tap in the air sends it up again at this speed (m/s)
   slow: 0.42,                        // slow motion while the gilli is in the air (1 = real time)
   launch: [7, 22],                   // hit speed (m/s): weakest → best swing (≈ 4 m → 45 m)
   DANDA: 0.60,                       // one danda length = 60 cm = 1 point
-  reach: 2.0,                        // AR: you must stand this close to the hole to bat (m)
-  fieldMin: 1.5,                     // AR: the fielder stands at least this far away (m)
-  missesOut: 3,                      // three misses in a row = out
+  reach: 2.0,                        // AR: you must stand this close to the gilli to bounce it (m)
 };
 
 /* =====================================================================
@@ -363,7 +383,7 @@ function shadowBlob(rx, rz, opacity) {
 }
 
 /* =====================================================================
-   PART 4 — The gilli, the danda and the hole (guchchi)
+   PART 4 — The gilli and the danda
    ===================================================================== */
 // The painted set: smooth turned wood with red and green bands (drawn in code, no photos).
 // The gilli is 7.5 cm long and the danda 60 cm.
@@ -408,7 +428,6 @@ let setKey = 'rangeen';
 // and the tip at -60 cm (that's where your hand holds it).
 const gilli = new THREE.Group(); scene.add(gilli); gilli.visible = false;
 const handDanda = new THREE.Group(); scene.add(handDanda); handDanda.visible = false;
-const laidDanda = new THREE.Group(); scene.add(laidDanda); laidDanda.visible = false;
 function fill(holder, parts, dy) {
   holder.children.slice().forEach((c) => { holder.remove(c); c.geometry.dispose(); });
   parts.forEach((m) => { if (m.geometry.type === 'LatheGeometry' && holder === gilli) m.geometry.rotateZ(Math.PI / 2); m.position.y += dy; holder.add(m); });
@@ -417,51 +436,11 @@ function applySet(key) {
   setKey = SETS[key] ? key : 'rangeen'; const S0 = SETS[setKey];
   fill(gilli, S0.gilli(), 0);
   fill(handDanda, S0.danda(), -T.DANDA / 2);
-  fill(laidDanda, S0.danda(), -T.DANDA / 2);
 }
 applySet('rangeen');
 const gilliShadow = shadowBlob(0.05, 0.02, 0.55); scene.add(gilliShadow); gilliShadow.visible = false;
 
-// THE HOLE: an oblong pit dug into the floor. The trick for a hole in AR:
-// we draw only the INSIDE walls (BackSide), so from above you see the far wall
-// and the bottom through the opening, and the real floor stays everywhere else.
-const pit = new THREE.Group(); scene.add(pit); pit.visible = false;
-const soilTex = canvasTex(256, 256, (g, w) => {
-  g.fillStyle = '#4a3120'; g.fillRect(0, 0, w, w);
-  for (let i = 0; i < 4000; i++) { const k = rand(-30, 30) | 0; g.fillStyle = `rgba(${110 + k},${78 + k},${50 + k},${rand(0.2, 0.7)})`; g.fillRect(rand(0, w), rand(0, w), rand(1, 4), rand(1, 4)); }
-});
-{
-  const wall = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.024, 0.055, 28, 1, true),
-    new THREE.MeshStandardMaterial({ map: soilTex, roughness: 1, side: THREE.BackSide, color: 0x7a6656 }));
-  wall.position.y = -0.0275; pit.add(wall);
-  const bottom = new THREE.Mesh(new THREE.CircleGeometry(0.024, 24).rotateX(-Math.PI / 2),
-    new THREE.MeshStandardMaterial({ map: soilTex, roughness: 1, color: 0x3a2a20 }));
-  bottom.position.y = -0.055; pit.add(bottom);
-  // dug-out soil around the rim: a loose ring of earth and some crumbs
-  const rimTex = canvasTex(256, 256, (g, w) => {
-    for (let i = 0; i < 2600; i++) {
-      const a = rand(0, Math.PI * 2), r = 0.42 + Math.abs(rand(-1, 1) * rand(0, 1)) * 0.55, k = rand(-25, 25) | 0;
-      g.fillStyle = `rgba(${120 + k},${86 + k},${56 + k},${rand(0.25, 0.8) * (1 - (r - 0.42) / 0.6)})`;
-      g.beginPath(); g.arc(128 + Math.cos(a) * r * 128, 128 + Math.sin(a) * r * 128, rand(0.8, 3.2), 0, 7); g.fill();
-    }
-  });
-  const rim = new THREE.Mesh(new THREE.RingGeometry(0.033, 0.085, 40).rotateX(-Math.PI / 2),
-    new THREE.MeshStandardMaterial({ map: rimTex, transparent: true, depthWrite: false, roughness: 1 }));
-  rim.position.y = 0.0015; rim.renderOrder = 2; pit.add(rim);
-  const crumbMat = new THREE.MeshStandardMaterial({ color: 0x7d5a3a, roughness: 1, flatShading: true });
-  for (let i = 0; i < 16; i++) {
-    const c = new THREE.Mesh(new THREE.IcosahedronGeometry(rand(0.003, 0.008), 0), crumbMat);
-    const a = rand(0, Math.PI * 2), r = rand(0.034, 0.07); c.position.set(Math.cos(a) * r, 0.002, Math.sin(a) * r); c.rotation.set(rand(0, 3), rand(0, 3), 0); pit.add(c);
-  }
-  // the small stone the gilli rests on, so one end is raised
-  const stone = new THREE.Mesh(new THREE.IcosahedronGeometry(0.011, 1), new THREE.MeshStandardMaterial({ color: 0x8b8378, roughness: 0.9, flatShading: true }));
-  stone.scale.set(1.2, 0.75, 1); stone.position.set(0, 0.003, 0.027); pit.add(stone); pit.userData.stone = stone;
-  pit.scale.set(1.6, 1, 1);           // oblong, like a real guchchi (its long side points at the striker; the gilli lies across it)
-}
-// The danda lying across the hole (when the fielder throws back)
-const laidShadow = shadowBlob(0.32, 0.03, 0.45); laidShadow.visible = false; scene.add(laidShadow);
-
-// Floor ring that shows where a tap will dig the hole (AR)
+// Floor ring that shows where a tap will put the gilli down (AR)
 const reticle = new THREE.Group();
 {
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.09, 0.105, 48).rotateX(-Math.PI / 2),
@@ -642,252 +621,158 @@ const strength = (rot, acc, lo, hi, loA, hiA) => Math.max(clamp((rot - lo) / (hi
 let mode = 'home', hitSource = null, stream = null, xrLight = null;
 const camM = new THREE.Matrix4(), camPos = new THREE.Vector3(), camQ = new THREE.Quaternion(), _sc = new THREE.Vector3();
 const fwd = new THREE.Vector3(), fwdH = new THREE.Vector3();
-const hole = new THREE.Vector3(), holeAxis = new THREE.Vector3(0, 0, 1);   // holeAxis: from the hole towards the striker
+const spot = new THREE.Vector3(), spotAxis = new THREE.Vector3(0, 0, 1);   // spot: where the gilli starts; spotAxis: from it towards the player
 const EYE = 1.35;                                                            // camera view: phone height above the floor (m)
 
 /* =====================================================================
-   PART 8 — The game: players, states and turns
+   PART 8 — The game: players, turns and distance
    =====================================================================
    States, in order:
-     place  → (AR) find the floor and tap to dig the hole
-     turn   → "Player 1 bats": press Ready
-     ready  → gilli resting; flick down to pop it up
-     air    → gilli in the air (slow motion); swing to hit it
-     flight → gilli flying off; distance counts up
-     scored → "+N": pass the phone to the fielder
-     field  → fielder aims at the hole and flicks
-     throw  → the throw-back is in the air
-     thrown → safe or OUT: pass the phone back
-     out    → striker is out: swap or finish                                */
-const P = [0, 1].map((i) => ({ en: `Player ${i + 1}`, dv: `खिलाड़ी ${i + 1}`, pts: 0, hits: 0, best: 0, out: false }));
-const G = { state: 'idle', stateT: 0, bat: 0, misses: 0, gp: new THREE.Vector3(), gv: new THREE.Vector3(), spin: new THREE.Vector3(),
-  apex: 0, hitQ: null, flightD: 0, lastPts: 0, inAir: false, freeze: false, timeScale: 1, throwT: 0, throwFrom: new THREE.Vector3(), throwTo: new THREE.Vector3(),
-  throwDur: 0.8, throwHit: false, skidTo: new THREE.Vector3(), throwMiss: 0, hardWarnT: 0, swingAnim: 0, tapAnim: 0, rest: new THREE.Quaternion() };
-const bat = () => P[G.bat], fielder = () => P[1 - G.bat];
+     place  → (AR) find the floor and tap to put the gilli down
+     ready  → gilli lies on the floor; swing the phone UP to bounce it
+     air    → gilli in the air (slow motion); swing SIDEWAYS to hit it
+     flight → gilli flies off; the distance counts up
+     landed → distance shown; pass the phone (two players) or see the result
+     pass   → next player takes the phone; the gilli is back at the SAME spot
+   A bounce that is never hit just lands again: no penalty, try again.      */
+const P = [];                                     // players: { name, dist }
+const G = { state: 'idle', stateT: 0, order: [0], turn: 0, gp: new THREE.Vector3(), gv: new THREE.Vector3(), spin: new THREE.Vector3(),
+  apex: 0, h0: 0, flightD: 0, inAir: false, freeze: false, timeScale: 1, hardWarnT: 0, swingAnim: 0, tapAnim: 0 };
+const cur = () => P[G.order[G.turn]];
+const GILLI_R = 0.0105;                           // the gilli's radius: lying flat, its centre is this high off the floor
 
 function setState(s) {
   G.state = s; G.stateT = 0;
-  $('act').hidden = true; $('aim').classList.toggle('on', s === 'field');
+  $('act').hidden = true;
   handDanda.visible = ['ready', 'air', 'flight'].includes(s);
-  if (s === 'place') { hint('Point your phone at the floor. When the ring appears, tap to dig the hole about 1 m in front of you.'); }
-  if (s === 'turn') {
-    laidDanda.visible = laidShadow.visible = false; restGilli(); G.misses = 0;
-    bigMsg(`${bat().dv} की बारी`, `${bat().en} bats`);
-    hint(`${bat().en}, hold the phone like a danda, firmly, and stand next to the hole.`);
-    act('तैयार', 'Ready');
+  if (s === 'place') hint('Point your phone at the floor. When the ring appears, tap to put the gilli down about 1 m in front of you.');
+  if (s === 'ready') { restGilli(); hint(`${cur().name}: point at the gilli and swing the phone UP to bounce it.`); }
+  if (s === 'air') { bigMsg('', ''); hint('Now swing SIDEWAYS to hit it far! मारो!'); }
+  if (s === 'flight') hint('Shot! शाबाश!');
+  if (s === 'landed') {
+    const more = G.turn < G.order.length - 1;
+    hint(more ? `Pass the phone to ${P[G.order[G.turn + 1]].name}. Hand it over, don't throw it!` : 'All done!');
+    act(more ? 'आगे' : 'नतीजा', more ? `Pass to ${P[G.order[G.turn + 1]].name}` : 'See the result');
   }
-  if (s === 'ready') { restGilli(); bigMsg('', ''); hint('Point at the gilli and give a short, gentle flick down to pop it up.'); }
-  if (s === 'air') { hint(G.bumped ? 'Swing now for double points! मारो!' : 'Swing now! मारो! (or a light tap first to bump it up: ×2)'); }
-  if (s === 'flight') { hint('Shot! शाबाश!'); }
-  if (s === 'scored') { hint(`${fielder().en}, take the phone carefully. Your turn to throw it back.`); act('आगे', `Pass the phone to ${fielder().en}`); }
-  if (s === 'field') {
-    // in the camera view the hole is put in front of the fielder
-    if (mode === 'camera') { hole.copy(camPos).addScaledVector(fwdH, 2.2).setY(0); placePit(); }
-    holeAxis.subVectors(camPos, hole).setY(0).normalize();
-    layDanda(); gilli.visible = true; gilliShadow.visible = false;
-    bigMsg('', ''); hint(`${fielder().en}: aim the cross at the danda across the hole and flick forward. Don't let go of the phone!`);
-  }
-  if (s === 'thrown') { hint(G.throwHit ? 'The throw-back hit the danda!' : 'The striker is safe.'); act('आगे', G.throwHit ? 'Next' : `Pass the phone back to ${bat().en}`); }
-  if (s === 'out') {
-    bat().out = true; whistle();
-    bigMsg('आउट!', `${bat().en} is out · ${bat().pts} pts`, 'bad');
-    if (!P[1 - G.bat].out) { hint(`Now ${fielder().en} bats. Pass the phone!`); act('बदलो', `${fielder().en} bats`); }
-    else { act('नतीजा', 'See the result'); }
+  if (s === 'pass') {
+    gilli.visible = false; gilliShadow.visible = false;
+    bigMsg(`${cur().name}`, 'your turn');
+    hint('Hold the phone firmly. The gilli goes back to the same starting spot.');
+    act('तैयार', "I'm ready");
   }
   updateHUD();
 }
-function act(dv, en) { $('act').innerHTML = `<span class="dv">${dv}</span>${en}`; $('act').hidden = false; }
+function act(dv, en) { $('act').innerHTML = `<span class="dv">${dv}</span>`; $('act').append(en); $('act').hidden = false; }
 $('act').addEventListener('click', () => {
   ensureAudio(); tick();
-  const s = G.state;
-  if (s === 'turn') { if (mode === 'camera') { hole.copy(camPos).addScaledVector(fwdH, 0.9).setY(0); placePit(); } aimGilliAtStriker(); setState('ready'); }
-  else if (s === 'scored') { setState('field'); }
-  else if (s === 'thrown') { if (G.throwHit) setState('out'); else { if (mode === 'camera') { hole.copy(camPos).addScaledVector(fwdH, 0.9).setY(0); placePit(); } aimGilliAtStriker(); setState('ready'); } }
-  else if (s === 'out') {
-    if (!P[1 - G.bat].out) { G.bat = 1 - G.bat; setState('turn'); }
+  if (G.state === 'landed') {
+    if (G.turn < G.order.length - 1) { G.turn++; setState('pass'); }
     else backHome(true);
+  } else if (G.state === 'pass') {
+    if (mode !== 'ar') putSpotAhead();             // camera view: the start spot is always just ahead of you
+    bigMsg('', ''); setState('ready');
   }
 });
 
-function placePit() { pit.position.copy(hole); pit.position.y = (mode === 'ar' ? floorY : 0); pit.visible = true; orientPit(); }
-function orientPit() { pit.rotation.y = Math.atan2(holeAxis.x, holeAxis.z) + Math.PI / 2; }   // long side of the hole along the line to the striker
-function aimGilliAtStriker() {
-  holeAxis.subVectors(camPos, hole).setY(0); if (holeAxis.lengthSq() < 1e-4) holeAxis.set(0, 0, 1); holeAxis.normalize();
-  orientPit(); restGilli();
-}
-// Gilli at rest: lying across the hole (left to right as you look at it), the
-// right-hand end raised on a small stone (about 3 cm up), the left tip on the floor.
+function putSpotAhead() { spot.copy(camPos).addScaledVector(fwdH, 0.9); spot.y = floorY; spotAxis.copy(fwdH).negate(); }
+// Gilli at rest: lying flat on the floor, across your view (left to right). Nothing under it.
 function restGilli() {
-  const y0 = pit.position.y, tilt = 18 * D2R, yaw = Math.atan2(holeAxis.x, holeAxis.z);
-  G.rest.setFromEuler(new THREE.Euler(0, yaw, tilt, 'YXZ'));
-  gilli.quaternion.copy(G.rest);
-  gilli.position.copy(pit.position); gilli.position.y = y0 + 0.016;
-  gilli.visible = pit.visible; gilliShadow.visible = pit.visible;
-  gilliShadow.position.set(gilli.position.x, y0 + 0.002, gilli.position.z); gilliShadow.rotation.y = yaw; gilliShadow.scale.setScalar(1);
-  G.gp.copy(gilli.position); G.gv.set(0, 0, 0); G.spin.set(0, 0, 0); G.inAir = false; G.freeze = false; G.timeScale = 1;
-}
-function layDanda() {   // across the hole, square to the fielder's line (that's the target)
-  const yaw = Math.atan2(holeAxis.x, holeAxis.z);
-  laidDanda.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, yaw + Math.PI / 2, 0, 'YXZ'));
-  const side = new THREE.Vector3(-holeAxis.z, 0, holeAxis.x);
-  laidDanda.position.copy(pit.position).addScaledVector(side, -T.DANDA / 2); laidDanda.position.y = pit.position.y + 0.015;   // grip on one side, tip on the other
-  laidDanda.visible = true; laidShadow.visible = true; laidShadow.position.copy(pit.position).setY(pit.position.y + 0.002); laidShadow.rotation.y = yaw;
+  const yaw = Math.atan2(spotAxis.x, spotAxis.z);
+  gilli.quaternion.setFromEuler(new THREE.Euler(0, yaw, 0, 'YXZ'));
+  G.gp.set(spot.x, spot.y + GILLI_R, spot.z); gilli.position.copy(G.gp);
+  gilli.visible = true; gilliShadow.visible = true;
+  gilliShadow.position.set(spot.x, spot.y + 0.002, spot.z); gilliShadow.rotation.y = yaw; gilliShadow.scale.setScalar(1); gilliShadow.material.opacity = 0.55;
+  G.gv.set(0, 0, 0); G.spin.set(0, 0, 0); G.inAir = false; G.freeze = false; G.timeScale = 1; G.flightD = 0;
 }
 
 /* ---------- What a burst means, depending on the moment ---------- */
 function onBurstStart() {
   // the moment a swing starts while the gilli is up, time almost stops: we decide the hit
-  if (G.state === 'air' && G.inAir) { G.freeze = true; G.h0 = G.gp.y - pit.position.y; }
+  if (G.state === 'air' && G.inAir) { G.freeze = true; G.h0 = G.gp.y - spot.y - GILLI_R; }
 }
 function onBurst(rot, acc, aim) {
-  if (tooHard(rot, acc)) {
-    warnHard();
-    if (G.state === 'air') { G.freeze = false; noBall(); }
-    return;
-  }
-  if (G.state === 'ready') tryTap(rot, acc);
+  if (tooHard(rot, acc)) { warnHard(); if (G.state === 'air') { G.freeze = false; noBall(); } return; }
+  if (G.state === 'ready') tryBounce(rot, acc, aim);
   else if (G.state === 'air') trySwing(rot, acc, aim);
-  else if (G.state === 'field') tryThrow(rot, acc, aim);
 }
 function warnHard() {
   G.hardWarnT = 2.2; $('warn').classList.add('on');
   if (navigator.vibrate) try { navigator.vibrate([60, 40, 60]); } catch (e) {}
 }
-function noBall() { bigMsg('नो बॉल', 'Too hard: not counted. Try again, gently.', 'bad'); setTimeout(() => { if (G.state === 'air') setState('ready'); }, 900); }
+function noBall() { G.state = 'wait'; bigMsg('नो बॉल', 'Too hard: not counted. Try again, gently.', 'bad'); setTimeout(() => { if (G.state === 'wait') { bigMsg('', ''); setState('ready'); } }, 1200); }
 
-// 1) TAP: pop the gilli up
-function tryTap(rot, acc) {
+// 1) BOUNCE: swing the phone up while pointing at the gilli → it jumps into the air
+function tryBounce(rot, acc, aim) {
   if (rot < T.tapRot && acc < T.tapAcc) return;
-  const dh = Math.hypot(camPos.x - hole.x, camPos.z - hole.z);
-  if (mode === 'ar' && dh > T.reach) { hint(`Step closer: stand next to the hole (you're ${dh.toFixed(1)} m away).`); return; }
-  if (fwd.y > -0.2) { hint('Point the phone down at the gilli first, then flick.'); return; }
+  const dh = Math.hypot(aim.p.x - spot.x, aim.p.z - spot.z);
+  if (mode === 'ar' && dh > T.reach) { hint(`Step closer to the gilli (you're ${dh.toFixed(1)} m away).`); return; }
+  const look = new THREE.Vector3(0, 0, -1).applyQuaternion(aim.q);     // where the phone pointed just BEFORE the swing
+  if (look.y > -0.15) { hint('Point the phone down at the gilli first, then swing up.'); return; }
   const s = strength(rot, acc, T.tapRot, T.swingRot * 1.6, T.tapAcc, T.swingAcc * 1.4);
   const vy = T.pop[0] + (T.pop[1] - T.pop[0]) * s;
-  G.gv.set(0, vy, 0).addScaledVector(holeAxis, rand(0.05, 0.25));     // pops up and a little towards you
-  G.spin.set(rand(-4, 4), rand(-3, 3), rand(14, 22));                  // it flips end over end
-  G.bumped = false; G.apex = vy * vy / (2 * 9.81); G.inAir = true; G.freeze = false; G.timeScale = T.slow;
-  G.tapAnim = 1; tock(0.8 + 0.4 * s); dustPuff(gilli.position.clone().setY(pit.position.y + 0.005), 4, 0.04);
+  G.gv.set(0, vy, 0).addScaledVector(spotAxis, rand(0.05, 0.2));       // up, and a little towards you
+  G.spin.set(rand(-4, 4), rand(-3, 3), rand(14, 22));                   // it flips end over end
+  G.apex = vy * vy / (2 * 9.81); G.inAir = true; G.freeze = false; G.timeScale = T.slow;
+  G.tapAnim = 1; tock(0.8 + 0.4 * s); dustPuff(spot.clone(), 4, 0.04);
   setState('air');
 }
-// 2) SWING: hit it while it's in the air
+// 2) HIT: swing sideways while it's up. Faster swing = faster gilli = farther.
+//    Example: a 400°/s swing → about 14 m; an 800°/s swing → about 45 m.
 function trySwing(rot, acc, aim) {
-  const h = G.h0;                                   // how high the gilli was when the swing started
-  if (rot < T.swingRot && acc < T.swingAcc) {       // not a full swing
+  if (rot < T.swingRot && acc < T.swingAcc) {       // not fast enough to be a hit
     G.freeze = false;
-    if (BR.early) return;                            // just the tail of the tap: ignore it
-    // DOUBLE HIT: a light tap while it's up (once) bumps it up again; the swing after that scores ×2
-    // Example: pop → light tap (bump) → swing → 12 danda becomes 24 points
-    if (!G.bumped && h >= 0.03 && (rot >= T.tapRot || acc >= T.tapAcc)) {
-      G.bumped = true; G.gv.set(rand(-0.05, 0.05), T.bump, rand(-0.05, 0.05)); G.apex = (G.gp.y - pit.position.y) + T.bump * T.bump / (2 * 9.81);
-      G.spin.set(rand(-4, 4), rand(-3, 3), rand(16, 24)); tock(0.9); G.tapAnim = 1;
-      bigMsg('×2', 'Bumped! Now swing for double'); hint('Swing now for double points! मारो!'); return;
-    }
-    whoosh(0.4); hint('Too soft! Swing a bit quicker (smoothly).'); return;
+    if (BR.early) return;                            // just the tail of the bounce: ignore it
+    whoosh(0.4); hint('Too soft! Swing sideways a bit quicker (smoothly).'); return;
   }
-  if (h < 0.03) { G.freeze = false; whoosh(0.6); return; }   // it had already come down
-  const p = strength(rot, acc, T.swingRot, T.fullRot, T.swingAcc, T.fullAcc);
-  const q = clamp(0.45 + 0.55 * (h / Math.max(0.05, G.apex)), 0.45, 1);   // best near the top of the pop
-  const speed = T.launch[0] + (T.launch[1] - T.launch[0]) * p * q;
-  const ang = (26 + 14 * q + rand(-4, 4)) * D2R;
-  // direction: where the phone was facing when the swing started (+ a little scatter)
-  // (if the phone points down, the top edge of the phone shows "ahead", like a bat's face)
+  if (G.h0 < 0.02) { G.freeze = false; whoosh(0.6); return; }   // it had already come down
+  const p = strength(rot, acc, T.swingRot, T.fullRot, T.swingAcc, T.fullAcc);   // 0 = slowest hit, 1 = fastest
+  const speed = T.launch[0] + (T.launch[1] - T.launch[0]) * p;
+  const ang = (35 + rand(-3, 3)) * D2R;
+  // direction: where the phone was facing when the swing started (top edge counts as "ahead" when pointing down)
   const f = new THREE.Vector3(0, 0, -1).applyQuaternion(aim.q).add(new THREE.Vector3(0, 1, 0).applyQuaternion(aim.q)); f.y = 0;
-  if (f.lengthSq() < 1e-4) f.copy(fwdH); f.normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), rand(-6, 6) * D2R);
+  if (f.lengthSq() < 1e-4) f.copy(fwdH); f.normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), rand(-5, 5) * D2R);
   G.gv.copy(f).multiplyScalar(speed * Math.cos(ang)); G.gv.y = speed * Math.sin(ang);
   G.spin.set(rand(-20, 20), rand(-10, 10), rand(30, 45));
-  G.freeze = false; G.timeScale = 1; G.flightD = 0; G.launchFrom = G.gp.clone();
+  G.freeze = false; G.timeScale = 1; G.flightD = 0;
   G.swingAnim = 1; crackHit(0.7 + 0.5 * p); whoosh(0.8);
-  $('pfill').style.width = `${Math.round(100 * p * q)}%`; $('plbl').textContent = `Power ${Math.round(100 * p)}% · timing ${Math.round(100 * q)}%`; $('power').classList.add('on');
-  bat().hits++;
-  G.misses = 0;
+  $('pfill').style.width = `${Math.round(100 * p)}%`; $('plbl').textContent = `Swing speed ${Math.round(rot)}°/s · power ${Math.round(100 * p)}%`; $('power').classList.add('on');
   setState('flight');
-}
-// 3) THROW-BACK: the fielder flicks; the gilli lands where you aimed, short or long by how hard you flicked
-function tryThrow(rot, acc, aim) {
-  if (rot < T.tapRot && acc < T.tapAcc) return;
-  const dh = Math.hypot(aim.p.x - hole.x, aim.p.z - hole.z);
-  if (mode === 'ar' && dh < T.fieldMin) { hint(`Step back: stand at least ${T.fieldMin} m from the hole (you're ${dh.toFixed(1)} m away).`); return; }
-  const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(aim.q);
-  const from = aim.p.clone(), y0 = pit.position.y;
-  let target;
-  if (dir.y < -0.03) { const k = (from.y - y0) / -dir.y; target = from.clone().addScaledVector(dir, k); }
-  else target = from.clone().addScaledVector(new THREE.Vector3(dir.x, 0, dir.z).normalize(), 6);    // aimed at the sky: it sails long
-  const p = strength(rot, acc, T.tapRot, T.fullRot * 0.8, T.tapAcc, T.fullAcc * 0.8);
-  const f = 0.6 + 0.9 * p;                                         // soft → falls short (×0.6); hard → long (×1.5); ideal ≈ ×1.0
-  const land = from.clone().setY(y0).lerp(target.setY(y0), f);
-  land.x += rand(-0.03, 0.03); land.z += rand(-0.03, 0.03);
-  // after landing it skids on towards the hole a little (20–35 cm)
-  const along = new THREE.Vector3().subVectors(land, from).setY(0).normalize();
-  G.skidTo.copy(land).addScaledVector(along, rand(0.2, 0.35));
-  // did the skid path cross the danda? (danda = 60 cm long, laid square to the throw line)
-  const side = new THREE.Vector3(-holeAxis.z, 0, holeAxis.x);
-  const rel0 = new THREE.Vector3().subVectors(land, pit.position), rel1 = new THREE.Vector3().subVectors(G.skidTo, pit.position);
-  const a0 = rel0.dot(holeAxis), a1 = rel1.dot(holeAxis);            // + is the fielder's side of the danda
-  const crossesLine = (a0 >= -0.02 && a1 <= 0.02) || Math.abs(a0) < 0.03;
-  const tAt = Math.abs(a0 - a1) < 1e-4 ? 0 : clamp(a0 / (a0 - a1), 0, 1);
-  const sideAt = THREE.MathUtils.lerp(rel0.dot(side), rel1.dot(side), tAt);
-  G.throwHit = crossesLine && Math.abs(sideAt) < T.DANDA / 2 + 0.02;
-  if (G.throwHit) G.skidTo.copy(pit.position).addScaledVector(holeAxis, 0.03).addScaledVector(side, sideAt).setY(y0);   // stops against the danda
-  G.throwMiss = Math.round(100 * Math.max(0, Math.min(Math.abs(a0), Math.abs(a1)) - 0.02, Math.abs(sideAt) - T.DANDA / 2));
-  G.throwFrom.copy(from).add(new THREE.Vector3(0, -0.08, 0)).addScaledVector(dir, 0.2);
-  G.throwTo.copy(land); G.throwT = 0; G.throwDur = clamp(0.45 + from.distanceTo(land) * 0.12, 0.5, 1.2);
-  whoosh(0.6); setState('throw');
 }
 
 /* ---------- Every frame: move the gilli ---------- */
 const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _e = new THREE.Euler();
 function spinGilli(dt) { _e.set(G.spin.x * dt, G.spin.y * dt, G.spin.z * dt); _q.setFromEuler(_e); gilli.quaternion.multiply(_q); }
 function updateGilli(dt) {
-  const y0 = pit.position.y;
+  const y0 = spot.y + GILLI_R;
   if (G.state === 'air') {
     const tdt = dt * (G.freeze ? 0.06 : G.timeScale);
     G.gv.y -= 9.81 * tdt; G.gp.addScaledVector(G.gv, tdt); spinGilli(tdt);
-    if (G.gp.y <= y0 + 0.012 && G.gv.y < 0 && !G.freeze) {     // it came down without being hit: a miss
-      G.gp.y = y0 + 0.012; thud(0.6); dustPuff(G.gp.clone().setY(y0 + 0.004), 5, 0.05);
-      G.misses++; G.inAir = false;
-      G.state = 'wait';
-      if (G.misses >= T.missesOut) setTimeout(() => { if (G.state === 'wait') setState('out'); }, 700);
-      else { bigMsg('चूक', `Miss ${G.misses} of ${T.missesOut}`, 'bad'); setTimeout(() => { if (G.state === 'wait') { bigMsg('', ''); setState('ready'); } }, 1100); }
+    if (G.gp.y <= y0 && G.gv.y < 0 && !G.freeze) {        // it came down without being hit: just try again
+      G.gp.y = y0; thud(0.6); dustPuff(G.gp.clone().setY(spot.y + 0.004), 5, 0.05);
+      G.inAir = false; G.state = 'wait';
+      bigMsg('चूक', 'Missed! Try again', 'bad');
+      setTimeout(() => { if (G.state === 'wait') { bigMsg('', ''); setState('ready'); } }, 1100);
     }
   } else if (G.state === 'flight') {
-    G.gv.multiplyScalar(1 - 0.06 * dt);                         // a little air drag
+    G.gv.multiplyScalar(1 - 0.06 * dt);                     // a little air drag
     G.gv.y -= 9.81 * dt; G.gp.addScaledVector(G.gv, dt); spinGilli(dt);
     if (Math.random() < 0.9) dropTrail(G.gp);
-    G.flightD = Math.hypot(G.gp.x - pit.position.x, G.gp.z - pit.position.z);
-    if (G.gp.y <= y0 + 0.01 && G.gv.y < 0) {
-      G.gp.y = y0 + 0.01; thud(clamp(3 / Math.max(1, G.flightD), 0.15, 1)); dustPuff(G.gp.clone(), 10, 0.12);
-      const n = Math.floor(G.flightD / T.DANDA), x = G.bumped ? 2 : 1, pts = n * x; G.lastPts = pts;
-      bat().pts += pts; bat().best = Math.max(bat().best, G.flightD); if (x === 2) bat().doubles = (bat().doubles || 0) + 1;
-      bigMsg(`+${pts}`, `${G.flightD.toFixed(1)} m = ${n} danda${x === 2 ? ' × 2 (double hit!)' : ''}`); if (pts >= 20 || x === 2) cheer();
-      setState('scored');
+    G.flightD = Math.hypot(G.gp.x - spot.x, G.gp.z - spot.z);   // distance from the START spot, along the floor
+    if (G.gp.y <= y0 && G.gv.y < 0) {
+      G.gp.y = y0; thud(clamp(3 / Math.max(1, G.flightD), 0.15, 1)); dustPuff(G.gp.clone(), 10, 0.12);
+      cur().dist = G.flightD;
+      const n = Math.floor(G.flightD / T.DANDA);
+      bigMsg(`${G.flightD.toFixed(1)} m`, `${cur().name} · ${n} danda lengths`); if (G.flightD >= 15) cheer();
+      setState('landed');
     }
-  } else if (G.state === 'throw') {
-    G.throwT += dt; const k = Math.min(1, G.throwT / G.throwDur);
-    if (k < 1) {   // an arc from the fielder's hand to the landing spot
-      G.gp.lerpVectors(G.throwFrom, G.throwTo, k); G.gp.y += Math.sin(Math.PI * k) * (0.25 + G.throwFrom.distanceTo(G.throwTo) * 0.12);
-      spinGilli(dt * 0.6); G.spin.set(2, 1, 18);
-    } else {
-      const k2 = Math.min(1, (G.throwT - G.throwDur) / 0.35);   // the skid along the floor
-      if (G.landedT == null) { G.landedT = 0; thud(0.7); dustPuff(G.throwTo.clone().setY(y0 + 0.004), 6, 0.06); }
-      G.gp.lerpVectors(G.throwTo, G.skidTo, 1 - Math.pow(1 - k2, 2)); G.gp.y = y0 + 0.011;
-      if (k2 >= 1) {
-        G.landedT = null;
-        if (G.throwHit) { clackDanda(); bigMsg('डंडा लगा!', `Hit the danda · ${bat().en} is out!`, 'bad'); }
-        else bigMsg('बच गए!', `Safe! Missed by ${Math.max(1, G.throwMiss)} cm`);
-        setState('thrown');
-      }
-    }
-  } else if (G.state === 'field') {
-    // the fielder holds the gilli: drawn just below the middle of the screen
-    _v.set(0.05, -0.12, -0.34).applyQuaternion(camQ).add(camPos); G.gp.copy(_v);
-    gilli.quaternion.copy(camQ).multiply(_q.setFromEuler(_e.set(0.2, 0.5, 0.15)));
   }
   if (gilli.visible) {
     gilli.position.copy(G.gp);
-    if (['air', 'flight', 'throw', 'thrown', 'scored', 'wait'].includes(G.state)) {
-      gilliShadow.visible = G.flightD < 6 || G.state !== 'flight';
-      gilliShadow.position.set(G.gp.x, y0 + 0.002, G.gp.z);
-      gilliShadow.scale.setScalar(clamp(1 + (G.gp.y - y0) * 3, 1, 3)); gilliShadow.material.opacity = clamp(0.55 - (G.gp.y - y0) * 0.8, 0.08, 0.55);
+    if (G.state !== 'ready') {
+      gilliShadow.visible = G.flightD < 6;
+      gilliShadow.position.set(G.gp.x, spot.y + 0.002, G.gp.z);
+      const h = G.gp.y - y0;
+      gilliShadow.scale.setScalar(clamp(1 + h * 3, 1, 3)); gilliShadow.material.opacity = clamp(0.55 - h * 0.8, 0.08, 0.55);
     }
   }
 }
@@ -917,19 +802,20 @@ function hint(s) { $('hint').textContent = s; }
 let fpsTxt = '';
 function updateHUD() {
   for (let i = 0; i < 2; i++) {
-    const r = $('row' + i), isBat = i === G.bat && G.state !== 'idle';
-    r.className = 'prow' + (isBat ? ' bat' : ' field') + (P[i].out ? ' isout' : '');
-    $('role' + i).textContent = P[i].out ? 'out' : isBat ? 'striker' : 'fielder';
-    $('pts' + i).textContent = P[i].pts;
+    const r = $('row' + i); r.style.display = P[i] ? '' : 'none'; if (!P[i]) continue;
+    const now = G.state !== 'idle' && G.order[G.turn] === i;
+    r.className = 'prow' + (now ? ' bat' : ' field');
+    $('who' + i).textContent = P[i].name;
+    $('role' + i).textContent = now ? 'batting' : P[i].dist != null ? 'done' : 'waiting';
+    $('pts' + i).textContent = P[i].dist != null ? `${P[i].dist.toFixed(1)} m` : '–';
   }
-  document.querySelectorAll('#misses i').forEach((el, k) => el.classList.toggle('on', k < G.misses));
-  if (G.state === 'flight' || G.state === 'scored') {
+  if (G.state === 'flight' || G.state === 'landed') {
     const n = Math.floor(G.flightD / T.DANDA);
     $('dist').innerHTML = `${G.flightD.toFixed(1)} m · ${n} <span class="dv">${n === 1 ? 'डंडा' : 'डंडे'}</span> danda`;
   } else $('dist').textContent = '';
-  if (!['flight', 'scored'].includes(G.state)) $('power').classList.remove('on');
+  if (!['flight', 'landed'].includes(G.state)) $('power').classList.remove('on');
   if ($('readout').style.display === 'block') {
-    $('readout').textContent = `${mode} · ${G.state}\nmotion: ${mSrc}  rot ${S.rot.toFixed(0)}°/s  acc ${S.acc.toFixed(1)}\nlast burst: rot ${BR.rot.toFixed(0)}  acc ${BR.acc.toFixed(1)}\nfacing down ${(-Math.asin(clamp(fwd.y, -1, 1)) / D2R).toFixed(0)}°  to hole ${Math.hypot(camPos.x - hole.x, camPos.z - hole.z).toFixed(2)} m\n${fpsTxt}`;
+    $('readout').textContent = `${mode} · ${G.state}\nmotion: ${mSrc}  rot ${S.rot.toFixed(0)}°/s  acc ${S.acc.toFixed(1)}\nlast burst: rot ${BR.rot.toFixed(0)}  acc ${BR.acc.toFixed(1)}\nfacing down ${(-Math.asin(clamp(fwd.y, -1, 1)) / D2R).toFixed(0)}°  to gilli ${Math.hypot(camPos.x - spot.x, camPos.z - spot.z).toFixed(2)} m\n${fpsTxt}`;
   }
 }
 $('stamp').addEventListener('click', () => { const r = $('readout'); r.style.display = r.style.display === 'block' ? 'none' : 'block'; });
@@ -937,12 +823,52 @@ $('stamp').addEventListener('click', () => { const r = $('readout'); r.style.dis
 /* =====================================================================
    PART 10 — Starting each mode
    ===================================================================== */
+/* ---------- Setup: Solo or two players, names, toss ---------- */
+let nPlayers = 1, tossDone = false, tossWinner = 0;
+const nameOf = (i) => ($('n' + (i + 1)).value.trim() || (nPlayers === 1 ? 'You' : `Player ${i + 1}`));
+function showStart() {
+  const ok = nPlayers === 1 || tossDone;
+  $('b-ar').hidden = !(ok && caps.ar);
+  $('b-cam').hidden = !(ok && caps.cam && caps.secure && !isDesk);
+  $('tossbox').hidden = nPlayers === 1;
+  $('b-toss').hidden = nPlayers === 1 || tossDone;
+}
+document.querySelectorAll('#pmode button').forEach((b) => b.addEventListener('click', () => {
+  nPlayers = +b.dataset.n; tossDone = false; $('coinwrap').hidden = true;
+  document.querySelectorAll('#pmode button').forEach((x) => x.classList.toggle('on', x === b));
+  $('n2').hidden = nPlayers === 1; $('n1').placeholder = nPlayers === 1 ? 'Your name' : 'Player 1 name';
+  showStart();
+}));
+['n1', 'n2'].forEach((id) => $(id).addEventListener('input', () => { if (tossDone) { tossDone = false; $('coinwrap').hidden = true; showStart(); } }));
+// THE TOSS: the coin has a name on each side. We pick the winner at random first,
+// then spin the coin a whole number of turns (+ half a turn if the back side won),
+// so it lands showing the winner. Example: 6 turns = 2160°, back side = 2160° + 180°.
+let coinTurn = 0;
+$('b-toss').addEventListener('click', () => {
+  ensureAudio();
+  $('cf1').textContent = nameOf(0); $('cf2').textContent = nameOf(1);
+  tossWinner = Math.random() < 0.5 ? 0 : 1;
+  coinTurn += 6;
+  $('coinwrap').hidden = false; $('tossres').textContent = 'टॉस… Tossing…'; $('b-toss').hidden = true;
+  $('coin').style.transform = `rotateX(12deg) rotateY(${coinTurn * 360 + (tossWinner ? 180 : 0)}deg)`;
+  for (let k = 0; k < 9; k++) setTimeout(() => tone(1700 + k * 40, 0.05, 0.04), k * 150);
+  setTimeout(() => {
+    tock(1); tossDone = true;
+    $('tossres').textContent = `${nameOf(tossWinner)} wins the toss and bats first!`;
+    showStart();
+  }, 1900);
+});
+function setupPlayers() {
+  P.length = 0;
+  for (let i = 0; i < nPlayers; i++) P.push({ name: nameOf(i), dist: null });
+  G.order = nPlayers === 1 ? [0] : [tossWinner, 1 - tossWinner]; G.turn = 0;
+}
 function resetGame() {
-  P.forEach((p) => Object.assign(p, { pts: 0, hits: 0, best: 0, out: false, doubles: 0 }));
-  G.bat = 0; G.misses = 0; G.flightD = 0; pit.visible = false; gilli.visible = false; gilliShadow.visible = false;
-  laidDanda.visible = laidShadow.visible = false; bigMsg('', ''); $('warn').classList.remove('on');
+  setupPlayers(); G.flightD = 0;
+  gilli.visible = false; gilliShadow.visible = false; bigMsg('', ''); $('warn').classList.remove('on');
 }
 function enterViewing() { $('home').style.display = 'none'; $('hud').style.display = 'block'; document.querySelector('.card').classList.remove('after'); }
+function firstTurn() { bigMsg(cur().name, nPlayers === 1 ? 'your hit' : 'bats first'); setTimeout(() => { if (G.state === 'ready') bigMsg('', ''); }, 1800); setState('ready'); }
 let placingTimer = null, switchToCamera = false;
 async function startAR() {
   try {
@@ -966,10 +892,10 @@ async function startAR() {
       const p = new THREE.Vector3().setFromMatrixPosition(reticle.matrix);
       const d = Math.hypot(p.x - camPos.x, p.z - camPos.z);
       if (d < 0.4) { hint('Too close to your feet. Point a little further ahead and tap.'); return; }
-      if (d > 2.5) { hint(`That's ${d.toFixed(1)} m away. Dig the hole within 2 m of you.`); return; }
-      hole.copy(p); floorY = p.y; holeAxis.subVectors(camPos, hole).setY(0).normalize();
-      placePit(); reticle.visible = false; ensureAudio(); tock(0.6); dustPuff(hole.clone(), 8, 0.07);
-      setState('turn');
+      if (d > 2.5) { hint(`That's ${d.toFixed(1)} m away. Put the gilli within 2 m of you.`); return; }
+      spot.copy(p); floorY = p.y; spotAxis.subVectors(camPos, spot).setY(0).normalize();   // this is the start spot for everyone
+      reticle.visible = false; ensureAudio(); tock(0.6);
+      firstTurn();
     });
     session.addEventListener('end', () => {
       hitSource = null; reticle.visible = false; clearTimeout(placingTimer);
@@ -1003,8 +929,8 @@ async function startCamera() {
     camera.position.set(0, EYE, 0); camera.quaternion.set(0, 0, 0, 1);
     alpha0 = null; orient = null;
     window.addEventListener('deviceorientation', onOrient);
-    hole.set(0, 0, -0.9); holeAxis.set(0, 0, 1); placePit();
-    setState('turn');
+    spot.set(0, 0, -0.9); spotAxis.set(0, 0, 1);
+    firstTurn();
   } catch (e) { $('err').textContent = 'Camera not available: ' + e.message; stopCamera(); }
 }
 function stopCamera() {
@@ -1016,23 +942,31 @@ function backHome(showFinale) {
   G.finishing = true;
   const s = renderer.xr.getSession(); if (s) s.end();
   G.finishing = false;
-  stopCamera(); [pit, gilli, gilliShadow, handDanda, laidDanda, laidShadow, reticle].forEach((o) => { o.visible = false; });
+  stopCamera(); [gilli, gilliShadow, handDanda, reticle].forEach((o) => { o.visible = false; });
   mode = 'home'; G.state = 'idle'; $('hud').style.display = 'none'; $('home').style.display = 'flex'; $('fallback').hidden = true;
-  $('act').hidden = true; bigMsg('', ''); $('warn').classList.remove('on'); $('aim').classList.remove('on');
+  $('act').hidden = true; bigMsg('', ''); $('warn').classList.remove('on');
   if (showFinale) fillFinale();
   document.querySelector('.card').classList.toggle('after', !!showFinale);
   $('home').scrollTop = 0;
 }
 function fillFinale() {
-  const win = P[0].pts === P[1].pts ? -1 : P[0].pts > P[1].pts ? 0 : 1;
-  if (win < 0) { $('fin-dv').textContent = 'बराबरी!'; $('fin-en').textContent = "It's a tie"; }
-  else { $('fin-dv').textContent = `${P[win].dv} जीता!`; $('fin-en').textContent = `${P[win].en} wins`; cheer(); }
-  $('fin-table').innerHTML = '<tr><th>Player</th><th class="r">Hits</th><th class="r">Longest</th><th class="r">Points</th></tr>' +
-    P.map((p, i) => `<tr><td class="${i === win ? 'win' : ''}">${p.en} <span style="font-family:var(--deva);color:var(--muted)">${p.dv}</span></td><td class="r">${p.hits}${p.doubles ? ` (${p.doubles}×2)` : ''}</td><td class="r">${p.best ? p.best.toFixed(1) + ' m' : '–'}</td><td class="r ${i === win ? 'win' : ''}">${p.pts}</td></tr>`).join('');
-  $('fin-tip').textContent = 'Tip: a smooth, quick swing near the top of the pop goes furthest. Wild swings are not counted.';
+  const t = $('fin-table'); t.innerHTML = '<tr><th>Player</th><th class="r">Distance</th><th class="r">Danda lengths</th></tr>';
+  let best = -1, tie = false;
+  P.forEach((p, i) => { const d = p.dist || 0; if (best < 0 || d > (P[best].dist || 0) + 0.05) { best = i; tie = false; } else if (Math.abs(d - (P[best].dist || 0)) <= 0.05) tie = true; });
+  if (P.length === 1) { $('fin-dv').textContent = 'शाबाश!'; $('fin-en').textContent = 'Well hit'; }
+  else if (tie) { $('fin-dv').textContent = 'बराबरी!'; $('fin-en').textContent = "It's a tie"; best = -1; }
+  else { $('fin-dv').textContent = 'जीत गए!'; $('fin-en').textContent = `${P[best].name} wins`; }
+  if (best >= 0) cheer();
+  G.order.forEach((i) => {   // rows in batting order; names go in as text, never as HTML
+    const p = P[i], tr = document.createElement('tr'), win = P.length > 1 && i === best;
+    [p.name + (win ? ' 🏆' : ''), p.dist != null ? `${p.dist.toFixed(1)} m` : '–', p.dist != null ? `${Math.floor(p.dist / T.DANDA)}` : '–'].forEach((v, k) => {
+      const td = document.createElement('td'); td.textContent = v; if (k) td.className = 'r'; if (win) td.classList.add('win'); tr.appendChild(td); });
+    t.appendChild(tr);
+  });
+  $('fin-tip').textContent = 'Tip: point at the gilli, a quick swing up to bounce it, then a fast, smooth sideways swing. Wild swings are not counted.';
 }
 $('exit').addEventListener('click', () => backHome(false));
-$('again').addEventListener('click', () => document.querySelector('.card').classList.remove('after'));
+$('again').addEventListener('click', () => { document.querySelector('.card').classList.remove('after'); tossDone = false; $('coinwrap').hidden = true; showStart(); });
 $('b-ar').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startAR(); });
 $('b-cam').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startCamera(); });
 
@@ -1045,6 +979,7 @@ function makeQR() {
   $('qrbox').hidden = false;
 }
 if (isDesk) makeQR();
+showStart();
 
 /* =====================================================================
    PART 11 — Every frame
@@ -1091,11 +1026,11 @@ window.addEventListener('resize', () => {
 });
 
 // For testing on a computer (no sensors): GD.flick(400) pretends a 400°/s flick
-window.GD = { G, P, T, setState, get state() { return G.state; }, camera, gilli, pit, handDanda, laidDanda,
+window.GD = { G, P, T, setState, get state() { return G.state; }, camera, gilli, handDanda,
   flick: (rot, acc = 0) => { inject.rot = rot; inject.acc = acc; },
   look: (pitchDeg, yawDeg = 0) => { camera.rotation.set(pitchDeg * D2R, yawDeg * D2R, 0); },
-  startTest: () => { mode = 'test'; resetGame(); enterViewing(); camera.position.set(0, EYE, 0); hole.set(0, 0, -0.9); holeAxis.set(0, 0, 1); placePit(); setState('turn'); },
-  bg: (c) => { renderer.setClearColor(c, 1); }, applySet, layDanda, restGilli };
+  startTest: () => { mode = 'test'; resetGame(); enterViewing(); camera.position.set(0, EYE, 0); spot.set(0, 0, -0.9); spotAxis.set(0, 0, 1); firstTurn(); },
+  bg: (c) => { renderer.setClearColor(c, 1); } };
 </script>
 </body>
 </html>
