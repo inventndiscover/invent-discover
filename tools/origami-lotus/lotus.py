@@ -619,22 +619,51 @@ def top_view2(glow, acc, V, tucks, cu, eu):
     faces, folds = model(0, 0, ALL, ALL, ALL, True, ALL, tucks)
     draw_faces(glow, acc, faces, folds, V)
 
-# side view: crown = Mohit's panel 8; 3rd-layer petals hinged on its base line (panel 9-10 shapes)
+# side view, from Mohit's full-size final drawing (no arrows): crown pieces + the three
+# 3rd-layer petals (bottom diamond, left wing, right wing), all as clean polygons.
+FINAL_SRC = "/mnt/user-data/uploads/89822771-image.png"
 _side = None
 def side_parts():
     global _side
-    if _side is None:
-        crown = panel_vec(8)
-        allp = np.vstack([np.float32(p) for p, _ in crown])
-        xl, xr, yb = allp[:, 0].min(), allp[:, 0].max(), allp[:, 1].max()
-        Wc = xr - xl
-        front = ([(CX - .2*Wc, yb), (CX, yb + .2*Wc), (CX + .2*Wc, yb)], .28, ((CX - .2*Wc, yb), (CX + .2*Wc, yb)), CX)
-        def wing(sg):
-            x0 = CX + sg*(Wc/2)                                     # outer edge of the crown
-            a, b = (x0 - sg*.14*Wc, yb - .1*Wc), (x0 - sg*.34*Wc, yb)
-            tip = (x0 + sg*.16*Wc, yb + .07*Wc)
-            return ([a, tip, b], .24, (a, b), x0)
-        _side = (crown, [front, wing(-1), wing(1)])                 # front petal first, then the sides
+    if _side is not None: return _side
+    g = cv2.imread(FINAL_SRC, 0)[:290]                         # drawing only, not the caption
+    U = 4; LT = 150
+    up = cv2.resize(g, None, fx=U, fy=U, interpolation=cv2.INTER_CUBIC)
+    ink = (up < LT).astype(np.uint8)
+    flood = ((1 - cv2.dilate(ink, np.ones((3, 3), np.uint8)))*255).astype(np.uint8)
+    mk = np.zeros((flood.shape[0]+2, flood.shape[1]+2), np.uint8); cv2.floodFill(flood, mk, (0, 0), 128)
+    reg = ((up >= LT) & (flood != 128)).astype(np.uint8)
+    n, lab, st, cen = cv2.connectedComponentsWithStats(reg, 4)
+    crown, petals = [], []
+    for r in range(1, n):
+        if st[r, 4] < 80: continue
+        m = cv2.dilate((lab == r).astype(np.uint8), np.ones((7, 7), np.uint8))   # meet neighbours mid-line
+        cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        big = max(cs, key=cv2.contourArea)
+        if cv2.contourArea(big) > 3*st[r, 4]: continue        # a thin ring round the outline, not a piece
+        c = cv2.approxPolyDP(big, 2.5, True)[:, 0, :].astype(np.float32)/U
+        (petals if cen[r][1]/U > 215 else crown).append(c)  # below the crown's base = 3rd-layer petal
+    allc = np.vstack(crown)
+    sc = 1.6
+    ox = CX - (allc[:, 0].min() + allc[:, 0].max())/2*sc; oy = FRONT_BASE - allc[:, 1].max()*sc
+    P = lambda c: [(ox + x*sc, oy + y*sc) for x, y in c]
+    crown_p = sorted([(P(c), .22) for c in crown], key=lambda q: -abs(cv2.contourArea(np.float32(q[0]))))
+    # crown outline, used to find each petal's hinge (its edge that touches the crown)
+    cm = np.zeros((H_, W_), np.uint8)
+    for pts, _ in crown_p: cv2.fillPoly(cm, [np.int32(pts)], 1)
+    cm = cv2.dilate(cm, np.ones((7, 7), np.uint8))
+    out = []
+    for c in petals:
+        pts = P(c); best, bl = None, 0
+        for k in range(len(pts)):
+            p0, p1 = pts[k], pts[(k+1) % len(pts)]
+            mx, my = int((p0[0]+p1[0])/2), int((p0[1]+p1[1])/2)
+            if 0 <= my < H_ and 0 <= mx < W_ and cm[my, mx]:
+                L = math.hypot(p1[0]-p0[0], p1[1]-p0[1])
+                if L > bl: best, bl = (p0, p1), L
+        out.append((pts, .28, best, np.mean([q[0] for q in pts])))
+    out.sort(key=lambda q: abs(q[3] - CX))                       # bottom diamond first, then the wings
+    _side = (crown_p, out)
     return _side
 
 def side_view(glow, acc, us, sy=1.0):
@@ -647,9 +676,10 @@ def side_view(glow, acc, us, sy=1.0):
             pp = [I(q) for q in fp]
             fill(glow.cr, pp, mix(PAPER_BG, acc, max(t, .2) if c >= 0 else .14), 1.0)
             stroke(glow.cr, pp, acc, 1.0, 2.2, close=True)
-    for pts, t in crown:
-        pp = [I(q) for q in pts]
-        fill(glow.cr, pp, mix(PAPER_BG, acc, t), 1.0); stroke(glow.cr, pp, acc, 1.0, 2.2, close=True)
+    for pts, t in crown:                                        # paper first, so no gaps show
+        fill(glow.cr, [I(q) for q in pts], mix(PAPER_BG, acc, t), 1.0)
+    for pts, t in crown:                                        # then every edge, crisp
+        stroke(glow.cr, [I(q) for q in pts], acc, 1.0, 2.2, close=True)
 
 def stage_seq(i, p, tau, base, glow, acc):
     V = View(0, 3.4)
@@ -679,16 +709,13 @@ def stage_seq(i, p, tau, base, glow, acc):
         rest = 1 - seg(p, .64, .92)
         side_view(glow, acc, [first] + [rest]*(n - 1)); return True
     if i == 22:                                                      # 23. it opens into the finished lotus
-        e = seg(tau, .3, 1.6)
-        if e < 1:
-            n = len(side_parts()[1]); side_view(glow, acc, [0]*n)
-        if e > 0: draw_vec(glow, acc, 11, alpha=e)
+        n = len(side_parts()[1]); side_view(glow, acc, [0]*n)
         pulse = .85 + .15*math.sin(tau*2*math.pi/2.2)
         rnd = random.Random(7)
         for k in range(16):
             x, y = CX + rnd.uniform(-360, 380), rnd.uniform(60, 620)
             if x < 480: continue
-            ph = (tau*0.8 + rnd.random()) % 1; a = math.sin(ph*math.pi)*seg(tau, 2.8, 3.6)*pulse
+            ph = (tau*0.8 + rnd.random()) % 1; a = math.sin(ph*math.pi)*seg(tau, .8, 1.6)*pulse
             col = CYC[k % 4]
             stroke(glow.cr, [(x-6, y), (x+6, y)], col, a, 2); stroke(glow.cr, [(x, y-6), (x, y+6)], col, a, 2)
         return True
