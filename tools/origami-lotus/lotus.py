@@ -53,12 +53,12 @@ S = [
  ("VALLEY",  "POINT",   "4TH ROUND",       5.5, "Fold the bottom point to the centre.", "Hold the layers together as you fold."),
  ("VALLEY",  "POINTS",  "4TH ROUND",       7,   "Fold the other three points to the centre.", "You now have a small, thick square."),
  ("VALLEY",  "CORNER",  "A LITTLE",        5.5, "Fold one of the corners in a little.", "Only a small fold, not to the centre."),
- ("REVERSE", "REVERSE", "FLAP FORWARD",    7,   "Hold the folded corner and bring the flap behind it forwards, reversing it over to this side.", "Go slowly: the paper is thick here."),
- ("REVERSE", "REVERSE", "ALL CORNERS",     7.5, "Fold the other three corners in the same way.", "Four petals now point outwards."),
- ("PEEL",    "PEEL",    "ONE FLAP",        6,   "Peel one flap carefully from the bottom.", "Ease it out without tearing."),
- ("PEEL",    "PEEL",    "OTHER THREE",     7,   "Peel the other 3 flaps carefully from the bottom.", "Keep the base flat in your hand."),
- ("PEEL",    "PEEL",    "THIRD LAYER",     15,  "Turn the lotus sideways. Now peel the third layer of flaps from the bottom, one by one, all four.", "Hold the base steady as you peel."),
- ("DONE",    "LOTUS",   "FINISHED",        8,   "The finished origami lotus flower.", "Ease each petal open a little so the layers stand apart."),
+ ("UNFOLD",  "UNFOLD",  "CORNER UNDER",    6.5, "Put a thumb over it and unfold the corner from under.", "Go slowly: the paper is thick here."),
+ ("UNFOLD",  "UNFOLD",  "ALL CORNERS",     8.5, "Now fold all 3 other corners slightly and, using your thumb, unfold the corners from under.", "Keep each tuck small."),
+ ("UNFOLD",  "PETAL",   "2ND LAYER",       6.5, "It is time to unfold the 2nd layer from under. Unfold the first petal.", "Ease it out without tearing."),
+ ("UNFOLD",  "PETALS",  "2ND LAYER",       7.5, "Unfold the other 3 petals from the 2nd layer.", "Keep the base flat in your hand."),
+ ("UNFOLD",  "PETALS",  "3RD LAYER",       15,  "Turn the lotus from flat to sideways. Unfold one petal of the 3rd layer from under, then the other 3.", "Hold the base steady as you unfold."),
+ ("DONE",    "LOTUS",   "FINISHED",        8,   "Finally we get a beautiful lotus.", "Ease each petal open a little so the layers stand apart."),
 ]
 STEPS = [dict(kind=k, title=t, sub=s, dur=d, body=b, tip=tp) for (k, t, s, d, b, tp) in S]
 NSTEP = len(STEPS)
@@ -554,15 +554,15 @@ def panel_vec(k):
     _vec[k] = out
     return out
 
-def draw_vec(glow, acc, k, sy=1.0, base=None, clip=None):
+def draw_vec(glow, acc, k, sy=1.0, base=None, clip=None, alpha=1.0):
     """Draw panel k: dim paper fill + crisp neon edge, like the engine's faces."""
     cr = glow.cr
     if clip:
         cr.save(); clip(cr); cr.clip()
     for pts, tone in panel_vec(k):
         if sy != 1.0: pts = [(x, base + (y - base)*sy) for x, y in pts]
-        fill(cr, pts, mix(PAPER_BG, acc, tone), 1.0)
-        stroke(cr, pts, acc, 1.0, 2.2, close=True)
+        fill(cr, pts, mix(PAPER_BG, acc, tone), alpha)
+        stroke(cr, pts, acc, alpha, 2.2, close=True)
     if clip: cr.restore()
 
 def circle(cx, cy, r):
@@ -573,32 +573,122 @@ def grow(glow, acc, a, b, e, cx=CX, cy=CY, R=330):
     if e < 1: draw_vec(glow, acc, a)
     if e > 0: draw_vec(glow, acc, b, clip=None if e >= 1 else circle(cx, cy, R*e))
 
+# ---- steps 18-23: real unfolds with the engine (Mohit's captioned sequence, 9 Dec) ----
+def fold_poly(pts, a, b, u):
+    """Fold polygon pts over the hinge line a-b by u (0 = flat/open, 1 = folded right over).
+    Same cos() trick as the engine: the flap shortens, stands up at 90 deg, then lands mirrored."""
+    ax, ay = a; dx, dy = b[0]-ax, b[1]-ay; L = math.hypot(dx, dy) or 1
+    nx, ny = -dy/L, dx/L
+    c = math.cos(math.pi*u); out = []
+    for x, y in pts:
+        d = (x-ax)*nx + (y-ay)*ny
+        out.append((x - nx*d*(1-c), y - ny*d*(1-c)))
+    return out, c
+
+def draw_flap(glow, acc, V, pts, a, b, u, tone=.30):
+    """A paper flap hinged on a-b, unfolding as u goes 1 -> 0 (back side shows while flipped)."""
+    if u >= .999: return
+    fp, c = fold_poly(pts, a, b, u)
+    pp = [V(q) for q in fp]
+    fill(glow.cr, pp, mix(PAPER_BG, acc, tone if c >= 0 else .14), 1.0)
+    stroke(glow.cr, pp, acc, 1.0, 2.2, close=True)
+    stroke(glow.cr, [V(a), V(b)], acc, .7, 1.6, [7, 6])            # hinge = fold line
+
+def corner_flap(sx, sy):
+    """Corner flap under the tucked corner: hinged on the tuck line, points out past the corner."""
+    h = H4; a, b = (sx*h, sy*h*.45), (sx*h*.45, sy*h)
+    return [a, (sx*h*1.2, sy*h*1.2), b], a, b
+
+def edge_flap(ex, ey):
+    """2nd-layer petal: hinged on the square's edge, opens outward to a point."""
+    h = H4; px, py = -ey, ex
+    a = (ex*h + px*h*.5, ey*h + py*h*.5); b = (ex*h - px*h*.5, ey*h - py*h*.5)
+    return [a, (ex*h*1.62, ey*h*1.62), b], a, b
+
+EDGES2 = [(1, 0), (0, -1), (-1, 0), (0, 1)]                        # right first (Mohit's panel 5)
+
+def top_view2(glow, acc, V, tucks, cu, eu):
+    """Small square (engine faces) with flaps unfolding out from underneath.
+    cu / eu: how far each corner / edge flap has unfolded (0 = still under, 1 = fully out)."""
+    for (ex, ey), g in zip(EDGES2, eu):                            # under the square
+        if g > 0:
+            pts, a, b = edge_flap(ex, ey); draw_flap(glow, acc, V, pts, a, b, 1 - g, .24)
+    for (sx, sy), g in zip(CORNERS, cu):
+        if g > 0:
+            pts, a, b = corner_flap(sx, sy); draw_flap(glow, acc, V, pts, a, b, 1 - g, .30)
+    faces, folds = model(0, 0, ALL, ALL, ALL, True, ALL, tucks)
+    draw_faces(glow, acc, faces, folds, V)
+
+# side view: crown = Mohit's panel 8; 3rd-layer petals hinged on its base line (panel 9-10 shapes)
+_side = None
+def side_parts():
+    global _side
+    if _side is None:
+        crown = panel_vec(8)
+        allp = np.vstack([np.float32(p) for p, _ in crown])
+        xl, xr, yb = allp[:, 0].min(), allp[:, 0].max(), allp[:, 1].max()
+        Wc = xr - xl
+        front = ([(CX - .2*Wc, yb), (CX, yb + .2*Wc), (CX + .2*Wc, yb)], .28, ((CX - .2*Wc, yb), (CX + .2*Wc, yb)), CX)
+        def wing(sg):
+            x0 = CX + sg*(Wc/2)                                     # outer edge of the crown
+            a, b = (x0 - sg*.14*Wc, yb - .1*Wc), (x0 - sg*.34*Wc, yb)
+            tip = (x0 + sg*.16*Wc, yb + .07*Wc)
+            return ([a, tip, b], .24, (a, b), x0)
+        _side = (crown, [front, wing(-1), wing(1)])                 # front petal first, then the sides
+    return _side
+
+def side_view(glow, acc, us, sy=1.0):
+    crown, petals = side_parts()
+    I = lambda q: q
+    if sy != 1.0: I = lambda q: (q[0], FRONT_BASE + (q[1] - FRONT_BASE)*sy)
+    for (pts, t, (a, b), _), u in zip(petals, us):                  # behind the crown
+        if u < .999:
+            fp, c = fold_poly(pts, a, b, u)
+            pp = [I(q) for q in fp]
+            fill(glow.cr, pp, mix(PAPER_BG, acc, max(t, .2) if c >= 0 else .14), 1.0)
+            stroke(glow.cr, pp, acc, 1.0, 2.2, close=True)
+    for pts, t in crown:
+        pp = [I(q) for q in pts]
+        fill(glow.cr, pp, mix(PAPER_BG, acc, t), 1.0); stroke(glow.cr, pp, acc, 1.0, 2.2, close=True)
+
 def stage_seq(i, p, tau, base, glow, acc):
-    if i == 17:
-        if p < .02: return False
-        grow(glow, acc, 2, 3, seg(p, .05, .9)); return True
-    if i == 18: grow(glow, acc, 3, 4, seg(p, .05, .9)); return True
-    if i == 19: grow(glow, acc, 4, 5, seg(p, .05, .9)); return True
-    if i == 20: grow(glow, acc, 5, 6, seg(p, .05, .9)); return True
-    if i == 21:
-        if p < .12: grow(glow, acc, 6, 7, seg(p, 0, .12))
-        elif p < .32:                                         # turn the lotus sideways
-            e = seg(p, .12, .32)
-            if e < .5: draw_vec(glow, acc, 7, lerp(1, .12, e*2), FRONT_BASE)
-            else:      draw_vec(glow, acc, 8, lerp(.12, 1, e*2 - 1), FRONT_BASE)
-            a = seg(p, .12, .16)*(1 - seg(p, .28, .32))
+    V = View(0, 3.4)
+    if i == 17:                                                      # 18. thumb on the tuck, unfold the corner under it
+        top_view2(glow, acc, V, (1, 0, 0, 0), (seg(p, .1, .9), 0, 0, 0), (0,)*4); return True
+    if i == 18:                                                      # 19. other three: tuck slightly, then unfold from under
+        tk = [1] + [seg(stg(p, k, 3, .45), 0, .45) for k in range(3)]
+        cu = [1] + [seg(stg(p, k, 3, .45), .5, 1) for k in range(3)]
+        top_view2(glow, acc, V, tuple(tk), tuple(cu), (0,)*4); return True
+    if i == 19:                                                      # 20. 2nd layer: first petal (right)
+        top_view2(glow, acc, V, ALL, ALL, (seg(p, .1, .9), 0, 0, 0)); return True
+    if i == 20:                                                      # 21. the other three 2nd-layer petals
+        top_view2(glow, acc, V, ALL, ALL, (1, stg(p, 0), stg(p, 1), stg(p, 2))); return True
+    if i == 21:                                                      # 22. flat -> sideways, then the 3rd layer
+        n = len(side_parts()[1])
+        if p < .26:
+            e = seg(p, 0, .26)
+            if e < .5:
+                Vt = View(0, 3.4, 1.0, lerp(1, .15, e*2), FRONT_BASE)
+                top_view2(glow, acc, Vt, ALL, ALL, ALL)
+            else:
+                side_view(glow, acc, [1]*n, lerp(.15, 1, e*2 - 1))
+            a = seg(p, 0, .05)*(1 - seg(p, .22, .26))
             glow.dr.text((CX - 95, 610), "TURN IT SIDEWAYS", font=F_CHIP, fill=WHITE + (int(230*a),))
-        elif p < .62: grow(glow, acc, 8, 9, seg(p, .4, .6), CX, FRONT_BASE + 20, 300)
-        else:         grow(glow, acc, 9, 10, seg(p, .68, .92), CX, FRONT_BASE + 20, 380)
-        return True
-    if i == 22:
-        grow(glow, acc, 10, 11, seg(tau, .3, 2.6), CX, FRONT_BASE + 20, 420)
+            return True
+        first = 1 - seg(p, .34, .58)
+        rest = 1 - seg(p, .64, .92)
+        side_view(glow, acc, [first] + [rest]*(n - 1)); return True
+    if i == 22:                                                      # 23. it opens into the finished lotus
+        e = seg(tau, .3, 1.6)
+        if e < 1:
+            n = len(side_parts()[1]); side_view(glow, acc, [0]*n)
+        if e > 0: draw_vec(glow, acc, 11, alpha=e)
         pulse = .85 + .15*math.sin(tau*2*math.pi/2.2)
         rnd = random.Random(7)
         for k in range(16):
             x, y = CX + rnd.uniform(-360, 380), rnd.uniform(60, 620)
             if x < 480: continue
-            ph = (tau*0.8 + rnd.random()) % 1; a = math.sin(ph*math.pi)*seg(tau, 2.6, 3.4)*pulse
+            ph = (tau*0.8 + rnd.random()) % 1; a = math.sin(ph*math.pi)*seg(tau, 2.8, 3.6)*pulse
             col = CYC[k % 4]
             stroke(glow.cr, [(x-6, y), (x+6, y)], col, a, 2); stroke(glow.cr, [(x, y-6), (x, y+6)], col, a, 2)
         return True
