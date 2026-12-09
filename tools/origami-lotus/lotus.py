@@ -1,0 +1,439 @@
+"""
+Neon origami LOTUS tutorial, built on Mohit's neon origami engine (fan.py / frog.py / bird.py).
+
+Source of truth: Mohit's own 23-step instruction sheet (PDF) + his fold photos (Dec 2026).
+
+How the paper moves (same three methods as bird.py / rocket4.py):
+  1. Real folds (steps 2-17): the engine cuts every paper polygon along the fold line and turns
+     the moving part over with the cos() trick, so you SEE the flap lift and land.
+  2. Keyframe shapes (steps 18-21): reverse folds and peels drawn as petals that grow out
+     from under/over the square, matched to Mohit's photos 12-17.
+  3. Front view (steps 22-23): traced from Mohit's own drawing of the finished lotus.
+
+Model units: the sheet is 300 x 300, centred on (0,0); y points down.
+"""
+import math, sys, subprocess, random
+import numpy as np, cv2
+from PIL import Image
+from fan import (Layer, blur, BG_IMG, scramble, chip, draw_card, rgb1, mix, seg, clamp, lerp, lerp2,
+                 W_, H_, FPS, WHITE, GREY, F_HUGE, F_CHIP, F_LABEL)
+from frog import clip, stroke, fill, arrow as _arrow
+from bird import Fold, draw_faces, PAPER_BG, face, View as _View
+
+# Lotus palette (Mohit, 2 Dec 2026): orange, pink, maroon (lifted so it glows), red; last step pink.
+ORANGE_, PINK, MAROON, RED = (255, 140, 46), (255, 92, 184), (214, 52, 110), (255, 66, 66)
+CYC = [ORANGE_, PINK, MAROON, RED]
+CX, CY = 860, 350
+
+class View(_View):
+    """Engine camera + an optional vertical squash (used for the tilt to the front view)."""
+    def __init__(self, r=0.0, zoom=1.0, flipx=1.0, sy=1.0, anchor=None):
+        super().__init__(r, zoom, (0, 0), flipx); self.sy = sy; self.anchor = anchor
+    def __call__(self, p):
+        x, y = super().__call__(p)
+        ay = self.anchor if self.anchor is not None else CY
+        return (x, ay + (y - ay)*self.sy)
+
+# ---------------- steps (card text follows Mohit's sheet) ----------------
+S = [
+ ("SETUP",   "SQUARE",  "ONE SHEET",       6,   "Start with a square sheet of paper.", "Thin 15 cm origami paper works best."),
+ ("VALLEY",  "HALVE",   "BOTTOM TO TOP",   5.5, "Fold the bottom edge up to the top edge.", "Match the corners, then press the crease."),
+ ("UNFOLD",  "OPEN",    "KEEP THE CREASE", 4.5, "Unfold the paper.", "The crease marks the middle."),
+ ("VALLEY",  "HALVE",   "RIGHT TO LEFT",   5.5, "Fold the right edge over to the left edge.", "Match the corners, then press the crease."),
+ ("UNFOLD",  "OPEN",    "CROSS CREASE",    4.5, "Unfold the paper.", "Where the creases cross is the middle."),
+ ("VALLEY",  "CORNER",  "1ST ROUND",       5.5, "Fold the bottom right corner to the middle of the paper.", "Put the point exactly on the crease cross."),
+ ("VALLEY",  "CORNERS", "1ST ROUND",       7,   "Fold the other three corners to the middle of the paper.", "All four points meet at the centre."),
+ ("TURN",    "ROTATE",  "SQUARE AGAIN",    4.5, "Rotate the paper.", "Turn it so it sits as a square."),
+ ("VALLEY",  "CORNER",  "2ND ROUND",       5.5, "For a second time, fold one corner to the middle of the square.", "Start with the bottom right corner."),
+ ("VALLEY",  "CORNERS", "2ND ROUND",       7,   "Fold the other three corners to the middle of the square.", "Press each fold flat."),
+ ("TURN",    "ROTATE",  "SQUARE AGAIN",    4.5, "Rotate the paper.", "Turn it so it sits as a square."),
+ ("VALLEY",  "CORNER",  "3RD ROUND",       5.5, "For the third time, fold a corner into the middle of the square.", "Start with the bottom right corner."),
+ ("VALLEY",  "CORNERS", "3RD ROUND",       7,   "Fold the other three flaps to the middle.", "The paper gets thick now: press firmly."),
+ ("FLIP",    "FLIP",    "TURN IT OVER",    5,   "Flip the model over to the other side.", "The smooth side is now facing you."),
+ ("VALLEY",  "POINT",   "4TH ROUND",       5.5, "Fold the bottom point to the centre.", "Hold the layers together as you fold."),
+ ("VALLEY",  "POINTS",  "4TH ROUND",       7,   "Fold the other three points to the centre.", "You now have a small, thick square."),
+ ("VALLEY",  "CORNER",  "A LITTLE",        5.5, "Fold one of the corners in a little.", "Only a small fold, not to the centre."),
+ ("REVERSE", "REVERSE", "FLAP FORWARD",    7,   "Hold the folded corner and bring the flap behind it forwards, reversing it over to this side.", "Go slowly: the paper is thick here."),
+ ("REVERSE", "REVERSE", "ALL CORNERS",     7.5, "Fold the other three corners in the same way.", "Four petals now point outwards."),
+ ("PEEL",    "PEEL",    "ONE FLAP",        5.5, "Peel one flap carefully from the bottom.", "Ease it out without tearing."),
+ ("PEEL",    "PEEL",    "OTHER THREE",     7,   "Peel the other 3 flaps carefully from the bottom.", "Keep the base flat in your hand."),
+ ("PEEL",    "PEEL",    "THIRD LAYER",     8,   "Now peel the third layer of flaps from the bottom, one by one, all four.", "Hold the base steady as you peel."),
+ ("DONE",    "LOTUS",   "FINISHED",        8,   "The finished origami lotus flower.", "Ease each petal open a little so the layers stand apart."),
+]
+STEPS = [dict(kind=k, title=t, sub=s, dur=d, body=b, tip=tp) for (k, t, s, d, b, tp) in S]
+NSTEP = len(STEPS)
+INTRO_T = 4.0
+STARTS = []; _t = INTRO_T
+for st in STEPS:
+    STARTS.append(_t); _t += st["dur"]
+TOTAL = _t
+def acc_for(i): return PINK if i == NSTEP - 1 else CYC[i % 4]
+
+# ---------------- folds ----------------
+def apply_folds_off(faces, folds, off):
+    """bird.apply_folds, but fold numbers start at 'off' (so folds made after the flip keep
+    their own numbers in one combined list)."""
+    for j, F in enumerate(folds):
+        fi = off + j
+        zmax = max([f["z"] for f in faces] or [0])
+        new = []
+        for f in faces:
+            sp, sf = clip(f["pts"], f["fl"], F.A, (-F.n[0], -F.n[1]))
+            mp, mf = clip(f["pts"], f["fl"], F.A, F.n)
+            sf = [fi if x == "CUT" else x for x in sf]; mf = [fi if x == "CUT" else x for x in mf]
+            if len(sp) >= 3: new.append(dict(f, pts=sp, fl=sf))
+            if len(mp) >= 3:
+                z = f["z"]
+                if F.u > 0: z = zmax + 1 + f["z"]*0.01
+                new.append(dict(f, pts=[F.move(p) for p in mp], fl=mf, z=z, back=f["back"] ^ (F.u > .5)))
+        faces = new
+    return faces
+
+def corner_fold(P, T, u, tag):
+    """Valley fold that takes point P onto point T (fold line = perpendicular bisector)."""
+    A = ((P[0]+T[0])/2, (P[1]+T[1])/2); d = (-(T[1]-P[1]), T[0]-P[0])
+    return Fold(A, d, P, u, tag)
+
+O = (0, 0)
+# round order inside each round: bottom-right first (Mohit: "mostly bottom right"), then TL, TR, BL
+R1P = [(150, 150), (-150, -150), (150, -150), (-150, 150)]           # sheet corners
+R2P = [(150, 0), (-150, 0), (0, -150), (0, 150)]                     # diamond points (screen BR = (150,0) at 45 deg)
+R3P = [(75, 75), (-75, -75), (75, -75), (-75, 75)]                   # square corners
+R4P = [(0, 75), (-75, 0), (0, -75), (75, 0)]                         # diamond points after the flip (bottom first)
+
+def folds_front(u2, u4, r1, r2, r3):
+    """Only folds that have already started are included, so no crease shows before its step.
+    u2 / u4 = None means that half-fold hasn't happened yet."""
+    f = []
+    if u2 is not None: f.append(Fold(O, (1, 0), (0, 150), u2, "h", white=True))
+    if u4 is not None: f.append(Fold(O, (0, 1), (150, 0), u4, "v", white=True))
+    for pre, pts, us in (("a", R1P, r1), ("b", R2P, r2), ("c", R3P, r3)):
+        f += [corner_fold(P, O, u, f"{pre}{k}") for k, (P, u) in enumerate(zip(pts, us)) if u > 0]
+    return f
+
+def sheet():
+    return [face([(-150, -150), (150, -150), (150, 150), (-150, 150)], {"sheet"})]
+
+FRONT_DONE = None
+def model(u2=0, u4=0, r1=(0,)*4, r2=(0,)*4, r3=(0,)*4, flipped=False, r4=(0,)*4, tuck=(0,)*4):
+    """All faces + the combined fold list for any moment of steps 1-17."""
+    ff = folds_front(u2, u4, r1, r2, r3)
+    faces = apply_folds_off(sheet(), ff, 0)
+    if not flipped:
+        return faces, ff
+    # turn the whole stack over: mirror x, reverse the layer order, swap the paper side
+    faces = [dict(f, pts=[(-x, y) for (x, y) in f["pts"]][::-1], fl=(f["fl"][:-1][::-1] + [f["fl"][-1]]) if False else
+                  _rev_flags(f["fl"]), z=-f["z"], back=not f["back"]) for f in faces]
+    f4 = [corner_fold(P, O, u, f"d{k}") for k, (P, u) in enumerate(zip(R4P, r4)) if u > 0]
+    h = 37.5; TC = [(h, h), (-h, -h), (h, -h), (-h, h)]
+    f4 += [corner_fold(P, (P[0]*.45, P[1]*.45), u, f"t{k}") for k, (P, u) in enumerate(zip(TC, tuck)) if u > 0]
+    faces = apply_folds_off(faces, f4, len(ff))
+    return faces, ff + f4
+
+def _rev_flags(fl):
+    """When a polygon's point order is reversed, edge i (p_i -> p_i+1) becomes edge k-2-i."""
+    k = len(fl); return [fl[(k - 2 - i) % k] for i in range(k)]
+
+def arrow(glow, acc, p0, p1, bend, prog, alpha, V):
+    _arrow(glow, acc, p0, p1, bend if abs(bend) > 1e-3 else 0.001, prog, alpha, 4, V)
+
+def fold_arrow(glow, acc, P, T, prog, alpha, V, bend=40):
+    """Arrow from a corner to where it lands (stops a little short)."""
+    a = lerp2(P, T, .08); b = lerp2(P, T, .82)
+    arrow(glow, acc, a, b, bend, prog, alpha, V)
+
+# ---------------- petals after round 4 (square of half-size h) ----------------
+H4 = 37.5
+CORNERS = [(1, 1), (-1, -1), (1, -1), (-1, 1)]                  # BR first, then TL, TR, BL (as the tucks)
+EDGES = [(-1, 0), (0, -1), (1, 0), (0, 1)]                      # left first (photo 16), then top, right, bottom
+
+def corner_petal(sx, sy, g):
+    """Reverse-folded corner flap: a pointed petal that comes forward over the tucked corner."""
+    h = H4; c = (sx*h, sy*h); v = (sx/math.sqrt(2), sy/math.sqrt(2))
+    tip = (c[0] + v[0]*h*.5, c[1] + v[1]*h*.5)
+    b1, b2 = (sx*h, sy*h*.45), (sx*h*.45, sy*h); inner = (sx*h*.6, sy*h*.6)
+    L = lambda q: lerp2(c, q, g)
+    return [L(b1), L(tip), L(b2), L(inner)], (L(inner), L(tip))
+
+def edge_petal(ex, ey, g):
+    """Second-layer petal peeled out from under an edge (points N/E/S/W)."""
+    h = H4; px, py = -ey, ex
+    m = (ex*h, ey*h); tip = (ex*h*1.5, ey*h*1.5)
+    b1 = (m[0] + px*h*.55, m[1] + py*h*.55); b2 = (m[0] - px*h*.55, m[1] - py*h*.55)
+    base = lambda q: lerp2((q[0]*.7, q[1]*.7), q, g)
+    return [base(b1), lerp2(m, tip, g), base(b2), (ex*h*.3, ey*h*.3)], (m, lerp2(m, tip, g))
+
+def draw_petal(glow, acc, V, pts, crease, tone, back=False):
+    pp = [V(q) for q in pts]
+    fill(glow.cr, pp, mix(PAPER_BG, acc, tone), 1.0)
+    stroke(glow.cr, pp, acc, 1.0, 2.2, close=True)
+    stroke(glow.cr, [V(crease[0]), V(crease[1])], acc, .7, 1.5, [7, 6])
+
+def top_view_flower(glow, acc, V, tucks, cg, eg):
+    """Small square + reverse-folded corner petals (cg) + peeled edge petals (eg)."""
+    for (ex, ey), g in zip(EDGES, eg):                        # under the square
+        if g > 0:
+            pts, cr = edge_petal(ex, ey, g); draw_petal(glow, acc, V, pts, cr, .22)
+    faces, folds = model(1*0, 0, (1,)*4, (1,)*4, (1,)*4, True, (1,)*4, tucks)
+    draw_faces(glow, acc, faces, folds, V)
+    for (sx, sy), g in zip(CORNERS, cg):                      # over the square
+        if g > 0:
+            pts, cr = corner_petal(sx, sy, g); draw_petal(glow, acc, V, pts, cr, .30)
+
+# ---------------- front view, traced from Mohit's step-23 drawing ----------------
+FRONT_SRC = "/mnt/user-data/uploads/e9caf97a-image.png"
+SHADE23 = {1:.16,6:.12,7:.12,3:.14,2:.14, 4:.22,5:.22,8:.24,9:.30,0:.24,13:.24, 14:.36,11:.32, 12:.26,10:.26, 15:.12,16:.12,17:.16}
+FRONT_L, FRONT_R = {14, 12}, {11, 10}                         # third-layer petals seen from the front
+_front = None
+def front_data(width=600):
+    global _front
+    if _front is None:
+        g = cv2.resize(cv2.imread(FRONT_SRC, 0), None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
+        fillm = ((g > 150) & (g < 235)).astype(np.uint8)
+        k, lab, st, _ = cv2.connectedComponentsWithStats(fillm, 8)
+        keep = [i for i in range(1, k) if st[i, 4] > 300]
+        idx = np.full(g.shape, -1, np.int16)
+        for j, i in enumerate(keep): idx[lab == i] = j
+        line = np.clip((200 - g.astype(np.float32))/140, 0, 1)
+        ys, xs = np.where((idx >= 0) | (line > .3)); y0, y1, x0, x1 = ys.min(), ys.max()+1, xs.min(), xs.max()+1
+        idx, line = idx[y0:y1, x0:x1], line[y0:y1, x0:x1]
+        h = int(width * idx.shape[0] / idx.shape[1])
+        idx = cv2.resize(idx, (width, h), interpolation=cv2.INTER_NEAREST)
+        line = np.clip(cv2.resize(line, (width, h), interpolation=cv2.INTER_AREA)*1.6, 0, 1)
+        _front = (idx, line)
+    return _front
+
+def draw_front(base, glow, acc, peelL=1.0, peelR=1.0, rise=1.0, alpha=1.0):
+    """Paint the traced front view: fills on the base layer, glowing lines on the glow layer."""
+    if alpha <= 0 or rise <= 0: return
+    idx, line = front_data()
+    h, w = idx.shape
+    tone = np.zeros((h, w), np.float32)
+    for j, t in SHADE23.items():
+        k = peelL if j in FRONT_L else (peelR if j in FRONT_R else 1.0)
+        tone[idx == j] = lerp(.05, t, k)
+    papr = (idx >= 0).astype(np.float32)
+    lin = line * np.where(np.isin(idx, list(FRONT_L)), .35 + .65*peelL, 1) \
+               * np.where(np.isin(idx, list(FRONT_R)), .35 + .65*peelR, 1)
+    hh = max(1, int(h * rise))
+    tone, papr, lin = [cv2.resize(a, (w, hh), interpolation=cv2.INTER_AREA) for a in (tone, papr, lin)]
+    x0, y0 = int(CX - w/2), int(CY + 175 - hh)               # standing on a fixed base line
+    bg = np.array(PAPER_BG, np.float32); ac = np.array(acc, np.float32)
+    rgb = bg*(1 - tone[..., None]/1) + ac*tone[..., None]
+    a_fill = (papr*alpha*255).astype(np.uint8)
+    im = Image.fromarray(np.dstack([rgb.astype(np.uint8), a_fill]), "RGBA")
+    base.txt.alpha_composite(im, (x0, y0))
+    hot = np.clip(ac*.6 + 255*.45, 0, 255)
+    la = (np.clip(lin, 0, 1)*alpha*255).astype(np.uint8)
+    lim = Image.fromarray(np.dstack([np.broadcast_to(hot, lin.shape + (3,)).astype(np.uint8), la]), "RGBA")
+    glow.txt.alpha_composite(lim, (x0, y0))
+
+# ---------------- camera per step ----------------
+def view_for(i, p):
+    if i <= 6:  return View(0, 1.0)
+    if i == 7:  e = seg(p, 0, 1); return View(45*e, lerp(1.0, 1.3, e))
+    if i <= 9:  return View(45, 1.3)
+    if i == 10: e = seg(p, 0, 1); return View(45*(1 - e), lerp(1.3, 2.0, e))
+    if i <= 12: return View(0, 2.0)
+    if i == 13: return View(0, 2.0, abs(math.cos(math.pi*seg(p, .1, .9))))
+    if i == 14: return View(0, 2.0)
+    if i == 15: return View(0, lerp(2.0, 3.4, seg(p, .75, 1)))
+    return View(0, 3.4)
+
+# ---------------- per-step stage ----------------
+ALL = (1,)*4
+def stg(p, k, n=3, w=.42):
+    """Progress of the k-th of n staggered folds inside one step."""
+    a = k*(1 - w)/max(1, n - 1); return seg(p, a, a + w)
+
+def stage(i, p, tau, base, glow, acc):
+    V = view_for(i, p)
+    al = lambda a, b: 1 - seg(p, a, b)
+
+    if i == 0:                                                # 1. the square draws itself
+        pts = [V(q) for q in [(-150, -150), (150, -150), (150, 150), (-150, 150), (-150, -150)]]
+        per = sum(math.hypot(b[0]-a[0], b[1]-a[1]) for a, b in zip(pts, pts[1:])) * seg(p, 0, .7)
+        path = [pts[0]]
+        for a, b in zip(pts, pts[1:]):
+            sl = math.hypot(b[0]-a[0], b[1]-a[1])
+            if per <= 0: break
+            t = min(1, per/sl); path.append(lerp2(a, b, t)); per -= sl
+        fill(glow.cr, pts[:4], mix(PAPER_BG, acc, 0.13*seg(p, .5, 1)), seg(p, .5, 1))
+        if len(path) > 1: stroke(glow.cr, path, acc, 1)
+        return
+
+    if i in (1, 2, 3, 4):                                     # 2-5. halve, open, halve, open
+        u = seg(p, .05, .9)
+        u2 = {1: u, 2: 1 - u}.get(i, 0); u4 = {3: u, 4: 1 - u}.get(i, None)
+        faces, folds = model(u2, u4)
+        draw_faces(glow, acc, faces, folds, V)
+        if i == 1: arrow(glow, acc, (60, 140), (60, -130), 70, seg(p, 0, .15), al(.8, .95), V)
+        if i == 3: arrow(glow, acc, (140, -60), (-130, -60), 70, seg(p, 0, .15), al(.8, .95), V)
+        return
+
+    if i in (5, 6):                                           # 6-7. round 1
+        r1 = (seg(p, .05, .9), 0, 0, 0) if i == 5 else (1, stg(p, 0), stg(p, 1), stg(p, 2))
+        faces, folds = model(0, 0, r1)
+        draw_faces(glow, acc, faces, folds, V)
+        if i == 5: fold_arrow(glow, acc, R1P[0], O, seg(p, 0, .15), al(.8, .95), V)
+        else:
+            for k in range(3): fold_arrow(glow, acc, R1P[k+1], O, min(1, stg(p, k)*3), 1 - seg(stg(p, k), .7, 1), V)
+        return
+    if i == 7:
+        faces, folds = model(0, 0, ALL); draw_faces(glow, acc, faces, folds, V); return
+    if i in (8, 9):                                           # 9-10. round 2 (BR on screen = (150, 0))
+        r2 = (seg(p, .05, .9), 0, 0, 0) if i == 8 else (1, stg(p, 0), stg(p, 1), stg(p, 2))
+        faces, folds = model(0, 0, ALL, r2)
+        draw_faces(glow, acc, faces, folds, V)
+        if i == 8: fold_arrow(glow, acc, R2P[0], O, seg(p, 0, .15), al(.8, .95), V)
+        else:
+            for k in range(3): fold_arrow(glow, acc, R2P[k+1], O, min(1, stg(p, k)*3), 1 - seg(stg(p, k), .7, 1), V)
+        return
+    if i == 10:
+        faces, folds = model(0, 0, ALL, ALL); draw_faces(glow, acc, faces, folds, V); return
+    if i in (11, 12):                                         # 12-13. round 3
+        r3 = (seg(p, .05, .9), 0, 0, 0) if i == 11 else (1, stg(p, 0), stg(p, 1), stg(p, 2))
+        faces, folds = model(0, 0, ALL, ALL, r3)
+        draw_faces(glow, acc, faces, folds, V)
+        if i == 11: fold_arrow(glow, acc, R3P[0], O, seg(p, 0, .15), al(.8, .95), V)
+        else:
+            for k in range(3): fold_arrow(glow, acc, R3P[k+1], O, min(1, stg(p, k)*3), 1 - seg(stg(p, k), .7, 1), V)
+        return
+    if i == 13:                                               # 14. flip over
+        e = seg(p, .1, .9)
+        if e < .5: faces, folds = model(0, 0, ALL, ALL, ALL)
+        else:      faces, folds = model(0, 0, ALL, ALL, ALL, True)
+        draw_faces(glow, acc, faces, folds, V)
+        a = seg(p, 0, .1) * al(.85, .95)
+        glow.dr.text((CX - 52, 600), "TURN OVER", font=F_CHIP, fill=WHITE + (int(230*a),))
+        return
+    if i in (14, 15):                                         # 15-16. round 4 on the back
+        r4 = (seg(p, .05, .9), 0, 0, 0) if i == 14 else (1, stg(p, 0, 3, .36), stg(p, 1, 3, .36), stg(p, 2, 3, .36))
+        faces, folds = model(0, 0, ALL, ALL, ALL, True, r4)
+        draw_faces(glow, acc, faces, folds, V)
+        if i == 14: fold_arrow(glow, acc, R4P[0], O, seg(p, 0, .15), al(.8, .95), V)
+        else:
+            for k in range(3):
+                g = stg(p, k, 3, .36); fold_arrow(glow, acc, R4P[k+1], O, min(1, g*3), 1 - seg(g, .7, 1), V)
+        return
+    if i == 16:                                               # 17. tuck the bottom-right corner a little
+        t = seg(p, .1, .9)
+        faces, folds = model(0, 0, ALL, ALL, ALL, True, ALL, (t, 0, 0, 0))
+        draw_faces(glow, acc, faces, folds, V)
+        arrow(glow, acc, (H4 + 6, H4 + 6), (H4*.55, H4*.55), 30, seg(p, 0, .15), al(.8, .95), V)
+        return
+    if i == 17:                                               # 18. bring the flap behind forward
+        g = seg(p, .15, .9)
+        top_view_flower(glow, acc, V, (1, 0, 0, 0), (g, 0, 0, 0), (0,)*4)
+        arrow(glow, acc, (H4*.7, H4*.9), (H4*1.5, H4*1.5), -40, seg(p, 0, .15), al(.8, .95), V)
+        return
+    if i == 18:                                               # 19. same for the other three corners
+        tk = [1] + [stg(p, k, 3, .4) for k in range(3)]
+        cg = [1] + [seg(stg(p, k, 3, .4), .3, 1) for k in range(3)]
+        top_view_flower(glow, acc, V, tuple(min(1, t*2) for t in tk), tuple(cg), (0,)*4)
+        return
+    if i == 19:                                               # 20. peel one flap (left)
+        g = seg(p, .15, .9)
+        top_view_flower(glow, acc, V, ALL, ALL, (g, 0, 0, 0))
+        arrow(glow, acc, (-H4*.9, 8), (-H4*1.7, 8), 30, seg(p, 0, .15), al(.8, .95), V)
+        return
+    if i == 20:                                               # 21. peel the other three
+        top_view_flower(glow, acc, V, ALL, ALL, (1, stg(p, 0), stg(p, 1), stg(p, 2)))
+        return
+    if i == 21:                                               # 22. tilt to the front, peel the third layer
+        if p < .4:
+            e = seg(p, 0, .4)
+            Vt = View(0, 3.4, 1.0, lerp(1, .2, e), CY + 175)
+            top_view_flower(glow, acc, Vt, ALL, ALL, ALL)
+            a = seg(p, 0, .08) * (1 - seg(p, .3, .4))
+            glow.dr.text((CX - 110, 600), "VIEW FROM THE SIDE", font=F_CHIP, fill=WHITE + (int(230*a),))
+        else:
+            rise = seg(p, .4, .55)
+            draw_front(base, glow, acc, seg(p, .55, .75), seg(p, .75, .95), max(.05, rise), 1)
+            if p > .55:
+                arrow(glow, acc, (-80, 140), (-200, 60), -40, seg(p, .55, .62), al(.73, .76), View(0, 1.0))
+                arrow(glow, acc, (80, 140), (200, 60), 40, seg(p, .75, .82), al(.93, .96), View(0, 1.0))
+        return
+    # 23. finished lotus, gentle glow pulse + sparkles
+    pulse = .85 + .15*math.sin(tau*2*math.pi/2.2)
+    draw_front(base, glow, acc, 1, 1, 1, 1)
+    rnd = random.Random(7)
+    for k in range(16):
+        x, y = CX + rnd.uniform(-360, 380), rnd.uniform(60, 620)
+        if x < 480: continue
+        ph = (tau*0.8 + rnd.random()) % 1; a = math.sin(ph*math.pi) * clamp(tau/.8) * pulse
+        col = CYC[k % 4]
+        stroke(glow.cr, [(x-6, y), (x+6, y)], col, a, 2); stroke(glow.cr, [(x, y-6), (x, y+6)], col, a, 2)
+
+# ---------------- intro, progress, frame ----------------
+def draw_intro(base, glow, tau):
+    d = glow.dr
+    lab = "O R I G A M I   1 0 1   //   2 D   T U T O R I A L"
+    w = d.textlength(lab, font=F_LABEL)
+    base.dr.text(((W_ - w)/2, 200), lab, font=F_LABEL, fill=GREY + (int(255*clamp(tau/.6)),))
+    full = "LOTUS"; tw = d.textlength(full, font=F_HUGE); x = (W_ - tw)/2
+    sc = scramble(full, tau, 0.3, per=0.08, lead=0.25)
+    d.text((x, 240), sc, font=F_HUGE, fill=PINK + (255,))
+    chips = [("1 SQUARE", ORANGE_), ("23 STEPS", PINK), ("~15 MIN", MAROON), ("3 LAYERS", RED)]
+    ws = [d.textlength(c, font=F_CHIP) + 18 for c, _ in chips]
+    x = (W_ - (sum(ws) + 16*3)) / 2
+    for n, ((c, col), wv) in enumerate(zip(chips, ws)):
+        if tau > 1.4 + n*0.2: chip(base, glow, int(x), 410, c, col, True)
+        x += wv + 16
+
+def draw_progress(glow, base, step_i, p_step):
+    n, x0, x1, y, gap = NSTEP, 40, 1240, 668, 5
+    w = (x1 - x0 - gap*(n - 1)) / n
+    for i in range(n):
+        x = x0 + i*(w + gap)
+        base.cr.rectangle(x, y, w, 5); base.cr.set_source_rgba(1, 1, 1, 0.07); base.cr.fill()
+        f = 1 if i < step_i else (p_step if i == step_i else 0)
+        if f > 0:
+            glow.cr.rectangle(x, y, w*f, 5); glow.cr.set_source_rgba(*rgb1(acc_for(i), .95)); glow.cr.fill()
+        base.dr.text((x, y + 12), f"{i+1:02d}", font=F_LABEL, fill=GREY if i > step_i else WHITE)
+
+def render(t):
+    base, glow = Layer(), Layer()
+    fade = 1.0
+    if t < INTRO_T:
+        draw_intro(base, glow, t)
+        fade = clamp(t/0.6) * (1 - seg(t, INTRO_T - .5, INTRO_T))
+    else:
+        i = max(k for k in range(NSTEP) if STARTS[k] <= t)
+        info = STEPS[i]; tau = t - STARTS[i]; dur = info["dur"]
+        acc = acc_for(i)
+        if i == 0: fade = clamp(tau/.5)
+        if i == NSTEP - 1: fade = 1 - seg(tau, dur - .7, dur)
+        p = clamp((tau - .9) / (dur - 2.2))
+        draw_card(base, glow, info, f"{i+1:02d} / {NSTEP}", acc, tau)
+        stage(i, p, tau, base, glow, acc)
+        glow.dr.text((480, 52), f"F I G .  {i+1:02d}   //   L O T U S", font=F_LABEL, fill=GREY + (160,))
+        draw_progress(glow, base, i, clamp(tau/dur))
+    b = base.premult(); g = glow.premult()
+    img = BG_IMG*(1 - b[..., 3:4]) + b[..., :3]
+    img = img*(1 - g[..., 3:4]) + g[..., :3]
+    img += blur(g[..., :3], 10)*0.9 + blur(g[..., :3], 30)*0.6
+    return (np.clip(img*fade, 0, 1)*255).astype(np.uint8)
+
+def encode(path, f0, f1):
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                           "-s", f"{W_}x{H_}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
+                           "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium", path], stdin=subprocess.PIPE)
+    for f in range(f0, f1):
+        ff.stdin.write(render(f/FPS).tobytes())
+    ff.stdin.close(); ff.wait()
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--steps"]:                      # one still per step, at the end of its action
+        for k in range(NSTEP):
+            d = STEPS[k]["dur"]; ts = STARTS[k] + d - .6
+            Image.fromarray(render(ts)).save(f"st_{k+1:02d}.png")
+    elif sys.argv[1:2] == ["--preview"]:
+        for n, ts in enumerate(float(x) for x in sys.argv[2].split(",")):
+            Image.fromarray(render(ts)).save(f"pv_{n:02d}.png")
+    elif sys.argv[1:2] == ["--part"]:
+        k, K_ = int(sys.argv[2]), int(sys.argv[3])
+        Nf = int(TOTAL*FPS); a, b = Nf*k//K_, Nf*(k+1)//K_
+        encode(f"part{k}.mp4", a, b)
+    else:
+        print("TOTAL", TOTAL)
