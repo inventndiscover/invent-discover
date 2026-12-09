@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fold Viewer · Invent + Discover</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Load an origami crease pattern (SVG or FOLD) and watch it fold in 3D in your browser. Free, nothing uploaded, with three sample patterns.">
+<link rel="canonical" href="https://inventndiscover.com/toolkit/fold/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Invent + Discover">
+<meta property="og:title" content="Fold Viewer · Invent + Discover">
+<meta property="og:description" content="Drag a slider from flat to folded and watch an origami crease pattern fold in 3D. Free, in your browser.">
+<meta property="og:url" content="https://inventndiscover.com/toolkit/fold/"><meta property="og:image" content="https://inventndiscover.com/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#05060A">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineSegmentsGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineMaterial.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineSegments2.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<style>
+:root{
+  --bg:#05060A; --panel:#0e0e1f; --ink:#ecebff; --muted:#8c8ab8;
+  --cyan:#00f0ff; --magenta:#ff2bd6; --lime:#b6ff3b; --amber:#ffb300; --violet:#a78bfa;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh; color:var(--ink); background:var(--bg);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background-image:
+    linear-gradient(rgba(0,240,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,240,255,.045) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:16px 16px 40px}
+h1{margin:8px 0 4px;font-size:clamp(1.6rem,4vw,2.3rem);color:var(--cyan);text-shadow:0 0 12px rgba(0,240,255,.6)}
+h2{font-size:1.15rem;color:var(--magenta);text-shadow:0 0 10px rgba(255,43,214,.45);margin:0 0 10px}
+.sub{margin:0 0 14px;color:var(--muted)}
+.muted{color:var(--muted);font-size:.88rem}
+a{color:var(--cyan)}
+
+/* Main layout: 3D view + controls. Phones stack them vertically. */
+.main{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:900px){.main{grid-template-columns:1.7fr 1fr;align-items:start}}
+.viewer{
+  position:relative;height:56vh;min-height:300px;border-radius:12px;overflow:hidden;
+  border:1px solid rgba(0,240,255,.35);box-shadow:0 0 18px rgba(0,240,255,.1);background:var(--bg);
+}
+@media(min-width:900px){.viewer{height:min(72vh,640px)}}
+.viewer canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:10px;bottom:8px;font-size:.75rem;color:var(--muted);pointer-events:none}
+.pct{position:absolute;right:12px;top:10px;font-size:1.4rem;font-weight:700;color:var(--lime);text-shadow:0 0 10px rgba(182,255,59,.6);pointer-events:none}
+
+.panel{background:var(--panel);border:1px solid rgba(0,240,255,.3);border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 0 18px rgba(0,240,255,.06)}
+.panel h3{margin:0 0 8px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+button,.filebtn{
+  padding:9px 12px;font-size:.92rem;cursor:pointer;font-family:inherit;
+  color:var(--cyan);background:transparent;border:1px solid var(--cyan);border-radius:8px;
+  box-shadow:0 0 10px rgba(0,240,255,.3);
+}
+button:hover,.filebtn:hover{background:rgba(0,240,255,.12)}
+button.on{background:var(--cyan);color:#001015}
+button.alt,.filebtn{color:var(--magenta);border-color:var(--magenta);box-shadow:0 0 10px rgba(255,43,214,.3)}
+button.alt:hover,.filebtn:hover{background:rgba(255,43,214,.12)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.filebtn input{display:none}
+.sampleNote{margin:8px 0 0}
+
+/* Fold slider */
+.slider{width:100%;margin:6px 0 2px;accent-color:var(--lime);height:28px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row label{font-size:.85rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+
+.cp{display:block;width:100%;max-width:260px;aspect-ratio:1/1;margin:4px auto 0;background:#07070f;border-radius:8px;border:1px solid rgba(255,255,255,.08)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.status{min-height:1.2em;color:var(--lime);font-size:.85rem;margin-top:8px}
+.status.warn{color:var(--amber)}
+
+.below{margin-top:26px;display:grid;gap:14px}
+@media(min-width:900px){.below{grid-template-columns:1fr 1fr}}
+.below p,.below li{font-size:.92rem;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+td,th{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;border:1px solid rgba(255,255,255,.3)}
+.credits{margin-top:24px;font-size:.85rem;color:var(--muted);border-top:1px solid rgba(255,255,255,.08);padding-top:14px}
+.credits p{margin:6px 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fold Viewer</h1>
+  <p class="sub">Load an origami crease pattern and watch it fold in 3D. Your files stay in your browser.</p>
+
+  <div class="main">
+    <div class="viewer" id="viewer">
+      <div class="pct" id="pctBig">0%</div>
+      <div class="hint">Drag to turn · scroll or pinch to zoom</div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h3>Fold</h3>
+        <input class="slider" id="fold" type="range" min="0" max="100" value="0" step="1" aria-label="Fold amount">
+        <div class="row" style="justify-content:space-between">
+          <span class="muted">Flat</span>
+          <div class="btns">
+            <button id="playBtn">▶ Play</button>
+            <button id="viewBtn">Reset view</button>
+          </div>
+          <span class="muted">Folded</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Pattern</h3>
+        <div class="btns" id="samples"></div>
+        <p class="muted sampleNote" id="sampleNote"></p>
+        <div class="btns" style="margin-top:10px">
+          <label class="filebtn">Upload SVG or FOLD<input type="file" id="file" accept=".svg,.fold,.json,image/svg+xml"></label>
+        </div>
+        <svg class="cp" id="cp" viewBox="-1.1 -1.1 2.2 2.2"></svg>
+        <div class="legend">
+          <span><i style="background:var(--magenta);box-shadow:0 0 6px var(--magenta)"></i>Mountain</span>
+          <span><i style="background:var(--cyan);box-shadow:0 0 6px var(--cyan)"></i>Valley</span>
+          <span><i style="background:#e8f6ff"></i>Border</span>
+          <span><i style="background:#3b3a5c"></i>Panel split</span>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <label><input type="checkbox" id="showFacets"> Show panel splits</label>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="below">
+    <div class="panel">
+      <h2>Draw your own pattern</h2>
+      <p>Draw straight lines in any vector app (Illustrator, Inkscape, Figma) and save as SVG. The colour of each line tells the tool what it is. This is the same colour rule used by Origami Simulator.</p>
+      <table>
+        <tr><th>Line</th><th>Colour</th><th>Meaning</th></tr>
+        <tr><td><span class="sw" style="background:#ff0000"></span></td><td>Red #ff0000</td><td>Mountain fold</td></tr>
+        <tr><td><span class="sw" style="background:#0000ff"></span></td><td>Blue #0000ff</td><td>Valley fold</td></tr>
+        <tr><td><span class="sw" style="background:#000000"></span></td><td>Black #000000</td><td>Paper edge (border)</td></tr>
+        <tr><td><span class="sw" style="background:#ffff00"></span></td><td>Yellow #ffff00</td><td>Panel split that stays flat</td></tr>
+        <tr><td><span class="sw" style="background:#ff00ff"></span></td><td>Magenta #ff00ff</td><td>Crease that can bend freely</td></tr>
+      </table>
+      <p class="muted">Line opacity sets how far a crease folds: 100% = 180° (folded flat), 50% = 90°. Curved lines and green cut lines are skipped for now.</p>
+      <p class="muted">The tool also opens <code>.fold</code> files (the FOLD format used by Origami Simulator, Rabbit Ear and others).</p>
+    </div>
+    <div class="panel">
+      <h2>Where it comes from</h2>
+      <p>The folding method comes from <a href="https://origamisimulator.org/" target="_blank" rel="noopener">Origami Simulator</a> by Amanda Ghassaei (MIT licence). Its idea: treat the paper edges as stiff springs and each crease as a hinge that pushes towards its target angle, then let every crease fold at the same time. This page uses our own smaller version of that method, written for this site.</p>
+      <p>Her solver builds on research by Mark Schenk &amp; Simon Guest and by Tomohiro Tachi. The FOLD file format is by Erik Demaine, Jason Ku and Robert Lang.</p>
+      <p class="muted"><b>Limit:</b> every crease folds at once, so step-by-step moves such as reverse folds or peeling layers are not shown. Layers can also pass through each other at 100%.</p>
+      <p class="muted">Sample patterns are traditional bases (waterbomb base, square twist) and the Miura-ori map fold by Koryo Miura, drawn by us in code.</p>
+    </div>
+  </div>
+
+  <footer class="credits">
+    <p>© Invent + Discover, Mumbai · <a href="https://inventndiscover.com/#tools">Back to tools</a></p>
+    <p>Sources: <a href="https://github.com/amandaghassaei/OrigamiSimulator" target="_blank" rel="noopener">Origami Simulator on GitHub</a> (MIT),
+      <a href="https://erikdemaine.org/papers/OrigamiSimulator_Origami7/" target="_blank" rel="noopener">Ghassaei, Demaine &amp; Gershenfeld, "Fast, Interactive Origami Simulation using GPU Computation" (Origami 7)</a>,
+      <a href="https://github.com/edemaine/fold" target="_blank" rel="noopener">FOLD format</a>.</p>
+    <p>Invent + Discover is an educational project. This tool is made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party methods are credited under their licences.</p>
+  </footer>
+</div>
+
+<script>
+// ===== Fold engine: crease pattern -> triangle mesh -> folding simulation =====
+// Our own compact version of the method used by Origami Simulator (Amanda Ghassaei, MIT licence):
+// edges act as stiff springs, creases act as hinges that try to reach a target angle,
+// and every crease folds at the same time.
+const FoldCore = (() => {
+  const TYPES = { M: 'M', V: 'V', B: 'B', F: 'F', U: 'U' }; // mountain, valley, border, facet, undriven
+  const PRIORITY = { M: 4, V: 4, U: 3, B: 2, F: 1 };
+
+  // ---------- 1. Clean up the drawing into a planar graph ----------
+  function buildGraph(segs) {
+    // segs: [{a:[x,y], b:[x,y], type, angle}]  angle in degrees (0..180)
+    if (!segs.length) throw new Error('No crease lines found.');
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const s of segs) for (const p of [s.a, s.b]) {
+      minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]);
+      minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]);
+    }
+    const size = Math.max(maxX - minX, maxY - minY) || 1;
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    // Normalise: centre at 0, longest side = 2 units
+    const norm = p => [(p[0] - cx) / size * 2, (p[1] - cy) / size * 2];
+    let lines = segs.map(s => ({ a: norm(s.a), b: norm(s.b), type: s.type, angle: s.angle }))
+      .filter(s => Math.hypot(s.a[0] - s.b[0], s.a[1] - s.b[1]) > 1e-6);
+    const eps = 1e-4;
+
+    // Find every point where a line must be split (crossings and T-junctions)
+    const cuts = lines.map(() => [0, 1]);
+    for (let i = 0; i < lines.length; i++) for (let j = i + 1; j < lines.length; j++) {
+      const r = intersect(lines[i], lines[j], eps);
+      if (!r) continue;
+      for (const [ti, tj] of r) { cuts[i].push(ti); cuts[j].push(tj); }
+    }
+    // Merge points that are very close
+    const verts = [];
+    const vid = p => {
+      for (let k = 0; k < verts.length; k++)
+        if (Math.abs(verts[k][0] - p[0]) < eps * 5 && Math.abs(verts[k][1] - p[1]) < eps * 5) return k;
+      verts.push(p); return verts.length - 1;
+    };
+    const edgeMap = new Map();
+    lines.forEach((s, i) => {
+      const ts = [...new Set(cuts[i].map(t => Math.round(t * 1e7) / 1e7))].sort((x, y) => x - y);
+      const pts = ts.map(t => vid([s.a[0] + (s.b[0] - s.a[0]) * t, s.a[1] + (s.b[1] - s.a[1]) * t]));
+      for (let k = 0; k < pts.length - 1; k++) {
+        const u = pts[k], v = pts[k + 1];
+        if (u === v) continue;
+        const key = u < v ? u + ',' + v : v + ',' + u;
+        const old = edgeMap.get(key);
+        if (!old || PRIORITY[s.type] > PRIORITY[old.type]) edgeMap.set(key, { v: [Math.min(u, v), Math.max(u, v)], type: s.type, angle: s.angle });
+      }
+    });
+    const edges = [...edgeMap.values()];
+    return { verts, edges };
+  }
+
+  // Segment-segment intersection; returns list of [t on s1, t on s2]
+  function intersect(s1, s2, eps) {
+    const p = s1.a, r = [s1.b[0] - p[0], s1.b[1] - p[1]];
+    const q = s2.a, s = [s2.b[0] - q[0], s2.b[1] - q[1]];
+    const cr = r[0] * s[1] - r[1] * s[0];
+    const qp = [q[0] - p[0], q[1] - p[1]];
+    const lr = Math.hypot(r[0], r[1]), ls = Math.hypot(s[0], s[1]);
+    if (Math.abs(cr) < 1e-12) {
+      // Parallel: if overlapping, split at each other's endpoints
+      if (Math.abs(qp[0] * r[1] - qp[1] * r[0]) / lr > eps) return null;
+      const out = [];
+      const tOn = (pt, a, d, l2) => ((pt[0] - a[0]) * d[0] + (pt[1] - a[1]) * d[1]) / l2;
+      const t1 = tOn(s2.a, p, r, lr * lr), t2 = tOn(s2.b, p, r, lr * lr);
+      const u1 = tOn(s1.a, q, s, ls * ls), u2 = tOn(s1.b, q, s, ls * ls);
+      if (t1 > 0 && t1 < 1) out.push([t1, 0]);
+      if (t2 > 0 && t2 < 1) out.push([t2, 1]);
+      if (u1 > 0 && u1 < 1) out.push([0, u1]);
+      if (u2 > 0 && u2 < 1) out.push([1, u2]);
+      return out.length ? out : null;
+    }
+    const t = (qp[0] * s[1] - qp[1] * s[0]) / cr;
+    const u = (qp[0] * r[1] - qp[1] * r[0]) / cr;
+    const et = eps / lr, eu = eps / ls;
+    if (t < -et || t > 1 + et || u < -eu || u > 1 + eu) return null;
+    return [[Math.min(1, Math.max(0, t)), Math.min(1, Math.max(0, u))]];
+  }
+
+  // ---------- 2. Find the faces (the paper panels between creases) ----------
+  function findFaces(verts, edges) {
+    const nbr = verts.map(() => []);
+    edges.forEach(e => { nbr[e.v[0]].push(e.v[1]); nbr[e.v[1]].push(e.v[0]); });
+    const ang = (a, b) => Math.atan2(verts[b][1] - verts[a][1], verts[b][0] - verts[a][0]);
+    nbr.forEach((list, a) => list.sort((x, y) => ang(a, x) - ang(a, y)));
+    const used = new Set(), faces = [];
+    for (let a = 0; a < verts.length; a++) for (const b of nbr[a]) {
+      if (used.has(a + '>' + b)) continue;
+      const face = []; let u = a, v = b, guard = 0;
+      while (!used.has(u + '>' + v) && guard++ < 10000) {
+        used.add(u + '>' + v); face.push(u);
+        const list = nbr[v], i = list.indexOf(u);
+        const w = list[(i - 1 + list.length) % list.length];
+        u = v; v = w;
+      }
+      if (area(face, verts) > 1e-9) faces.push(face); // keep inside faces (anticlockwise)
+    }
+    return faces;
+  }
+  function area(f, V) {
+    let s = 0;
+    for (let i = 0; i < f.length; i++) { const p = V[f[i]], q = V[f[(i + 1) % f.length]]; s += p[0] * q[1] - q[0] * p[1]; }
+    return s / 2;
+  }
+
+  // ---------- 3. Cut faces into triangles (ear clipping) ----------
+  function triangulate(face, V) {
+    const idx = face.slice(), tris = [];
+    const cross = (a, b, c) => (V[b][0] - V[a][0]) * (V[c][1] - V[a][1]) - (V[b][1] - V[a][1]) * (V[c][0] - V[a][0]);
+    const inTri = (p, a, b, c) => cross(a, b, p) > 1e-12 && cross(b, c, p) > 1e-12 && cross(c, a, p) > 1e-12;
+    let guard = 0;
+    while (idx.length > 3 && guard++ < 5000) {
+      let best = -1, bestQ = -Infinity;
+      for (let i = 0; i < idx.length; i++) {
+        const a = idx[(i - 1 + idx.length) % idx.length], b = idx[i], c = idx[(i + 1) % idx.length];
+        const cr = cross(a, b, c);
+        if (cr <= 1e-10) continue;
+        if (idx.some(p => p !== a && p !== b && p !== c && inTri(p, a, b, c))) continue;
+        // prefer well-shaped triangles
+        const l = (x, y) => Math.hypot(V[x][0] - V[y][0], V[x][1] - V[y][1]);
+        const q = cr / (l(a, b) ** 2 + l(b, c) ** 2 + l(c, a) ** 2);
+        if (q > bestQ) { bestQ = q; best = i; }
+      }
+      if (best < 0) break;
+      const a = idx[(best - 1 + idx.length) % idx.length], b = idx[best], c = idx[(best + 1) % idx.length];
+      tris.push([a, b, c]); idx.splice(best, 1);
+    }
+    if (idx.length === 3 && cross(idx[0], idx[1], idx[2]) > 1e-12) tris.push(idx.slice());
+    return tris;
+  }
+
+  // ---------- 4. Build the mesh the simulator uses ----------
+  function buildModel(segs) {
+    const { verts, edges } = buildGraph(segs);
+    const warnings = [];
+    const faces = findFaces(verts, edges);
+    if (!faces.length) throw new Error('Could not find any closed paper panels. Is there a black border around the pattern?');
+    const tris = [];
+    faces.forEach(f => tris.push(...triangulate(f, verts)));
+    // Edge list including the new facet (triangulation) lines
+    const ekey = (u, v) => u < v ? u + ',' + v : v + ',' + u;
+    const emap = new Map();
+    edges.forEach(e => emap.set(ekey(e.v[0], e.v[1]), { ...e, tris: [] }));
+    tris.forEach((t, ti) => {
+      for (let k = 0; k < 3; k++) {
+        const u = t[k], v = t[(k + 1) % 3], key = ekey(u, v);
+        if (!emap.has(key)) emap.set(key, { v: [Math.min(u, v), Math.max(u, v)], type: 'F', angle: 0, tris: [] });
+        emap.get(key).tris.push(ti);
+      }
+    });
+    const allEdges = [...emap.values()];
+    const loose = allEdges.filter(e => e.tris.length === 0).length;
+    if (loose) warnings.push(loose + ' line(s) were not part of any closed panel and were skipped.');
+    const usedEdges = allEdges.filter(e => e.tris.length > 0);
+    // Hinges: edges shared by two triangles
+    const hinges = [];
+    usedEdges.forEach(e => {
+      if (e.tris.length !== 2) { if (e.type === 'M' || e.type === 'V') e.type = 'B'; return; }
+      const [a, b] = e.v;
+      // find wing c (triangle where a->b runs anticlockwise) and wing d (other)
+      let c = -1, d = -1;
+      for (const ti of e.tris) {
+        const t = tris[ti];
+        for (let k = 0; k < 3; k++) {
+          if (t[k] === a && t[(k + 1) % 3] === b) c = t[(k + 2) % 3];
+          if (t[k] === b && t[(k + 1) % 3] === a) d = t[(k + 2) % 3];
+        }
+      }
+      if (c < 0 || d < 0) return;
+      hinges.push({ a, b, c, d, type: e.type, angle: e.angle });
+    });
+    return { verts, tris, edges: usedEdges, hinges, warnings };
+  }
+
+  // ---------- 5. The simulator ----------
+  function sub(p, i, j) { return [p[3 * i] - p[3 * j], p[3 * i + 1] - p[3 * j + 1], p[3 * i + 2] - p[3 * j + 2]]; }
+  function crossV(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+
+  // Signed fold angle of a hinge (radians). Positive = valley (wings rise towards the viewer).
+  function hingeAngle(p, h) {
+    const e = sub(p, h.b, h.a), ca = sub(p, h.c, h.a), da = sub(p, h.d, h.a);
+    const n1 = crossV(e, ca), n2 = crossV(da, e);
+    const len = Math.hypot(...e);
+    const y = dot(crossV(n1, n2), e) / len, x = dot(n1, n2);
+    return Math.atan2(y, x);
+  }
+  // Gradient of the fold angle for the 4 hinge points (Bridson et al. form)
+  function hingeGrad(p, h) {
+    const x3 = h.a, x4 = h.b, x1 = h.c, x2 = h.d;
+    const e = sub(p, x4, x3), le = Math.hypot(...e);
+    const n1 = crossV(sub(p, x1, x3), sub(p, x1, x4));
+    const n2 = crossV(sub(p, x2, x4), sub(p, x2, x3));
+    const n1s = dot(n1, n1), n2s = dot(n2, n2);
+    const s = SIGN;
+    const g1 = n1.map(v => s * le * v / n1s), g2 = n2.map(v => s * le * v / n2s);
+    const a1 = dot(sub(p, x1, x4), e) / le, a2 = dot(sub(p, x2, x4), e) / le;
+    const b1 = dot(sub(p, x1, x3), e) / le, b2 = dot(sub(p, x2, x3), e) / le;
+    const g3 = [0, 1, 2].map(k => s * (a1 * n1[k] / n1s + a2 * n2[k] / n2s));
+    const g4 = [0, 1, 2].map(k => -s * (b1 * n1[k] / n1s + b2 * n2[k] / n2s));
+    return [g1, g2, g3, g4];
+  }
+  let SIGN = 1; // set by the self-test below so angle and gradient agree
+
+  function createSim(model, opts = {}) {
+    const n = model.verts.length;
+    const o = Object.assign({ axial: 20, crease: 0.7, facet: 0.2, damping: 0.45 }, opts);
+    const pos = new Float64Array(n * 3), vel = new Float64Array(n * 3), force = new Float64Array(n * 3);
+    const rest = new Float64Array(n * 3);
+    model.verts.forEach((v, i) => { rest[3 * i] = v[0]; rest[3 * i + 1] = v[1]; rest[3 * i + 2] = 0; });
+    pos.set(rest);
+    const L = p => Math.hypot(...p);
+    const bars = model.edges.map(e => {
+      const l0 = L(sub(rest, e.v[1], e.v[0]));
+      const k = o.axial / l0;
+      return { i: e.v[0], j: e.v[1], l0, k, c: 2 * o.damping * Math.sqrt(k) };
+    });
+    const hinges = model.hinges.map(h => {
+      const l0 = L(sub(rest, h.b, h.a));
+      const driven = h.type === 'M' || h.type === 'V';
+      const k = h.type === 'U' ? 0 : (driven ? o.crease : o.facet) * l0;
+      const sign = h.type === 'V' ? -1 : 1; // valley = wings rise towards the viewer
+      return { ...h, k, full: driven ? sign * h.angle * Math.PI / 180 : 0, target: 0 };
+    });
+    const kmax = Math.max(...bars.map(b => b.k));
+    const dt = 0.9 / (2 * Math.PI * Math.sqrt(kmax));
+    let percent = 0;
+
+    function setPercent(pc) { percent = pc; hinges.forEach(h => h.target = h.full * pc); }
+    function step() {
+      force.fill(0);
+      for (const b of bars) {
+        const d = sub(pos, b.j, b.i), l = Math.hypot(...d) || 1e-9;
+        const f = b.k * (l - b.l0) / l;
+        const rv = [vel[3 * b.j] - vel[3 * b.i], vel[3 * b.j + 1] - vel[3 * b.i + 1], vel[3 * b.j + 2] - vel[3 * b.i + 2]];
+        for (let k = 0; k < 3; k++) {
+          const F = f * d[k] + b.c * rv[k];
+          force[3 * b.i + k] += F; force[3 * b.j + k] -= F;
+        }
+      }
+      for (const h of hinges) {
+        if (!h.k) continue;
+        const th = hingeAngle(pos, h);
+        const m = -h.k * (th - h.target);
+        const g = hingeGrad(pos, h), ids = [h.c, h.d, h.a, h.b];
+        for (let q = 0; q < 4; q++) for (let k = 0; k < 3; k++) force[3 * ids[q] + k] += m * g[q][k];
+      }
+      for (let i = 0; i < n * 3; i++) {
+        vel[i] = (vel[i] + force[i] * dt) * 0.9995;
+        pos[i] += vel[i] * dt;
+      }
+    }
+    function run(steps) {
+      for (let s = 0; s < steps; s++) step();
+      // recentre so the model stays in view
+      let cx = 0, cy = 0, cz = 0;
+      for (let i = 0; i < n; i++) { cx += pos[3 * i]; cy += pos[3 * i + 1]; cz += pos[3 * i + 2]; }
+      cx /= n; cy /= n; cz /= n;
+      for (let i = 0; i < n; i++) { pos[3 * i] -= cx; pos[3 * i + 1] -= cy; pos[3 * i + 2] -= cz; }
+    }
+    function maxError() {
+      let e = 0;
+      for (const b of bars) e = Math.max(e, Math.abs(Math.hypot(...sub(pos, b.j, b.i)) - b.l0) / b.l0);
+      return e;
+    }
+    function reset() { pos.set(rest); vel.fill(0); }
+    // tiny nudge so perfectly flat, symmetric patterns can start moving
+    for (let i = 0; i < n; i++) pos[3 * i + 2] = (Math.sin(i * 12.9898) * 43758.5453 % 1) * 1e-4;
+    return { pos, setPercent, run, reset, maxError, hinges, bars, get percent() { return percent; }, dt };
+  }
+
+  // Check once that the angle and its gradient agree, and fix the sign if needed
+  (function selfTest() {
+    const p = new Float64Array([0, -1, 0.0, 0, 1, 0.0, -1, 0, 0.3, 1.1, 0.2, -0.2]);
+    const h = { a: 0, b: 1, c: 2, d: 3 };
+    const g = hingeGrad(p, h), th = hingeAngle(p, h);
+    const q = new Float64Array(p); q[6 + 2] += 1e-6;
+    const num = (hingeAngle(q, h) - th) / 1e-6;
+    if (Math.sign(num) !== Math.sign(g[0][2])) SIGN = -1;
+  })();
+
+  // ---------- 6. Readers for the two file formats ----------
+  // FOLD (JSON) format
+  function fromFOLD(json) {
+    const f = typeof json === 'string' ? JSON.parse(json) : json;
+    const V = f.vertices_coords, E = f.edges_vertices, A = f.edges_assignment || [], FA = f.edges_foldAngle || [];
+    if (!V || !E) throw new Error('This FOLD file has no vertices_coords or edges_vertices.');
+    const segs = [];
+    E.forEach((e, i) => {
+      let t = (A[i] || 'U').toUpperCase();
+      if (t === 'C') return; // cuts not supported yet
+      if (!'MVBFU'.includes(t)) t = 'U';
+      let ang = FA[i] != null ? Math.abs(FA[i]) : 180;
+      if (FA[i] != null && t === 'U') t = FA[i] > 0 ? 'V' : FA[i] < 0 ? 'M' : 'F';
+      segs.push({ a: V[e[0]].slice(0, 2), b: V[e[1]].slice(0, 2), type: t, angle: ang });
+    });
+    return segs;
+  }
+
+  // Colour -> crease type (Origami Simulator convention)
+  function classify(r, g, b) {
+    const ref = { M: [255, 0, 0], V: [0, 0, 255], B: [0, 0, 0], F: [255, 255, 0], U: [255, 0, 255], C: [0, 255, 0] };
+    let best = 'B', bd = Infinity;
+    for (const k in ref) { const d = (r - ref[k][0]) ** 2 + (g - ref[k][1]) ** 2 + (b - ref[k][2]) ** 2; if (d < bd) { bd = d; best = k; } }
+    return best;
+  }
+
+  return { buildModel, createSim, fromFOLD, classify, hingeAngle, hingeGrad, get SIGN() { return SIGN; } };
+})();
+if (typeof module !== 'undefined') module.exports = FoldCore;
+
+// ===== Built-in sample patterns (traditional bases, drawn by us in code) =====
+const FoldSamples = (() => {
+  const seg = (a, b, type, angle = 180) => ({ a, b, type, angle });
+  function border(pts) { return pts.map((p, i) => seg(p, pts[(i + 1) % pts.length], 'B')); }
+
+  // Waterbomb base: both diagonals are valleys, the horizontal middle line is a mountain.
+  // (The vertical middle line is only a guide crease, so it stays flat.)
+  function waterbomb() {
+    const s = [...border([[-1, -1], [1, -1], [1, 1], [-1, 1]])];
+    s.push(seg([-1, -1], [1, 1], 'V'), seg([1, -1], [-1, 1], 'V'));
+    s.push(seg([-1, 0], [1, 0], 'M'));
+    return s;
+  }
+
+  // Miura-ori: zigzag rows alternate mountain/valley, straight columns alternate along their length
+  function miura(nx = 6, ny = 6, w = 1, h = 1, shift = 0.35, angle = 170) {
+    const P = (i, j) => [i * w, j * h + (i % 2) * shift];
+    const s = [];
+    const A = j => (j % 2 === 0 ? 'M' : 'V');
+    const flip = t => (t === 'M' ? 'V' : 'M');
+    for (let j = 0; j <= ny; j++) for (let i = 0; i < nx; i++)
+      s.push(seg(P(i, j), P(i + 1, j), (j === 0 || j === ny) ? 'B' : A(j), angle));
+    for (let i = 0; i <= nx; i++) for (let j = 0; j < ny; j++) {
+      let t;
+      if (i === 0 || i === nx) t = 'B';
+      // which vertical piece is the "odd one out" depends on the zigzag direction
+      else t = i % 2 === 0 ? flip(A(j)) : A(j);
+      s.push(seg(P(i, j), P(i, j + 1), t, angle));
+    }
+    return s;
+  }
+
+  // Square twist: a centre square with four pleats that spin around it
+  function squareTwist(A = 160) {
+    const R = 3, s = [...border([[-R, -R], [R, -R], [R, R], [-R, R]])];
+    const C = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    for (let k = 0; k < 4; k++) s.push(seg(C[k], C[(k + 1) % 4], 'V', A));
+    s.push(seg([1, 0], [R, 0], 'V', A), seg([1, 0], [1, R], 'M', A));
+    s.push(seg([0, 1], [0, R], 'V', A), seg([0, 1], [-R, 1], 'M', A));
+    s.push(seg([-1, 0], [-R, 0], 'V', A), seg([-1, 0], [-1, -R], 'M', A));
+    s.push(seg([0, -1], [0, -R], 'V', A), seg([0, -1], [R, -1], 'M', A));
+    return s;
+  }
+
+  return {
+    list: [
+      { id: 'waterbomb', name: 'Waterbomb base', make: waterbomb, note: 'Traditional base. Diagonals fold as valleys, the horizontal middle as a mountain.' },
+      { id: 'miura', name: 'Miura-ori', make: () => miura(), note: 'Folding map pattern (Koryo Miura). Folds flat in one smooth motion.' },
+      { id: 'twist', name: 'Square twist', make: squareTwist, note: 'Classic twist fold, set to 160° creases. The panels must bend a little to fold, so watch them flex.' },
+    ],
+  };
+})();
+if (typeof module !== 'undefined') module.exports = FoldSamples;
+
+</script>
+<script>
+// ===================== The page =====================
+(() => {
+  const $ = id => document.getElementById(id);
+  const statusEl = $('status');
+  function say(msg, warn) { statusEl.textContent = msg; statusEl.classList.toggle('warn', !!warn); }
+
+  if (!window.THREE || !THREE.OrbitControls) { say('Could not load the 3D engine. Check your internet connection and reload.', true); return; }
+
+  // ---------- 3D scene ----------
+  const viewer = $('viewer');
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  viewer.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05060a);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.enablePan = false;
+  controls.minDistance = 1.5; controls.maxDistance = 14;
+  function resetView() { camera.position.set(0, -2.6, 4.6); controls.target.set(0, 0, 0); controls.update(); }
+  resetView();
+
+  scene.add(new THREE.HemisphereLight(0xb8b0ff, 0x203040, 0.7));
+  const key = new THREE.DirectionalLight(0xffffff, 0.8); key.position.set(2, -3, 5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x00f0ff, 0.45); rim.position.set(-3, 3, -4); scene.add(rim);
+  const grid = new THREE.GridHelper(8, 32, 0x12304a, 0x0c1a2a);
+  grid.rotation.x = Math.PI / 2; grid.position.z = -1.4; scene.add(grid);
+
+  // Glow (bloom) so the crease lines look like neon
+  const composer = new THREE.EffectComposer(renderer);
+  composer.addPass(new THREE.RenderPass(scene, camera));
+  const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 1.2, 0.5, 0.3);
+  composer.addPass(bloom);
+
+  // Paper: two meshes so the front and back can have different dim colours
+  const paperGeo = new THREE.BufferGeometry();
+  const paperMat = (color, emissive, side) => new THREE.MeshLambertMaterial({
+    color, emissive, side, transparent: true, opacity: 0.5, depthWrite: false });
+  const front = new THREE.Mesh(paperGeo, paperMat(0x3a2a80, 0x120a30, THREE.FrontSide));  // dim violet side
+  const back = new THREE.Mesh(paperGeo, paperMat(0x145566, 0x06222a, THREE.BackSide));   // dim teal side
+  scene.add(front, back);
+
+  // Glowing lines, one set per crease type
+  const lineSets = {};
+  const LINE_STYLE = { M: [0xff2bd6, 2.6], V: [0x00f0ff, 2.6], B: [0xe8f6ff, 2.0], F: [0x3b3a5c, 1.0] };
+  for (const t in LINE_STYLE) {
+    const mat = new THREE.LineMaterial({ color: LINE_STYLE[t][0], linewidth: LINE_STYLE[t][1] });
+    const geo = new THREE.LineSegmentsGeometry();
+    const obj = new THREE.LineSegments2(geo, mat);
+    obj.frustumCulled = false;
+    scene.add(obj);
+    lineSets[t] = { obj, mat, geo, idx: [] };
+  }
+
+  function resize() {
+    const w = viewer.clientWidth, h = viewer.clientHeight;
+    renderer.setSize(w, h, false); composer.setSize(w, h);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    for (const t in lineSets) lineSets[t].mat.resolution.set(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
+  }
+  new ResizeObserver(resize).observe(viewer);
+
+  // ---------- Loading a pattern ----------
+  let model = null, sim = null;
+  function load(segs, label) {
+    try {
+      model = FoldCore.buildModel(segs);
+      sim = FoldCore.createSim(model);
+    } catch (e) { say(e.message, true); return; }
+    sim.setPercent(+$('fold').value / 100);
+    // index buffer for the paper
+    const tri = [];
+    model.tris.forEach(t => tri.push(...t));
+    paperGeo.setIndex(tri);
+    paperGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(model.verts.length * 3), 3));
+    // fresh line buffers each time (three.js remembers the first line count otherwise)
+    for (const t in lineSets) {
+      const L = lineSets[t];
+      L.geo.dispose(); L.geo = new THREE.LineSegmentsGeometry(); L.obj.geometry = L.geo; L.idx = [];
+    }
+    model.edges.forEach(e => {
+      const t = e.type === 'U' ? 'F' : e.type;
+      (lineSets[t] || lineSets.F).idx.push(e.v[0], e.v[1]);
+    });
+    drawCP();
+    const m = model.edges.filter(e => e.type === 'M').length, v = model.edges.filter(e => e.type === 'V').length;
+    say(`${label}: ${m} mountain, ${v} valley creases · ${model.tris.length} triangles` +
+      (model.warnings.length ? ' · ' + model.warnings.join(' ') : ''), model.warnings.length > 0);
+    updateMesh();
+  }
+
+  function updateMesh() {
+    if (!sim) return;
+    const P = paperGeo.attributes.position.array, p = sim.pos;
+    // Show the paper lying flat facing the camera: simulator z = up out of the paper
+    for (let i = 0; i < P.length; i++) P[i] = p[i];
+    paperGeo.attributes.position.needsUpdate = true;
+    paperGeo.computeVertexNormals();
+    paperGeo.computeBoundingSphere();
+    for (const t in lineSets) {
+      const L = lineSets[t];
+      L.obj.visible = L.idx.length > 0 && (t !== 'F' || $('showFacets').checked);
+      if (!L.obj.visible) continue;
+      const arr = new Float32Array(L.idx.length * 3);
+      L.idx.forEach((vi, k) => { arr[3 * k] = p[3 * vi]; arr[3 * k + 1] = p[3 * vi + 1]; arr[3 * k + 2] = p[3 * vi + 2]; });
+      L.geo.setPositions(arr);
+    }
+  }
+
+  // Flat crease-pattern preview (2D)
+  function drawCP() {
+    const svg = $('cp'), col = { M: '#ff2bd6', V: '#00f0ff', B: '#e8f6ff', F: '#3b3a5c', U: '#3b3a5c' };
+    let out = '';
+    const order = ['F', 'U', 'B', 'V', 'M'];
+    model.edges.slice().sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type)).forEach(e => {
+      if ((e.type === 'F' || e.type === 'U') && !$('showFacets').checked) return;
+      const a = model.verts[e.v[0]], b = model.verts[e.v[1]];
+      out += `<line x1="${a[0]}" y1="${-a[1]}" x2="${b[0]}" y2="${-b[1]}" stroke="${col[e.type]}" stroke-width="${e.type === 'F' ? 0.006 : 0.014}" stroke-linecap="round"/>`;
+    });
+    svg.innerHTML = out;
+  }
+
+  // ---------- Reading uploaded files ----------
+  function readSVG(text) {
+    const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+    const root = doc.querySelector('svg');
+    if (!root) throw new Error('This does not look like an SVG file.');
+    // Put it in the page (hidden) so the browser works out colours and transforms for us
+    const holder = document.createElement('div');
+    holder.style.cssText = 'position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden';
+    const live = document.importNode(root, true);
+    holder.appendChild(live); document.body.appendChild(holder);
+    const segs = []; let curves = 0, cuts = 0;
+    try {
+      live.querySelectorAll('line,polyline,polygon,rect,path').forEach(el => {
+        const cs = getComputedStyle(el);
+        const m = cs.stroke.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);
+        if (!m) return;
+        const type = FoldCore.classify(+m[1], +m[2], +m[3]);
+        if (type === 'C') { cuts++; return; }
+        let op = parseFloat(cs.strokeOpacity) * parseFloat(cs.opacity) * (m[4] != null ? +m[4] : 1);
+        if (isNaN(op)) op = 1;
+        const angle = Math.max(0, Math.min(1, op)) * 180;
+        const ctm = el.getCTM() || live.createSVGMatrix();
+        const tp = (x, y) => { const q = live.createSVGPoint(); q.x = x; q.y = y; const r = q.matrixTransform(ctm); return [r.x, -r.y]; };
+        const add = (pts, closed) => {
+          for (let i = 0; i < pts.length - 1; i++) segs.push({ a: tp(...pts[i]), b: tp(...pts[i + 1]), type, angle });
+          if (closed && pts.length > 2) segs.push({ a: tp(...pts[pts.length - 1]), b: tp(...pts[0]), type, angle });
+        };
+        const num = a => parseFloat(el.getAttribute(a)) || 0;
+        const tag = el.tagName.toLowerCase();
+        if (tag === 'line') add([[num('x1'), num('y1')], [num('x2'), num('y2')]]);
+        else if (tag === 'rect') { const x = num('x'), y = num('y'), w = num('width'), h = num('height'); add([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], true); }
+        else if (tag === 'polyline' || tag === 'polygon') {
+          const n = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number), pts = [];
+          for (let i = 0; i + 1 < n.length; i += 2) pts.push([n[i], n[i + 1]]);
+          add(pts, tag === 'polygon');
+        } else if (tag === 'path') {
+          const r = parsePath(el.getAttribute('d') || '');
+          curves += r.curves;
+          r.subpaths.forEach(sp => add(sp.pts, sp.closed));
+        }
+      });
+    } finally { holder.remove(); }
+    const notes = [];
+    if (curves) notes.push(curves + ' curved piece(s) skipped');
+    if (cuts) notes.push(cuts + ' cut line(s) skipped');
+    return { segs, notes };
+  }
+
+  // Straight-line path commands only: M L H V Z (and their small-letter relative versions)
+  function parsePath(d) {
+    const tokens = d.match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g) || [];
+    const subpaths = []; let cur = null, x = 0, y = 0, sx = 0, sy = 0, cmd = '', curves = 0, i = 0;
+    const isCmd = t => /^[a-zA-Z]$/.test(t);
+    while (i < tokens.length) {
+      if (isCmd(tokens[i])) cmd = tokens[i++];
+      const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase();
+      const n = () => parseFloat(tokens[i++]);
+      if (C === 'M') { x = (rel ? x : 0) + n(); y = (rel ? y : 0) + n(); sx = x; sy = y; cur = { pts: [[x, y]], closed: false }; subpaths.push(cur); cmd = rel ? 'l' : 'L'; }
+      else if (C === 'L') { x = (rel ? x : 0) + n(); y = (rel ? y : 0) + n(); cur && cur.pts.push([x, y]); }
+      else if (C === 'H') { x = (rel ? x : 0) + n(); cur && cur.pts.push([x, y]); }
+      else if (C === 'V') { y = (rel ? y : 0) + n(); cur && cur.pts.push([x, y]); }
+      else if (C === 'Z') { if (cur) cur.closed = true; x = sx; y = sy; }
+      else {
+        // curves: skip their numbers, keep the end point
+        const count = { C: 6, S: 4, Q: 4, T: 2, A: 7 }[C] || 2;
+        const vals = []; for (let k = 0; k < count; k++) vals.push(n());
+        x = (rel ? x : 0) + vals[count - 2]; y = (rel ? y : 0) + vals[count - 1];
+        curves++; cur = { pts: [[x, y]], closed: false }; subpaths.push(cur);
+      }
+      if (i < tokens.length && isCmd(tokens[i]) === false && C === 'Z') i++;
+    }
+    return { subpaths, curves };
+  }
+
+  $('file').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const text = await f.text();
+    sampleBtns.forEach(b => b.classList.remove('on'));
+    $('sampleNote').textContent = '';
+    try {
+      if (/\.svg$/i.test(f.name) || text.trim().startsWith('<')) {
+        const r = readSVG(text);
+        load(r.segs, f.name);
+        if (r.notes.length) say(statusEl.textContent + ' · ' + r.notes.join(', '), true);
+      } else load(FoldCore.fromFOLD(text), f.name);
+    } catch (err) { say('Could not read this file: ' + err.message, true); }
+    e.target.value = '';
+  });
+
+  // ---------- Samples ----------
+  const sampleBtns = FoldSamples.list.map(s => {
+    const b = document.createElement('button');
+    b.textContent = s.name; b.className = 'alt';
+    b.onclick = () => pickSample(s.id);
+    $('samples').appendChild(b); b.dataset.id = s.id;
+    return b;
+  });
+  function pickSample(id) {
+    const s = FoldSamples.list.find(x => x.id === id);
+    sampleBtns.forEach(b => b.classList.toggle('on', b.dataset.id === id));
+    $('sampleNote').textContent = s.note;
+    load(s.make(), s.name);
+  }
+
+  // ---------- Controls ----------
+  const fold = $('fold');
+  function setFold(v) { fold.value = v; $('pctBig').textContent = Math.round(v) + '%'; if (sim) sim.setPercent(v / 100); }
+  fold.addEventListener('input', () => { stopPlay(); setFold(+fold.value); });
+  $('viewBtn').onclick = resetView;
+  $('showFacets').onchange = () => { if (model) { drawCP(); updateMesh(); } };
+
+  let playing = false, dir = 1, playVal = 0;
+  function stopPlay() { playing = false; $('playBtn').textContent = '▶ Play'; $('playBtn').classList.remove('on'); }
+  $('playBtn').onclick = () => {
+    if (playing) return stopPlay();
+    playing = true; playVal = +fold.value; dir = playVal >= 100 ? -1 : 1;
+    $('playBtn').textContent = '❚❚ Pause'; $('playBtn').classList.add('on');
+  };
+
+  // ---------- Animation loop ----------
+  let steps = 40, last = performance.now();
+  function frame(now) {
+    const dtMs = now - last; last = now;
+    if (playing) {
+      playVal += dir * dtMs * 0.02; // about 5 seconds each way
+      if (playVal >= 100) { playVal = 100; dir = -1; }
+      if (playVal <= 0) { playVal = 0; dir = 1; }
+      setFold(playVal);
+    }
+    if (sim) {
+      const t0 = performance.now();
+      sim.run(steps);
+      const used = performance.now() - t0;
+      // keep the simulation inside about 8 ms per frame
+      steps = Math.max(5, Math.min(200, Math.round(steps * (used > 8 ? 0.85 : 1.08))));
+      updateMesh();
+    }
+    controls.update();
+    composer.render();
+    requestAnimationFrame(frame);
+  }
+  resize();
+  pickSample('waterbomb');
+  setFold(0);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

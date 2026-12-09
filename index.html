@@ -172,6 +172,15 @@ h1,h2,h3{text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.03em}
 .tool-bmc .hub{display:flex;align-items:baseline;gap:6px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 .tool-bmc .hub strong{font:700 26px var(--sans,inherit);letter-spacing:0;background-clip:text;-webkit-background-clip:text;color:transparent}
 /* GLB studio card: a glowing wireframe cube turning in 3D */
+.tool-fold{position:relative;width:200px;height:200px;flex:none;display:grid;place-items:center;perspective:500px}
+.tool-fold::before{content:"";position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(255,43,214,.16),rgba(0,240,255,.12) 55%,transparent 70%)}
+.tool-fold .fd-sheet{width:110px;height:110px;overflow:visible;animation:id-fold 7s ease-in-out infinite}
+.tool-fold path{fill:none;stroke-width:2.4;stroke-linecap:round}
+.tool-fold .fd-b{stroke:#e8f6ff;fill:rgba(58,42,128,.25);filter:drop-shadow(0 0 4px rgba(232,246,255,.6))}
+.tool-fold .fd-v{stroke:#00f0ff;filter:drop-shadow(0 0 5px #00f0ff)}
+.tool-fold .fd-m{stroke:#ff2bd6;filter:drop-shadow(0 0 5px #ff2bd6)}
+.tool-fold em{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font:600 12px var(--mono);font-style:normal;letter-spacing:.06em;color:var(--ink2);white-space:nowrap}
+@keyframes id-fold{0%,100%{transform:rotateX(0) rotateZ(0) scale(1)}50%{transform:rotateX(58deg) rotateZ(45deg) scale(.82)}}
 .tool-cube{position:relative;width:200px;height:200px;flex:none;display:grid;place-items:center;perspective:600px}
 .tool-cube::before{content:"";position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(47,209,197,.22),rgba(165,139,255,.12) 55%,transparent 70%)}
 .tool-cube .cube{position:relative;width:90px;height:90px;transform-style:preserve-3d;animation:id-cube 12s linear infinite}
@@ -218,7 +227,7 @@ h1,h2,h3{text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.03em}
 .tool-madlib b{min-width:var(--w);padding:7px 10px;border-radius:8px;font:700 13px var(--sans);letter-spacing:0;text-transform:none;color:var(--c);
   background:color-mix(in srgb,var(--c) 14%,#0B0D14);border:1px dashed color-mix(in srgb,var(--c) 55%,transparent);
   animation:id-lit 3s ease-in-out infinite,id-ink 3s step-end infinite;animation-delay:calc(var(--i) * 1s),calc(var(--i) * 1s)}
-@media (prefers-reduced-motion:reduce){.tool-wheel .ring,.tool-wheel b,.tool-tiles b,.tool-funnel b,.tool-madlib b,.tool-grid i,.tool-cube .cube,.tool-bmc b,.tool-aff i,.tool-aff em,.tool-emp b,.tool-jrn .jrn-row b,.tool-jrn .jrn-line,.tool-jrn .jrn-low{animation:none}}
+@media (prefers-reduced-motion:reduce){.tool-wheel .ring,.tool-wheel b,.tool-tiles b,.tool-funnel b,.tool-madlib b,.tool-grid i,.tool-cube .cube,.tool-fold .fd-sheet,.tool-bmc b,.tool-aff i,.tool-aff em,.tool-emp b,.tool-jrn .jrn-row b,.tool-jrn .jrn-line,.tool-jrn .jrn-low{animation:none}}
 @media (prefers-reduced-motion:reduce){.tool-jrn .jrn-row b{background:var(--c)}.tool-jrn .jrn-line{stroke-dashoffset:0}.tool-jrn .jrn-low{opacity:1}}
 @media (prefers-reduced-motion:reduce){.tool-aff i{left:var(--x1);top:var(--y1);transform:none}.tool-aff em{opacity:1}}
 @media (max-width:760px){.tool-card{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px;padding:26px 22px}.tool-cta{width:100%}.btn-grad{width:100%;justify-content:center}}

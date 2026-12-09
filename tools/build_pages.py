@@ -86,7 +86,10 @@ def read_catalogue():
     demos = [d for d in entries("DEMOS") if d["url"].startswith("demos/") and d.get("kind") != "tutorial"
              and os.path.exists(os.path.join(ROOT, d["url"], "index.html"))]
     for d in demos: d["url"] = "/" + d["url"]
-    tools = [t for t in entries("TOOLS") if t["url"].startswith("/toolkit/")]
+    # a tool goes live at 12:30 IST on its "added" date (same rule as liveAt in app.js), so skip future ones
+    now_ist = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    live = lambda t: not t.get("added") or (t["added"], "12:30") <= (now_ist.strftime("%Y-%m-%d"), now_ist.strftime("%H:%M"))
+    tools = [t for t in entries("TOOLS") if t["url"].startswith("/toolkit/") and live(t)]
     return demos, tools
 
 
