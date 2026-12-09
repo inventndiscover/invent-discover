@@ -158,6 +158,8 @@ def load_drawing(n):
     if _sheet is None: _sheet = cv2.imread(SHEET, 0)
     x, y, w, h, _ = STEPS[n-1]; p = 12
     gray = _sheet[y-p:y+h+p, x-p:x+w+p]
+    if n in (17, 18):                 # photos 12-13: the tucked/reversed corner is bottom-RIGHT
+        gray = cv2.flip(gray, 1)
     fill = ((gray > 150) & (gray < 240)).astype(np.uint8)
     k, lab, st, cen = cv2.connectedComponentsWithStats(fill, 8)
     fA = np.zeros(gray.shape, np.float32)
