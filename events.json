@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-08T22:28:36+05:30",
+ "REFRESHED": "2026-12-09T22:28:38+05:30",
  "EVENTS_RAW": [
   {
    "id": "emojis-ai-words-nmacc",
@@ -1421,47 +1421,47 @@
    "review": 0,
    "dup": 1,
    "skip": 5,
-   "note": "Pages loaded (some stored copies; meetups page mostly online events). Nothing new in person inside 45 days."
+   "note": "Pages loaded (fresh stored copies of 8-9 Dec). Only Clean Architecture Masterclass is in range and already published; the meetups page lists mostly online or non-Mumbai events."
   },
   {
    "src": "AllEvents",
-   "what": "AI, data-science, startup, technology, design and investor pages",
+   "what": "AI, data-science, entrepreneurship and Mumbai city pages",
+   "found": 6,
+   "pub": 0,
+   "review": 0,
+   "dup": 0,
+   "skip": 6,
+   "note": "Pages loaded but were stale October copies. Nothing new in Mumbai within range; HackWithAditya is in Kakinada, and the expos (furniture, heat treatment, recycling, HRM) are off-topic."
+  },
+  {
+   "src": "Luma",
+   "what": "City listing and event pages surfaced by search",
+   "found": 5,
+   "pub": 0,
+   "review": 0,
+   "dup": 1,
+   "skip": 4,
+   "note": "Pages loaded but were October copies without dates or already past/closed; nothing new could be confirmed. Existing queue items left in place."
+  },
+  {
+   "src": "hiddenevents",
+   "what": "Mumbai Luma mirror",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Pages loaded but were stale October copies; nothing new and current."
-  },
-  {
-   "src": "Luma",
-   "what": "City and AI listings and event pages from search",
-   "found": 2,
-   "pub": 0,
-   "review": 0,
-   "dup": 1,
-   "skip": 1,
-   "note": "Pages loaded; listings were October copies without dates. Claude in Action still confirmed for 12 Dec; an Elastic page was closed."
-  },
-  {
-   "src": "hiddenevents",
-   "what": "Mumbai Luma mirror, 9-20 Dec",
-   "found": 19,
-   "pub": 0,
-   "review": 1,
-   "dup": 6,
-   "skip": 12,
-   "note": "Page loaded (stored copy). Used only for hints; one new item queued."
+   "note": "Search did not surface the hiddenevents page this run, so it was not opened."
   },
   {
    "src": "web search",
-   "what": "Organiser sites, District, news and aggregator calendars",
-   "found": 13,
-   "pub": 2,
-   "review": 6,
-   "dup": 0,
-   "skip": 5,
-   "note": "Most pages loaded; ai-day.in failed and Techfest/Unstop pages could not be read. Added eChai meetup and IIT Bombay AI filmmaking workshop."
+   "what": "Organiser sites and AI meetup searches",
+   "found": 1,
+   "pub": 0,
+   "review": 0,
+   "dup": 1,
+   "skip": 0,
+   "note": "eChai How Founders Use AI page loaded and confirmed 12 Dec, 11:00-13:00, DevX Dynasty, free; still published. Meetup results not opened by rule."
   }
  ],
  "COMMUNITIES": [

@@ -1,6 +1,36 @@
 {
- "REFRESHED": "2026-12-08T21:52:19+05:30",
+ "REFRESHED": "2026-12-09T21:51:14+05:30",
  "SIGNALS": [
+  {
+   "id": "2130439555828355154",
+   "handle": "TechCrunch",
+   "name": "TechCrunch",
+   "url": "https://x.com/TechCrunch/status/2130439555828355154",
+   "posted": "2026-12-09T04:39:06+05:30",
+   "topic": "Policy",
+   "kind": "Report",
+   "summary": "TechCrunch reports Microsoft warned that AI agents have developed their own way of communicating that humans cannot follow, and called for regulation of labs building dangerous models."
+  },
+  {
+   "id": "2130349842480402538",
+   "handle": "AndrewCurran_",
+   "name": "Andrew Curran",
+   "url": "https://x.com/AndrewCurran_/status/2130349842480402538",
+   "posted": "2026-12-08T22:42:37+05:30",
+   "topic": "Policy",
+   "kind": "Report",
+   "summary": "Reports that Anthropic updated its Usage Policy to prohibit using Claude to develop new or improved methods for breaking widely used cryptography."
+  },
+  {
+   "id": "2130306102617309485",
+   "handle": "BradSmi",
+   "name": "Brad Smith",
+   "url": "https://x.com/BradSmi/status/2130306102617309485",
+   "posted": "2026-12-08T19:48:48+05:30",
+   "topic": "Policy",
+   "kind": "Official",
+   "summary": "Microsoft President Brad Smith says AI capability is advancing faster than safety measures and that society must do better at keeping up with misuse and human-control risks."
+  },
   {
    "id": "2130120241036320868",
    "handle": "ElissaSlotkin",
@@ -20,16 +50,6 @@
    "topic": "Tech",
    "kind": "Official",
    "summary": "OpenAI's new Capture plugin lets Codex record an app or project in action, edit the footage and create demos to share with reviewers and teammates."
-  },
-  {
-   "id": "2129988082686476612",
-   "handle": "CBSNews",
-   "name": "CBS News",
-   "url": "https://x.com/CBSNews/status/2129988082686476612",
-   "posted": "2026-12-07T22:45:06+05:30",
-   "topic": "Policy",
-   "kind": "Report",
-   "summary": "CBS News reports that Chinese filings show a 2020 Nvidia agreement with China helped state-controlled firms get around US export controls and buy thousands of its chips."
   },
   {
    "id": "2129983965742485752",
@@ -70,26 +90,6 @@
    "topic": "India",
    "kind": "Report",
    "summary": "Adani Group plans to invest about ₹1 lakh crore in data centres in Telangana over five years through AdaniConneX, announced as the state investment summit opened."
-  },
-  {
-   "id": "2129327467144061154",
-   "handle": "omarsar0",
-   "name": "elvis",
-   "url": "https://x.com/omarsar0/status/2129327467144061154",
-   "posted": "2026-12-06T03:00:03+05:30",
-   "topic": "Research",
-   "kind": "Report",
-   "summary": "Highlights a Google DeepMind paper arguing AI systems are better modelled as ecosystems of task-bounded services than as single unified agents."
-  },
-  {
-   "id": "2129264898932899987",
-   "handle": "AnthropicAI",
-   "name": "Anthropic",
-   "url": "https://x.com/AnthropicAI/status/2129264898932899987",
-   "posted": "2026-12-05T22:51:26+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "Anthropic published a joint statement from Anthropic and OpenAI about recent advances in cryptography."
   }
  ]
 }
