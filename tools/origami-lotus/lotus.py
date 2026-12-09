@@ -55,9 +55,9 @@ S = [
  ("VALLEY",  "CORNER",  "A LITTLE",        5.5, "Fold one of the corners in a little.", "Only a small fold, not to the centre."),
  ("REVERSE", "REVERSE", "FLAP FORWARD",    7,   "Hold the folded corner and bring the flap behind it forwards, reversing it over to this side.", "Go slowly: the paper is thick here."),
  ("REVERSE", "REVERSE", "ALL CORNERS",     7.5, "Fold the other three corners in the same way.", "Four petals now point outwards."),
- ("PEEL",    "PEEL",    "ONE FLAP",        5.5, "Peel one flap carefully from the bottom.", "Ease it out without tearing."),
+ ("PEEL",    "PEEL",    "ONE FLAP",        6,   "Peel one flap carefully from the bottom.", "Ease it out without tearing."),
  ("PEEL",    "PEEL",    "OTHER THREE",     7,   "Peel the other 3 flaps carefully from the bottom.", "Keep the base flat in your hand."),
- ("PEEL",    "PEEL",    "THIRD LAYER",     8,   "Now peel the third layer of flaps from the bottom, one by one, all four.", "Hold the base steady as you peel."),
+ ("PEEL",    "PEEL",    "THIRD LAYER",     15,  "Turn the lotus sideways. Now peel the third layer of flaps from the bottom, one by one, all four.", "Hold the base steady as you peel."),
  ("DONE",    "LOTUS",   "FINISHED",        8,   "The finished origami lotus flower.", "Ease each petal open a little so the layers stand apart."),
 ]
 STEPS = [dict(kind=k, title=t, sub=s, dur=d, body=b, tip=tp) for (k, t, s, d, b, tp) in S]
@@ -247,6 +247,7 @@ def stg(p, k, n=3, w=.42):
     a = k*(1 - w)/max(1, n - 1); return seg(p, a, a + w)
 
 def stage(i, p, tau, base, glow, acc):
+    if i >= 17 and stage_seq(i, p, tau, base, glow, acc): return
     V = view_for(i, p)
     al = lambda a, b: 1 - seg(p, a, b)
 
@@ -423,6 +424,118 @@ def encode(path, f0, f1):
         ff.stdin.write(render(f/FPS).tobytes())
     ff.stdin.close(); ff.wait()
 
+# =====================================================================================
+# Steps 18-23 from Mohit's new 11-panel sequence (9 Dec 2026), traced exactly.
+# Panels 1-2 are already covered by steps 16-17 above.
+#   18 = panel 3, 19 = panel 4, 20 = panel 5, 21 = panel 6,
+#   22 = panels 7 (turn sideways) -> 8 -> 9 (peel front) -> 10 (peel sides), 23 = panel 11.
+# Each panel becomes: dim fill (paper) on the base layer + its own lines and arrows glowing.
+# Changes between panels are revealed from the middle outwards, so new flaps appear to
+# come out from underneath the paper ("everything unfolds from the bottom").
+# =====================================================================================
+SEQ_SRC = "/mnt/user-data/uploads/314cdc13-image.png"
+SEQ_BOX = np.load("seq/boxes.npy") if __import__("os").path.exists("seq/boxes.npy") else None
+TOP_SCALE, FRONT_SCALE = 5.0, 4.6
+FRONT_BASE = CY + 175
+_panels = {}
+
+def panel(k):
+    """Panel k (1..11) as full-frame float arrays: fill tone and glowing line strength."""
+    if k in _panels: return _panels[k]
+    g = cv2.imread(SEQ_SRC, 0)
+    x, y, w, h, _ = SEQ_BOX[k-1]; pad = 4
+    crop = g[y-pad:y+h+pad, x-pad:x+w+pad]
+    sc = TOP_SCALE if k <= 7 else FRONT_SCALE
+    up = cv2.resize(crop, None, fx=sc*2, fy=sc*2, interpolation=cv2.INTER_CUBIC)   # 2x supersample
+    line = np.clip((190 - up.astype(np.float32))/110, 0, 1)
+    # paper = everything inside the outer outline (flood the white outside from the border)
+    ink = (up < 200).astype(np.uint8)
+    ink = cv2.dilate(ink, np.ones((3, 3), np.uint8))
+    outside = np.zeros((ink.shape[0]+2, ink.shape[1]+2), np.uint8)
+    flood = (1 - ink).astype(np.uint8)*255
+    cv2.floodFill(flood, outside, (0, 0), 128)
+    paper = (flood != 128).astype(np.float32)
+    tone = np.where(up < 228, .26, .15).astype(np.float32) * paper      # grey face / white (back) face
+    tone = cv2.resize(tone, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)
+    line = cv2.resize(line, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)
+    line = np.clip(line*1.5, 0, 1)
+    hh, ww = tone.shape
+    # where to put it: top views centred on the square (template match with panel 1),
+    # side views centred left-right and standing on one base line
+    if k <= 7:
+        ref = g[SEQ_BOX[0][1]:SEQ_BOX[0][1]+SEQ_BOX[0][3], SEQ_BOX[0][0]:SEQ_BOX[0][0]+SEQ_BOX[0][2]]
+        if k == 1: mx, my = pad, pad
+        else:
+            r = cv2.matchTemplate(crop, ref[6:-6, 6:-6], cv2.TM_SQDIFF)
+            _, _, (mx, my), _ = cv2.minMaxLoc(r); mx, my = mx - 6, my - 6
+        cxp = (mx + SEQ_BOX[0][2]/2)*sc; cyp = (my + SEQ_BOX[0][3]/2)*sc
+        x0, y0 = int(CX - cxp), int(CY - cyp)
+    else:
+        ys, xs = np.where(tone > 0)
+        x0 = int(CX - (xs.min() + xs.max())/2); y0 = int(FRONT_BASE - ys.max())
+    T = np.zeros((H_, W_), np.float32); L_ = np.zeros((H_, W_), np.float32)
+    ys0, xs0 = max(0, y0), max(0, x0); ys1, xs1 = min(H_, y0+hh), min(W_, x0+ww)
+    T[ys0:ys1, xs0:xs1] = tone[ys0-y0:ys1-y0, xs0-x0:xs1-x0]
+    L_[ys0:ys1, xs0:xs1] = line[ys0-y0:ys1-y0, xs0-x0:xs1-x0]
+    _panels[k] = (T, L_)
+    return _panels[k]
+
+YYf, XXf = np.mgrid[0:H_, 0:W_].astype(np.float32)
+def reveal(a, b, e, cx=CX, cy=CY, R=330, from_bottom=False):
+    """Blend panel a -> b. New paper grows outward from the centre (or up from the base)."""
+    Ta, La = a; Tb, Lb = b
+    if from_bottom: d = (FRONT_BASE + 10 - YYf) / R
+    else: d = np.hypot(XXf - cx, YYf - cy) / R
+    m = np.clip((-.1 + 1.25*e - d) / .15 + .5, 0, 1)
+    return Ta*(1 - m) + Tb*m, La*(1 - m) + Lb*m
+
+def squash(P, sy, base):
+    """Squash a panel vertically about a base line (used to turn the lotus sideways)."""
+    T, L_ = P; M = np.float32([[1, 0, 0], [0, sy, base*(1 - sy)]])
+    return (cv2.warpAffine(T, M, (W_, H_)), cv2.warpAffine(L_, M, (W_, H_)))
+
+def paint(base, glow, acc, P, alpha=1.0):
+    T, L_ = P
+    ac = np.array(acc, np.float32); bg = np.array(PAPER_BG, np.float32)
+    rgb = bg + (ac - bg)*np.clip(T, 0, 1)[..., None]
+    a = ((T > 0)*alpha*255).astype(np.uint8)
+    base.txt.alpha_composite(Image.fromarray(np.dstack([rgb.astype(np.uint8), a]), "RGBA"))
+    hot = np.clip(ac*.6 + 255*.45, 0, 255).astype(np.uint8)
+    la = (np.clip(L_, 0, 1)*alpha*255).astype(np.uint8)
+    glow.txt.alpha_composite(Image.fromarray(np.dstack([np.broadcast_to(hot, L_.shape + (3,)), la]), "RGBA"))
+
+def stage_seq(i, p, tau, base, glow, acc):
+    if i == 17:   # 18: panel 2 state (engine) -> panel 3
+        if p < .02: return False
+        paint(base, glow, acc, reveal(panel(2), panel(3), seg(p, .05, .9))); return True
+    if i == 18: paint(base, glow, acc, reveal(panel(3), panel(4), seg(p, .05, .9))); return True
+    if i == 19: paint(base, glow, acc, reveal(panel(4), panel(5), seg(p, .05, .9))); return True
+    if i == 20: paint(base, glow, acc, reveal(panel(5), panel(6), seg(p, .05, .9))); return True
+    if i == 21:
+        if p < .12:  paint(base, glow, acc, reveal(panel(6), panel(7), seg(p, 0, .12)))
+        elif p < .32:                                         # turn the lotus sideways
+            e = seg(p, .12, .32)
+            if e < .5: paint(base, glow, acc, squash(panel(7), lerp(1, .12, e*2), FRONT_BASE))
+            else:      paint(base, glow, acc, squash(panel(8), lerp(.12, 1, e*2 - 1), FRONT_BASE))
+            a = seg(p, .12, .16)*(1 - seg(p, .28, .32))
+            glow.dr.text((CX - 95, 610), "TURN IT SIDEWAYS", font=F_CHIP, fill=WHITE + (int(230*a),))
+        elif p < .62: paint(base, glow, acc, reveal(panel(8), panel(9), seg(p, .4, .6), from_bottom=True, R=260))
+        else:         paint(base, glow, acc, reveal(panel(9), panel(10), seg(p, .68, .92), from_bottom=True, R=260))
+        return True
+    if i == 22:
+        paint(base, glow, acc, reveal(panel(10), panel(11), seg(tau, .3, 2.6), from_bottom=True, R=300))
+        pulse = .85 + .15*math.sin(tau*2*math.pi/2.2)
+        rnd = random.Random(7)
+        for k in range(16):
+            x, y = CX + rnd.uniform(-360, 380), rnd.uniform(60, 620)
+            if x < 480: continue
+            ph = (tau*0.8 + rnd.random()) % 1; a = math.sin(ph*math.pi)*seg(tau, 2.6, 3.4)*pulse
+            col = CYC[k % 4]
+            stroke(glow.cr, [(x-6, y), (x+6, y)], col, a, 2); stroke(glow.cr, [(x, y-6), (x, y+6)], col, a, 2)
+        return True
+    return False
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--steps"]:                      # one still per step, at the end of its action
         for k in range(NSTEP):
@@ -431,9 +544,16 @@ if __name__ == "__main__":
     elif sys.argv[1:2] == ["--preview"]:
         for n, ts in enumerate(float(x) for x in sys.argv[2].split(",")):
             Image.fromarray(render(ts)).save(f"pv_{n:02d}.png")
+    elif sys.argv[1:2] == ["--tail"]:                     # frames from step 18 to the end, in K parts
+        k, K_ = int(sys.argv[2]), int(sys.argv[3])
+        s0 = int(round(STARTS[17]*FPS)); Nf = int(TOTAL*FPS)
+        a = s0 + (Nf - s0)*k//K_; b = s0 + (Nf - s0)*(k+1)//K_
+        encode(f"tail{k}.mp4", a, b)
     elif sys.argv[1:2] == ["--part"]:
         k, K_ = int(sys.argv[2]), int(sys.argv[3])
         Nf = int(TOTAL*FPS); a, b = Nf*k//K_, Nf*(k+1)//K_
         encode(f"part{k}.mp4", a, b)
     else:
         print("TOTAL", TOTAL)
+
+
