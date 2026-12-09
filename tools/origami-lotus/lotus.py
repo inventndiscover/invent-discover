@@ -504,26 +504,95 @@ def paint(base, glow, acc, P, alpha=1.0):
     la = (np.clip(L_, 0, 1)*alpha*255).astype(np.uint8)
     glow.txt.alpha_composite(Image.fromarray(np.dstack([np.broadcast_to(hot, L_.shape + (3,)), la]), "RGBA"))
 
+# ---- vector version of the panels: clean polygons, no arrows ----
+_vec = {}
+LINE_T = 196                                     # darker than this = a line (faint creases too)
+def panel_vec(k):
+    """Panel k as crisp polygons. Each paper region between Mohit's lines becomes one polygon
+    (grown to the middle of the line so neighbours share one edge). Arrows are not paper,
+    so they are left out."""
+    if k in _vec: return _vec[k]
+    g = cv2.imread(SEQ_SRC, 0)
+    x, y, w, h, _ = SEQ_BOX[k-1]; pad = 4
+    crop = g[y-pad:y+h+pad, x-pad:x+w+pad]
+    U = 8                                                    # work 8x bigger for smooth outlines
+    up = cv2.resize(crop, None, fx=U, fy=U, interpolation=cv2.INTER_CUBIC)
+    ink = (up < LINE_T).astype(np.uint8)
+    flood = ((1 - cv2.dilate(ink, np.ones((5, 5), np.uint8)))*255).astype(np.uint8)
+    msk = np.zeros((flood.shape[0]+2, flood.shape[1]+2), np.uint8)
+    cv2.floodFill(flood, msk, (0, 0), 128)
+    inside = (flood != 128)
+    reg = ((up >= LINE_T) & inside).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(reg, 4)
+    sc = TOP_SCALE if k <= 7 else FRONT_SCALE
+    polys = []
+    for r in range(1, n):
+        if st[r, 4] < 60: continue                         # specks
+        m = (lab == r).astype(np.uint8)
+        cs0, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        per = sum(cv2.arcLength(c0, True) for c0 in cs0)
+        if 2*st[r, 4]/max(per, 1) < 14: continue           # thin strips = gaps beside arrows, not paper
+        grey = up[lab == r].mean() < 232                   # grey face vs white (back) face
+        m = cv2.dilate(m, np.ones((9, 9), np.uint8))       # reach the middle of the line
+        cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        c = max(cs, key=cv2.contourArea)
+        c = cv2.approxPolyDP(c, 6.0, True)[:, 0, :].astype(np.float32) / U
+        polys.append((c, .26 if grey else .15))
+    # placement, same as the traced version: squares line up, side views stand on one base line
+    if k <= 7:
+        ref = g[SEQ_BOX[0][1]:SEQ_BOX[0][1]+SEQ_BOX[0][3], SEQ_BOX[0][0]:SEQ_BOX[0][0]+SEQ_BOX[0][2]]
+        if k == 1: mx, my = pad, pad
+        else:
+            rr = cv2.matchTemplate(crop, ref[6:-6, 6:-6], cv2.TM_SQDIFF)
+            _, _, (mx, my), _ = cv2.minMaxLoc(rr); mx, my = mx - 6, my - 6
+        ox, oy = CX - (mx + SEQ_BOX[0][2]/2)*sc, CY - (my + SEQ_BOX[0][3]/2)*sc
+    else:
+        allp = np.vstack([p for p, _ in polys])
+        ox = CX - (allp[:, 0].min() + allp[:, 0].max())/2*sc; oy = FRONT_BASE - allp[:, 1].max()*sc
+    out = [([(ox + px*sc, oy + py*sc) for px, py in p], t) for p, t in polys]
+    out.sort(key=lambda q: -abs(cv2.contourArea(np.float32(q[0]))))   # big shapes first, small on top
+    _vec[k] = out
+    return out
+
+def draw_vec(glow, acc, k, sy=1.0, base=None, clip=None):
+    """Draw panel k: dim paper fill + crisp neon edge, like the engine's faces."""
+    cr = glow.cr
+    if clip:
+        cr.save(); clip(cr); cr.clip()
+    for pts, tone in panel_vec(k):
+        if sy != 1.0: pts = [(x, base + (y - base)*sy) for x, y in pts]
+        fill(cr, pts, mix(PAPER_BG, acc, tone), 1.0)
+        stroke(cr, pts, acc, 1.0, 2.2, close=True)
+    if clip: cr.restore()
+
+def circle(cx, cy, r):
+    return lambda cr: (cr.new_path(), cr.arc(cx, cy, max(.1, r), 0, 2*math.pi))
+
+def grow(glow, acc, a, b, e, cx=CX, cy=CY, R=330):
+    """Panel a, with panel b opening out over it from the middle (new flaps come from underneath)."""
+    if e < 1: draw_vec(glow, acc, a)
+    if e > 0: draw_vec(glow, acc, b, clip=None if e >= 1 else circle(cx, cy, R*e))
+
 def stage_seq(i, p, tau, base, glow, acc):
-    if i == 17:   # 18: panel 2 state (engine) -> panel 3
+    if i == 17:
         if p < .02: return False
-        paint(base, glow, acc, reveal(panel(2), panel(3), seg(p, .05, .9))); return True
-    if i == 18: paint(base, glow, acc, reveal(panel(3), panel(4), seg(p, .05, .9))); return True
-    if i == 19: paint(base, glow, acc, reveal(panel(4), panel(5), seg(p, .05, .9))); return True
-    if i == 20: paint(base, glow, acc, reveal(panel(5), panel(6), seg(p, .05, .9))); return True
+        grow(glow, acc, 2, 3, seg(p, .05, .9)); return True
+    if i == 18: grow(glow, acc, 3, 4, seg(p, .05, .9)); return True
+    if i == 19: grow(glow, acc, 4, 5, seg(p, .05, .9)); return True
+    if i == 20: grow(glow, acc, 5, 6, seg(p, .05, .9)); return True
     if i == 21:
-        if p < .12:  paint(base, glow, acc, reveal(panel(6), panel(7), seg(p, 0, .12)))
+        if p < .12: grow(glow, acc, 6, 7, seg(p, 0, .12))
         elif p < .32:                                         # turn the lotus sideways
             e = seg(p, .12, .32)
-            if e < .5: paint(base, glow, acc, squash(panel(7), lerp(1, .12, e*2), FRONT_BASE))
-            else:      paint(base, glow, acc, squash(panel(8), lerp(.12, 1, e*2 - 1), FRONT_BASE))
+            if e < .5: draw_vec(glow, acc, 7, lerp(1, .12, e*2), FRONT_BASE)
+            else:      draw_vec(glow, acc, 8, lerp(.12, 1, e*2 - 1), FRONT_BASE)
             a = seg(p, .12, .16)*(1 - seg(p, .28, .32))
             glow.dr.text((CX - 95, 610), "TURN IT SIDEWAYS", font=F_CHIP, fill=WHITE + (int(230*a),))
-        elif p < .62: paint(base, glow, acc, reveal(panel(8), panel(9), seg(p, .4, .6), from_bottom=True, R=260))
-        else:         paint(base, glow, acc, reveal(panel(9), panel(10), seg(p, .68, .92), from_bottom=True, R=260))
+        elif p < .62: grow(glow, acc, 8, 9, seg(p, .4, .6), CX, FRONT_BASE + 20, 300)
+        else:         grow(glow, acc, 9, 10, seg(p, .68, .92), CX, FRONT_BASE + 20, 380)
         return True
     if i == 22:
-        paint(base, glow, acc, reveal(panel(10), panel(11), seg(tau, .3, 2.6), from_bottom=True, R=300))
+        grow(glow, acc, 10, 11, seg(tau, .3, 2.6), CX, FRONT_BASE + 20, 420)
         pulse = .85 + .15*math.sin(tau*2*math.pi/2.2)
         rnd = random.Random(7)
         for k in range(16):
@@ -534,7 +603,6 @@ def stage_seq(i, p, tau, base, glow, acc):
             stroke(glow.cr, [(x-6, y), (x+6, y)], col, a, 2); stroke(glow.cr, [(x, y-6), (x, y+6)], col, a, 2)
         return True
     return False
-
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--steps"]:                      # one still per step, at the end of its action
