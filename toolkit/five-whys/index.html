@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 Whys root cause tool · Invent + Discover</title>
+<meta name="description" content="Find the root cause of a problem by asking “why?” up to five times, one answer at a time. Branch when there is more than one cause, then write a countermeasure. Free, in your browser.">
+<link rel="canonical" href="https://inventndiscover.com/toolkit/five-whys/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Invent + Discover">
+<meta property="og:title" content="5 Whys root cause tool · Invent + Discover">
+<meta property="og:description" content="Ask “why?” up to five times, find the root cause, write one countermeasure. Free, in your browser.">
+<meta property="og:url" content="https://inventndiscover.com/toolkit/five-whys/"><meta property="og:image" content="https://inventndiscover.com/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#05060A">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"5 Whys root cause tool","url":"https://inventndiscover.com/toolkit/five-whys/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"isPartOf":{"@id":"https://inventndiscover.com/#site"},"creator":{"@type":"Person","name":"Mohit Bhardwaj"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<!-- html2canvas: turns a piece of the page into a picture, for the A4 sheet -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!--
+  ============================================================
+  PART 1 — CSS (how it looks)
+  Same colour "tokens" as How Might We and POV, so the chain of tools feels like one set.
+  ============================================================
+-->
+<style>
+  :root {
+    --bg: #05060A;
+    --panel: rgba(255,255,255,0.035);
+    --line: rgba(255,255,255,0.09);
+    --text: #EDEEF5;
+    --muted: #8A8FA3;
+    --violet: #8B5CF6;
+    --blue: #3B82F6;
+    --pink: #EC4899;
+    --radius: 14px;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0; color: var(--text);
+    font-family: "Geist", -apple-system, "Segoe UI", system-ui, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(600px 400px at 10% -5%, rgba(139,92,246,0.22), transparent 70%),
+      radial-gradient(500px 400px at 95% 10%, rgba(236,72,153,0.14), transparent 70%),
+      radial-gradient(700px 500px at 50% 110%, rgba(59,130,246,0.14), transparent 70%),
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: auto, auto, auto, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
+
+  /* ---------- Header ---------- */
+  header { padding: 36px 0 18px; }
+  .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .back:hover { color: var(--text); }
+  .pill {
+    display: inline-block; margin: 16px 0 10px; padding: 5px 12px;
+    border: 1px solid rgba(139,92,246,0.5); border-radius: 999px;
+    font-size: 12px; letter-spacing: 0.12em; color: #C4B5FD;
+    box-shadow: 0 0 18px rgba(139,92,246,0.25);
+  }
+  h1 {
+    margin: 0; font-size: clamp(38px, 7vw, 60px); line-height: 1;
+    text-shadow: 0 0 24px rgba(139,92,246,0.55), 0 0 60px rgba(236,72,153,0.25);
+  }
+  .lede { color: var(--muted); font-size: 17px; line-height: 1.5; margin: 12px 0 0; }
+
+  /* ---------- Step tracker: 1 · 2 · 3 ---------- */
+  .track { display: flex; gap: 8px; margin: 22px 0 14px; padding: 0; list-style: none; }
+  .track li {
+    flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);
+    padding-top: 10px; border-top: 3px solid rgba(255,255,255,0.08); transition: border-color 0.3s, color 0.3s;
+  }
+  .track li b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; border: 1px solid var(--line); flex: none; }
+  .track li.done { border-top-color: rgba(139,92,246,0.6); }
+  .track li.now { border-top-color: var(--pink); color: var(--text); }
+  .track li.now b { background: linear-gradient(135deg, var(--violet), var(--pink)); border: none; box-shadow: 0 0 12px rgba(236,72,153,0.5); }
+
+  /* ---------- Cards, inputs, buttons ---------- */
+  /* Type scale, biggest to smallest: page title 60 → step title 30 → answer 18 → body 15 → labels 11 */
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; backdrop-filter: blur(6px); }
+  .stage h2 { margin: 0 0 8px; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; }
+  .stage .sub { color: var(--muted); margin: 0 0 18px; font-size: 15px; line-height: 1.5; }
+  label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 6px; }
+  input[type=text], textarea {
+    width: 100%; background: rgba(0,0,0,0.35); color: var(--text);
+    border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; font: inherit; font-size: 16px;
+  }
+  textarea { resize: vertical; min-height: 56px; line-height: 1.45; }
+  #problem { font-size: 19px; padding: 16px; }
+  input[type=text]:focus, textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139,92,246,0.25); }
+
+  button, .btn {
+    font: inherit; font-size: 15px; color: var(--text); cursor: pointer; text-decoration: none;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  button:hover, .btn:hover { border-color: rgba(255,255,255,0.25); }
+  button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .primary { background: linear-gradient(135deg, var(--violet), var(--pink)); border: none; box-shadow: 0 0 22px rgba(139,92,246,0.45); font-weight: 700; }
+  .link { background: none; border: none; color: #C4B5FD; padding: 4px 0; font-size: 14px; }
+  .link:hover { text-decoration: underline; }
+  .nav { display: flex; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .nav .grow { flex: 1; }
+
+  .examples { margin-top: 20px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .examples button { display: block; text-align: left; margin-top: 6px; padding: 9px 12px; font-size: 14px; color: var(--muted); width: 100%; justify-content: flex-start; letter-spacing: 0; text-transform: none; }
+  .examples button:hover { color: var(--text); }
+  .resume { margin: 0 0 16px; padding: 10px 12px; border-radius: 10px; font-size: 14px; color: var(--muted);
+            border: 1px solid rgba(139,92,246,0.45); background: rgba(139,92,246,0.07); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  /* ---------- Step 2: the chain, read top to bottom ---------- */
+  .tabs { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+  .tabs button { padding: 6px 12px; font-size: 13px; border-radius: 999px; color: var(--muted); }
+  .tabs button[aria-pressed=true] { color: var(--text); border-color: var(--pink); box-shadow: 0 0 12px rgba(236,72,153,0.35); }
+
+  .chain { display: flex; flex-direction: column; }
+  /* Each box is one link in the chain. --c is its colour, set from JavaScript (why 1 violet → why 5 pink). */
+  .node { border: 1px solid var(--line); border-left: 3px solid var(--c, var(--muted)); border-radius: 12px; padding: 12px 14px; background: rgba(0,0,0,0.28); }
+  .node small { display: block; font: 500 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c, var(--muted)); }
+  .node .ans { margin: 6px 0 0; font-size: 18px; font-weight: 500; line-height: 1.4; border-radius: 8px; padding: 2px 6px; margin-left: -6px; margin-right: -6px; overflow-wrap: anywhere; }
+  .node .ans[contenteditable]:focus { outline: none; background: rgba(0,0,0,0.35); box-shadow: 0 0 0 2px var(--c); }
+  .node.prob { --c: #C4B5FD; background: rgba(139,92,246,0.08); }
+  .node.shared { opacity: 0.55; }
+  .node .row { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+  .node .row .link { font-size: 13px; color: var(--muted); }
+  .node .row .link:hover { color: #C4B5FD; }
+  /* The glowing line between two boxes, with "why?" written on it */
+  .joint { align-self: flex-start; margin-left: 22px; display: flex; align-items: center; gap: 8px; height: 30px; }
+  .joint i { width: 2px; height: 100%; background: linear-gradient(var(--a, var(--violet)), var(--b, var(--pink))); box-shadow: 0 0 8px var(--b, var(--pink)); }
+  .joint span { font: 500 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  .ask { border: 1px dashed var(--c); border-left: 3px solid var(--c); border-radius: 12px; padding: 14px; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 25%, transparent); }
+  .ask h3 { margin: 4px 0 4px; font-size: 22px; }
+  .ask .q { color: var(--muted); font-size: 14.5px; line-height: 1.45; margin: 0 0 10px; }
+  .ask .q q { color: var(--text); }
+  .done-five { color: var(--muted); font-size: 14.5px; line-height: 1.5; margin: 0; }
+
+  .note { margin-top: 16px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted);
+          border: 1px solid rgba(59,130,246,0.35); background: rgba(59,130,246,0.06); }
+  .note b { color: var(--text); font-weight: 500; }
+  .note.warm { border-color: rgba(236,72,153,0.45); background: rgba(236,72,153,0.07); }
+
+  /* ---------- Step 3: root cause + countermeasure ---------- */
+  .rc { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .rc:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+  .rc h3 { margin: 0 0 10px; font-size: 18px; }
+  .rc-list { display: grid; gap: 8px; margin-bottom: 14px; }
+  .rc-list button { justify-content: flex-start; text-align: left; gap: 12px; padding: 10px 12px; font-size: 15.5px; line-height: 1.4; }
+  .rc-list button small { flex: none; font: 500 11px var(--mono); letter-spacing: 0.1em; color: var(--c); width: 46px; }
+  .rc-list button[aria-pressed=true] { border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink), 0 0 20px rgba(236,72,153,0.35); }
+  .rc-list button[aria-pressed=true]::after { content: "ROOT"; margin-left: auto; font: 500 10px var(--mono); letter-spacing: 0.14em; color: #F9A8D4; }
+  .tohmw { margin-top: 10px; padding: 7px 12px; font-size: 14px; color: #F9A8D4; border-color: rgba(236,72,153,0.45); }
+  .tohmw:hover { border-color: var(--pink); box-shadow: 0 0 14px rgba(236,72,153,0.4); }
+  .help { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 6px 0 0; }
+  .sheet-fields { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .sheet-fields .t { grid-column: 1 / -1; font: 500 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .sheet-fields input { padding: 10px 12px; font-size: 15px; }
+
+  /* ---------- About + footer ---------- */
+  details.about { margin-top: 28px; }
+  details.about summary { cursor: pointer; font-weight: 500; }
+  details.about p { color: var(--muted); line-height: 1.6; margin: 12px 0 0; }
+  details.about b { color: var(--text); }
+  details.about a, footer .method a { color: #C4B5FD; }
+  details.about ul { color: var(--muted); line-height: 1.6; margin: 10px 0 0; padding-left: 20px; font-size: 14px; }
+  footer { margin-top: 36px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  footer a { color: var(--muted); margin-right: 14px; display: inline-block; margin-bottom: 6px; text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  footer .method { margin-top: 10px; }
+  footer .method a { margin: 0; display: inline; }
+  footer .edu { margin-top: 10px; font-size: 12px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Phones: everything is already one column; just tighten and let buttons fill the row */
+  @media (max-width: 560px) {
+    .track li span { display: none; }
+    .card { padding: 18px 16px; }
+    .nav .primary { flex: 1; }
+    .sheet-fields { grid-template-columns: 1fr; }
+    .node .ans { font-size: 17px; }
+  }
+
+  /* ---------- The A4 sheet (off-screen, white paper, print colours) ---------- */
+  .paper { position: absolute; left: -10000px; top: 0; width: 794px; min-height: 1123px; padding: 40px; background: #fff; color: #15161C;
+           font-family: "Geist", sans-serif; }
+  .paper h1 { font-size: 30px; text-shadow: none; line-height: 1.2; margin: 0 0 4px; color: #15161C; }
+  .paper .meta { font-size: 13px; color: #555; margin: 0 0 4px; }
+  .paper .kick { font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #7C3AED; margin: 0 0 6px; }
+  .paper .pchain { margin-top: 22px; }
+  .paper .pchain h2 { font-size: 16px; margin: 0 0 8px; color: #15161C; }
+  .paper .pnode { border: 1px solid #D6D7E0; border-left: 4px solid var(--c); border-radius: 8px; padding: 8px 12px; margin-bottom: 6px; font-size: 14px; line-height: 1.4; }
+  .paper .pnode small { display: block; font: 500 10px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: #666; }
+  .paper .pnode.root { border-color: #DB2777; background: #FDF2F8; }
+  .paper .pnode.root small { color: #DB2777; }
+  .paper .pfix { border: 2px solid #15161C; border-radius: 8px; padding: 10px 12px; font-size: 14px; margin-top: 8px; }
+  .paper .pfix small { display: block; font: 500 10px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: #15161C; }
+  .paper .pfoot { margin-top: 28px; padding-top: 12px; border-top: 1px solid #D6D7E0; font-size: 11px; color: #555; line-height: 1.5; }
+</style>
+<script src="/favicon-pulse.js" defer></script></head>
+
+<body>
+<!--
+  ============================================================
+  PART 2 — HTML (what's on the page)
+  Three "stages", only one visible at a time:
+    #stage1 the problem  →  #stage2 ask why, one at a time  →  #stage3 root cause + fix
+  JavaScript (Part 3) switches between them with goTo(1 / 2 / 3).
+  ============================================================
+-->
+<div class="wrap">
+  <header>
+    <a class="back" href="/#tools">← All tools</a><br>
+    <span class="pill">TOOL · 5 WHYS</span>
+    <h1>5 Whys</h1>
+    <p class="lede">Find the root cause of a problem by asking “why?”, one answer at a time.</p>
+  </header>
+
+  <ol class="track" id="track">
+    <li><b>1</b><span>The problem</span></li>
+    <li><b>2</b><span>Ask why</span></li>
+    <li><b>3</b><span>Root cause &amp; fix</span></li>
+  </ol>
+
+  <!-- STEP 1 -->
+  <section class="card stage" id="stage1">
+    <div class="resume" id="resume" hidden><span id="resumeText">You have a chain in progress.</span><span class="grow"></span><button class="link" id="resumeBtn">Continue it →</button></div>
+    <h2>What's the problem?</h2>
+    <p class="sub">One sentence about what actually happened. A fact, not a guess about the cause.</p>
+    <label for="problem" class="sr">Your problem</label>
+    <input type="text" id="problem" maxlength="200" placeholder="I keep missing the 8:12 fast local to work">
+    <div class="nav"><button class="link" id="sampleBtn">See a worked example</button><span class="grow"></span><button class="primary" id="goBtn">Ask the first why →</button></div>
+    <div class="examples" id="examples">Or start from one of these</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card stage" id="stage2" hidden>
+    <div class="tabs" id="tabs" hidden></div>
+    <div class="chain" id="chain"></div>
+    <div class="note warm" id="andHint" hidden>Your last answer has <b>two reasons</b> in it. Keep one here, and tap <b>+ Another reason</b> on it to follow the other.</div>
+    <div class="nav">
+      <button id="backTo1">← Problem</button>
+      <button id="undoBtn">Undo last why</button>
+      <span class="grow"></span>
+      <button class="primary" id="toRoot">I've found the root cause →</button>
+    </div>
+    <p class="note"><b>A gentle note:</b> 5 Whys follows one line of cause and effect. Real problems often have more than one cause. When a “why” has two honest answers, use <b>+ Another reason</b> to follow each one in its own chain.</p>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card stage" id="stage3" hidden>
+    <h2>Root cause &amp; countermeasure</h2>
+    <p class="sub">Tap the why you can actually fix (the last one is picked for you). Then write one countermeasure: a change that stops the problem coming back, not a quick patch.</p>
+    <div id="rcBox"></div>
+    <div class="sheet-fields">
+      <span class="t">On the sheet</span>
+      <div><label for="sheetName">Name</label><input type="text" id="sheetName" maxlength="60" placeholder="Your name or team"></div>
+      <div><label for="sheetDate">Date</label><input type="text" id="sheetDate" maxlength="30"></div>
+    </div>
+    <div class="nav">
+      <button id="backTo2">← Back to the whys</button>
+      <span class="grow"></span>
+      <button id="copyBtn">Copy text</button>
+      <button class="primary" id="saveBtn">Save A4 sheet (PNG)</button>
+    </div>
+    <div class="nav" style="margin-top:8px"><span class="grow"></span><button class="link" id="restartBtn">Start over with a new problem</button></div>
+  </section>
+
+  <details class="card about" id="where">
+    <summary>Where 5 Whys comes from</summary>
+    <p><b>5 Whys</b> comes from <b>Toyota</b> in Japan. It is most often credited to <b>Sakichi Toyoda</b>, the inventor who founded Toyota Industries. It was made famous by <b>Taiichi Ohno</b>, the engineer behind the <b>Toyota Production System</b>, who described it in his book <i>Toyota Production System: Beyond Large-Scale Production</i> (1978 in Japanese; English edition 1988) as the basis of Toyota's way of solving problems.</p>
+    <p>The exact history is not clear. Some writers credit Toyoda, others Ohno, and one account from Toyota trainer <b>Isao Kato</b> links it to the TWI Job Methods training taught at Toyota. What everyone agrees on is that it grew up on the Toyota factory floor and spread through Lean and Six Sigma.</p>
+    <p><b>Five is not a magic number.</b> Stop when you reach a cause you can actually do something about. That might take three whys or seven.</p>
+    <p><b>Its limits.</b> Critics, including a former Toyota manager and the safety researcher <b>Alan J. Card</b> (BMJ Quality &amp; Safety, 2017), point out that one straight chain can miss problems with several causes, and that different people can reach different “root causes” for the same problem. That's why this tool lets you branch into a second or third chain.</p>
+    <p>This page is made by Invent + Discover. It runs in your browser with no AI, and nothing you type is uploaded. Your chain is saved only on this device.</p>
+    <ul>
+      <li>Taiichi Ohno, <i>Toyota Production System: Beyond Large-Scale Production</i>, Productivity Press, 1988.</li>
+      <li>Alan J. Card, <a href="https://qualitysafety.bmj.com/content/26/8/671" target="_blank" rel="noopener">“The problem with ‘5 whys’”</a>, BMJ Quality &amp; Safety 26(8), 2017.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Five_whys" target="_blank" rel="noopener">Five whys</a>, Wikipedia (history and criticism).</li>
+    </ul>
+  </details>
+
+  <footer id="credits">
+    <a href="/">Home</a><a href="/#invent">Invent</a><a href="/#discover">Discover</a><a href="/#learn">Learn</a><a href="/#tools">Tools</a><a href="/#insights">Insights</a><a href="/about/">About</a><a href="mailto:hello@inventndiscover.com">hello@inventndiscover.com</a>
+    <div class="method">Method: <b>5 Whys</b>, from the Toyota Production System (usually credited to Sakichi Toyoda; made famous by Taiichi Ohno). Next in the chain: <a href="/toolkit/impact-effort/">Impact–Effort</a> → 5 Whys → <a href="/toolkit/how-might-we/">How Might We</a> → <a href="/toolkit/crazy-8s/">Crazy 8s</a>.</div>
+    <div style="margin-top:8px">© <a href="https://inventndiscover.com/#tools" style="margin:0;display:inline">Invent + Discover</a>, Mumbai</div>
+    <div class="edu">Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</div>
+  </footer>
+</div>
+
+<!-- The A4 sheet is built here, off-screen, only when you press "Save A4 sheet" -->
+<div class="paper" id="paper" aria-hidden="true"></div>
+
+<!--
+  ============================================================
+  PART 3 — JavaScript (how it behaves)
+  ============================================================
+-->
+<script>
+const $ = (sel) => document.querySelector(sel);
+
+// ---------- 3a. Colours: why 1 is violet, why 5 is pink ----------
+// LEVEL_COLORS[0] is for "Why 1", LEVEL_COLORS[4] for "Why 5".
+const LEVEL_COLORS = ['#A58BFF', '#8B7BFF', '#5A8CFF', '#3D9BFF', '#EC4899'];
+const MAX = 5;                          // up to five whys per chain
+const NAMES = ['A', 'B', 'C'];          // up to three chains (A + two branches)
+const KEY = 'ind-five-whys';            // where the work is saved in this browser (Solo, localStorage)
+
+const EXAMPLES = [
+  'I keep missing the 8:12 fast local to work',
+  'Our college club events get very few sign-ups',
+  "Customers' festival orders keep going out late"
+];
+
+// ---------- 3b. State: everything the tool remembers ----------
+// One object, so it's easy to save and load. Example after two whys:
+// {
+//   problem: 'I keep missing the 8:12 fast local to work',
+//   chains: [ { shared: [], whys: ['I leave home at 8:00', 'I spend 15 minutes looking for my keys'],
+//               root: null, fix: '' } ],
+//   cur: 0                                    ← which chain is on screen (0 = A)
+// }
+// "shared" is for branches: the whys a branch copies from the chain it split off.
+// root = which why is the root cause (an index into shared + whys); null means "the last one".
+let state = fresh('');
+function fresh(problem) { return { problem, chains: [{ shared: [], whys: [], root: null, fix: '' }], cur: 0 }; }
+
+// A chain's full list, top to bottom = the copied whys + its own whys.
+const full = (c) => [...c.shared, ...c.whys];
+const rootIndex = (c) => (c.root != null && c.root < full(c).length) ? c.root : full(c).length - 1;
+
+// Save after every change. try/catch: some browsers (private mode) refuse storage, and that's fine.
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && typeof s.problem === 'string' && Array.isArray(s.chains) && s.chains.length) return s;
+  } catch (e) {}
+  return null;
+}
+
+// ---------- 3c. Moving between the three steps ----------
+// goTo(2) hides stages 1 and 3, shows stage 2, and colours the 1 · 2 · 3 tracker.
+let started = false;
+function goTo(step) {
+  [1, 2, 3].forEach(n => { $('#stage' + n).hidden = n !== step; });
+  document.querySelectorAll('#track li').forEach((li, i) => {
+    li.classList.toggle('done', i + 1 < step);
+    li.classList.toggle('now', i + 1 === step);
+  });
+  if (step === 1) paintResume();
+  if (step === 2) renderChain();
+  if (step === 3) renderRoot();
+  if (started) $('#track').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  started = true;
+}
+
+// ---------- 3d. Step 1: the problem ----------
+function start() {
+  const text = $('#problem').value.trim();
+  if (!text) { $('#problem').focus(); return; }
+  // Same problem as the saved one? Keep the chain. New problem? Start fresh.
+  if (text !== state.problem) state = fresh(text);
+  save();
+  goTo(2);
+  focusAsk();
+}
+$('#goBtn').addEventListener('click', start);
+$('#problem').addEventListener('keydown', (e) => { if (e.key === 'Enter') start(); });
+
+for (const ex of EXAMPLES) {
+  const b = document.createElement('button');
+  b.textContent = ex;
+  b.addEventListener('click', () => { $('#problem').value = ex; start(); });
+  $('#examples').appendChild(b);
+}
+
+// "Continue it →" box: shown when this browser has a chain in progress
+function paintResume() {
+  const n = state.chains.reduce((s, c) => s + c.whys.length, 0);
+  $('#resume').hidden = !(state.problem && n);
+  $('#resumeText').textContent = `You have a chain in progress (${n} ${n === 1 ? 'why' : 'whys'}).`;
+}
+$('#resumeBtn').addEventListener('click', () => { $('#problem').value = state.problem; goTo(2); });
+
+// A full example, so first-timers can see what a good chain looks like.
+// Chain B splits off at Why 1: a second, separate reason for missing the train.
+$('#sampleBtn').addEventListener('click', () => {
+  state = {
+    problem: 'I keep missing the 8:12 fast local to work',
+    chains: [
+      { shared: [], whys: [
+          'I leave home at 8:00, which is too late to reach the platform',
+          'I spend about 15 minutes every morning looking for my keys, wallet and pass',
+          'They end up in different places each evening',
+          'There is no fixed spot by the door to put them'],
+        root: 3, fix: 'Put a bowl and a hook by the door, and empty my pockets into it every evening.' },
+      { shared: [], whys: [
+          'The auto queue outside my building can take 15 minutes',
+          'I always wait for an auto, even though the station is a 12-minute walk'],
+        root: 1, fix: 'On days the queue is long, walk instead of waiting.' }
+    ],
+    cur: 0
+  };
+  $('#problem').value = state.problem;
+  save();
+  goTo(2);
+});
+
+// ---------- 3e. Step 2: draw the chain, top to bottom ----------
+// el('div', 'node') makes <div class="node">. Text always goes in with textContent,
+// so anything a visitor types is shown as text and never run as code.
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+// The line between two boxes. Example: joint('#A58BFF', '#8B7BFF') fades violet → blue.
+function joint(a, b) {
+  const j = el('div', 'joint');
+  j.style.setProperty('--a', a); j.style.setProperty('--b', b);
+  j.append(el('i'), el('span', null, 'why?'));
+  return j;
+}
+
+function renderTabs() {
+  const tabs = $('#tabs');
+  tabs.hidden = state.chains.length < 2;
+  tabs.innerHTML = '';
+  state.chains.forEach((c, i) => {
+    const b = el('button', null, 'Chain ' + NAMES[i]);
+    b.setAttribute('aria-pressed', i === state.cur);
+    b.addEventListener('click', () => { state.cur = i; save(); renderChain(); });
+    tabs.appendChild(b);
+  });
+  if (state.cur > 0) {                       // a branch can be removed
+    const del = el('button', 'link', 'Delete chain ' + NAMES[state.cur]);
+    del.style.marginLeft = 'auto';
+    del.addEventListener('click', () => {
+      if (!confirm('Delete chain ' + NAMES[state.cur] + '?')) return;
+      state.chains.splice(state.cur, 1); state.cur = 0; save(); renderChain();
+    });
+    tabs.appendChild(del);
+  }
+}
+
+function renderChain() {
+  renderTabs();
+  const c = state.chains[state.cur];
+  const list = full(c);
+  const box = $('#chain');
+  box.innerHTML = '';
+
+  // The problem sits at the top of every chain
+  const p = el('div', 'node prob');
+  p.append(el('small', null, 'Problem'), el('p', 'ans', state.problem));
+  box.appendChild(p);
+
+  list.forEach((text, i) => {
+    const color = LEVEL_COLORS[i];
+    box.appendChild(joint(i ? LEVEL_COLORS[i - 1] : '#C4B5FD', color));
+    const own = i >= c.shared.length;                    // copied whys are dimmed and read-only
+    const n = el('div', 'node' + (own ? '' : ' shared'));
+    n.style.setProperty('--c', color);
+    n.appendChild(el('small', null, 'Why ' + (i + 1) + (own ? '' : ' · same as the chain it split from')));
+    const a = el('p', 'ans', text);
+    n.appendChild(a);
+    if (own) {
+      // Tap an answer to reword it. Enter finishes editing.
+      a.contentEditable = 'plaintext-only';
+      if (a.contentEditable !== 'plaintext-only') a.contentEditable = 'true';
+      a.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); a.blur(); } });
+      a.addEventListener('blur', () => {
+        const t = a.textContent.trim();
+        if (t) { c.whys[i - c.shared.length] = t; save(); paintAndHint(); } else a.textContent = c.whys[i - c.shared.length];
+      });
+      // Branch: a second answer to the SAME why. The new chain copies everything above this box.
+      if (state.chains.length < NAMES.length) {
+        const row = el('div', 'row');
+        const br = el('button', 'link', '+ Another reason');
+        br.title = 'Start a new chain with a different answer to this why';
+        br.addEventListener('click', () => {
+          state.chains.push({ shared: list.slice(0, i), whys: [], root: null, fix: '' });
+          state.cur = state.chains.length - 1;
+          save(); renderChain(); focusAsk();
+        });
+        row.appendChild(br);
+        n.appendChild(row);
+      }
+    }
+    box.appendChild(n);
+  });
+
+  // The next question, or "that's five"
+  const lvl = list.length;                               // 0 → asking Why 1
+  if (lvl < MAX) {
+    const color = LEVEL_COLORS[lvl];
+    box.appendChild(joint(lvl ? LEVEL_COLORS[lvl - 1] : '#C4B5FD', color));
+    const ask = el('div', 'ask');
+    ask.style.setProperty('--c', color);
+    ask.appendChild(el('small', null, 'Why ' + (lvl + 1) + ' of up to ' + MAX));
+    ask.querySelector('small').style.cssText = `font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:${color}`;
+    ask.appendChild(el('h3', null, 'Why does this happen?'));
+    const q = el('p', 'q');
+    q.append(document.createTextNode('About: '), el('q', null, lvl ? list[lvl - 1] : state.problem));
+    ask.appendChild(q);
+    const ta = el('textarea');
+    ta.id = 'askBox'; ta.maxLength = 200; ta.rows = 2;
+    ta.placeholder = lvl === 0 ? 'Because… (e.g. I leave home at 8:00)' : 'Because…';
+    ta.setAttribute('aria-label', 'Why ' + (lvl + 1));
+    ask.appendChild(ta);
+    const row = el('div', 'nav'); row.style.marginTop = '10px';
+    const go = el('button', 'primary', lvl === MAX - 1 ? 'Add the fifth why' : 'Add this why ↓');
+    row.append(el('span', 'grow'), go);
+    ask.appendChild(row);
+    // Enter adds the answer; Shift+Enter makes a new line.
+    const add = () => {
+      const t = ta.value.trim().replace(/^because\s*,?\s*/i, '');   // "Because I…" → "I…"
+      if (!t) { ta.focus(); return; }
+      c.whys.push(t[0].toUpperCase() + t.slice(1));
+      save(); renderChain(); focusAsk();
+    };
+    go.addEventListener('click', add);
+    ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); add(); } });
+    box.appendChild(ask);
+  } else {
+    box.appendChild(el('div', 'joint'));
+    box.appendChild(el('p', 'done-five', 'That’s five whys. Tap “I’ve found the root cause” to pick the one you can fix, or branch with “+ Another reason”.'));
+  }
+  paintAndHint();
+}
+
+// Buttons on/off, and the "two reasons?" hint.
+// Example: "The printer jammed and nobody had the key" → contains " and " → show the hint.
+function paintAndHint() {
+  const c = state.chains[state.cur];
+  $('#undoBtn').disabled = c.whys.length === 0;
+  $('#toRoot').disabled = !state.chains.some(ch => full(ch).length);
+  const last = c.whys[c.whys.length - 1] || '';
+  $('#andHint').hidden = !(/\s(and|also|plus)\s/i.test(last) && state.chains.length < NAMES.length);
+}
+function focusAsk() { const t = $('#askBox'); if (t) t.focus({ preventScroll: false }); }
+
+$('#undoBtn').addEventListener('click', () => { state.chains[state.cur].whys.pop(); save(); renderChain(); focusAsk(); });
+$('#backTo1').addEventListener('click', () => goTo(1));
+$('#toRoot').addEventListener('click', () => goTo(3));
+
+// ---------- 3f. Step 3: root cause + countermeasure ----------
+// The link to How Might We carries the root cause in the address:
+//   /toolkit/how-might-we/?problem=There%20is%20no%20fixed%20spot…
+// encodeURIComponent turns spaces into %20 so the sentence travels safely.
+const hmwLink = (text) => '/toolkit/how-might-we/?problem=' + encodeURIComponent(text);
+
+function renderRoot() {
+  const box = $('#rcBox');
+  box.innerHTML = '';
+  state.chains.forEach((c, ci) => {
+    const list = full(c);
+    if (!list.length) return;                            // an empty branch has nothing to pick
+    const sec = el('div', 'rc');
+    if (state.chains.length > 1) sec.appendChild(el('h3', null, 'Chain ' + NAMES[ci]));
+    const opts = el('div', 'rc-list');
+    list.forEach((text, i) => {
+      const b = el('button');
+      b.style.setProperty('--c', LEVEL_COLORS[i]);
+      b.append(el('small', null, 'WHY ' + (i + 1)), el('span', null, text));
+      b.setAttribute('aria-pressed', i === rootIndex(c));
+      b.addEventListener('click', () => { c.root = i; save(); renderRoot(); });
+      opts.appendChild(b);
+    });
+    sec.appendChild(opts);
+    const id = 'fix' + ci;
+    const lab = el('label', null, 'Countermeasure for this root cause'); lab.htmlFor = id;
+    const ta = el('textarea'); ta.id = id; ta.maxLength = 240; ta.rows = 2; ta.value = c.fix;
+    ta.placeholder = 'One change that stops it happening again (e.g. a bowl and hook by the door)';
+    ta.addEventListener('input', () => { c.fix = ta.value; save(); });
+    sec.append(lab, ta, el('p', 'help', 'Ask: if we do this, does the problem stay fixed? If it only helps today, it’s a patch.'));
+    const to = el('a', 'btn tohmw', 'Turn this root cause into a How Might We →');
+    to.href = hmwLink(list[rootIndex(c)]);
+    sec.appendChild(to);
+    box.appendChild(sec);
+  });
+}
+$('#backTo2').addEventListener('click', () => goTo(2));
+
+// Name and date for the sheet. The name is shared by all our tools (same key in every tool).
+const today = () => new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+$('#sheetDate').value = today();
+try { $('#sheetName').value = localStorage.getItem('ind-sheet-name') || ''; } catch (e) {}
+$('#sheetName').addEventListener('input', () => { try { localStorage.setItem('ind-sheet-name', $('#sheetName').value); } catch (e) {} });
+
+// Plain text version, for pasting into notes or WhatsApp
+function asText() {
+  const out = ['5 Whys', 'Problem: ' + state.problem];
+  state.chains.forEach((c, ci) => {
+    const list = full(c);
+    if (!list.length) return;
+    out.push('', state.chains.length > 1 ? 'Chain ' + NAMES[ci] : 'The whys');
+    list.forEach((t, i) => out.push(`Why ${i + 1}: ${t}${i === rootIndex(c) ? '  ← root cause' : ''}`));
+    if (c.fix.trim()) out.push('Countermeasure: ' + c.fix.trim());
+  });
+  out.push('', 'Made with the 5 Whys tool · inventndiscover.com/toolkit/five-whys/');
+  return out.join('\n');
+}
+$('#copyBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(asText()); $('#copyBtn').textContent = 'Copied ✓'; }
+  catch (e) { prompt('Copy your 5 Whys:', asText()); }
+  setTimeout(() => { $('#copyBtn').textContent = 'Copy text'; }, 1600);
+});
+
+// ---------- 3g. Save A4 sheet (PNG) ----------
+// 1. Build a white A4 page (794 × 1123 px) off-screen, in .paper.
+// 2. html2canvas takes a "photo" of it at 2× for sharp print.
+// 3. Download the photo as a .png.
+async function saveSheet() {
+  if (!window.html2canvas) { alert('The image tool did not load. Check your connection and try again.'); return; }
+  const paper = $('#paper');
+  paper.innerHTML = '';
+  paper.appendChild(el('p', 'kick', '5 Whys · root cause'));
+  paper.appendChild(el('h1', null, state.problem));
+  const who = $('#sheetName').value.trim();
+  paper.appendChild(el('p', 'meta', [who, $('#sheetDate').value.trim()].filter(Boolean).join(' · ')));
+  state.chains.forEach((c, ci) => {
+    const list = full(c);
+    if (!list.length) return;
+    const sec = el('div', 'pchain');
+    if (state.chains.length > 1) sec.appendChild(el('h2', null, 'Chain ' + NAMES[ci]));
+    list.forEach((t, i) => {
+      const n = el('div', 'pnode' + (i === rootIndex(c) ? ' root' : ''));
+      n.style.setProperty('--c', LEVEL_COLORS[i]);
+      n.append(el('small', null, 'Why ' + (i + 1) + (i === rootIndex(c) ? ' · root cause' : '')), el('div', null, t));
+      sec.appendChild(n);
+    });
+    const f = el('div', 'pfix');
+    f.append(el('small', null, 'Countermeasure'), el('div', null, c.fix.trim() || ' '));
+    sec.appendChild(f);
+    paper.appendChild(sec);
+  });
+  paper.appendChild(el('div', 'pfoot',
+    'Method: 5 Whys, from the Toyota Production System (usually credited to Sakichi Toyoda; made famous by Taiichi Ohno). ' +
+    'Sources: T. Ohno, Toyota Production System (1988); A. J. Card, “The problem with ‘5 whys’”, BMJ Quality & Safety (2017). ' +
+    'Made with the 5 Whys tool · © Invent + Discover, Mumbai · inventndiscover.com/#tools · Educational project, not for commercial use.'));
+
+  $('#saveBtn').textContent = 'Saving…';
+  try {
+    await document.fonts.ready;                     // wait for Geist so the sheet uses it
+    const canvas = await html2canvas(paper, { backgroundColor: '#ffffff', scale: 2 });
+    const a = document.createElement('a');
+    a.download = '5-whys.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  } catch (e) { alert('Could not save the sheet: ' + e.message); }
+  $('#saveBtn').textContent = 'Save A4 sheet (PNG)';
+}
+$('#saveBtn').addEventListener('click', saveSheet);
+
+$('#restartBtn').addEventListener('click', () => {
+  if (!confirm('Clear this chain and start with a new problem?')) return;
+  state = fresh(''); save();
+  $('#problem').value = '';
+  goTo(1); $('#problem').focus();
+});
+
+// ---------- 3h. Opening the page ----------
+// A problem can arrive in the address, e.g. from another tool:
+//   /toolkit/five-whys/?problem=Our%20club%20events%20get%20few%20sign-ups
+// It goes in the box and you stay on step 1, so you can reword it first.
+// Otherwise, a chain saved in this browser is offered back with "Continue it →".
+const fromLink = (new URLSearchParams(location.search).get('problem') || '').trim().slice(0, 200);
+const saved = load();
+if (saved) state = saved;
+if (fromLink) $('#problem').value = fromLink;
+else if (state.problem) $('#problem').value = state.problem;
+goTo(1);
+</script>
+<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
