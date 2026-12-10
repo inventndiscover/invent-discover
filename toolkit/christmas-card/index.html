@@ -776,7 +776,7 @@ function refreshControls() {
   $$("#charChips .chip").forEach((c) => c.classList.toggle("on", c.dataset.char === state.char));
   $("#charTools").hidden = !state.char;
   $("#charSize").value = state.charH;
-  chipRow($("#greetChips"), GREETINGS.map((g, i) => [g, i === 0 ? "1843 original" : g.replace(/ \(.*\)/, "")]),
+  chipRow($("#greetChips"), GREETINGS.map((g, i) => [g, i === 0 ? "1843 original" : g]),
     state.greet, (v) => { state.greet = v; $("#greetInput").value = v; countGreet(); save(); render(); });
   $("#toInput").value = state.to; $("#greetInput").value = state.greet; $("#fromInput").value = state.from;
   countGreet();
