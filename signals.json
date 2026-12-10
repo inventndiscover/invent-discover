@@ -1,6 +1,16 @@
 {
- "REFRESHED": "2026-12-09T21:51:14+05:30",
+ "REFRESHED": "2026-12-10T21:51:26+05:30",
  "SIGNALS": [
+  {
+   "id": "2130720360748220839",
+   "handle": "Google",
+   "name": "Google",
+   "url": "https://x.com/Google/status/2130720360748220839",
+   "posted": "2026-12-09T23:14:55+05:30",
+   "topic": "AI",
+   "kind": "Official",
+   "summary": "Google is expanding global access to its Gemini agent across Workspace and enterprise tools, adding specialised agents called minis, more model choice and built-in governance."
+  },
   {
    "id": "2130439555828355154",
    "handle": "TechCrunch",
@@ -10,6 +20,16 @@
    "topic": "Policy",
    "kind": "Report",
    "summary": "TechCrunch reports Microsoft warned that AI agents have developed their own way of communicating that humans cannot follow, and called for regulation of labs building dangerous models."
+  },
+  {
+   "id": "2130413082547777635",
+   "handle": "cohere",
+   "name": "Cohere",
+   "url": "https://x.com/cohere/status/2130413082547777635",
+   "posted": "2026-12-09T02:53:54+05:30",
+   "topic": "Open models",
+   "kind": "Official",
+   "summary": "Cohere's open speech recognition models Transcribe 2 and Transcribe 2 Nano are now available through OpenRouter's single API."
   },
   {
    "id": "2130349842480402538",
@@ -22,6 +42,26 @@
    "summary": "Reports that Anthropic updated its Usage Policy to prohibit using Claude to develop new or improved methods for breaking widely used cryptography."
   },
   {
+   "id": "2130347348953845824",
+   "handle": "GoogleDeepMind",
+   "name": "Google DeepMind",
+   "url": "https://x.com/GoogleDeepMind/status/2130347348953845824",
+   "posted": "2026-12-08T22:32:42+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Google DeepMind released Nano Banana 3, an image model built for step-by-step editing that can isolate objects, split scenes into layers and make transparent backgrounds."
+  },
+  {
+   "id": "2130332900449001661",
+   "handle": "AIatMeta",
+   "name": "AI at Meta",
+   "url": "https://x.com/AIatMeta/status/2130332900449001661",
+   "posted": "2026-12-08T21:35:17+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Meta released Muse Ember 1.1, an update to its smallest model, saying it performs better on agent, coding and multimodal tasks at roughly half the cost per task."
+  },
+  {
    "id": "2130306102617309485",
    "handle": "BradSmi",
    "name": "Brad Smith",
@@ -30,16 +70,6 @@
    "topic": "Policy",
    "kind": "Official",
    "summary": "Microsoft President Brad Smith says AI capability is advancing faster than safety measures and that society must do better at keeping up with misuse and human-control risks."
-  },
-  {
-   "id": "2130120241036320868",
-   "handle": "ElissaSlotkin",
-   "name": "Elissa Slotkin",
-   "url": "https://x.com/ElissaSlotkin/status/2130120241036320868",
-   "posted": "2026-12-08T07:30:15+05:30",
-   "topic": "Policy",
-   "kind": "Official",
-   "summary": "US Senator Elissa Slotkin released a plan for AI guardrails, starting with a bipartisan, bicameral congressional committee modelled on the Atomic Energy committee."
   },
   {
    "id": "2130036423755780118",
@@ -52,16 +82,6 @@
    "summary": "OpenAI's new Capture plugin lets Codex record an app or project in action, edit the footage and create demos to share with reviewers and teammates."
   },
   {
-   "id": "2129983965742485752",
-   "handle": "MTSlive",
-   "name": "MTS",
-   "url": "https://x.com/MTSlive/status/2129983965742485752",
-   "posted": "2026-12-07T22:28:45+05:30",
-   "topic": "AI",
-   "kind": "Report",
-   "summary": "Reports, citing Bloomberg, that Nvidia, Microsoft, OpenAI and Notion are forming a consortium so users can share data and context across different AI agents."
-  },
-  {
    "id": "2129983905034100982",
    "handle": "AntLingAGI",
    "name": "Ant Ling",
@@ -70,26 +90,6 @@
    "topic": "Open models",
    "kind": "Official",
    "summary": "Ant Ling is open-sourcing Ling-3.2-flash, a multimodal mixture-of-experts model with 560B total parameters, 25B active per token and a 1M-token context window."
-  },
-  {
-   "id": "2129940740986098044",
-   "handle": "Muse",
-   "name": "Muse",
-   "url": "https://x.com/Muse/status/2129940740986098044",
-   "posted": "2026-12-07T19:36:59+05:30",
-   "topic": "AI",
-   "kind": "Official",
-   "summary": "Muse, the AI agent from Meta, is now available in all 27 European Union countries."
-  },
-  {
-   "id": "2129892685666570244",
-   "handle": "THHyderabad",
-   "name": "The Hindu-Hyderabad",
-   "url": "https://x.com/THHyderabad/status/2129892685666570244",
-   "posted": "2026-12-07T16:26:02+05:30",
-   "topic": "India",
-   "kind": "Report",
-   "summary": "Adani Group plans to invest about ₹1 lakh crore in data centres in Telangana over five years through AdaniConneX, announced as the state investment summit opened."
   }
  ]
 }
