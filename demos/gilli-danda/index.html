@@ -241,7 +241,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
 
-const BUILD = 'Gilli-Danda · v10 · Build 8 Dec 2026';
+const BUILD = 'Gilli-Danda · v11 · Build 10 Dec 2026';
 const $ = (id) => document.getElementById(id);
 $('stamp').textContent = BUILD;
 $('stamp-home').textContent = BUILD;
@@ -527,34 +527,6 @@ const clackDanda = () => { tock(1.2); tone(560, 0.25, 0.18, 0.02, 'triangle'); }
 const whoosh = (v = 1) => burst({ type: 'bandpass', freq: 500, q: 1.2, gain: 0.25 * v, attack: 0.04, dur: 0.3, sweep: 5 });
 // SWISH: the sound of a stick cutting the air. Noise through a filter that sweeps from high to low;
 // a faster swing is louder and brighter. Example: 300°/s → soft "fff"; 900°/s → sharp "SHWOOP".
-// SWING SOUND, made live in the browser (no audio file).
-// A stick cutting the air sounds like a "whoosh" that rises and falls as it passes your ear.
-// We copy that: white noise → a band-pass filter whose pitch sweeps UP then DOWN, with the volume
-// swelling and fading at the same time; a soft low layer adds the "body" of the air, and the sound
-// pans left → right like the stick moving past.
-// v = how fast the swing was (0.25 to 1). Faster = louder, higher and quicker.
-// Example: v 0.3 → soft, slow "fwoosh" (≈0.33 s); v 1 → sharp, quick "SWISH" (≈0.24 s).
-function swish(v = 1) {
-  if (!A.ctx) return;
-  const ctx = A.ctx, t = ctx.currentTime, dur = 0.34 - 0.1 * v, peak = t + dur * 0.42;
-  const src = ctx.createBufferSource(); src.buffer = A.noise;
-  // high, airy layer with the pitch sweep
-  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.6;
-  const f0 = 450 + 250 * v, f1 = 1600 + 2400 * v;
-  bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, peak); bp.frequency.exponentialRampToValueAtTime(f0 * 0.7, t + dur);
-  const g1 = ctx.createGain(); g1.gain.setValueAtTime(0.0001, t);
-  g1.gain.exponentialRampToValueAtTime(0.22 + 0.55 * v, peak); g1.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  // low, soft "body" of moving air
-  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(220 + 260 * v, t);
-  const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.0001, t);
-  g2.gain.exponentialRampToValueAtTime(0.18 + 0.3 * v, peak); g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.1);
-  // left → right pan (if the phone's browser supports it)
-  let out = A.master;
-  if (ctx.createStereoPanner) { const pan = ctx.createStereoPanner(); pan.pan.setValueAtTime(-0.6, t); pan.pan.linearRampToValueAtTime(0.6, t + dur); pan.connect(A.master); out = pan; }
-  src.connect(bp); bp.connect(g1); g1.connect(out);
-  src.connect(lp); lp.connect(g2); g2.connect(out);
-  src.start(t, Math.random()); src.stop(t + dur * 1.15);
-}
 function whistle(len = 0.6) {   // a pea whistle for "OUT!"
   if (!A.ctx) return; const ctx = A.ctx, t = ctx.currentTime;
   const o = ctx.createOscillator(); o.frequency.value = 2900; const lfo = ctx.createOscillator(); lfo.frequency.value = 32; const lg = ctx.createGain(); lg.gain.value = 140;
@@ -705,8 +677,6 @@ function onBurstStart() {
   if (G.state === 'air' && G.inAir) { G.freeze = true; G.h0 = G.gp.y - spot.y - GILLI_R; }
 }
 function onBurst(rot, acc, aim) {
-  // every real swing makes a swish, whether it hits or not
-  if (G.state !== 'idle' && G.state !== 'place' && (rot >= T.tapRot || acc >= T.tapAcc)) swish(clamp(Math.max(rot / 900, acc / 22), 0.25, 1));
   if (tooHard(rot, acc)) { warnHard(); if (G.state === 'air') { G.freeze = false; noBall(); } return; }
   if (G.state === 'ready') tryBounce(rot, acc, aim);
   else if (G.state === 'air') trySwing(rot, acc, aim);
