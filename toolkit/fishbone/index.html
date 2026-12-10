@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fishbone Diagram · Invent + Discover</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Map the many causes of one problem on a fishbone (Ishikawa, cause-and-effect) diagram. Drag causes onto six bones, star the likely ones, dig in with 5 Whys and save a printable A4 sheet. Free, in your browser.">
+<link rel="canonical" href="https://inventndiscover.com/toolkit/fishbone/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Invent + Discover">
+<meta property="og:title" content="Fishbone Diagram · Invent + Discover">
+<meta property="og:description" content="One problem at the head, its causes on the bones. A free fishbone (Ishikawa) diagram in your browser.">
+<meta property="og:url" content="https://inventndiscover.com/toolkit/fishbone/"><meta property="og:image" content="https://inventndiscover.com/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#05060A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="/favicon-pulse.js" defer></script>
+<style>
+/* ---------- Theme ---------- */
+:root{
+  --bg:#05060A; --panel:#0e0e1f; --ink:#ecebff; --muted:#8c8ab8;
+  --cyan:#00f0ff; --magenta:#ff2bd6; --lime:#b6ff3b; --amber:#ffb300;
+  --violet:#A58BFF; --blue:#3D9BFF; --pink:#FF7BB8;
+  --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh;color:var(--ink);background:var(--bg);font-family:var(--sans);line-height:1.5;
+  background-image:linear-gradient(rgba(165,139,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(165,139,255,.05) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+a{color:var(--cyan)}
+.wrap{max-width:1160px;margin:0 auto;padding:18px 16px 40px}
+.hidden{display:none !important}
+
+/* Type hierarchy: kicker < h1 (title) > h2 (step title) > body > .help > labels */
+.kicker{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+h1{margin:6px 0 4px;font-size:clamp(1.8rem,4.4vw,2.6rem);font-weight:700;letter-spacing:-.02em;color:#fff;
+  text-shadow:0 0 18px rgba(165,139,255,.55),0 0 40px rgba(61,155,255,.25)}
+.sub{margin:0 0 16px;color:var(--muted);max-width:62ch}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:1.12rem;font-weight:600;color:#fff}
+h2 .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;flex:none;font:600 13px var(--mono);
+  color:var(--bg);background:var(--c,var(--violet));box-shadow:0 0 12px var(--c,var(--violet))}
+.help{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+label{display:block;margin:0 0 4px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+.panel{background:var(--panel);border:1px solid rgba(165,139,255,.28);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 0 22px rgba(124,96,255,.08)}
+textarea,input[type=text],input[type=date],select{
+  width:100%;padding:10px 12px;font:inherit;font-size:1rem;color:var(--ink);
+  background:#07070f;border:1px solid rgba(255,123,184,.45);border-radius:9px;
+}
+textarea{resize:vertical;min-height:52px}
+textarea:focus,input:focus,select:focus{outline:none;box-shadow:0 0 0 2px rgba(255,123,184,.35)}
+button{
+  padding:9px 14px;font:inherit;font-size:.92rem;cursor:pointer;
+  color:var(--cyan);background:transparent;border:1px solid var(--cyan);border-radius:9px;box-shadow:0 0 10px rgba(0,240,255,.3);
+}
+button:hover{background:rgba(0,240,255,.12)}
+button.alt{color:var(--pink);border-color:var(--pink);box-shadow:0 0 10px rgba(255,123,184,.3)}
+button.alt:hover{background:rgba(255,123,184,.12)}
+button.main{color:#07070f;border:0;font-weight:600;background:linear-gradient(135deg,var(--violet),var(--blue),var(--pink));box-shadow:0 0 18px rgba(124,96,255,.5)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.note-line{font-size:.85rem;color:var(--muted)}
+.restore{margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px dashed rgba(255,179,0,.6);color:var(--ink);font-size:.9rem}
+.restore button{margin-left:6px;padding:5px 10px;font-size:.82rem;color:var(--amber);border-color:var(--amber);box-shadow:none}
+
+/* ---------- Add-a-cause row (wide screens) ---------- */
+.addrow{display:grid;grid-template-columns:170px 1fr auto;gap:8px;margin:0 0 12px}
+.addrow select{padding:9px 10px;font-size:.92rem}
+.addrow input{padding:9px 12px;font-size:.95rem}
+
+/* ---------- WIDE: the fish (one SVG for the drawing + HTML on top for text) ---------- */
+.fish{position:relative;width:100%;user-select:none}
+.fish svg.draw{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.draw .hx.dim,.draw .dim{opacity:.25}
+.draw .drop{fill:#fff;filter:drop-shadow(0 0 6px #fff)}
+
+.fh-ban{position:absolute;transform:translateY(-50%);overflow:hidden;text-align:center;font-weight:600;line-height:1.3;color:#fff;overflow-wrap:anywhere;text-shadow:0 0 10px rgba(255,123,184,.8)}
+.fh-ban.empty{font-weight:400;color:var(--muted);text-shadow:none}
+.tname{position:absolute;transform:translate(-50%,-50%);height:26px;border:0;background:transparent;box-shadow:none;padding:0 4px;text-align:center;
+  font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c,#fff);text-shadow:0 0 8px var(--c,#fff);border-radius:6px}
+.tname:focus{background:rgba(255,255,255,.08);box-shadow:none}
+.tplus{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;padding:0;border-radius:50%;
+  font-size:15px;line-height:20px;color:var(--c);border-color:var(--c);background:#07070f;box-shadow:0 0 8px var(--c)}
+.cz{position:absolute;width:0;height:0;touch-action:none;cursor:grab}
+.cz .hit{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%}
+.cz .ct{position:absolute;right:13px;top:0;transform:translateY(-50%);text-align:right;font-size:12.5px;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+.cz:hover .ct{color:#fff;text-shadow:0 0 8px var(--c)}
+.cz.star .ct{color:#ffe2a8}
+.cz.star .ct::before{content:"★ ";color:var(--amber)}
+.cz.dim .ct{opacity:.25}
+.ghost{position:fixed;z-index:50;pointer-events:none;padding:5px 10px;border-radius:8px;font-size:13px;color:#fff;
+  background:#0b0b18;border:1px solid var(--c);box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 16px var(--c);transform:translate(-50%,-130%)}
+body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
+
+/* Popover when you tap a cause */
+.pop{position:absolute;z-index:20;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border-radius:10px;
+  background:#0b0b18;border:1px solid rgba(165,139,255,.5);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 16px rgba(165,139,255,.3);max-width:340px}
+.pop button,.pop a{padding:6px 10px;font-size:.85rem;border-radius:7px;box-shadow:none}
+.pop a{border:1px solid var(--violet);color:var(--violet);text-decoration:none}
+.pop .del{color:#ff8a8a;border-color:#ff8a8a}
+.pop input{flex:1 1 200px;padding:7px 10px;font-size:.9rem}
+
+/* ---------- PHONE: head at the top, bones as stacked sections ---------- */
+.stack{display:grid;gap:12px}
+.st-head{padding:14px 16px;border-radius:14px 40px 40px 14px;border:1.5px solid var(--pink);background:rgba(255,123,184,.08);box-shadow:0 0 22px rgba(255,123,184,.25)}
+.st-head .lbl{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+.st-head p{margin:4px 0 0;font-size:1.05rem;font-weight:600;color:#fff;overflow-wrap:anywhere}
+.st-head p.empty{color:var(--muted);font-weight:400}
+.bone{position:relative;padding:10px 12px 12px 14px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid var(--cs);border-left:3px solid var(--c)}
+.bone.over{background:var(--cs)}
+.btag{display:inline-block;margin:0 0 8px;padding:0 18px;background:var(--c);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.btag input{width:150px;padding:4px 0;border:0;background:transparent;box-shadow:none;text-align:center;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#07070f}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-height:8px}
+.note{display:flex;align-items:center;gap:4px;padding:4px;border-radius:9px;background:#0b0b18;border:1px solid var(--cs);font-size:.92rem}
+.note.star{border-color:var(--amber);box-shadow:0 0 12px rgba(255,179,0,.35)}
+.grip{flex:none;width:32px;height:32px;display:grid;place-items:center;cursor:grab;touch-action:none}
+.grip svg{width:16px;height:16px;fill:var(--c);filter:drop-shadow(0 0 4px var(--c))}
+.txt{flex:1;min-width:0;padding:2px;border-radius:4px;outline:none;overflow-wrap:anywhere}
+.txt:focus{background:#07070f;box-shadow:0 0 0 1px var(--c)}
+.note button,.note .dig{flex:none;min-width:32px;height:32px;padding:0 5px;border:0;box-shadow:none;background:transparent;font-size:1rem;line-height:32px;text-align:center;color:var(--muted);text-decoration:none;border-radius:6px}
+.note .dig{font-family:var(--mono);font-size:10.5px;color:var(--violet)}
+.note .st[aria-pressed=true]{color:var(--amber);text-shadow:0 0 8px var(--amber)}
+.note.placeholder{opacity:.25}
+.ghost.li{transform:none}
+.add{display:flex;gap:6px;margin-top:8px}
+.add input{padding:7px 10px;font-size:.92rem;border-color:var(--cs)}
+.add button{padding:6px 12px;color:var(--c);border-color:var(--c);box-shadow:none}
+
+/* Step 3 */
+.likely{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.likely li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.05)}
+.likely .cat{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-right:8px}
+.likely a{font-size:.88rem;white-space:nowrap}
+.empty-list{color:var(--muted);font-size:.9rem;margin:0}
+.save-row{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){.save-row{grid-template-columns:1fr 180px}}
+
+/* About + credits */
+.about h2{color:var(--violet);text-shadow:0 0 10px rgba(165,139,255,.45);margin-bottom:8px}
+.about p{margin:0 0 10px;max-width:72ch}
+.credits{margin-top:24px;padding-top:14px;border-top:1px solid rgba(165,139,255,.2);color:var(--muted);font-size:.85rem}
+.credits p{margin:6px 0}
+
+/* ---------- The A4 sheet (built off-screen, saved as a PNG) ---------- */
+.paper{position:absolute;left:-10000px;top:0;width:794px;min-height:1123px;padding:40px;background:#fff;color:#111;font-family:var(--sans)}
+.paper h1{color:#111;text-shadow:none;font-size:24px;margin:0 0 4px}
+.paper .meta{margin:0 0 4px;color:#444;font-size:13px}
+.paper .kick{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6a4fd6;margin:0}
+.paper .fish{margin:18px 0 6px}
+.paper .fh-ban{color:#111;text-shadow:none}
+.paper .tname{font-size:10.5px;text-shadow:none}
+.paper .cz .ct{color:#222;font-size:11px}
+.paper .cz.star .ct{color:#111;font-weight:600}
+.paper .cz.star .ct::before{color:#b26a00}
+.paper h3{font-size:15px;margin:16px 0 6px;color:#111}
+.paper .likely li{border:1px solid #ccc;background:#fff;padding:6px 10px;font-size:12px;color:#111}
+.paper .likely .cat{color:var(--cp)}
+.paper .credits{color:#444;border-top:1px solid #999;font-size:11px;margin-top:18px}
+.paper .credits a{color:#111}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Tools · Root cause</div>
+    <h1>Fishbone Diagram</h1>
+    <p class="sub">When a problem has many causes, put it at the head of the fish and hang every cause on a bone. Then pick the likely ones to dig into.</p>
+  </header>
+
+  <div id="restore" class="restore hidden">You have a fresh board. <button id="restoreBtn" type="button">Bring back my previous board</button></div>
+
+  <section class="panel">
+    <h2><span class="n" style="--c:var(--pink)">1</span>What's the problem?</h2>
+    <p class="help">Write the effect you can see, not a cause. Example: “Students arrive late to the 9 am class.”</p>
+    <label for="problem">Problem (the fish head)</label>
+    <textarea id="problem" rows="2" maxlength="140" placeholder="e.g. Students arrive late to the 9 am class"></textarea>
+    <div class="toolbar"><button id="tryEx" class="alt" type="button">Try an example</button><span class="note-line">Saved in this browser only. Nothing is uploaded.</span></div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="n" style="--c:var(--blue)">2</span>Add causes on the bones</h2>
+    <p class="help" id="help2"></p>
+    <form id="addRow" class="addrow hidden">
+      <select id="addBone" aria-label="Which bone"></select>
+      <input id="addText" type="text" maxlength="120" placeholder="Add a cause… (why does this happen?)" aria-label="Cause">
+      <button type="submit">Add</button>
+    </form>
+    <div id="fb"></div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="n" style="--c:var(--amber)">3</span>Star the likely causes, then dig in</h2>
+    <p class="help">Star the causes you think matter most. Each one can go to 5 Whys, which follows one cause down to its root.</p>
+    <ul id="likely" class="likely"></ul>
+  </section>
+
+  <section class="panel">
+    <h2><span class="n" style="--c:var(--lime)">4</span>Save your sheet</h2>
+    <div class="save-row">
+      <div><label for="sheetName">On the sheet: your name</label><input id="sheetName" type="text" maxlength="60" placeholder="Optional"></div>
+      <div><label for="sheetDate">Date</label><input id="sheetDate" type="date"></div>
+    </div>
+    <div class="toolbar">
+      <button id="savePng" class="main" type="button">Save A4 sheet (PNG)</button>
+      <button id="clearBtn" class="alt" type="button">Clear board</button>
+      <span id="status" class="note-line" role="status"></span>
+    </div>
+  </section>
+
+  <section class="panel about">
+    <h2>Where it comes from</h2>
+    <p>The fishbone is the <b>cause-and-effect diagram</b> of <b>Kaoru Ishikawa</b> (1915–1989), a chemical engineer and professor at the University of Tokyo who helped shape Japan's quality movement. He first used it in <b>1943</b> to show a group of engineers at <b>Kawasaki Steel Works</b> how many different factors could link to one problem.</p>
+    <p>He set it out in his <i>Guide to Quality Control</i> (JUSE, 1968; English edition by the Asian Productivity Organization, 1976). It spread widely from the 1960s, and is now known as one of the “seven basic tools” of quality. People call it a fishbone because the finished chart looks like a fish skeleton.</p>
+    <p>Factories often use the “6 Ms” as bones: Materials, Machinery, Methods, Measurement, Manpower and Mother Nature (the environment). Ishikawa encouraged teams to name the bones in words that suit their problem, so this tool starts with People, Process, Tools, Place, Materials and Measurement, and lets you rename them.</p>
+    <p class="note-line"><b>Limit:</b> a fishbone shows <i>possible</i> causes. It doesn't prove which one is true; check the starred ones with data or by asking the people involved.</p>
+  </section>
+
+  <footer class="credits" id="credits">
+    <p>© Invent + Discover, Mumbai · <a href="https://inventndiscover.com/#tools">Back to tools</a></p>
+    <p>Method: the cause-and-effect (fishbone) diagram by Kaoru Ishikawa, first used at Kawasaki Steel Works in 1943.</p>
+    <p>Sources: <a href="https://asq.org/quality-resources/fishbone" target="_blank" rel="noopener">ASQ, Fishbone diagram</a>,
+      <a href="https://uen.pressbooks.pub/ompeople/?p=74" target="_blank" rel="noopener">Ebbeler &amp; Hardcopf, “Kaoru Ishikawa” (Operations Management, Utah Education Network)</a>,
+      <a href="https://hci.com.au/cause-and-effect-diagrams/" target="_blank" rel="noopener">HCI, Cause and effect diagrams</a>,
+      <a href="https://sites.ualberta.ca/~yreshef/orga432/print/fishbone.html" target="_blank" rel="noopener">University of Alberta notes, after Ishikawa's Guide to Quality Control</a>,
+      <a href="https://en.wikipedia.org/wiki/Kaoru_Ishikawa" target="_blank" rel="noopener">Wikipedia, Kaoru Ishikawa</a>.</p>
+    <p>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</p>
+  </footer>
+</div>
+
+<div id="sheet" class="paper" aria-hidden="true"></div>
+
+<script>
+/* ============================================================
+   Fishbone Diagram · Invent + Discover
+   The whole board is one object ("state") saved in localStorage.
+   Every change: update state → save() → render().
+   Big screens draw a real fish; phones get stacked sections.
+   ============================================================ */
+const KEY = "ind-fishbone-v1";          // where this board lives in the browser
+const PREV_KEY = "ind-fishbone-prev";   // a backup when the board gets replaced
+const MAX_NOTES = 12, MAX_TEXT = 120;
+
+// Six bones. Each has a screen colour (c), a soft tint (cs) and a darker print colour (cp).
+const BONE_STYLE = [
+  { c:"#A58BFF", cs:"rgba(165,139,255,.22)", cp:"#5b3fd0" },
+  { c:"#3D9BFF", cs:"rgba(61,155,255,.22)",  cp:"#1560b8" },
+  { c:"#2FD1C5", cs:"rgba(47,209,197,.22)",  cp:"#0b7f77" },
+  { c:"#FF7BB8", cs:"rgba(255,123,184,.22)", cp:"#b3266a" },
+  { c:"#FFB23F", cs:"rgba(255,178,63,.22)",  cp:"#a35f00" },
+  { c:"#46D69A", cs:"rgba(70,214,154,.22)",  cp:"#18804f" }
+];
+const DEFAULT_NAMES = ["People","Process","Tools","Place","Materials","Measurement"];
+
+const $ = id => document.getElementById(id);
+const fb = $("fb");
+const uid = () => Math.random().toString(36).slice(2, 9);
+// esc() turns < > & " into safe text, so a note like "<b>" shows as text, not HTML.
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[ch]));
+const styleVars = i => `--c:${BONE_STYLE[i].c};--cs:${BONE_STYLE[i].cs};--cp:${BONE_STYLE[i].cp}`;
+const HEX = "5,1 15,1 20,10 15,19 5,19 0,10";   // a hexagon, 20 × 20
+
+function blank(problem = "") {
+  return { problem, bones: DEFAULT_NAMES.map(name => ({ id: uid(), name, notes: [] })) };
+}
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.bones) && s.bones.length === 6) return s; } catch (e) {}
+  return blank();
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function backup() {
+  if (!state.problem.trim() && !state.bones.some(b => b.notes.length)) return;
+  try { localStorage.setItem(PREV_KEY, JSON.stringify(state)); } catch (e) {}
+  $("restore").classList.remove("hidden");
+}
+
+let state = load();
+
+/* ---------- A link can bring a problem: /toolkit/fishbone/?problem=... ---------- */
+const fromLink = (new URLSearchParams(location.search).get("problem") || "").trim().slice(0, 140);
+if (fromLink && fromLink !== state.problem) {
+  if (state.bones.some(b => b.notes.length)) backup();
+  state = blank(fromLink);
+  save();
+}
+$("restoreBtn").onclick = () => {
+  try { const prev = JSON.parse(localStorage.getItem(PREV_KEY)); if (prev) { state = prev; save(); syncProblem(); render(); } } catch (e) {}
+  $("restore").classList.add("hidden");
+};
+
+const fiveWhys = text => "/toolkit/five-whys/?problem=" + encodeURIComponent(text);
+const findNote = id => { for (const [i, b] of state.bones.entries()) { const n = b.notes.find(x => x.id === id); if (n) return { b, n, i }; } return null; };
+
+/* =====================================================================
+   WIDE VIEW: the fish
+   Geometry example at width 1000: the spine runs along the middle,
+   bone ends touch the spine at x = 300, 500 and 700, and each bone
+   slants up (or down) to its hexagon tag.
+   ===================================================================== */
+const tAt = (k, n) => 0.14 + (k + 0.5) * (0.74 / n);   // where note k of n sits along its bone (0 = tag end, 1 = spine)
+
+function fishGeom(W) {
+  const counts = state.bones.map(b => b.notes.length);
+  const topMax = Math.max(1, ...counts.slice(0, 3)), botMax = Math.max(1, ...counts.slice(3));
+  const tagH = 28, pad = 6;
+  const halfTop = Math.max(W * 0.24, 72 + 46 * topMax);   // more notes → taller bones
+  const halfBot = Math.max(W * 0.24, 72 + 46 * botMax);
+  const sy = halfTop, H = halfTop + halfBot;
+  const ends = [0.30, 0.50, 0.70].map(f => f * W);
+  const bones = state.bones.map((b, i) => {
+    const top = i < 3, xe = ends[i % 3];
+    const tagY = top ? pad + tagH / 2 : H - pad - tagH / 2;
+    const y0 = top ? tagY + tagH / 2 + 2 : tagY - tagH / 2 - 2;
+    const dx = Math.min(Math.abs(sy - y0) * 0.6, W * 0.2);
+    return { i, top, A: { x: xe - dx, y: y0 }, B: { x: xe, y: sy }, tag: { x: xe - dx, y: tagY } };
+  });
+  const hh = Math.min(Math.min(halfTop, halfBot) - 14, W * 0.17);   // head half-height
+  return { W, H, sy, hx: W * 0.80, hh, tagW: Math.round(W * 0.13), tagH, textW: Math.round(W * 0.2 - 30), bones };
+}
+const lerp = (A, B, t) => ({ x: A.x + (B.x - A.x) * t, y: A.y + (B.y - A.y) * t });
+
+// Measures how tall a block of text will be at a given width (used to size the problem ribbon).
+function textHeight(text, width, px) {
+  const m = document.createElement("div");
+  m.style.cssText = `position:absolute;left:-9999px;top:0;width:${width}px;font:600 ${px}px/1.3 var(--sans);overflow-wrap:anywhere`;
+  m.textContent = text; document.body.appendChild(m);
+  const h = m.offsetHeight; m.remove(); return h;
+}
+
+function fishHTML(W, print) {
+  const g = fishGeom(W), { H, sy, hx, hh } = g;
+  const BG = print ? "#ffffff" : "#0e0e1f";            // the colour "inside" the outlines
+  const LINE = print ? "#222" : "#dcd8ff";             // fish outline colour
+  let svg = "", html = "";
+  // A "double line" = a thick coloured stroke with a thin background stroke on top.
+  // Example: 6px violet + 2px dark in the middle looks like two thin violet rails.
+  const rail = (x1, y1, x2, y2, c, glow) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="6" stroke-linecap="round"${glow ? ` style="filter:drop-shadow(0 0 5px ${c})"` : ""}/>` +
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${BG}" stroke-width="2" stroke-linecap="round"/>`;
+  const out = `fill="${BG}" stroke="${LINE}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
+  const thin = `fill="none" stroke="${LINE}" stroke-width="1.6" stroke-linecap="round"`;
+  const glow = print ? "" : ` style="filter:drop-shadow(0 0 6px rgba(165,139,255,.85))"`;
+
+  // ---- Tail: two lobes with a fork in the middle, plus fin rays ----
+  const T = W * .006, J = W * .135, N = T + W * .045, a = hh * .06;
+  svg += rail(J, sy, hx + W * .01, sy, LINE, !print);                    // the spine
+  // Upper lobe: outer edge from the tail's root up to the tip, round tip, inner edge down to the fork; then the lower lobe mirrored
+  const lobe = d => `C${J-W*.03} ${sy+d*hh*.12} ${T+W*.06} ${sy+d*hh*.62} ${T+W*.008} ${sy+d*hh*.97}
+    Q${T-W*.006} ${sy+d*hh*.97} ${T} ${sy+d*hh*.9} C${T+W*.012} ${sy+d*hh*.6} ${N+W*.004} ${sy+d*hh*.2} ${N} ${sy}`;
+  const lobeBack = `C${N+W*.004} ${sy+hh*.2} ${T+W*.012} ${sy+hh*.6} ${T} ${sy+hh*.9}
+    Q${T-W*.006} ${sy+hh*.97} ${T+W*.008} ${sy+hh*.97} C${T+W*.06} ${sy+hh*.62} ${J-W*.03} ${sy+hh*.12} ${J} ${sy+a}`;
+  svg += `<g${glow}><path ${out} d="M${J} ${sy-a} ${lobe(-1)} ${lobeBack} Q${J+W*.014} ${sy} ${J} ${sy-a} Z"/>`;
+  [.78, .6, .42].forEach(f => {                                           // fin rays, kept inside each lobe
+    const ex = T + W * (.016 + (.95 - f) * .07);
+    svg += `<path ${thin} d="M${J-W*.03} ${sy-hh*.08} Q${J-W*.06} ${sy-hh*f*.45} ${ex} ${sy-hh*f}"/>`;
+    svg += `<path ${thin} d="M${J-W*.03} ${sy+hh*.08} Q${J-W*.06} ${sy+hh*f*.45} ${ex} ${sy+hh*f}"/>`;
+  });
+  svg += `<path ${thin} d="M${J-W*.022} ${sy-hh*.17} Q${J-W*.036} ${sy} ${J-W*.022} ${sy+hh*.17}"/></g>`;
+
+  // ---- Head: pointed nose, mouth notch, gill curve, cheek and eye ----
+  const bx = hx + W * .012;
+  svg += `<g${glow}><path ${out} d="M${bx} ${sy-hh} Q${W*.93} ${sy-hh*.78} ${W*.995} ${sy}
+    L${W*.948} ${sy+hh*.42} L${W*.885} ${sy+hh*.5} L${W*.94} ${sy+hh*.53} Q${W*.9} ${sy+hh*.9} ${bx} ${sy+hh} Q${hx-W*.012} ${sy} ${bx} ${sy-hh} Z"/>
+    <path ${thin} d="M${bx+W*.016} ${sy-hh*.72} Q${bx+W*.002} ${sy} ${bx+W*.016} ${sy+hh*.72}"/>
+    <path ${thin} d="M${bx+W*.025} ${sy+hh*.75} Q${bx+W*.045} ${sy+hh*.9} ${bx+W*.072} ${sy+hh*.86}"/>
+    <circle cx="${W*.885}" cy="${sy-hh*.5}" r="${Math.max(5, W*.009)}" ${out}/></g>`;
+
+  // ---- Problem ribbon (notched ends), sized to fit the text ----
+  const p = state.problem.trim(), ptxt = p || "Your problem";
+  const fpx = print ? 12.5 : 14, rx0 = bx + W * .018, rw = W * .135, tw = rw - 30;
+  const rh = Math.min(textHeight(ptxt, tw, fpx) + 16, hh * 1.3), ry0 = sy - rh / 2, rx1 = rx0 + rw;
+  const PINK = print ? "#c2185b" : "#FF7BB8";
+  svg += `<polygon points="${rx0},${ry0} ${rx1},${ry0} ${rx1-9},${sy} ${rx1},${ry0+rh} ${rx0},${ry0+rh} ${rx0+9},${sy}" fill="${print ? "#fff" : "rgba(255,123,184,.12)"}" stroke="${PINK}" stroke-width="2.2" stroke-linejoin="round"${print ? "" : ` style="filter:drop-shadow(0 0 7px ${PINK})"`}/>`;
+  html += `<div class="fh-ban${p ? "" : " empty"}" data-problem style="left:${rx0 + 15}px;top:${sy}px;width:${tw}px;max-height:${rh}px;font-size:${fpx}px">${esc(ptxt)}</div>`;
+
+  // ---- Bones, tags and causes ----
+  g.bones.forEach(bg => {
+    const b = state.bones[bg.i], s = BONE_STYLE[bg.i], n = b.notes.length, c = print ? s.cp : s.c;
+    svg += rail(bg.A.x, bg.A.y, bg.B.x, bg.B.y, c, !print);
+    // Outlined hexagon tag at the outer end; its width fits the name ("MEASUREMENT" is wider than "TOOLS")
+    const tw2 = Math.max(g.tagW, b.name.length * (print ? 7.6 : 8.8) + 34);
+    const { x, y } = bg.tag, w = tw2 / 2, h = g.tagH / 2;
+    svg += `<polygon points="${x-w+10},${y-h} ${x+w-10},${y-h} ${x+w},${y} ${x+w-10},${y+h} ${x-w+10},${y+h} ${x-w},${y}" fill="${BG}" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"${print ? "" : ` style="filter:drop-shadow(0 0 6px ${c})"`}/>`;
+    html += print
+      ? `<div class="tname" style="left:${x}px;top:${y}px;width:${tw2 - 20}px;line-height:26px;color:${c}">${esc(b.name)}</div>`
+      : `<input class="tname" data-name="${bg.i}" value="${esc(b.name)}" maxlength="24" aria-label="Bone name" style="left:${x}px;top:${y}px;width:${tw2 - 20}px;${styleVars(bg.i)}">
+         <button class="tplus" type="button" data-plus="${bg.i}" style="left:${x + w + 16}px;top:${y}px;${styleVars(bg.i)}" aria-label="Add a cause to ${esc(b.name)}">+</button>`;
+    // Each cause: a hollow hexagon on the bone (filled amber when starred), its text to the left
+    b.notes.forEach((nt, k) => {
+      const P = lerp(bg.A, bg.B, tAt(k, n)), st = nt.star;
+      const amber = print ? "#b26a00" : "#ffb300";
+      svg += `<polygon data-hx="${nt.id}" class="hx" points="${HEX}" transform="translate(${P.x - 11} ${P.y - 11}) scale(1.1)"
+        fill="${st ? amber : BG}" stroke="${st ? amber : c}" stroke-width="1.8" stroke-linejoin="round"${print ? "" : ` style="filter:drop-shadow(0 0 5px ${st ? amber : c})"`}/>`;
+      html += `<div class="cz${st ? " star" : ""}" data-id="${nt.id}" style="left:${P.x}px;top:${P.y}px;${styleVars(bg.i)}"><i class="hit"></i><span class="ct" style="width:${g.textW}px">${esc(nt.text)}</span></div>`;
+    });
+  });
+  return { H, html: `<div class="fish" style="height:${H}px"><svg class="draw" viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}<circle class="drop hidden" r="6"/></svg>${html}</div>` };
+}
+
+/* =====================================================================
+   PHONE VIEW: head at the top, bones stacked below
+   ===================================================================== */
+function stackHTML() {
+  const p = state.problem.trim();
+  const bones = state.bones.map((b, i) => `
+    <div class="bone" data-bone="${i}" style="${styleVars(i)}">
+      <div class="btag"><input data-name="${i}" value="${esc(b.name)}" maxlength="24" aria-label="Bone name"></div>
+      <ul class="notes" data-list="${i}">${b.notes.map(n => `
+        <li class="note${n.star ? " star" : ""}" data-id="${n.id}">
+          <span class="grip" title="Drag to move" aria-label="Drag to move"><svg viewBox="0 0 20 20"><polygon points="${HEX}"/></svg></span>
+          <span class="txt" contenteditable="plaintext-only" spellcheck="false" data-edit="${n.id}">${esc(n.text)}</span>
+          <button class="st" type="button" data-star="${n.id}" aria-pressed="${!!n.star}" title="Likely cause">${n.star ? "★" : "☆"}</button>
+          <a class="dig" href="${fiveWhys(n.text)}" title="Dig into this with 5 Whys">5W→</a>
+          <button type="button" data-del="${n.id}" aria-label="Delete">×</button>
+        </li>`).join("")}</ul>
+      <form class="add" data-add="${i}"><input type="text" maxlength="${MAX_TEXT}" placeholder="Add a cause…" aria-label="Add a cause to ${esc(b.name)}"><button type="submit" aria-label="Add">+</button></form>
+    </div>`).join("");
+  return `<div class="stack"><div class="st-head"><span class="lbl">Problem</span><p class="${p ? "" : "empty"}" data-problem>${p ? esc(p) : "Write your problem in step 1"}</p></div>${bones}</div>`;
+}
+
+/* ---------- Draw everything ---------- */
+const wideMQ = matchMedia("(min-width:820px)");
+let isWide = wideMQ.matches, lastGeom = null;
+
+function render() {
+  closePop();
+  isWide = wideMQ.matches;
+  $("addRow").classList.toggle("hidden", !isWide);
+  $("help2").textContent = isWide
+    ? "For each bone, ask “why does this happen?” and add causes with the row below (or a bone's + button). Drag a cause to move it. Tap a cause to star, edit or delete it. Tap a bone's name to rename it."
+    : "For each bone, ask “why does this happen?” and add short causes. Drag a cause by its hexagon to move it. Tap a bone's name to rename it, or tap a cause to edit it.";
+  if (isWide) {
+    const W = fb.clientWidth;
+    fb.innerHTML = fishHTML(W, false).html + `<div id="pop" class="pop hidden"></div>`;
+    lastGeom = fishGeom(W);
+    const sel = $("addBone"), keep = sel.value;
+    sel.innerHTML = state.bones.map((b, i) => `<option value="${i}">${esc(b.name)}</option>`).join("");
+    if (keep) sel.value = keep;
+  } else {
+    fb.innerHTML = stackHTML();
+  }
+  renderLikely();
+}
+wideMQ.addEventListener("change", render);
+let lastW = 0;
+new ResizeObserver(() => { const w = fb.clientWidth; if (isWide && Math.abs(w - lastW) > 2 && !drag) { lastW = w; render(); } }).observe(fb);
+
+function renderLikely() {
+  const rows = [];
+  state.bones.forEach((b, i) => b.notes.forEach(n => { if (n.star) rows.push({ n, b, i }); }));
+  $("likely").innerHTML = rows.length
+    ? rows.map(r => `<li style="${styleVars(r.i)}"><span><span class="cat">${esc(r.b.name)}</span>${esc(r.n.text)}</span><a href="${fiveWhys(r.n.text)}">Dig into this with 5 Whys →</a></li>`).join("")
+    : `<p class="empty-list">No starred causes yet. Star a cause in step 2.</p>`;
+}
+
+/* ---------- Problem box ---------- */
+const problemBox = $("problem");
+function syncProblem() { problemBox.value = state.problem; }
+problemBox.addEventListener("input", () => {
+  state.problem = problemBox.value.slice(0, 140); save();
+  const el = fb.querySelector("[data-problem]");             // update just the head, so typing stays smooth
+  if (!el) return;
+  el.textContent = state.problem.trim() || (isWide ? "Your problem" : "Write your problem in step 1");
+  el.classList.toggle("empty", !state.problem.trim());
+  if (isWide) { clearTimeout(probT); probT = setTimeout(render, 400); }   // resize the ribbon once typing pauses
+});
+let probT;
+
+/* ---------- Adding causes ---------- */
+function addCause(i, text) {
+  text = text.trim().slice(0, MAX_TEXT);
+  if (!text) return false;
+  if (state.bones[i].notes.length >= MAX_NOTES) { flash(`That bone is full (${MAX_NOTES} causes). Try another bone.`); return false; }
+  state.bones[i].notes.push({ id: uid(), text, star: false });
+  save(); render(); return true;
+}
+$("addRow").addEventListener("submit", e => {          // wide: the row above the fish
+  e.preventDefault();
+  if (addCause(+$("addBone").value, $("addText").value)) { $("addText").value = ""; $("addText").focus(); }
+});
+fb.addEventListener("submit", e => {                   // phone: the form under each bone
+  e.preventDefault();
+  const i = +e.target.dataset.add;
+  if (addCause(i, e.target.querySelector("input").value)) fb.querySelector(`[data-add="${i}"] input`).focus();
+});
+
+/* ---------- Clicks and typing on the board (one listener each: "event delegation") ---------- */
+fb.addEventListener("click", e => {
+  const plus = e.target.closest("[data-plus]");
+  if (plus) { $("addBone").value = plus.dataset.plus; $("addText").focus(); return; }
+  const del = e.target.closest("[data-del]"), st = e.target.closest("[data-star]");
+  if (del) { const f = findNote(del.dataset.del); f.b.notes = f.b.notes.filter(n => n !== f.n); save(); render(); }
+  if (st)  { const f = findNote(st.dataset.star); f.n.star = !f.n.star; save(); render(); }
+});
+fb.addEventListener("change", e => {                   // renaming a bone
+  if (!e.target.matches("[data-name]")) return;
+  const i = +e.target.dataset.name;
+  state.bones[i].name = e.target.value.trim().slice(0, 24) || DEFAULT_NAMES[i];
+  save(); render();
+});
+fb.addEventListener("keydown", e => {
+  if (e.target.matches("[data-name],[data-edit]") && e.key === "Enter") { e.preventDefault(); e.target.blur(); }
+});
+fb.addEventListener("focusout", e => {                 // phone: editing a cause's text
+  if (!e.target.matches("[data-edit]")) return;
+  const f = findNote(e.target.dataset.edit); if (!f) return;
+  const text = e.target.textContent.trim().slice(0, MAX_TEXT);
+  if (!text) { f.b.notes = f.b.notes.filter(n => n !== f.n); save(); setTimeout(render, 0); return; }
+  if (text === f.n.text) return;
+  f.n.text = text; save();
+  e.target.closest(".note").querySelector(".dig").href = fiveWhys(text);
+  renderLikely();
+});
+
+/* ---------- Wide: the small menu when you tap a cause ---------- */
+function openPop(id) {
+  const f = findNote(id), cz = fb.querySelector(`.cz[data-id="${id}"]`), pop = $("pop");
+  if (!f || !cz || !pop) return;
+  pop.innerHTML = `<button type="button" data-a="star">${f.n.star ? "★ Unstar" : "☆ Likely cause"}</button>
+    <button type="button" data-a="edit">Edit</button>
+    <a href="${fiveWhys(f.n.text)}">5 Whys →</a>
+    <button type="button" class="del" data-a="del">Delete</button>`;
+  pop.dataset.id = id;
+  pop.classList.remove("hidden");
+  const fr = fb.getBoundingClientRect(), r = cz.getBoundingClientRect();
+  pop.style.left = Math.max(0, Math.min(r.left - fr.left - 160, fb.clientWidth - 340)) + "px";
+  pop.style.top = (r.top - fr.top + 18) + "px";
+}
+function closePop() { const p = $("pop"); if (p) p.classList.add("hidden"); }
+fb.addEventListener("click", e => {
+  const pop = e.target.closest("#pop"); if (!pop) return;
+  const btn = e.target.closest("[data-a]"); if (!btn) return;
+  const f = findNote(pop.dataset.id); if (!f) return;
+  if (btn.dataset.a === "star") { f.n.star = !f.n.star; save(); render(); }
+  if (btn.dataset.a === "del")  { f.b.notes = f.b.notes.filter(n => n !== f.n); save(); render(); }
+  if (btn.dataset.a === "edit") {
+    pop.innerHTML = `<input type="text" maxlength="${MAX_TEXT}" value="${esc(f.n.text)}" aria-label="Edit cause"><button type="button" data-a="save">Save</button>`;
+    const inp = pop.querySelector("input"); inp.focus(); inp.select();
+    inp.addEventListener("keydown", k => { if (k.key === "Enter") { k.preventDefault(); pop.querySelector('[data-a="save"]').click(); } });
+  }
+  if (btn.dataset.a === "save") {
+    const t = pop.querySelector("input").value.trim().slice(0, MAX_TEXT);
+    if (t) f.n.text = t; else f.b.notes = f.b.notes.filter(n => n !== f.n);
+    save(); render();
+  }
+});
+document.addEventListener("pointerdown", e => { if (!e.target.closest("#pop,.cz")) closePop(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
+
+/* ---------- Drag and drop (mouse or finger) ----------
+   Wide: press a cause and move. We find the nearest bone and the spot on it,
+         show a white dot there, and drop the cause in that spot.
+   Phone: press the hexagon handle and move; the cause slides between lists.
+   A press without moving is a tap (opens the menu on wide screens).  */
+let drag = null;
+fb.addEventListener("pointerdown", e => {
+  if (e.button > 0) return;
+  if (isWide) {
+    const cz = e.target.closest(".cz"); if (!cz) return;
+    e.preventDefault();
+    drag = { mode: "wide", id: cz.dataset.id, el: cz, x0: e.clientX, y0: e.clientY, started: false };
+  } else {
+    const grip = e.target.closest(".grip"); if (!grip) return;
+    e.preventDefault();
+    drag = { mode: "stack", note: grip.closest(".note"), x0: e.clientX, y0: e.clientY, started: false };
+  }
+});
+
+function startGhost(text, c) {
+  const g = document.createElement("div");
+  g.className = "ghost"; g.textContent = text; g.style.setProperty("--c", c);
+  document.body.appendChild(g); document.body.classList.add("dragging");
+  return g;
+}
+
+// Nearest bone to a point, and how far along it (t from 0 to 1)
+function nearestBone(x, y) {
+  let best = null;
+  lastGeom.bones.forEach(bg => {
+    const vx = bg.B.x - bg.A.x, vy = bg.B.y - bg.A.y;
+    let t = ((x - bg.A.x) * vx + (y - bg.A.y) * vy) / (vx * vx + vy * vy);
+    t = Math.max(0.05, Math.min(0.95, t));
+    const P = lerp(bg.A, bg.B, t), d = Math.hypot(P.x - x, P.y - y);
+    if (!best || d < best.d) best = { i: bg.i, t, P, d };
+  });
+  return best;
+}
+
+window.addEventListener("pointermove", e => {
+  if (!drag) return;
+  if (!drag.started) {
+    if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
+    drag.started = true;
+    if (drag.mode === "wide") {
+      const f = findNote(drag.id);
+      drag.ghost = startGhost(f.n.text, BONE_STYLE[f.i].c);
+      drag.el.classList.add("dim");
+      const hx = fb.querySelector(`[data-hx="${drag.id}"]`); if (hx) hx.classList.add("dim");
+    } else {
+      const r = drag.note.getBoundingClientRect();
+      drag.ghost = startGhost(drag.note.querySelector(".txt").textContent, getComputedStyle(drag.note).getPropertyValue("--c"));
+      drag.ghost.classList.add("li"); drag.ghost.style.width = r.width + "px";
+      drag.dx = drag.x0 - r.left; drag.dy = drag.y0 - r.top;
+      drag.note.classList.add("placeholder");
+    }
+  }
+  e.preventDefault();
+  if (drag.mode === "wide") {
+    drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px";
+    const fr = fb.querySelector(".fish").getBoundingClientRect();
+    drag.hit = nearestBone(e.clientX - fr.left, e.clientY - fr.top);
+    const dot = fb.querySelector(".drop");
+    dot.classList.remove("hidden"); dot.setAttribute("cx", drag.hit.P.x); dot.setAttribute("cy", drag.hit.P.y);
+  } else {
+    drag.ghost.style.left = (e.clientX - drag.dx) + "px"; drag.ghost.style.top = (e.clientY - drag.dy) + "px";
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const bone = under && under.closest("#fb .bone");
+    fb.querySelectorAll(".bone.over").forEach(b => b !== bone && b.classList.remove("over"));
+    if (bone) {
+      bone.classList.add("over");
+      const list = bone.querySelector(".notes");
+      const before = [...list.children].find(li => li !== drag.note && li.getBoundingClientRect().top + li.offsetHeight / 2 > e.clientY);
+      const full = list.children.length >= MAX_NOTES && drag.note.parentNode !== list;
+      if (!full) {
+        if (before) { if (before.previousElementSibling !== drag.note) list.insertBefore(drag.note, before); }
+        else if (list.lastElementChild !== drag.note) list.appendChild(drag.note);
+      }
+    }
+  }
+  // Scroll the page when dragging near the top or bottom edge.
+  if (e.clientY < 60) scrollBy(0, -12); else if (e.clientY > innerHeight - 60) scrollBy(0, 12);
+}, { passive: false });
+
+function endDrag() {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (d.ghost) { d.ghost.remove(); document.body.classList.remove("dragging"); }
+  if (!d.started) { if (d.mode === "wide") openPop(d.id); return; }
+  if (d.mode === "wide") {
+    const f = findNote(d.id), hit = d.hit;
+    if (f && hit) {
+      const target = state.bones[hit.i];
+      if (target !== f.b && target.notes.length >= MAX_NOTES) { flash("That bone is full."); render(); return; }
+      f.b.notes = f.b.notes.filter(n => n !== f.n);
+      // Example: target has 3 causes at t = .26, .51, .75; dropping at t = .6 puts it 3rd.
+      const n = target.notes.length + 1;
+      let idx = 0; while (idx < target.notes.length && tAt(idx, n) < hit.t) idx++;
+      target.notes.splice(idx, 0, f.n);
+    }
+  } else {
+    fb.querySelectorAll(".bone.over").forEach(b => b.classList.remove("over"));
+    // Read the new order from the page: e.g. list 2 now holds ids [a, c, b].
+    const all = {}; state.bones.forEach(b => b.notes.forEach(n => all[n.id] = n));
+    fb.querySelectorAll(".notes").forEach(ul => {
+      state.bones[+ul.dataset.list].notes = [...ul.children].map(li => all[li.dataset.id]).filter(Boolean);
+    });
+  }
+  save(); render();
+}
+window.addEventListener("pointerup", endDrag);
+window.addEventListener("pointercancel", endDrag);
+
+/* ---------- Example and clearing ---------- */
+const EXAMPLE = {
+  problem: "Students arrive late to the 9 am class",
+  notes: [
+    ["Late nights before class", "Friends wait for each other", "★Not sure the class matters"],
+    ["Attendance taken only at 9:15", "No recap of what was missed"],
+    ["Phone alarm snoozed", "Projector takes 5 min to start"],
+    ["★Local train delays on the Western line", "Long queue at the campus lift"],
+    ["Breakfast canteen opens at 8:45"],
+    ["No record of how late, or why"]
+  ]
+};
+$("tryEx").onclick = () => {
+  backup();
+  state = blank(EXAMPLE.problem);
+  EXAMPLE.notes.forEach((list, i) => list.forEach(t => state.bones[i].notes.push({ id: uid(), text: t.replace("★", ""), star: t.startsWith("★") })));
+  save(); syncProblem(); render();
+};
+let clearArmed = false;
+$("clearBtn").onclick = () => {                 // two taps, so one slip doesn't wipe the board
+  if (!clearArmed) { clearArmed = true; $("clearBtn").textContent = "Tap again to clear"; setTimeout(() => { clearArmed = false; $("clearBtn").textContent = "Clear board"; }, 3000); return; }
+  clearArmed = false; $("clearBtn").textContent = "Clear board";
+  backup(); state = blank(); save(); syncProblem(); render();
+};
+
+let flashT;
+function flash(msg) { $("status").textContent = msg; clearTimeout(flashT); flashT = setTimeout(() => $("status").textContent = "", 4000); }
+
+/* ---------- Name and date for the sheet ---------- */
+const nameBox = $("sheetName"), dateBox = $("sheetDate");
+try { nameBox.value = localStorage.getItem("ind-sheet-name") || ""; } catch (e) {}
+nameBox.addEventListener("input", () => { try { localStorage.setItem("ind-sheet-name", nameBox.value); } catch (e) {} });
+dateBox.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);   // today, in local time
+
+/* ---------- Save A4 sheet (PNG) ----------
+   We build a white A4 page off-screen (794 × 1123 px = A4 at 96 dpi),
+   draw the fish again at the sheet's width (714 px inside the margins),
+   then html2canvas takes a picture of it and we download that picture.  */
+$("savePng").onclick = async () => {
+  if (!window.html2canvas) { alert("The PNG maker didn't load. Check your connection and reload the page."); return; }
+  const sheet = $("sheet");
+  const when = dateBox.value ? new Date(dateBox.value + "T12:00").toLocaleDateString("en-IN", { day:"numeric", month:"long", year:"numeric" }) : "";
+  const who = nameBox.value.trim();
+  sheet.innerHTML = `<p class="kick">Fishbone diagram · Invent + Discover</p>
+    <h1>${esc(state.problem.trim() || "Untitled problem")}</h1>
+    <p class="meta">${who ? "Name: " + esc(who) + " · " : ""}${when ? "Date: " + esc(when) : ""}</p>
+    ${fishHTML(714, true).html}`;
+  if ($("likely").querySelector("li")) {
+    sheet.insertAdjacentHTML("beforeend", "<h3>Most likely causes (to check with 5 Whys)</h3>");
+    const list = $("likely").cloneNode(true); list.removeAttribute("id");
+    list.querySelectorAll("a").forEach(a => a.remove());
+    sheet.appendChild(list);
+  }
+  const credits = $("credits").cloneNode(true); credits.removeAttribute("id");
+  sheet.appendChild(credits);
+
+  flash("Making your sheet…");
+  try {
+    const canvas = await window.html2canvas(sheet, { backgroundColor: "#ffffff", scale: 2 });
+    const a = document.createElement("a");
+    a.download = "fishbone-" + (dateBox.value || "sheet") + ".png";
+    a.href = canvas.toDataURL("image/png");
+    document.body.appendChild(a); a.click(); a.remove();
+    flash("Saved. Check your downloads.");
+  } catch (err) {
+    flash("Couldn't make the PNG: " + (err && err.message ? err.message : err));
+  }
+  sheet.innerHTML = "";
+};
+
+syncProblem();
+render();
+</script>
+<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

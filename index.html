@@ -171,6 +171,18 @@ h1,h2,h3{text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.03em}
   animation:id-lit 9s ease-in-out infinite,id-ink 9s step-end infinite;animation-delay:calc(var(--i) * 1s),calc(var(--i) * 1s)}
 .tool-bmc .hub{display:flex;align-items:baseline;gap:6px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 .tool-bmc .hub strong{font:700 26px var(--sans,inherit);letter-spacing:0;background-clip:text;-webkit-background-clip:text;color:transparent}
+/* Fishbone card: a neon fish skeleton, a cause lights up on each bone in turn */
+.tool-fish{position:relative;width:200px;height:200px;flex:none;display:grid;place-items:center}
+.tool-fish::before{content:"";position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(255,123,184,.16),rgba(61,155,255,.12) 55%,transparent 70%)}
+.tool-fish svg{position:relative;width:190px;height:124px;overflow:visible}
+.tool-fish path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tool-fish .fs-sp,.tool-fish .fs-tail{stroke:#e8f6ff;filter:drop-shadow(0 0 4px rgba(232,246,255,.7))}
+.tool-fish .fs-b{stroke:var(--c);filter:drop-shadow(0 0 4px var(--c))}
+.tool-fish .fs-hd{stroke:#FF7BB8;fill:rgba(255,123,184,.14);filter:drop-shadow(0 0 6px #FF7BB8)}
+.tool-fish .fs-eye{fill:#FF7BB8}
+.tool-fish .fs-n{fill:var(--c);opacity:.15;animation:id-fish 6s ease-in-out infinite;animation-delay:calc(var(--i) * .8s)}
+@keyframes id-fish{0%,8%{opacity:.15;filter:none}16%,60%{opacity:1;filter:drop-shadow(0 0 6px var(--c))}75%,100%{opacity:.15;filter:none}}
+.tool-fish em{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:600 12px var(--mono);font-style:normal;letter-spacing:.06em;color:var(--ink2);white-space:nowrap}
 /* GLB studio card: a glowing wireframe cube turning in 3D */
 .tool-trip{position:relative;width:200px;height:200px;flex:none;display:grid;place-items:center}
 .tool-trip::before{content:"";position:absolute;inset:24px;border-radius:50%;background:radial-gradient(circle,rgba(255,43,214,.14),rgba(139,92,246,.12) 55%,transparent 70%)}
@@ -245,7 +257,8 @@ h1,h2,h3{text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.03em}
 .tool-madlib b{min-width:var(--w);padding:7px 10px;border-radius:8px;font:700 13px var(--sans);letter-spacing:0;text-transform:none;color:var(--c);
   background:color-mix(in srgb,var(--c) 14%,#0B0D14);border:1px dashed color-mix(in srgb,var(--c) 55%,transparent);
   animation:id-lit 3s ease-in-out infinite,id-ink 3s step-end infinite;animation-delay:calc(var(--i) * 1s),calc(var(--i) * 1s)}
-@media (prefers-reduced-motion:reduce){.tool-wheel .ring,.tool-wheel b,.tool-tiles b,.tool-funnel b,.tool-madlib b,.tool-grid i,.tool-cube .cube,.tool-fold .fd-sheet,.tool-trip .tp-c span,.tool-bmc b,.tool-aff i,.tool-aff em,.tool-emp b,.tool-jrn .jrn-row b,.tool-jrn .jrn-line,.tool-jrn .jrn-low{animation:none}}
+@media (prefers-reduced-motion:reduce){.tool-wheel .ring,.tool-wheel b,.tool-tiles b,.tool-funnel b,.tool-madlib b,.tool-grid i,.tool-cube .cube,.tool-fold .fd-sheet,.tool-fish .fs-n,.tool-trip .tp-c span,.tool-bmc b,.tool-aff i,.tool-aff em,.tool-emp b,.tool-jrn .jrn-row b,.tool-jrn .jrn-line,.tool-jrn .jrn-low{animation:none}}
+@media (prefers-reduced-motion:reduce){.tool-fish .fs-n{opacity:1}}
 @media (prefers-reduced-motion:reduce){.tool-jrn .jrn-row b{background:var(--c)}.tool-jrn .jrn-line{stroke-dashoffset:0}.tool-jrn .jrn-low{opacity:1}}
 @media (prefers-reduced-motion:reduce){.tool-aff i{left:var(--x1);top:var(--y1);transform:none}.tool-aff em{opacity:1}}
 @media (max-width:760px){.tool-card{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px;padding:26px 22px}.tool-cta{width:100%}.btn-grad{width:100%;justify-content:center}}
