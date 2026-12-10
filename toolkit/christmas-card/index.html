@@ -38,6 +38,9 @@
     --pink: #EC4899;
     --radius: 14px;
   }
+  /* Great Vibes: a script font close to the hand lettering (SIL Open Font
+     Licence; fonts/OFL.txt). Used only on the card, drawn on the canvas. */
+  @font-face { font-family: "Great Vibes"; src: url("fonts/GreatVibes-Regular.woff2") format("woff2"); font-display: swap; }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body {
@@ -305,7 +308,7 @@
 
   <footer>
     <a href="/">Home</a><a href="/#invent">Invent</a><a href="/#discover">Discover</a><a href="/#learn">Learn</a><a href="/#tools">Tools</a><a href="/#insights">Insights</a><a href="/about/">About</a><a href="mailto:hello@inventndiscover.com">hello@inventndiscover.com</a>
-    <div class="method">Layout after the first Christmas card, commissioned by <b>Henry Cole</b> and designed by <b>John Callcott Horsley</b>, London, 1843 (<a href="https://www.vam.ac.uk/articles/the-first-christmas-card" target="_blank" rel="noopener">V&amp;A</a>). Frame: Horsley's 1843 twig-and-ivy frame (public domain), redrawn in neon by Invent + Discover; neon decorations drawn in code by Invent + Discover. Scenes and MoB &amp; Gee by Mohit V. Bhardwaj; MoB &amp; Gee first seen on Instagram on 3 June 2019. Candles, bells and the “A Merry Christmas…” lettering made with Gemini (Google) for Mohit V. Bhardwaj, converted to neon by Invent + Discover.</div>
+    <div class="method">Layout after the first Christmas card, commissioned by <b>Henry Cole</b> and designed by <b>John Callcott Horsley</b>, London, 1843 (<a href="https://www.vam.ac.uk/articles/the-first-christmas-card" target="_blank" rel="noopener">V&amp;A</a>). Frame: Horsley's 1843 twig-and-ivy frame (public domain), redrawn in neon by Invent + Discover; neon decorations drawn in code by Invent + Discover. Scenes and MoB &amp; Gee by Mohit V. Bhardwaj; MoB &amp; Gee first seen on Instagram on 3 June 2019. Candles, bells and the “A Merry Christmas…” lettering made with Gemini (Google) for Mohit V. Bhardwaj, converted to neon by Invent + Discover. Script font: Great Vibes by Robert Leuschke / TypeSETit (SIL Open Font Licence).</div>
     <p>© Invent + Discover, Mumbai</p>
     <p>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</p>
   </footer>
@@ -584,10 +587,10 @@ function dottedLine(x1, x2, y, color) {
 // Split text into lines that fit a width, using as big a font as possible.
 // Example: "A Merry Christmas and A Happy New Year to You" at 38px in a 400px
 // banner → ["A MERRY CHRISTMAS", "AND A HAPPY", "NEW YEAR TO YOU"].
-function fitLines(text, maxW, maxLines, big, small, weight) {
+function fitLines(text, maxW, maxLines, big, small, weight, family = "Geist, system-ui, sans-serif") {
   const words = text.split(/\s+/).filter(Boolean);
   for (let size = big; size >= small; size--) {
-    ctx.font = `${weight} ${size}px Geist, system-ui, sans-serif`;
+    ctx.font = `${weight} ${size}px ${family}`;
     const lines = []; let line = "";
     for (const w of words) {
       const test = line ? line + " " + w : w;
@@ -601,13 +604,13 @@ function fitLines(text, maxW, maxLines, big, small, weight) {
 function greetingOnBanner(text, b, color) {
   if (!text) return;
   ctx.save();
-  const script = tinted("greeting-1843.webp", printMode ? "#4a1238" : "#ff5fe0");
-  if (text === GREETINGS[0] && script) {
+  const lettering = tinted("greeting-1843.webp", printMode ? "#4a1238" : "#ff5fe0");
+  if (text === GREETINGS[0] && lettering) {
     // Cole's own wording, in hand lettering (white lines painted pink, like the frame)
     const box = { x: b.x - 10, y: b.y + 4, w: b.w + 20, h: b.h - 36 };
-    const k = Math.min(box.w / script.width, box.h / script.height), w = script.width * k, h = script.height * k;
+    const k = Math.min(box.w / lettering.width, box.h / lettering.height), w = lettering.width * k, h = lettering.height * k;
     if (!printMode) { ctx.shadowColor = "rgba(255,43,214,0.8)"; ctx.shadowBlur = 10; }
-    ctx.drawImage(script, box.x + (box.w - w) / 2, box.y + (box.h - h) / 2, w, h);
+    ctx.drawImage(lettering, box.x + (box.w - w) / 2, box.y + (box.h - h) / 2, w, h);
     ctx.restore(); return;
   }
   if (text === GREETINGS[0]) {
@@ -616,9 +619,9 @@ function greetingOnBanner(text, b, color) {
       .forEach(([t, size, dy]) => label(t, b.x + b.w / 2, b.y + b.h / 2 - 4 + dy, size, color, 600, "center"));
     ctx.restore(); return;
   }
-  const { lines, size } = fitLines(text.toUpperCase(), b.w - 60, 4, 40, 18, 600);
-  const lh = size * 1.22, y0 = b.y + b.h / 2 - 6 - (lines.length - 1) * lh / 2;
-  lines.forEach((l, i) => label(l, b.x + b.w / 2, y0 + i * lh, size, color, 600, "center"));
+  const { lines, size } = fitLines(text, b.w - 40, 3, 60, 28, 400, SCRIPT);
+  const lh = size * 1.05, y0 = b.y + b.h / 2 + 4 - (lines.length - 1) * lh / 2;
+  lines.forEach((l, i) => script(l, b.x + b.w / 2, y0 + i * lh, size, "#ff5fe0", "center"));
   ctx.restore();
 }
 
@@ -636,6 +639,25 @@ function label(text, x, y, size, color, weight = 500, align = "center", fitWidth
   ctx.fillText(text, x, y);
   ctx.shadowBlur = 0; ctx.fillStyle = "#fff"; ctx.globalAlpha = 0.6; ctx.fillText(text, x, y);
   ctx.restore();
+}
+
+// Script text (Great Vibes) with the same neon glow as label().
+// Example: script("Asha & family", 380, 30, 40, C.white, "left", 560)
+// shrinks the name until it is no wider than 560.
+const SCRIPT = '"Great Vibes", "Segoe Script", cursive';
+function script(text, x, y, size, color, align = "left", fitWidth = 0) {
+  if (!text) return 0;
+  ctx.save();
+  ctx.font = `${size}px ${SCRIPT}`;
+  while (fitWidth && size > 18 && ctx.measureText(text).width > fitWidth) { size -= 1; ctx.font = `${size}px ${SCRIPT}`; }
+  ctx.textAlign = align; ctx.textBaseline = "middle";
+  const width = ctx.measureText(text).width;        // returned, so the next word can start after it
+  if (printMode) { ctx.fillStyle = PRINT_OF[color] || C.text; ctx.fillText(text, x, y); ctx.restore(); return width; }
+  ctx.shadowColor = color; ctx.shadowBlur = 14; ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+  ctx.shadowBlur = 0; ctx.fillStyle = "#fff"; ctx.globalAlpha = 0.45; ctx.fillText(text, x, y);
+  ctx.restore();
+  return width;
 }
 
 // Draw a picture to fit inside a box ("contain"), sitting on the box's bottom edge.
@@ -689,14 +711,15 @@ function drawCard(target, opts = {}) {
   drawFrame(frameColor);
 
   // Words, where Cole's card had them
-  label("To", 322, 34, 30, C.cyan, 600, "left");
-  dottedLine(368, 968, 48, C.cyan);
-  label(state.to, 380, 30, 26, C.white, 400, "left", 570);
+  // "To" first; the name starts 16px after however wide "To" came out
+  const toEnd = 318 + script("To", 318, 30, 46, C.cyan) + 16;
+  dottedLine(toEnd - 6, 968, 48, C.cyan);
+  script(state.to, toEnd, 26, 40, C.white, "left", 968 - toEnd);
   greetingOnBanner(state.greet, L.banner, C.pink);
-  label("From", 760, 766, 26, C.cyan, 600, "left");
-  dottedLine(832, 1052, 778, C.cyan);
-  if (state.from) label(state.from, 842, 762, 24, C.white, 400, "left", 205);
-  label("Xmas " + xmasYear(), 1250, 766, 26, C.violet, 600, "right");          // Horsley wrote "Xmasse 1843" here
+  const fromEnd = 740 + script("From", 740, 762, 44, C.cyan) + 14;
+  dottedLine(fromEnd - 6, 1052, 778, C.cyan);
+  if (state.from) script(state.from, fromEnd, 758, 38, C.white, "left", 1052 - fromEnd);
+  script("Xmas " + xmasYear(), 1252, 760, 42, C.violet, "right");              // Horsley wrote "Xmasse 1843" here
   // In place of "Published at Summerly's Home Treasury Office": the credit
   label("After the first Christmas card, 1843:", 112, 754, 14, C.violet, 500, "left");
   label("J. C. Horsley for Henry Cole, London", 112, 774, 14, C.violet, 500, "left");
@@ -953,6 +976,7 @@ refreshControls();
 go(1, false);
 render();
 document.fonts.ready.then(render);   // redraw once Geist has loaded, so the card text uses it
+document.fonts.load('40px "Great Vibes"').then(render, () => {});   // …and once the script font has loaded
 </script>
 <script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
