@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Card Designer · Invent + Discover</title>
+<meta name="description" content="Design your own Christmas card in the layout of the first Christmas card (London, 1843): a centre picture, two side panels and a greeting. Neon decorations, your own photo, MoB &amp; Gee. Save a printable A4 card or a phone image. Free, in your browser.">
+<link rel="canonical" href="https://inventndiscover.com/toolkit/christmas-card/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Invent + Discover">
+<meta property="og:title" content="Christmas Card Designer · Invent + Discover">
+<meta property="og:description" content="Design a neon Christmas card in the layout of the very first one, from 1843. Print it on A4 or save it for your phone. Free, in your browser.">
+<meta property="og:url" content="https://inventndiscover.com/toolkit/christmas-card/"><meta property="og:image" content="https://inventndiscover.com/toolkit/christmas-card/art/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#05060A">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Christmas Card Designer","url":"https://inventndiscover.com/toolkit/christmas-card/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!--
+  ============================================================
+  PART 1 — CSS (how the page looks)
+  Same tokens and type scale as the other tools (POV, How Might We):
+  page title 60 → step title 28 → inputs 17 → body 15 → labels 12.
+  The card itself is NOT made of HTML: it is drawn on a <canvas>
+  (see PART 3), which is why saving it as a picture is easy.
+  ============================================================
+-->
+<style>
+  :root {
+    --bg: #05060A;
+    --panel: rgba(255,255,255,0.035);
+    --line: rgba(255,255,255,0.09);
+    --text: #EDEEF5;
+    --muted: #8A8FA3;
+    --violet: #8B5CF6;
+    --blue: #3B82F6;
+    --pink: #EC4899;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; color: var(--text);
+    font-family: "Geist", -apple-system, "Segoe UI", system-ui, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(600px 400px at 10% -5%, rgba(139,92,246,0.22), transparent 70%),
+      radial-gradient(500px 400px at 95% 10%, rgba(236,72,153,0.14), transparent 70%),
+      radial-gradient(700px 500px at 50% 110%, rgba(59,130,246,0.14), transparent 70%),
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: auto, auto, auto, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
+
+  /* ---------- Header ---------- */
+  header { padding: 30px 0 14px; }
+  .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .back:hover { color: var(--text); }
+  .pill {
+    display: inline-block; margin: 14px 0 10px; padding: 5px 12px;
+    border: 1px solid rgba(139,92,246,0.5); border-radius: 999px;
+    font-size: 12px; letter-spacing: 0.12em; color: #C4B5FD;
+    box-shadow: 0 0 18px rgba(139,92,246,0.25);
+  }
+  h1 {
+    margin: 0; font-size: clamp(36px, 7vw, 60px); line-height: 1;
+    text-shadow: 0 0 24px rgba(139,92,246,0.55), 0 0 60px rgba(236,72,153,0.25);
+  }
+  .lede { color: var(--muted); font-size: 17px; line-height: 1.5; margin: 12px 0 0; max-width: 720px; }
+
+  /* ---------- Layout: card preview + one step at a time ----------
+     Desktop: card on the left, the step on the right.
+     Phone (under 860px): stacked vertically, card first. */
+  .studio { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(330px, 1fr); gap: 18px; align-items: start; margin-top: 18px; }
+  @media (max-width: 860px) { .studio { grid-template-columns: 1fr; } }
+  .preview { position: sticky; top: 12px; }
+  @media (max-width: 860px) { .preview { position: static; } }
+  #card {
+    width: 100%; height: auto; display: block; border-radius: 12px;
+    border: 1px solid var(--line); box-shadow: 0 0 40px rgba(139,92,246,0.18);
+    background: #05060A;
+  }
+  #card.can-drag { cursor: grab; touch-action: none; }  /* touch-action:none = a finger drag moves the item, not the page */
+  #card.dragging { cursor: grabbing; }
+  .hint { color: var(--muted); font-size: 13px; margin: 8px 2px 0; line-height: 1.45; }
+
+  /* ---------- Step tracker: 1 · 2 · 3 · 4 ---------- */
+  .track { display: flex; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+  .track li {
+    flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);
+    padding-top: 10px; border-top: 3px solid rgba(255,255,255,0.08); cursor: pointer;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .track li b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; border: 1px solid var(--line); flex: none; }
+  .track li.done { border-top-color: rgba(139,92,246,0.6); }
+  .track li.now { border-top-color: var(--pink); color: var(--text); }
+  .track li.now b { background: linear-gradient(135deg, var(--violet), var(--pink)); border: none; box-shadow: 0 0 12px rgba(236,72,153,0.5); }
+
+  /* ---------- Step card ---------- */
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; backdrop-filter: blur(6px); }
+  .stage h2 { margin: 0 0 6px; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; }
+  .stage .sub { color: var(--muted); margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
+  .label { display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px; font-weight: 500; }
+  .label:first-of-type { margin-top: 0; }
+
+  /* Picture choices: little thumbnails */
+  .picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pick {
+    font: inherit; color: var(--text); cursor: pointer; text-align: center;
+    background: rgba(0,0,0,0.35); border: 1px solid var(--line); border-radius: 12px;
+    padding: 6px 6px 8px; display: flex; flex-direction: column; gap: 6px; align-items: center; font-size: 13px;
+  }
+  .pick img, .pick .ph { width: 100%; aspect-ratio: 1.2; object-fit: contain; border-radius: 8px; background: #0A0B14; display: grid; place-items: center; font-size: 26px; }
+  .pick:hover { border-color: rgba(255,255,255,0.25); }
+  .pick.on { border-color: var(--pink); box-shadow: 0 0 16px rgba(236,72,153,0.35); }
+
+  /* Small chips (side panels, border colours, greetings) */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font: inherit; font-size: 14px; color: var(--text); cursor: pointer;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px;
+  }
+  .chip:hover { border-color: rgba(255,255,255,0.25); }
+  .chip.on { border-color: var(--pink); background: rgba(236,72,153,0.12); box-shadow: 0 0 12px rgba(236,72,153,0.25); }
+  .chip i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+
+  input[type=text] {
+    width: 100%; background: rgba(0,0,0,0.35); color: var(--text);
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: 17px;
+  }
+  input[type=text]:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139,92,246,0.3); }
+  input[type=range] { width: 100%; accent-color: var(--pink); }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row > * { flex: 1; }
+  .count { font-size: 12px; color: var(--muted); text-align: right; margin-top: 4px; }
+
+  button, .btn {
+    font: inherit; font-size: 15px; color: var(--text); cursor: pointer; text-decoration: none;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  button:hover, .btn:hover { border-color: rgba(255,255,255,0.25); }
+  .primary { background: linear-gradient(135deg, var(--violet), var(--pink)); border: none; box-shadow: 0 0 22px rgba(139,92,246,0.45); font-weight: 700; }
+  .link { background: none; border: none; color: #C4B5FD; padding: 4px 0; font-size: 14px; }
+  .link:hover { text-decoration: underline; }
+  .nav { display: flex; align-items: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .nav .grow { flex: 1; }
+  .saves { display: grid; gap: 10px; }
+  .saves button { width: 100%; }
+  .note { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 10px 0 0; }
+  .note b { color: var(--text); font-weight: 500; }
+  .toggle { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+  /* ---------- About + footer ---------- */
+  details.about { margin-top: 28px; }
+  details.about summary { cursor: pointer; font-weight: 500; font-size: 17px; }
+  details.about p, details.about li { color: var(--muted); line-height: 1.6; }
+  details.about p { margin: 12px 0 0; }
+  details.about b { color: var(--text); font-weight: 500; }
+  details.about a, footer .method a { color: #C4B5FD; }
+  details.about ul { padding-left: 18px; margin: 8px 0 0; }
+  footer { margin-top: 36px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  footer a { color: var(--muted); margin-right: 14px; display: inline-block; margin-bottom: 6px; text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  footer .method { margin-top: 10px; }
+  footer .method a { margin: 0; display: inline; }
+  footer p { margin: 8px 0 0; }
+
+  @media (max-width: 560px) {
+    .track li span { display: none; }
+    .nav .primary { flex: 1; }
+    .stage h2 { font-size: 24px; }
+    .picks { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+<script src="/favicon-pulse.js" defer></script></head>
+<body>
+<!--
+  ============================================================
+  PART 2 — HTML (what's on the page)
+  Left: the card (<canvas id="card">), always visible.
+  Right: four "stages", only one shown at a time:
+    #stage1 Picture → #stage2 Decorate → #stage3 Words → #stage4 Save
+  ============================================================
+-->
+<div class="wrap">
+  <header>
+    <a class="back" href="/#tools">← All tools</a><br>
+    <span class="pill">TOOL · CHRISTMAS CARD</span>
+    <h1>Christmas Card Designer</h1>
+    <p class="lede">Make a card in the layout of the very first Christmas card, from London in 1843: a picture in the middle, two side panels and a greeting. Then print it or save it for your phone.</p>
+  </header>
+
+  <div class="studio">
+    <div class="preview">
+      <canvas id="card" width="1300" height="800" aria-label="Your Christmas card preview"></canvas>
+      <p class="hint" id="dragHint" hidden>Tip: drag MoB &amp; Gee (or your photo) on the card to move them.</p>
+    </div>
+
+    <div>
+      <ol class="track" id="track">
+        <li data-go="1"><b>1</b><span>Picture</span></li>
+        <li data-go="2"><b>2</b><span>Decorate</span></li>
+        <li data-go="3"><b>3</b><span>Words</span></li>
+        <li data-go="4"><b>4</b><span>Save</span></li>
+      </ol>
+
+      <!-- STEP 1: centre picture -->
+      <section class="card stage" id="stage1">
+        <h2>Pick the centre picture</h2>
+        <p class="sub">Cole's 1843 card had a family toasting in the middle. Choose a scene, the neon tree, or your own photo or drawing.</p>
+        <div class="picks" id="scenePicks">
+          <button class="pick" data-scene="family"><img src="art/family.webp" alt="">Family table</button>
+          <button class="pick" data-scene="street"><img src="art/street.webp" alt="">Mumbai lane</button>
+          <button class="pick" data-scene="window"><img src="art/window.webp" alt="">Window</button>
+          <button class="pick" data-scene="tree"><span class="ph">🎄</span>Neon tree</button>
+          <button class="pick" data-scene="photo"><span class="ph" id="photoThumb">📷</span>Your photo</button>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        <div id="photoTools" hidden>
+          <span class="label" style="margin-top:16px">Photo size</span>
+          <input type="range" id="photoZoom" min="100" max="300" value="100" aria-label="Photo size">
+          <p class="note">Drag the photo on the card to move it. <b>Your photo stays in this browser</b>: nothing is uploaded, and it isn't kept after you close the page.</p>
+          <button class="link" id="photoAgain">Choose a different photo</button>
+        </div>
+        <div class="nav"><span class="grow"></span><button class="primary" data-next="2">Next: decorate →</button></div>
+      </section>
+
+      <!-- STEP 2: side panels, border, characters -->
+      <section class="card stage" id="stage2" hidden>
+        <h2>Decorate the sides</h2>
+        <p class="sub">In 1843 the side panels showed acts of giving. Fill yours with neon decorations.</p>
+        <span class="label">Left panel</span>
+        <div class="chips" data-side="left"></div>
+        <span class="label">Right panel</span>
+        <div class="chips" data-side="right"></div>
+        <span class="label">Ribbon border</span>
+        <div class="chips" id="borderChips"></div>
+        <span class="label">MoB &amp; Gee (optional)</span>
+        <div class="chips" id="charChips">
+          <button class="chip" data-char="">None</button>
+          <button class="chip" data-char="wave">Waving</button>
+          <button class="chip" data-char="toast">Cutting-chai toast</button>
+        </div>
+        <div id="charTools" hidden>
+          <span class="label" style="margin-top:14px">Their size</span>
+          <input type="range" id="charSize" min="140" max="560" value="300" aria-label="MoB and Gee size">
+          <p class="note">Drag them anywhere on the card.</p>
+        </div>
+        <div class="nav"><button data-next="1">← Back</button><span class="grow"></span><button class="primary" data-next="3">Next: words →</button></div>
+      </section>
+
+      <!-- STEP 3: words -->
+      <section class="card stage" id="stage3" hidden>
+        <h2>Write the words</h2>
+        <p class="sub">Cole's card left a “To:” line at the top, so one design could go to everyone he knew.</p>
+        <span class="label">To</span>
+        <input type="text" id="toInput" maxlength="36" placeholder="e.g. Asha &amp; family">
+        <span class="label">Greeting</span>
+        <div class="chips" id="greetChips"></div>
+        <input type="text" id="greetInput" maxlength="64" style="margin-top:8px" aria-label="Greeting">
+        <div class="count" id="greetCount"></div>
+        <span class="label">From</span>
+        <input type="text" id="fromInput" maxlength="36" placeholder="Your name">
+        <div class="nav"><button data-next="2">← Back</button><span class="grow"></span><button class="primary" data-next="4">Next: save →</button></div>
+      </section>
+
+      <!-- STEP 4: save -->
+      <section class="card stage" id="stage4" hidden>
+        <h2>Save your card</h2>
+        <p class="sub">Print it and fold it, or send it from your phone.</p>
+        <div class="saves">
+          <button class="primary" id="saveA4">Save A4 card to print (PNG)</button>
+          <button id="savePhone">Save phone image (PNG)</button>
+          <button id="sharePhone" hidden>Share…</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="inkSave" checked> Print on white paper (saves ink)</label>
+        <p class="note"><b>A4:</b> print on one side, then fold the top half back along the dashed line. The design is the front, the fold is the top of the card, and the back has space for a handwritten message.</p>
+        <div class="nav"><button data-next="3">← Back</button><span class="grow"></span><button class="link" id="restartBtn">Start a new card</button></div>
+      </section>
+    </div>
+  </div>
+
+  <details class="card about" id="where">
+    <summary>Where it comes from: the first Christmas card, 1843</summary>
+    <p>In December 1843, <b>Henry Cole</b> (1808–1882), a London civil servant who had helped bring in the Penny Post and who later became the first director of the museum we now call the <b>V&amp;A</b>, had too many Christmas letters to answer. He asked his friend, the artist <b>John Callcott Horsley</b> (1817–1903), to draw a card he could send instead. Cole's diary for 17 December 1843 says Horsley came that evening with his design.</p>
+    <p>The card is a <b>triptych</b>, three panels in one: in the middle, three generations of a family raise a toast; on each side, black-and-white scenes of giving (feeding the hungry, clothing the poor), all framed by a rustic trellis. At the top is a “<b>To:</b>” line for the name, and under the picture the greeting “<b>A Merry Christmas and A Happy New Year to You</b>”. About <b>1,000 copies</b> were printed as lithographs and coloured by hand; those Cole didn't need were sold for a shilling each at his shop, Felix Summerly's Home Treasury, in London. It was the same year Charles Dickens published <i>A Christmas Carol</i>.</p>
+    <p>On the copy he sent to Cole, Horsley drew a tiny self-portrait in place of a signature, with the date “Xmasse 1843”. That's why your card carries a small “Xmas” date in the corner.</p>
+    <p>See the original card: <a href="https://www.vam.ac.uk/articles/the-first-christmas-card" target="_blank" rel="noopener">V&amp;A, “The first Christmas card”</a> · <a href="https://artsandculture.google.com/asset/the-first-commercially-produced-christmas-card-horsley-john-c/SgHtjUfdqg4UoA" target="_blank" rel="noopener">The Postal Museum's copy</a>.</p>
+    <p><b>Sources</b></p>
+    <ul>
+      <li><a href="https://www.vam.ac.uk/articles/the-first-christmas-card" target="_blank" rel="noopener">V&amp;A: The first Christmas card</a></li>
+      <li><a href="https://collections.vam.ac.uk/item/O1370293/christmas-card-to-henry-christmas-card-horsley-john-callcott/christmas-card--to-henry-christmas-card-horsley-john-callcott" target="_blank" rel="noopener">V&amp;A collections: Christmas card to Henry Cole, “Xmasse 1843”</a></li>
+      <li><a href="https://artsandculture.google.com/story/christmas-through-the-post-british-postal-museum/vwWRgRRsWhIA8A" target="_blank" rel="noopener">The Postal Museum: Christmas through the Post</a></li>
+      <li><a href="https://www.britannica.com/topic/Christmas-card" target="_blank" rel="noopener">Britannica: Christmas card</a></li>
+      <li><a href="https://blogs.bodleian.ox.ac.uk/jjcoll/tag/christmas-cards/" target="_blank" rel="noopener">Bodleian Libraries, John Johnson Collection: The surprising story of the Christmas card</a></li>
+    </ul>
+    <p>This page is made by Invent + Discover. Your card is drawn in your browser; nothing you type or add is uploaded.</p>
+  </details>
+
+  <footer>
+    <a href="/">Home</a><a href="/#invent">Invent</a><a href="/#discover">Discover</a><a href="/#learn">Learn</a><a href="/#tools">Tools</a><a href="/#insights">Insights</a><a href="/about/">About</a><a href="mailto:hello@inventndiscover.com">hello@inventndiscover.com</a>
+    <div class="method">Layout after the first Christmas card, commissioned by <b>Henry Cole</b> and designed by <b>John Callcott Horsley</b>, London, 1843 (<a href="https://www.vam.ac.uk/articles/the-first-christmas-card" target="_blank" rel="noopener">V&amp;A</a>). Neon decorations drawn in code by Invent + Discover. Scenes and MoB &amp; Gee by Mohit V. Bhardwaj; MoB &amp; Gee first seen on Instagram on 3 June 2019.</div>
+    <p>© Invent + Discover, Mumbai</p>
+    <p>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</p>
+  </footer>
+</div>
+
+<!--
+  ============================================================
+  PART 3 — JavaScript (how it behaves)
+    3a. Settings + saved state
+    3b. Colours, and the neon "tube" trick
+    3c. Decorations (star, snowflake, holly, bell, candle, tree)
+    3d. The 1843 layout (border, panels, words)
+    3e. drawCard(): paints the whole card onto any canvas
+    3f. Dragging MoB & Gee and the photo
+    3g. The step-by-step controls
+    3h. Saving: A4 with fold guide, and a phone image
+  ============================================================
+-->
+<script>
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => [...document.querySelectorAll(sel)];
+
+// ---------- 3a. Settings + saved state ----------
+// The card is designed on a 1300 × 800 "drawing board" (the same shape as
+// Cole's card, 130 × 80 mm). Bigger saves just scale this board up.
+const W = 1300, H = 800;
+
+const SIDES = { candles: "Candles", bells: "Bells", star: "Star & holly", snow: "Snowflakes", tree: "Little tree" };
+const BORDERS = { pink: ["Pink & violet", "#ff2bd6", "#a78bfa"], ice: ["Ice blue", "#00f0ff", "#5b8cff"], gold: ["Gold & green", "#ffb300", "#b6ff3b"] };
+const GREETINGS = [
+  "A Merry Christmas and A Happy New Year to You",   // Cole's own words, 1843
+  "Merry Christmas from Mumbai!",
+  "Season's greetings",
+  "Merry Christmas & a Happy New Year",
+  "क्रिसमस की शुभकामनाएँ (Merry Christmas)"
+];
+const DEFAULT = {
+  scene: "family", left: "candles", right: "bells", border: "pink",
+  char: "", charX: 1160, charY: 752, charH: 210,
+  to: "", greet: GREETINGS[0], from: ""
+};
+// Saved in this browser only (localStorage), so a refresh doesn't lose the card.
+// Example of what's stored: {"scene":"street","left":"snow","to":"Asha",...}
+const KEY = "ind-xmas-card-v1";
+let state = { ...DEFAULT };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+if (!state.from) state.from = localStorage.getItem("ind-sheet-name") || "";   // name shared with the other tools
+if (state.scene === "photo") state.scene = "family";                         // photos are never saved
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); if (state.from) localStorage.setItem("ind-sheet-name", state.from); } catch (e) {}
+}
+
+// The photo lives only in memory (a variable), never in storage.
+let photo = null, photoZoom = 1, photoDX = 0, photoDY = 0;
+
+// The art files: see-through WebP pictures (made from Mohit's flat drawings).
+const ART = {};
+for (const name of ["family", "street", "window", "mobgee-wave", "mobgee-toast"]) {
+  const im = new Image();
+  im.onload = () => render();          // redraw as each picture arrives
+  im.src = "art/" + name + ".webp";
+  ART[name] = im;
+}
+const ready = (im) => im && im.complete && im.naturalWidth > 0;
+
+// ---------- 3b. Colours, and the neon "tube" trick ----------
+// Two palettes: NEON for the screen and phone image, PRINT for white paper
+// (light neon colours would almost vanish on white, so print uses deeper ones).
+const NEON  = { bg: "#05060A", violet: "#a78bfa", blue: "#5b8cff", pink: "#ff2bd6", cyan: "#00f0ff", lime: "#b6ff3b", amber: "#ffb300", white: "#ecebff", text: "#ecebff" };
+const PRINT = { bg: "#ffffff", violet: "#6d28d9", blue: "#1d4ed8", pink: "#be185d", cyan: "#0e7490", lime: "#3f6212", amber: "#b45309", white: "#475569", text: "#1e1b2e" };
+const PRINT_OF = { "#ff2bd6": PRINT.pink, "#a78bfa": PRINT.violet, "#00f0ff": PRINT.cyan, "#5b8cff": PRINT.blue, "#ffb300": PRINT.amber, "#b6ff3b": PRINT.lime };
+
+let ctx;          // the canvas we are drawing on right now
+let C = NEON;     // the palette in use right now
+let printMode = false;
+
+// Every neon line is drawn three times:
+//   1) a wide, faint, blurred halo   2) the coloured line   3) a thin white "hot" core.
+// Example: neon(() => ctx.arc(100, 100, 20, 0, 2 * Math.PI), C.pink, 2) draws a glowing pink ring.
+// In print mode only pass 2 is drawn, so the lines stay crisp on paper.
+function neon(path, color, w = 3, fill = null) {
+  if (printMode) color = PRINT_OF[color] || color;
+  ctx.save();
+  ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = color;
+  if (!printMode) {
+    ctx.shadowColor = color;
+    ctx.globalAlpha = 0.35; ctx.lineWidth = w * 3.2; ctx.shadowBlur = 26;
+    ctx.beginPath(); path(); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.shadowBlur = 12;
+  }
+  ctx.lineWidth = w;
+  ctx.beginPath(); path();
+  if (fill) { ctx.fillStyle = printMode ? "rgba(0,0,0,0.04)" : fill; ctx.fill(); }
+  ctx.stroke();
+  if (!printMode) {
+    ctx.globalAlpha = 0.85; ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1, w * 0.35); ctx.shadowBlur = 0;
+    ctx.beginPath(); path(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// ---------- 3c. Decorations ----------
+// Each is a small function: give it a position and a size, it draws itself.
+function star(cx, cy, R, color = C.amber, points = 5) {
+  neon(() => {
+    for (let i = 0; i < points * 2; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / points, r = i % 2 ? R * 0.45 : R;  // odd points go in, even go out
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+  }, color, 2.5, "rgba(255,179,0,0.12)");
+}
+
+function snowflake(cx, cy, s, color = C.cyan) {
+  neon(() => {
+    for (let i = 0; i < 6; i++) {                       // six arms, 60° apart
+      const a = i * Math.PI / 3, cos = Math.cos(a), sin = Math.sin(a);
+      ctx.moveTo(cx, cy); ctx.lineTo(cx + cos * s, cy + sin * s);
+      for (const f of [0.45, 0.72]) {                   // two little V branches on each arm
+        const bx = cx + cos * s * f, by = cy + sin * s * f, b = s * 0.26;
+        for (const side of [-1, 1]) {
+          const ba = a + side * 0.75;
+          ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(ba) * b, by + Math.sin(ba) * b);
+        }
+      }
+    }
+  }, color, 1.6);
+}
+
+function hollyLeaf(x, y, len, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  const pts = [], n = 4;
+  for (let i = 0; i <= n; i++) { const t = i / n, w = Math.sin(t * Math.PI) * len * 0.32; pts.push([t * len, -(i % 2 ? w : w * 0.55)]); }
+  for (let i = n; i >= 0; i--) { const t = i / n, w = Math.sin(t * Math.PI) * len * 0.32; pts.push([t * len, (i % 2 ? w : w * 0.55)]); }
+  neon(() => {
+    pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));   // spiky outline
+    ctx.closePath();
+    ctx.moveTo(0, 0); ctx.lineTo(len * 0.9, 0);                                   // middle vein
+  }, C.lime, 2, "rgba(182,255,59,0.08)");
+  ctx.restore();
+}
+function holly(cx, cy, s, rot = 0) {
+  hollyLeaf(cx, cy, s, rot - 0.5);
+  hollyLeaf(cx, cy, s, rot + 0.5);
+  for (const [dx, dy] of [[-0.12, -0.12], [0.1, -0.16], [0, 0.06]]) {
+    neon(() => ctx.arc(cx + dx * s, cy + dy * s, s * 0.11, 0, Math.PI * 2), C.pink, 2, "rgba(255,43,214,0.35)");
+  }
+}
+
+function bell(cx, cy, s) {
+  neon(() => {
+    ctx.moveTo(cx - s * 0.5, cy + s * 0.45);
+    ctx.bezierCurveTo(cx - s * 0.42, cy + s * 0.1, cx - s * 0.38, cy - s * 0.45, cx, cy - s * 0.5);
+    ctx.bezierCurveTo(cx + s * 0.38, cy - s * 0.45, cx + s * 0.42, cy + s * 0.1, cx + s * 0.5, cy + s * 0.45);
+    ctx.quadraticCurveTo(cx, cy + s * 0.58, cx - s * 0.5, cy + s * 0.45);
+  }, C.amber, 2.4, "rgba(255,179,0,0.08)");
+  neon(() => ctx.arc(cx, cy + s * 0.6, s * 0.08, 0, Math.PI * 2), C.amber, 2);   // clapper
+  neon(() => ctx.arc(cx, cy - s * 0.58, s * 0.08, 0, Math.PI * 2), C.amber, 2);  // top loop
+}
+
+function candle(cx, base, h, w, color) {
+  neon(() => ctx.rect(cx - w / 2, base - h, w, h), color, 2.2, "rgba(167,139,250,0.08)");
+  neon(() => { ctx.moveTo(cx, base - h); ctx.lineTo(cx, base - h - 8); }, C.white, 1.4);   // wick
+  const fy = base - h - 10;
+  neon(() => {                                                                             // flame (teardrop)
+    ctx.moveTo(cx, fy - w * 0.95);
+    ctx.bezierCurveTo(cx + w * 0.42, fy - w * 0.4, cx + w * 0.3, fy + w * 0.05, cx, fy + 2);
+    ctx.bezierCurveTo(cx - w * 0.3, fy + w * 0.05, cx - w * 0.42, fy - w * 0.4, cx, fy - w * 0.95);
+  }, C.amber, 2, "rgba(255,179,0,0.45)");
+  neon(() => { ctx.moveTo(cx - w * 0.25, base - h); ctx.quadraticCurveTo(cx - w * 0.3, base - h + 14, cx - w * 0.18, base - h + 22); }, color, 1.4);  // wax drip
+}
+
+function tree(cx, base, h) {
+  const tiers = 4, top = base - h;
+  neon(() => {
+    ctx.moveTo(cx, top);
+    for (let i = 1; i <= tiers; i++) { const y = top + h * 0.85 * i / tiers, half = h * 0.12 + h * 0.36 * i / tiers; ctx.lineTo(cx + half, y); ctx.lineTo(cx + half * 0.55, y); }
+    for (let i = tiers; i >= 1; i--) { const y = top + h * 0.85 * i / tiers, half = h * 0.12 + h * 0.36 * i / tiers; ctx.lineTo(cx - half * 0.55, y); ctx.lineTo(cx - half, y); }
+    ctx.closePath();
+  }, C.lime, 2.6, "rgba(182,255,59,0.06)");
+  neon(() => ctx.rect(cx - h * 0.05, base - h * 0.15, h * 0.1, h * 0.15), C.violet, 2);       // trunk
+  [[0.38, C.pink], [0.6, C.cyan], [0.8, C.pink]].forEach(([t, col]) => {                        // garlands
+    const y = top + h * t, half = h * 0.1 + h * 0.4 * t;
+    neon(() => { ctx.moveTo(cx - half * 0.75, y - 10 * h / 330); ctx.quadraticCurveTo(cx, y + 18 * h / 330, cx + half * 0.75, y - 4 * h / 330); }, col, 1.6);
+  });
+  [[-0.08, 0.3, C.amber], [0.12, 0.46, C.pink], [-0.18, 0.66, C.cyan], [0.2, 0.7, C.amber], [0.02, 0.55, C.violet]]
+    .forEach(([dx, t, col]) => neon(() => ctx.arc(cx + dx * h, top + h * t, Math.max(3, 6 * h / 330), 0, Math.PI * 2), col, 1.8, "rgba(255,255,255,0.15)"));
+  star(cx, top - 6 * h / 330, h * 0.09, C.amber);
+}
+
+// One function per side-panel choice. p = {x, y, w, h} of the panel.
+const SIDE_DRAW = {
+  candles(p) {
+    const cx = p.x + p.w / 2, base = p.y + p.h - 60;
+    candle(cx - 58, base, 120, 30, C.violet);
+    candle(cx, base, 190, 34, C.pink);
+    candle(cx + 58, base, 150, 30, C.violet);
+    holly(cx, base + 8, 56, -Math.PI / 2);
+    snowflake(p.x + 60, p.y + 60, 16); star(p.x + p.w - 55, p.y + 70, 14);
+  },
+  bells(p) {
+    const cx = p.x + p.w / 2, cy = p.y + 180, s = 110;
+    bell(cx - s * 0.36, cy + s * 0.2, s * 0.8);
+    bell(cx + s * 0.36, cy + s * 0.2, s * 0.8);
+    neon(() => {                                                             // the bow
+      ctx.moveTo(cx, cy - s * 0.45);
+      ctx.bezierCurveTo(cx - s * 0.35, cy - s * 0.85, cx - s * 0.5, cy - s * 0.3, cx, cy - s * 0.45);
+      ctx.bezierCurveTo(cx + s * 0.35, cy - s * 0.85, cx + s * 0.5, cy - s * 0.3, cx, cy - s * 0.45);
+    }, C.pink, 2.2);
+    holly(cx, cy - s * 0.5, s * 0.36, Math.PI);
+    snowflake(p.x + p.w - 60, p.y + p.h - 90, 18); star(p.x + 55, p.y + p.h - 80, 12, C.white); snowflake(p.x + 60, p.y + 60, 12);
+  },
+  star(p) {
+    const cx = p.x + p.w / 2;
+    star(cx, p.y + 170, 74, C.amber);
+    for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 7; star(cx + Math.cos(a) * 112, p.y + 170 + Math.sin(a) * 112, 9, C.white); }
+    holly(cx - 40, p.y + p.h - 70, 60, -Math.PI * 0.35);
+    holly(cx + 40, p.y + p.h - 70, 60, -Math.PI * 0.65);
+  },
+  snow(p) {
+    const flakes = [[0.3, 0.14, 26], [0.72, 0.22, 18], [0.45, 0.4, 34], [0.22, 0.6, 16], [0.75, 0.58, 24], [0.5, 0.8, 20], [0.2, 0.86, 12], [0.82, 0.86, 14]];
+    flakes.forEach(([fx, fy, s], i) => snowflake(p.x + fx * p.w, p.y + fy * p.h, s, i % 3 ? C.cyan : C.white));
+  },
+  tree(p) {
+    tree(p.x + p.w / 2, p.y + p.h - 40, 250);
+    snowflake(p.x + 50, p.y + 60, 14); snowflake(p.x + p.w - 50, p.y + 90, 12);
+  }
+};
+
+// ---------- 3d. The 1843 layout ----------
+// Positions of the three panels on the 1300 × 800 board.
+const L = (() => {
+  const cx = W / 2, top = 130, ph = 470, cw = 520, sw = 270, gap = 46;
+  const cX = cx - cw / 2;
+  return {
+    centre: { x: cX, y: top, w: cw, h: ph },
+    left:   { x: cX - gap - sw, y: top + 60, w: sw, h: ph - 60 },
+    right:  { x: cX + cw + gap, y: top + 60, w: sw, h: ph - 60 },
+    gap
+  };
+})();
+
+function background() {
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  if (printMode) return;
+  ctx.strokeStyle = "rgba(120,110,255,0.06)"; ctx.lineWidth = 1;   // faint grid, like the site
+  for (let x = 0; x <= W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+
+// A twisted ribbon: two wavy lines, half a wave apart, running round the edge.
+// pointAt(d) walks d pixels along the rectangle and returns where that is,
+// plus which way is "outwards" there, so the wave can push in and out.
+function ribbonBorder(x, y, w, h, colA, colB, amp = 7, waves = 0.045) {
+  const per = 2 * (w + h);
+  const pointAt = (d) => {
+    d = ((d % per) + per) % per;
+    if (d < w) return [x + d, y, 0, -1];
+    if (d < w + h) return [x + w, y + d - w, 1, 0];
+    if (d < 2 * w + h) return [x + w - (d - w - h), y + h, 0, 1];
+    return [x, y + h - (d - 2 * w - h), -1, 0];
+  };
+  for (const [phase, col] of [[0, colA], [Math.PI, colB]]) {
+    neon(() => {
+      for (let d = 0; d <= per; d += 4) {
+        const [px, py, nx, ny] = pointAt(d), o = Math.sin(d * waves + phase) * amp;
+        d ? ctx.lineTo(px + nx * o, py + ny * o) : ctx.moveTo(px + nx * o, py + ny * o);
+      }
+    }, col, 2);
+  }
+}
+
+// The centre window shape: a rectangle with an arched top.
+function archPath(p) {
+  const r = p.w / 2;
+  ctx.moveTo(p.x, p.y + p.h); ctx.lineTo(p.x, p.y + r * 0.55);
+  ctx.ellipse(p.x + r, p.y + r * 0.55, r, r * 0.55, 0, Math.PI, 0);
+  ctx.lineTo(p.x + p.w, p.y + p.h); ctx.closePath();
+}
+
+// Cole's card had a trellis between the pictures: here, a diamond lattice.
+function trellis(x, y, w, h) {
+  neon(() => {
+    const step = 26;
+    for (const dir of [1, -1]) for (let yy = 0; yy <= h; yy += step) {
+      ctx.moveTo(x + (dir > 0 ? 0 : w), y + yy);
+      ctx.lineTo(x + (dir > 0 ? w : 0), y + Math.min(h, yy + step));
+    }
+  }, "#5b8cff", 1);
+}
+
+// Text with a glow. fitWidth: shrink the font until the words fit.
+// Example: a 60-letter greeting at 34px is too wide, so it drops to ~26px.
+function label(text, x, y, size, color, weight = 500, align = "center", fitWidth = 0) {
+  if (!text) return;
+  ctx.save();
+  const font = (s) => `${weight} ${s}px Geist, system-ui, sans-serif`;
+  ctx.font = font(size);
+  while (fitWidth && size > 18 && ctx.measureText(text).width > fitWidth) { size -= 1; ctx.font = font(size); }
+  ctx.textAlign = align; ctx.textBaseline = "middle";
+  if (printMode) { ctx.fillStyle = PRINT_OF[color] || C.text; ctx.fillText(text, x, y); ctx.restore(); return; }
+  ctx.shadowColor = color; ctx.shadowBlur = 16; ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+  ctx.shadowBlur = 0; ctx.fillStyle = "#fff"; ctx.globalAlpha = 0.6; ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+// Draw a picture to fit inside a box ("contain"), sitting on the box's bottom edge.
+function drawContained(im, box, pad = 10, glow = true) {
+  const s = Math.min((box.w - pad * 2) / im.naturalWidth, (box.h - pad * 2) / im.naturalHeight);
+  const w = im.naturalWidth * s, h = im.naturalHeight * s;
+  ctx.save();
+  if (glow && !printMode) { ctx.shadowColor = "rgba(196,181,253,0.85)"; ctx.shadowBlur = 14; }  // violet rim round the art
+  ctx.drawImage(im, box.x + (box.w - w) / 2, box.y + box.h - pad - h, w, h);
+  ctx.restore();
+}
+
+// ---------- 3e. drawCard(): paints the whole card ----------
+// target = any 2D canvas context. It is drawn at 1300 × 800 and scaled,
+// so the same code makes the preview, the A4 print and the phone image.
+function drawCard(target, opts = {}) {
+  ctx = target; printMode = !!opts.print; C = printMode ? PRINT : NEON;
+  const [, colA, colB] = BORDERS[state.border] || BORDERS.pink;
+
+  background();
+  ribbonBorder(36, 36, W - 72, H - 72, colA, colB);
+  trellis(L.left.x + L.left.w + 6, L.centre.y + 70, L.gap - 12, L.centre.h - 70);
+  trellis(L.centre.x + L.centre.w + 6, L.centre.y + 70, L.gap - 12, L.centre.h - 70);
+
+  // Centre picture, clipped to the arched window (nothing spills outside it)
+  const c = L.centre;
+  ctx.save(); ctx.beginPath(); archPath(c); ctx.clip();
+  if (state.scene === "tree") {
+    tree(c.x + c.w / 2, c.y + c.h - 40, 330);
+    snowflake(c.x + 70, c.y + 150, 22); snowflake(c.x + c.w - 75, c.y + 200, 18); snowflake(c.x + 110, c.y + 330, 14);
+    snowflake(c.x + c.w - 100, c.y + 360, 24); star(c.x + c.w - 55, c.y + 110, 12, C.white);
+  } else if (state.scene === "photo" && photo) {
+    // "cover": fill the window, then zoom and slide by the drag offset
+    const s = Math.max(c.w / photo.naturalWidth, c.h / photo.naturalHeight) * photoZoom;
+    const w = photo.naturalWidth * s, h = photo.naturalHeight * s;
+    ctx.drawImage(photo, c.x + (c.w - w) / 2 + photoDX, c.y + (c.h - h) / 2 + photoDY, w, h);
+  } else if (ART[state.scene] && ready(ART[state.scene])) {
+    drawContained(ART[state.scene], c, 14);
+  }
+  ctx.restore();
+
+  neon(() => archPath(c), C.violet, 2.6);
+  for (const side of ["left", "right"]) {
+    const p = L[side];
+    neon(() => ctx.roundRect(p.x, p.y, p.w, p.h, 18), C.blue, 2.2);
+    ctx.save(); ctx.beginPath(); ctx.roundRect(p.x, p.y, p.w, p.h, 18); ctx.clip();
+    (SIDE_DRAW[state[side]] || SIDE_DRAW.candles)(p);
+    ctx.restore();
+  }
+
+  // Holly on the four corners of the ribbon
+  holly(70, 70, 50, Math.PI * 0.25); holly(W - 70, 70, 50, Math.PI * 0.75);
+  holly(70, H - 70, 50, -Math.PI * 0.25); holly(W - 70, H - 70, 50, -Math.PI * 0.75);
+
+  // Words: "To:" at the top, the greeting under the picture, "From:" at the bottom
+  label("To:", 170, 92, 28, C.cyan, 600, "left");
+  neon(() => { ctx.moveTo(222, 104); ctx.lineTo(600, 104); }, C.cyan, 1.4);
+  label(state.to, 232, 86, 26, C.white, 400, "left", 360);
+  label(state.greet, W / 2, c.y + c.h + 52, 34, C.pink, 600, "center", 1000);
+  if (state.from) label("From: " + state.from, W - 170, H - 88, 26, C.cyan, 500, "right", 520);
+  label("Xmas " + xmasYear(), 170, H - 88, 18, C.violet, 500, "left");   // a nod to Horsley's "Xmasse 1843"
+
+  // MoB & Gee on top of everything, so they can be dragged anywhere
+  const ch = charImage();
+  if (ch) {
+    const b = charBox(ch);
+    ctx.save();
+    if (!printMode) { ctx.shadowColor = "rgba(196,181,253,0.9)"; ctx.shadowBlur = 16; }
+    ctx.drawImage(ch, b.x, b.y, b.w, b.h);
+    ctx.restore();
+  }
+}
+// A card made in January still belongs to last Christmas.
+// Example: 5 Jan 2027 → "Xmas 2026"; 20 Dec 2026 → "Xmas 2026".
+function xmasYear() { const d = new Date(); return d.getMonth() < 6 ? d.getFullYear() - 1 : d.getFullYear(); }
+function charImage() {
+  const im = state.char === "wave" ? ART["mobgee-wave"] : state.char === "toast" ? ART["mobgee-toast"] : null;
+  return ready(im) ? im : null;
+}
+// charX/charY = the middle of their feet; charH = their height on the board.
+function charBox(im) {
+  const h = state.charH, w = h * im.naturalWidth / im.naturalHeight;
+  return { x: state.charX - w / 2, y: state.charY - h, w, h };
+}
+
+const view = $("#card");
+const viewCtx = view.getContext("2d");
+let raf = 0;
+// render() asks the browser to redraw once before the next screen refresh;
+// calling it 10 times in a row still draws only once.
+function render() {
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => { drawCard(viewCtx); updateDragMode(); });
+}
+
+// ---------- 3f. Dragging MoB & Gee and the photo ----------
+// Screen pixels → board pixels. Example: the card shows 650px wide on a phone,
+// so a finger at x = 325 is board x = 325 × 1300 / 650 = 650 (the middle).
+function toBoard(e) {
+  const r = view.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+}
+function inBox(pt, b) { return pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h; }
+function updateDragMode() {
+  const can = !!charImage() || (state.scene === "photo" && !!photo);
+  view.classList.toggle("can-drag", can);
+  $("#dragHint").hidden = !can;
+}
+let drag = null;   // what is being dragged: {what: "char" | "photo", start point, start values}
+view.addEventListener("pointerdown", (e) => {
+  const pt = toBoard(e), ch = charImage();
+  if (ch && inBox(pt, charBox(ch))) drag = { what: "char", pt, x: state.charX, y: state.charY };
+  else if (state.scene === "photo" && photo && inBox(pt, L.centre)) drag = { what: "photo", pt, x: photoDX, y: photoDY };
+  if (!drag) return;
+  view.setPointerCapture(e.pointerId);   // keep getting moves even if the finger slides off the card
+  view.classList.add("dragging");
+  e.preventDefault();
+});
+view.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  const pt = toBoard(e), dx = pt.x - drag.pt.x, dy = pt.y - drag.pt.y;
+  if (drag.what === "char") {
+    state.charX = Math.round(Math.min(W - 20, Math.max(20, drag.x + dx)));
+    state.charY = Math.round(Math.min(H + state.charH * 0.3, Math.max(60, drag.y + dy)));
+  } else { photoDX = drag.x + dx; photoDY = drag.y + dy; }
+  render();
+});
+const endDrag = () => { if (drag) { drag = null; view.classList.remove("dragging"); save(); } };
+view.addEventListener("pointerup", endDrag);
+view.addEventListener("pointercancel", endDrag);
+
+// ---------- 3g. The step-by-step controls ----------
+let step = 1;
+// scroll = true when the visitor taps a step; on phones we then bring the card
+// back into view, so they see their change and the next step together.
+function go(n, scroll = true) {
+  step = n;
+  for (let i = 1; i <= 4; i++) $("#stage" + i).hidden = i !== n;
+  $$("#track li").forEach((li, i) => { li.classList.toggle("now", i + 1 === n); li.classList.toggle("done", i + 1 < n); });
+  if (scroll && window.innerWidth <= 860) view.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$$("[data-next]").forEach((b) => b.addEventListener("click", () => go(+b.dataset.next)));
+$$("#track li").forEach((li) => li.addEventListener("click", () => go(+li.dataset.go)));
+
+// Build chip rows from the lists in 3a, so adding a choice = adding one line there.
+function chipRow(box, items, current, onPick) {
+  box.innerHTML = "";
+  for (const [value, html] of items) {
+    const b = document.createElement("button");
+    b.className = "chip" + (value === current ? " on" : ""); b.innerHTML = html;
+    b.addEventListener("click", () => { [...box.children].forEach((x) => x.classList.remove("on")); b.classList.add("on"); onPick(value); });
+    box.appendChild(b);
+  }
+}
+function refreshControls() {
+  $$("#scenePicks .pick").forEach((p) => p.classList.toggle("on", p.dataset.scene === state.scene));
+  $("#photoTools").hidden = state.scene !== "photo" || !photo;
+  for (const side of ["left", "right"]) {
+    chipRow($(`.chips[data-side="${side}"]`), Object.entries(SIDES), state[side], (v) => { state[side] = v; save(); render(); });
+  }
+  chipRow($("#borderChips"), Object.entries(BORDERS).map(([k, [name, a, b]]) => [k, `<i style="background:linear-gradient(90deg,${a},${b})"></i>${name}`]),
+    state.border, (v) => { state.border = v; save(); render(); });
+  $$("#charChips .chip").forEach((c) => c.classList.toggle("on", c.dataset.char === state.char));
+  $("#charTools").hidden = !state.char;
+  $("#charSize").value = state.charH;
+  chipRow($("#greetChips"), GREETINGS.map((g, i) => [g, i === 0 ? "1843 original" : g.replace(/ \(.*\)/, "")]),
+    state.greet, (v) => { state.greet = v; $("#greetInput").value = v; countGreet(); save(); render(); });
+  $("#toInput").value = state.to; $("#greetInput").value = state.greet; $("#fromInput").value = state.from;
+  countGreet();
+}
+function countGreet() { $("#greetCount").textContent = `${$("#greetInput").value.length} / 64`; }
+
+// Step 1: scenes and the photo
+$$("#scenePicks .pick").forEach((p) => p.addEventListener("click", () => {
+  if (p.dataset.scene === "photo" && !photo) { $("#photoInput").click(); return; }   // no photo yet: open the file picker
+  state.scene = p.dataset.scene; if (state.scene !== "photo") save();
+  refreshControls(); render();
+}));
+// Reading a photo: URL.createObjectURL gives the browser a private, local
+// address for the file (like "blob:https://…/3f2a"), so it never leaves the device.
+$("#photoInput").addEventListener("change", (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  const im = new Image();
+  im.onload = () => {
+    photo = im; photoZoom = 1; photoDX = photoDY = 0; $("#photoZoom").value = 100;
+    state.scene = "photo";
+    $("#photoThumb").innerHTML = ""; const t = new Image(); t.src = im.src; t.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:8px"; $("#photoThumb").appendChild(t);
+    refreshControls(); render();
+  };
+  im.src = URL.createObjectURL(file);
+  e.target.value = "";   // lets you pick the same file again later
+});
+$("#photoAgain").addEventListener("click", () => $("#photoInput").click());
+$("#photoZoom").addEventListener("input", (e) => { photoZoom = e.target.value / 100; render(); });
+
+// Step 2: characters
+$$("#charChips .chip").forEach((c) => c.addEventListener("click", () => {
+  state.char = c.dataset.char; save(); refreshControls(); render();
+}));
+$("#charSize").addEventListener("input", (e) => { state.charH = +e.target.value; save(); render(); });
+
+// Step 3: words (redraw on every key press)
+$("#toInput").addEventListener("input", (e) => { state.to = e.target.value; save(); render(); });
+$("#fromInput").addEventListener("input", (e) => { state.from = e.target.value; save(); render(); });
+$("#greetInput").addEventListener("input", (e) => {
+  state.greet = e.target.value; countGreet(); save(); render();
+  [...$("#greetChips").children].forEach((x, i) => x.classList.toggle("on", GREETINGS[i] === state.greet));
+});
+
+$("#restartBtn").addEventListener("click", () => {
+  if (!confirmReset()) return;
+  state = { ...DEFAULT, from: state.from }; photo = null; $("#photoThumb").textContent = "📷";
+  save(); refreshControls(); go(1); render();
+});
+// A small in-page check instead of a browser pop-up
+let resetArmed = false;
+function confirmReset() {
+  if (resetArmed) { resetArmed = false; $("#restartBtn").textContent = "Start a new card"; return true; }
+  resetArmed = true; $("#restartBtn").textContent = "Tap again to clear this card";
+  setTimeout(() => { resetArmed = false; $("#restartBtn").textContent = "Start a new card"; }, 4000);
+  return false;
+}
+
+// ---------- 3h. Saving ----------
+// Make a canvas of any size and draw the card into a box on it.
+// ctx.scale(k, k) means "every 1 unit I draw is k pixels", so the same
+// 1300 × 800 drawing comes out sharp at any size.
+function cardInto(g, x, y, w, opts) {
+  g.save(); g.translate(x, y); g.scale(w / W, w / W);
+  drawCard(g, opts);
+  g.restore();
+  ctx = viewCtx; printMode = false; C = NEON;
+}
+function fileName(kind) {
+  const who = (state.to || "card").trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 24) || "card";
+  return `christmas-card-${who}-${kind}.png`;
+}
+function download(canvas, name) {
+  canvas.toBlob((blob) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, "image/png");
+}
+
+// A4 portrait at 150 dpi = 1240 × 1754 pixels. Bottom half = the card front.
+// Top half = the back, printed upside down: after you fold the top half
+// behind, the fold is the top edge of the card (so it can stand up) and
+// the back reads the right way up.
+function makeA4() {
+  const cv = document.createElement("canvas"); cv.width = 1240; cv.height = 1754;
+  const g = cv.getContext("2d"), ink = $("#inkSave").checked, half = cv.height / 2;
+  g.fillStyle = ink ? "#ffffff" : "#05060A"; g.fillRect(0, 0, cv.width, cv.height);
+  const margin = 70, cw = cv.width - margin * 2, chh = cw * H / W;
+  cardInto(g, margin, half + (half - chh) / 2, cw, { print: ink });
+
+  // The back (drawn rotated 180° around the middle of the top half)
+  const fg = ink ? "#1e1b2e" : "#ecebff", soft = ink ? "#6b7280" : "#8a8fa3";
+  g.save(); g.translate(cv.width / 2, half / 2); g.rotate(Math.PI); g.translate(-cv.width / 2, -half / 2);
+  g.fillStyle = fg; g.textAlign = "left"; g.textBaseline = "alphabetic";
+  g.font = "600 30px Geist, system-ui, sans-serif"; g.fillText("To " + (state.to || "________"), margin + 40, 170);
+  g.strokeStyle = ink ? "#d1d5db" : "rgba(255,255,255,0.2)"; g.lineWidth = 2;
+  for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(margin + 40, 250 + i * 70); g.lineTo(cv.width - margin - 40, 250 + i * 70); g.stroke(); }
+  g.font = "600 30px Geist, system-ui, sans-serif"; g.textAlign = "right";
+  g.fillText(state.from ? "From " + state.from : "From ________", cv.width - margin - 40, 700);
+  g.font = "400 18px Geist, system-ui, sans-serif"; g.fillStyle = soft; g.textAlign = "center";
+  g.fillText("After the first Christmas card: Henry Cole & John Callcott Horsley, London, 1843", cv.width / 2, 790);
+  g.fillText("Made with the Christmas Card Designer · inventndiscover.com/toolkit/christmas-card", cv.width / 2, 818);
+  g.restore();
+
+  // The fold guide: a dashed line across the middle, with a label in the margin
+  g.save(); g.setLineDash([14, 10]); g.strokeStyle = ink ? "#9ca3af" : "rgba(236,72,153,0.7)"; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(0, half); g.lineTo(cv.width, half); g.stroke(); g.restore();
+  g.font = "500 16px Geist, system-ui, sans-serif"; g.fillStyle = soft; g.textAlign = "left";
+  g.fillText("fold here: top half goes behind ↑", 16, half + 24);
+  return cv;
+}
+
+// Phone image: 1080 × 1350 (the 4:5 shape most chat and photo apps show in full).
+function makePhone() {
+  const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350;
+  const g = cv.getContext("2d");
+  g.fillStyle = "#05060A"; g.fillRect(0, 0, cv.width, cv.height);
+  const glow = g.createRadialGradient(540, 675, 50, 540, 675, 700);
+  glow.addColorStop(0, "rgba(139,92,246,0.25)"); glow.addColorStop(1, "rgba(5,6,10,0)");
+  g.fillStyle = glow; g.fillRect(0, 0, cv.width, cv.height);
+  const w = 1040, h = w * H / W;
+  cardInto(g, 20, (cv.height - h) / 2, w, {});
+  g.font = "400 22px Geist, system-ui, sans-serif"; g.fillStyle = "#8a8fa3"; g.textAlign = "center";
+  g.fillText("inventndiscover.com · Christmas Card Designer", 540, cv.height - 60);
+  return cv;
+}
+
+$("#saveA4").addEventListener("click", () => download(makeA4(), fileName("A4")));
+$("#savePhone").addEventListener("click", () => download(makePhone(), fileName("phone")));
+// The phone's own share sheet (WhatsApp, Messages…), where the browser supports sharing files
+if (navigator.canShare) {
+  const test = new File([new Blob()], "t.png", { type: "image/png" });
+  if (navigator.canShare({ files: [test] })) {
+    $("#sharePhone").hidden = false;
+    $("#sharePhone").addEventListener("click", () => {
+      makePhone().toBlob(async (blob) => {
+        try { await navigator.share({ files: [new File([blob], fileName("phone"), { type: "image/png" })], title: "Merry Christmas" }); } catch (e) {}
+      }, "image/png");
+    });
+  }
+}
+
+// ---------- Start ----------
+refreshControls();
+go(1, false);
+render();
+document.fonts.ready.then(render);   // redraw once Geist has loaded, so the card text uses it
+</script>
+<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
