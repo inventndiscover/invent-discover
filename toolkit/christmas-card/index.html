@@ -305,7 +305,7 @@
 
   <footer>
     <a href="/">Home</a><a href="/#invent">Invent</a><a href="/#discover">Discover</a><a href="/#learn">Learn</a><a href="/#tools">Tools</a><a href="/#insights">Insights</a><a href="/about/">About</a><a href="mailto:hello@inventndiscover.com">hello@inventndiscover.com</a>
-    <div class="method">Layout after the first Christmas card, commissioned by <b>Henry Cole</b> and designed by <b>John Callcott Horsley</b>, London, 1843 (<a href="https://www.vam.ac.uk/articles/the-first-christmas-card" target="_blank" rel="noopener">V&amp;A</a>). Frame: Horsley's 1843 twig-and-ivy frame (public domain), redrawn in neon by Invent + Discover; neon decorations drawn in code by Invent + Discover. Scenes and MoB &amp; Gee by Mohit V. Bhardwaj; MoB &amp; Gee first seen on Instagram on 3 June 2019.</div>
+    <div class="method">Layout after the first Christmas card, commissioned by <b>Henry Cole</b> and designed by <b>John Callcott Horsley</b>, London, 1843 (<a href="https://www.vam.ac.uk/articles/the-first-christmas-card" target="_blank" rel="noopener">V&amp;A</a>). Frame: Horsley's 1843 twig-and-ivy frame (public domain), redrawn in neon by Invent + Discover; neon decorations drawn in code by Invent + Discover. Scenes and MoB &amp; Gee by Mohit V. Bhardwaj; MoB &amp; Gee first seen on Instagram on 3 June 2019. Candles, bells and the “A Merry Christmas…” lettering made with Gemini (Google) for Mohit V. Bhardwaj, converted to neon by Invent + Discover.</div>
     <p>© Invent + Discover, Mumbai</p>
     <p>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</p>
   </footer>
@@ -457,29 +457,6 @@ function holly(cx, cy, s, rot = 0) {
   }
 }
 
-function bell(cx, cy, s) {
-  neon(() => {
-    ctx.moveTo(cx - s * 0.5, cy + s * 0.45);
-    ctx.bezierCurveTo(cx - s * 0.42, cy + s * 0.1, cx - s * 0.38, cy - s * 0.45, cx, cy - s * 0.5);
-    ctx.bezierCurveTo(cx + s * 0.38, cy - s * 0.45, cx + s * 0.42, cy + s * 0.1, cx + s * 0.5, cy + s * 0.45);
-    ctx.quadraticCurveTo(cx, cy + s * 0.58, cx - s * 0.5, cy + s * 0.45);
-  }, C.amber, 2.4, "rgba(255,179,0,0.08)");
-  neon(() => ctx.arc(cx, cy + s * 0.6, s * 0.08, 0, Math.PI * 2), C.amber, 2);   // clapper
-  neon(() => ctx.arc(cx, cy - s * 0.58, s * 0.08, 0, Math.PI * 2), C.amber, 2);  // top loop
-}
-
-function candle(cx, base, h, w, color) {
-  neon(() => ctx.rect(cx - w / 2, base - h, w, h), color, 2.2, "rgba(167,139,250,0.08)");
-  neon(() => { ctx.moveTo(cx, base - h); ctx.lineTo(cx, base - h - 8); }, C.white, 1.4);   // wick
-  const fy = base - h - 10;
-  neon(() => {                                                                             // flame (teardrop)
-    ctx.moveTo(cx, fy - w * 0.95);
-    ctx.bezierCurveTo(cx + w * 0.42, fy - w * 0.4, cx + w * 0.3, fy + w * 0.05, cx, fy + 2);
-    ctx.bezierCurveTo(cx - w * 0.3, fy + w * 0.05, cx - w * 0.42, fy - w * 0.4, cx, fy - w * 0.95);
-  }, C.amber, 2, "rgba(255,179,0,0.45)");
-  neon(() => { ctx.moveTo(cx - w * 0.25, base - h); ctx.quadraticCurveTo(cx - w * 0.3, base - h + 14, cx - w * 0.18, base - h + 22); }, color, 1.4);  // wax drip
-}
-
 function tree(cx, base, h) {
   const tiers = 4, top = base - h;
   neon(() => {
@@ -499,28 +476,21 @@ function tree(cx, base, h) {
 }
 
 // One function per side-panel choice. p = {x, y, w, h} of the panel.
+// Line-art picture in a side panel: neon version on screen, the black line
+// drawing (blended with "multiply") on white paper.
+function sideArt(file, p) {
+  const im = FRAME[printMode ? file + "-print.jpg" : file + ".webp"];
+  if (!ready(im)) return;
+  ctx.save();
+  if (printMode) ctx.globalCompositeOperation = "multiply";
+  const s = Math.min((p.w - 10) / im.naturalWidth, (p.h - 10) / im.naturalHeight);
+  const w = im.naturalWidth * s, h = im.naturalHeight * s;
+  ctx.drawImage(im, p.x + (p.w - w) / 2, p.y + (p.h - h) / 2, w, h);
+  ctx.restore();
+}
 const SIDE_DRAW = {
-  candles(p) {
-    const cx = p.x + p.w / 2, base = p.y + p.h - 60;
-    candle(cx - 58, base, 120, 30, C.violet);
-    candle(cx, base, 190, 34, C.pink);
-    candle(cx + 58, base, 150, 30, C.violet);
-    holly(cx, base + 8, 56, -Math.PI / 2);
-    star(cx, p.y + p.h * 0.17, 34, C.amber);
-    snowflake(p.x + 60, p.y + 60, 16); star(p.x + p.w - 55, p.y + 70, 14);
-  },
-  bells(p) {
-    const cx = p.x + p.w / 2, cy = p.y + p.h * 0.4, s = 110;
-    bell(cx - s * 0.36, cy + s * 0.2, s * 0.8);
-    bell(cx + s * 0.36, cy + s * 0.2, s * 0.8);
-    neon(() => {                                                             // the bow
-      ctx.moveTo(cx, cy - s * 0.45);
-      ctx.bezierCurveTo(cx - s * 0.35, cy - s * 0.85, cx - s * 0.5, cy - s * 0.3, cx, cy - s * 0.45);
-      ctx.bezierCurveTo(cx + s * 0.35, cy - s * 0.85, cx + s * 0.5, cy - s * 0.3, cx, cy - s * 0.45);
-    }, C.pink, 2.2);
-    holly(cx, cy - s * 0.5, s * 0.36, Math.PI);
-    snowflake(p.x + p.w - 60, p.y + p.h - 90, 18); star(p.x + 55, p.y + p.h - 80, 12, C.white); snowflake(p.x + 60, p.y + 60, 12);
-  },
+  candles(p) { sideArt("deco-candles", p); },
+  bells(p) { sideArt("deco-bells", p); },
   star(p) {
     const cx = p.x + p.w / 2;
     const sy = p.y + p.h * 0.36;
@@ -552,7 +522,8 @@ const L = {
   window: [[350,470],[352,400],[362,300],[380,220],[410,160],[455,122],[510,102],[790,102],[845,122],[890,160],[920,220],[938,300],[948,400],[950,470]]
 };
 const FRAME = {};
-for (const name of ["frame-lines.webp", "frame-accent.webp", "frame-print.jpg"]) {
+for (const name of ["frame-lines.webp", "frame-accent.webp", "frame-print.jpg",
+                    "deco-bells.webp", "deco-bells-print.jpg", "deco-candles.webp", "deco-candles-print.jpg", "greeting-1843.webp"]) {
   const im = new Image(); im.onload = () => render(); im.src = "art/" + name; FRAME[name] = im;
 }
 
@@ -569,18 +540,18 @@ function background() {
 // keeps the colour only where the lines are. Example: white twigs + "#00f0ff"
 // → ice-blue twigs. Each colour is made once and kept (a "cache").
 const tintCache = {};
-function tintedLines(color) {
-  const im = FRAME["frame-lines.webp"];
+function tinted(file, color) {
+  const im = FRAME[file], key = file + color;
   if (!ready(im)) return null;
-  if (!tintCache[color]) {
+  if (!tintCache[key]) {
     const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
     const g = c.getContext("2d");
     g.drawImage(im, 0, 0);
     g.globalCompositeOperation = "source-in";
     g.fillStyle = color; g.fillRect(0, 0, c.width, c.height);
-    tintCache[color] = c;
+    tintCache[key] = c;
   }
-  return tintCache[color];
+  return tintCache[key];
 }
 function drawFrame(color) {
   if (printMode) {
@@ -590,7 +561,7 @@ function drawFrame(color) {
     if (ready(im)) { ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.drawImage(im, 0, 0, W, H); ctx.restore(); }
     return;
   }
-  const lines = tintedLines(color), acc = FRAME["frame-accent.webp"];
+  const lines = tinted("frame-lines.webp", color), acc = FRAME["frame-accent.webp"];
   if (lines) ctx.drawImage(lines, 0, 0, W, H);
   if (ready(acc)) ctx.drawImage(acc, 0, 0, W, H);
 }
@@ -630,9 +601,17 @@ function fitLines(text, maxW, maxLines, big, small, weight) {
 function greetingOnBanner(text, b, color) {
   if (!text) return;
   ctx.save();
+  const script = tinted("greeting-1843.webp", printMode ? "#4a1238" : "#ff5fe0");
+  if (text === GREETINGS[0] && script) {
+    // Cole's own wording, in hand lettering (white lines painted pink, like the frame)
+    const box = { x: b.x - 10, y: b.y + 4, w: b.w + 20, h: b.h - 36 };
+    const k = Math.min(box.w / script.width, box.h / script.height), w = script.width * k, h = script.height * k;
+    if (!printMode) { ctx.shadowColor = "rgba(255,43,214,0.8)"; ctx.shadowBlur = 10; }
+    ctx.drawImage(script, box.x + (box.w - w) / 2, box.y + (box.h - h) / 2, w, h);
+    ctx.restore(); return;
+  }
   if (text === GREETINGS[0]) {
-    // Cole's own wording, set out as on the 1843 card: big lines, with the
-    // small words "and" and "to you" in between.
+    // (until the lettering has loaded) Cole's wording in capitals, as on the 1843 card
     [["A MERRY CHRISTMAS", 36, -66], ["AND", 18, -26], ["A HAPPY NEW YEAR", 36, 14], ["TO YOU", 18, 56]]
       .forEach(([t, size, dy]) => label(t, b.x + b.w / 2, b.y + b.h / 2 - 4 + dy, size, color, 600, "center"));
     ctx.restore(); return;
