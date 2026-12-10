@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOOP New Year plan · Invent + Discover</title>
+<meta name="description" content="Turn a New Year wish into a plan with WOOP: Wish, Outcome, Obstacle, Plan. Four short steps, one at a time, with an if-then plan at the end. Free, in your browser, nothing uploaded.">
+<link rel="canonical" href="https://inventndiscover.com/toolkit/woop/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Invent + Discover">
+<meta property="og:title" content="WOOP New Year plan · Invent + Discover">
+<meta property="og:description" content="Wish, Outcome, Obstacle, Plan: turn a New Year wish into an if-then plan in four short steps. Free, in your browser.">
+<meta property="og:url" content="https://inventndiscover.com/toolkit/woop/"><meta property="og:image" content="https://inventndiscover.com/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#05060A">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WOOP New Year plan","url":"https://inventndiscover.com/toolkit/woop/","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"isPartOf":{"@id":"https://inventndiscover.com/#site"},"creator":{"@type":"Person","name":"Mohit Bhardwaj"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<!-- html2canvas: turns a piece of the page into a picture, for the A4 sheet -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!--
+  ============================================================
+  PART 1 — CSS (how it looks)
+  Same colour "tokens" as 5 Whys, How Might We and POV, so the tools feel like one set.
+  Each WOOP letter has its own colour, used everywhere on the page:
+    W = violet, O (outcome) = blue, O (obstacle) = teal, P = pink
+  ============================================================
+-->
+<style>
+  :root {
+    --bg: #05060A;
+    --panel: rgba(255,255,255,0.035);
+    --line: rgba(255,255,255,0.09);
+    --text: #EDEEF5;
+    --muted: #8A8FA3;
+    --violet: #8B5CF6;
+    --blue: #3B82F6;
+    --pink: #EC4899;
+    --cW: #A58BFF; --cO1: #3D9BFF; --cO2: #2FD1C5; --cP: #EC4899;
+    --radius: 14px;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0; color: var(--text);
+    font-family: "Geist", -apple-system, "Segoe UI", system-ui, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(600px 400px at 10% -5%, rgba(139,92,246,0.22), transparent 70%),
+      radial-gradient(500px 400px at 95% 10%, rgba(236,72,153,0.14), transparent 70%),
+      radial-gradient(700px 500px at 50% 110%, rgba(47,209,197,0.12), transparent 70%),
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: auto, auto, auto, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
+
+  /* ---------- Header ---------- */
+  header { padding: 36px 0 18px; }
+  .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .back:hover { color: var(--text); }
+  .pill {
+    display: inline-block; margin: 16px 0 10px; padding: 5px 12px;
+    border: 1px solid rgba(139,92,246,0.5); border-radius: 999px;
+    font-size: 12px; letter-spacing: 0.12em; color: #C4B5FD;
+    box-shadow: 0 0 18px rgba(139,92,246,0.25);
+  }
+  h1 {
+    margin: 0; font-size: clamp(38px, 7vw, 60px); line-height: 1;
+    text-shadow: 0 0 24px rgba(139,92,246,0.55), 0 0 60px rgba(236,72,153,0.25);
+  }
+  .lede { color: var(--muted); font-size: 17px; line-height: 1.5; margin: 12px 0 0; }
+
+  /* ---------- Step tracker: W · O · O · P · ✓ ---------- */
+  /* Each <li> has --c (its letter colour). A done step can be tapped to go back to it. */
+  .track { display: flex; gap: 8px; margin: 22px 0 14px; padding: 0; list-style: none; }
+  .track li {
+    flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);
+    padding-top: 10px; border-top: 3px solid rgba(255,255,255,0.08); transition: border-color 0.3s, color 0.3s;
+  }
+  .track li b { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font-size: 13px; border: 1px solid var(--line); flex: none; color: var(--c); }
+  .track li.done { border-top-color: color-mix(in srgb, var(--c) 60%, transparent); cursor: pointer; }
+  .track li.done:hover { color: var(--text); }
+  .track li.now { border-top-color: var(--c); color: var(--text); }
+  .track li.now b { background: var(--c); color: #0B0D14; border: none; box-shadow: 0 0 14px var(--c); }
+
+  /* ---------- Wish tabs (only when there are 2 or 3 wishes) ---------- */
+  .tabs { display: flex; gap: 8px; margin: 0 0 12px; flex-wrap: wrap; align-items: center; }
+  .tabs button { padding: 6px 12px; font-size: 13px; border-radius: 999px; color: var(--muted); }
+  .tabs button[aria-pressed=true] { color: var(--text); border-color: var(--cW); box-shadow: 0 0 12px rgba(165,139,255,0.35); }
+
+  /* ---------- Cards, inputs, buttons ---------- */
+  /* Type scale, biggest to smallest: page title 60 → step title 30 → answer 19 → body 15 → labels 11 */
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; backdrop-filter: blur(6px); }
+  .stage { border-top: 3px solid var(--c); }
+  .kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); }
+  .kicker b { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font: 700 17px "Geist", sans-serif; letter-spacing: 0;
+              color: #0B0D14; background: var(--c); box-shadow: 0 0 16px var(--c); }
+  .stage h2 { margin: 0 0 8px; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; }
+  .stage .sub { color: var(--muted); margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
+  .sub b { color: var(--text); font-weight: 500; }
+  label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 6px; }
+  input[type=text], textarea {
+    width: 100%; background: rgba(0,0,0,0.35); color: var(--text);
+    border: 1px solid var(--line); border-radius: 10px; padding: 14px; font: inherit; font-size: 19px;
+  }
+  textarea { resize: vertical; min-height: 60px; line-height: 1.45; }
+  input[type=text]:focus, textarea:focus { outline: none; border-color: var(--c, var(--violet)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--violet)) 30%, transparent); }
+  .shake { animation: shake 0.35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+  button, .btn {
+    font: inherit; font-size: 15px; color: var(--text); cursor: pointer; text-decoration: none;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  button:hover, .btn:hover { border-color: rgba(255,255,255,0.25); }
+  button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .primary { background: linear-gradient(135deg, var(--violet), var(--pink)); border: none; box-shadow: 0 0 22px rgba(139,92,246,0.45); font-weight: 700; }
+  .link { background: none; border: none; color: #C4B5FD; padding: 4px 0; font-size: 14px; }
+  .link:hover { text-decoration: underline; }
+  .nav { display: flex; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .nav .grow { flex: 1; }
+
+  /* "Your wish:" reminder at the top of steps 2–4 */
+  .recap { margin: 0 0 14px; padding: 9px 12px; border-radius: 10px; font-size: 14px; color: var(--muted); line-height: 1.45;
+           border: 1px solid var(--line); background: rgba(0,0,0,0.25); }
+  .recap small { font: 500 10px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; margin-right: 6px; }
+  .recap div + div { margin-top: 3px; }
+  .recap span { color: var(--text); }
+
+  /* The example under each question */
+  .eg { margin-top: 12px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .eg i { font-style: normal; color: #D7D9E6; }
+  .eg .link { font-size: 13px; margin-left: 6px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chips .t { width: 100%; font: 500 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .chips button { padding: 7px 12px; font-size: 14px; border-radius: 999px; color: var(--muted); }
+  .chips button:hover { color: var(--text); }
+  .chips button[aria-pressed=true] { color: var(--text); border-color: var(--c); box-shadow: 0 0 12px color-mix(in srgb, var(--c) 40%, transparent); }
+
+  .note { margin-top: 14px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted);
+          border: 1px solid rgba(59,130,246,0.35); background: rgba(59,130,246,0.06); }
+  .note b { color: var(--text); font-weight: 500; }
+  .note.warm { border-color: rgba(236,72,153,0.45); background: rgba(236,72,153,0.07); }
+  .resume { margin: 0 0 16px; padding: 10px 12px; border-radius: 10px; font-size: 14px; color: var(--muted);
+            border: 1px solid rgba(139,92,246,0.45); background: rgba(139,92,246,0.07); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  /* Step 4: the if-then sentence, built live as you type */
+  .ifthen { display: grid; gap: 12px; }
+  .ifthen .row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: start; }
+  .ifthen .row > span { padding-top: 15px; font: 700 17px "Geist", sans-serif; color: var(--c); text-align: right; }
+  .ifthen textarea { font-size: 17px; min-height: 54px; }
+  .preview { margin-top: 16px; padding: 16px; border-radius: 12px; font-size: 20px; line-height: 1.45; font-weight: 500;
+             border: 1px dashed color-mix(in srgb, var(--cP) 60%, transparent); background: rgba(236,72,153,0.06);
+             box-shadow: 0 0 24px rgba(236,72,153,0.15); }
+  .preview small { display: block; margin-bottom: 6px; font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cP); }
+  .preview em { font-style: normal; color: var(--muted); }
+
+  /* Step 5: summary cards, one per wish */
+  .sum { border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px 14px; background: rgba(0,0,0,0.28); }
+  .sum + .sum { margin-top: 14px; }
+  .sum h3 { margin: 12px 0 4px; font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+  .sum h3 .grow { flex: 1; }
+  .sum h3 .link { font: inherit; font-size: 12px; letter-spacing: 0.08em; }
+  .srow { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .srow:last-of-type { border-bottom: none; }
+  .srow > b { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-size: 16px; color: #0B0D14; background: var(--c); box-shadow: 0 0 12px color-mix(in srgb, var(--c) 60%, transparent); }
+  .srow small { display: block; font: 500 10px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); }
+  .srow p { margin: 3px 0 0; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+  .srow.plan p { font-size: 18px; font-weight: 500; }
+  .sum.unfinished { border-style: dashed; }
+  .sum.unfinished p.todo { color: var(--muted); font-size: 14.5px; margin: 6px 0 4px; }
+
+  .help { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 6px 0 0; }
+  .sheet-fields { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .sheet-fields .t { grid-column: 1 / -1; font: 500 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .sheet-fields input { padding: 10px 12px; font-size: 15px; }
+
+  /* ---------- About + footer ---------- */
+  details.about { margin-top: 28px; }
+  details.about summary { cursor: pointer; font-weight: 500; }
+  details.about h3 { margin: 18px 0 0; font-size: 15px; }
+  details.about p { color: var(--muted); line-height: 1.6; margin: 10px 0 0; }
+  details.about b { color: var(--text); font-weight: 500; }
+  details.about a, footer .method a { color: #C4B5FD; }
+  details.about ul { color: var(--muted); line-height: 1.6; margin: 10px 0 0; padding-left: 20px; font-size: 14px; }
+  footer { margin-top: 36px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  footer a { color: var(--muted); margin-right: 14px; display: inline-block; margin-bottom: 6px; text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  footer .method { margin-top: 10px; }
+  footer .method a { margin: 0; display: inline; }
+  footer .edu { margin-top: 10px; font-size: 12px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Phones: one column already; hide tracker words (letters stay), stack the if/then labels */
+  @media (max-width: 560px) {
+    .track li span { display: none; }
+    .track li { justify-content: center; }
+    .card { padding: 18px 16px; }
+    .stage h2 { font-size: 26px; }
+    .nav .primary { flex: 1; }
+    .sheet-fields { grid-template-columns: 1fr; }
+    .ifthen .row { grid-template-columns: 1fr; gap: 4px; }
+    .ifthen .row > span { padding-top: 0; text-align: left; font-size: 15px; }
+    .preview { font-size: 18px; }
+    /* Last step: "Save A4 sheet" gets its own full-width row on top, Back and Copy below it */
+    #stage5 .nav .primary { flex-basis: 100%; order: -1; }
+  }
+
+  /* ---------- The A4 sheet (off-screen, white paper, print colours) ---------- */
+  .paper { position: absolute; left: -10000px; top: 0; width: 794px; min-height: 1123px; padding: 40px; background: #fff; color: #15161C;
+           font-family: "Geist", sans-serif; }
+  .paper h1 { font-size: 30px; text-shadow: none; line-height: 1.2; margin: 0 0 4px; color: #15161C; }
+  .paper .meta { font-size: 13px; color: #555; margin: 0; }
+  .paper .kick { font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #7C3AED; margin: 0 0 6px; }
+  .paper .pwish { margin-top: 20px; border: 1px solid #D6D7E0; border-radius: 10px; padding: 4px 14px; }
+  .paper .pwish h2 { font: 500 10px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #666; margin: 10px 0 2px; }
+  .paper .prow { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ECEDF2; }
+  .paper .prow:last-child { border-bottom: none; }
+  .paper .prow b { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; font-size: 13px; color: #fff; background: var(--c); }
+  .paper .prow small { display: block; font: 500 9px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #666; }
+  .paper .prow div { font-size: 14px; line-height: 1.4; }
+  .paper .prow.plan div { font-size: 15px; font-weight: 700; }
+  .paper .pfoot { margin-top: 28px; padding-top: 12px; border-top: 1px solid #D6D7E0; font-size: 11px; color: #555; line-height: 1.5; }
+</style>
+<script src="/favicon-pulse.js" defer></script></head>
+
+<body>
+<!--
+  ============================================================
+  PART 2 — HTML (what's on the page)
+  Five "stages", only one visible at a time:
+    #stage1 Wish → #stage2 Outcome → #stage3 Obstacle → #stage4 Plan → #stage5 Your WOOP
+  JavaScript (Part 3) switches between them with goTo(1 … 5).
+  ============================================================
+-->
+<div class="wrap">
+  <header>
+    <a class="back" href="/#tools">← All tools</a><br>
+    <span class="pill">TOOL · WOOP</span>
+    <h1>WOOP</h1>
+    <p class="lede">Turn a New Year wish into a plan in four short steps: <b style="color:var(--cW)">W</b>ish, <b style="color:var(--cO1)">O</b>utcome, <b style="color:var(--cO2)">O</b>bstacle, <b style="color:var(--cP)">P</b>lan.</p>
+  </header>
+
+  <!-- --c on each step = its letter colour -->
+  <ol class="track" id="track">
+    <li style="--c:var(--cW)"><b>W</b><span>Wish</span></li>
+    <li style="--c:var(--cO1)"><b>O</b><span>Outcome</span></li>
+    <li style="--c:var(--cO2)"><b>O</b><span>Obstacle</span></li>
+    <li style="--c:var(--cP)"><b>P</b><span>Plan</span></li>
+    <li style="--c:#EDEEF5"><b>✓</b><span>Your WOOP</span></li>
+  </ol>
+
+  <div class="tabs" id="tabs" hidden></div>
+
+  <!-- W: WISH -->
+  <section class="card stage" id="stage1" style="--c:var(--cW)">
+    <div class="resume" id="resume" hidden><span id="resumeText">You have a WOOP in progress.</span><span class="grow"></span><button class="link" id="resumeBtn">See it →</button></div>
+    <p class="kicker"><b>W</b>Wish</p>
+    <h2>What do you wish for this year?</h2>
+    <p class="sub">One wish that matters to you. <b>Hard, but possible</b> within the year. Keep it short.</p>
+    <label for="wish" class="sr">Your wish</label>
+    <input type="text" id="wish" maxlength="120" placeholder="Swim one full length of the pool by June">
+    <div class="chips" id="likely" style="--c:var(--cW)">
+      <span class="t">How likely are you to make it?</span>
+    </div>
+    <p class="note warm" id="lowNote" hidden><b>Good to know:</b> WOOP works best for wishes you think you can reach. With a long shot, it may show you that this wish isn't the one for now, and that's a useful answer too. You can still go on.</p>
+    <div class="chips" id="wishIdeas"><span class="t">Or start from one of these</span></div>
+    <div class="nav"><button class="link" id="sampleBtn">See a full example</button><span class="grow"></span><button class="primary" id="next1">Next: the outcome →</button></div>
+  </section>
+
+  <!-- O: OUTCOME -->
+  <section class="card stage" id="stage2" style="--c:var(--cO1)" hidden>
+    <div class="recap" data-recap></div>
+    <p class="kicker"><b>O</b>Outcome</p>
+    <h2>What's the best outcome?</h2>
+    <p class="sub">If your wish came true, what is the <b>one best thing</b> about it? Write it, then close your eyes for a few seconds and picture it.</p>
+    <label for="outcome" class="sr">The best outcome</label>
+    <textarea id="outcome" maxlength="200" rows="2" placeholder="I feel calm in deep water and can join friends at the beach"></textarea>
+    <p class="eg" data-eg="outcome"></p>
+    <div class="nav"><button data-back>← Wish</button><span class="grow"></span><button class="primary" id="next2">Next: the obstacle →</button></div>
+  </section>
+
+  <!-- O: OBSTACLE -->
+  <section class="card stage" id="stage3" style="--c:var(--cO2)" hidden>
+    <div class="recap" data-recap></div>
+    <p class="kicker"><b>O</b>Obstacle</p>
+    <h2>What in you could stop you?</h2>
+    <p class="sub">Look inside: <b>a habit, a feeling, an excuse</b> you tell yourself. Not other people or the weather. Picture the moment it happens.</p>
+    <label for="obstacle" class="sr">Your inner obstacle</label>
+    <textarea id="obstacle" maxlength="200" rows="2" placeholder="When my 6 am alarm rings, I feel too tired and stay in bed"></textarea>
+    <div class="chips" id="starters" style="--c:var(--cO2)"><span class="t">Start with</span></div>
+    <p class="eg" data-eg="obstacle"></p>
+    <p class="note"><b>Why this order?</b> First the best outcome, then the obstacle. Thinking of the two together is the heart of WOOP. Dreaming of the outcome on its own can feel good and still leave you stuck.</p>
+    <div class="nav"><button data-back>← Outcome</button><span class="grow"></span><button class="primary" id="next3">Next: the plan →</button></div>
+  </section>
+
+  <!-- P: PLAN -->
+  <section class="card stage" id="stage4" style="--c:var(--cP)" hidden>
+    <div class="recap" data-recap></div>
+    <p class="kicker"><b>P</b>Plan</p>
+    <h2>Make an if-then plan</h2>
+    <p class="sub">Pick <b>one action</b> that gets you past the obstacle, and tie it to the moment the obstacle shows up. Small and specific beats big and vague.</p>
+    <div class="ifthen">
+      <div class="row"><span>If</span><div><label for="ifPart" class="sr">If (the moment)</label><textarea id="ifPart" maxlength="160" rows="2" placeholder="my 6 am alarm rings and I feel too tired"></textarea>
+        <p class="help" id="ifHelp" hidden>We copied your obstacle here. Trim it to the moment it happens.</p></div></div>
+      <div class="row"><span>then I will</span><div><label for="thenPart" class="sr">Then I will (the action)</label><textarea id="thenPart" maxlength="160" rows="2" placeholder="sit up, grab the swim bag I packed last night and leave in 10 minutes"></textarea></div></div>
+    </div>
+    <p class="eg" data-eg="plan"></p>
+    <div class="preview" id="preview"><small>Your plan</small><span id="previewText"></span></div>
+    <div class="nav"><button data-back>← Obstacle</button><span class="grow"></span><button class="primary" id="next4">See my WOOP →</button></div>
+  </section>
+
+  <!-- ✓ YOUR WOOP -->
+  <section class="card stage" id="stage5" style="--c:#EDEEF5" hidden>
+    <h2>Your WOOP</h2>
+    <p class="sub">Say your if-then plan to yourself once or twice. When things change, come back and WOOP again.</p>
+    <div id="sumBox"></div>
+    <div class="nav" style="margin-top:12px"><button id="addBtn">+ Add another wish</button><span class="help" id="addHelp">Up to three wishes.</span></div>
+    <div class="sheet-fields">
+      <span class="t">On the sheet</span>
+      <div><label for="sheetName">Name</label><input type="text" id="sheetName" maxlength="60" placeholder="Your name"></div>
+      <div><label for="sheetDate">Date</label><input type="text" id="sheetDate" maxlength="30"></div>
+    </div>
+    <div class="nav">
+      <button data-back>← Plan</button>
+      <span class="grow"></span>
+      <button id="copyBtn">Copy text</button>
+      <button class="primary" id="saveBtn">Save A4 sheet (PNG)</button>
+    </div>
+    <div class="nav" style="margin-top:8px"><span class="grow"></span><button class="link" id="restartBtn">Clear everything and start again</button></div>
+  </section>
+
+  <details class="card about" id="where">
+    <summary>Where WOOP comes from</summary>
+    <p><b>WOOP</b> was developed by psychologist <b>Gabriele Oettingen</b> (New York University and the University of Hamburg). It joins two ideas from two researchers.</p>
+    <p><b>Mental contrasting</b> (Oettingen): picture the best outcome of a wish, then the main obstacle inside you that stands in the way. Her studies found that dreaming about a happy future on its own can feel good and still lower effort. Placing the obstacle right after the dream is what links the wish to action.</p>
+    <p><b>Implementation intentions</b> (<b>Peter M. Gollwitzer</b>, New York University and the University of Konstanz): plans in the form “If <i>situation</i>, then I will <i>action</i>.” Deciding in advance what to do at a specific moment makes it more likely that you act when the moment comes.</p>
+    <p>Researchers call the two together <b>MCII</b> (mental contrasting with implementation intentions). Oettingen gave the everyday version the name WOOP, described in her book <i>Rethinking Positive Thinking</i> (2014). The official site, with a free app, is <a href="https://woopmylife.org" target="_blank" rel="noopener">woopmylife.org</a>.</p>
+    <h3>What the research shows, and what it doesn't</h3>
+    <p><b>Shows:</b> a review of 94 tests with over 8,000 people found that if-then plans help people reach goals, with a medium-to-large effect on average (Gollwitzer &amp; Sheeran, 2006). A 2021 review of 21 MCII studies with about 15,900 people found a small-to-medium effect (Wang, Wang &amp; Gai), and a 2019 review found a small effect on health habits such as exercise and diet (Cross &amp; Sheffield).</p>
+    <p><b>Doesn't show:</b> that WOOP guarantees success. These are average effects: some people gain a lot, some little. The 2021 review notes the true effect may be smaller once unpublished studies are allowed for. Most studies follow people for weeks or months, not a whole year. And mental contrasting works mainly when you believe the wish is reachable; when you don't, it tends to help you let go of it instead (Oettingen, 2012).</p>
+    <p>This page is an independent, simplified version made by Invent + Discover for learning. It is not the official WOOP app and is not affiliated with or endorsed by Gabriele Oettingen or woopmylife.org. It runs in your browser with no AI, and nothing you type is uploaded. Your WOOP is saved only on this device.</p>
+    <ul>
+      <li>G. Oettingen, <a href="https://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/oettingen-2012.pdf" target="_blank" rel="noopener">“Future thought and behaviour change”</a>, European Review of Social Psychology 23, 2012.</li>
+      <li>G. Oettingen, <i>Rethinking Positive Thinking: Inside the New Science of Motivation</i>, Current, 2014.</li>
+      <li>P. M. Gollwitzer, “Implementation intentions: Strong effects of simple plans”, American Psychologist 54(7), 1999.</li>
+      <li>P. M. Gollwitzer &amp; P. Sheeran, <a href="https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes" target="_blank" rel="noopener">“Implementation intentions and goal achievement: A meta-analysis”</a>, Advances in Experimental Social Psychology 38, 2006.</li>
+      <li>G. Wang, Y. Wang &amp; X. Gai, <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2021.565202/full" target="_blank" rel="noopener">“A meta-analysis of the effects of mental contrasting with implementation intentions on goal attainment”</a>, Frontiers in Psychology 12, 2021.</li>
+      <li>A. Cross &amp; D. Sheffield, <a href="https://pubmed.ncbi.nlm.nih.gov/30879403/" target="_blank" rel="noopener">“Mental contrasting for health behaviour change”</a>, Health Psychology Review 13(2), 2019.</li>
+      <li><a href="https://woopmylife.org" target="_blank" rel="noopener">woopmylife.org</a>, the official WOOP site.</li>
+    </ul>
+  </details>
+
+  <footer id="credits">
+    <a href="/">Home</a><a href="/#invent">Invent</a><a href="/#discover">Discover</a><a href="/#learn">Learn</a><a href="/#tools">Tools</a><a href="/#insights">Insights</a><a href="/about/">About</a><a href="mailto:hello@inventndiscover.com">hello@inventndiscover.com</a>
+    <div class="method">Method: <b>WOOP</b> by Gabriele Oettingen, joining mental contrasting (Oettingen) and implementation intentions (Peter M. Gollwitzer). Official site: <a href="https://woopmylife.org" target="_blank" rel="noopener">woopmylife.org</a>. Independent version, not affiliated.</div>
+    <div style="margin-top:8px">© <a href="https://inventndiscover.com/#tools" style="margin:0;display:inline">Invent + Discover</a>, Mumbai</div>
+    <div class="edu">Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</div>
+  </footer>
+</div>
+
+<!-- The A4 sheet is built here, off-screen, only when you press "Save A4 sheet" -->
+<div class="paper" id="paper" aria-hidden="true"></div>
+
+<!--
+  ============================================================
+  PART 3 — JavaScript (how it behaves)
+  ============================================================
+-->
+<script>
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+// ---------- 3a. Settings ----------
+const KEY = 'ind-woop';              // where the work is saved in this browser (Solo, localStorage)
+const MAX_WISHES = 3;
+const COLORS = { W: '#A58BFF', O1: '#3D9BFF', O2: '#2FD1C5', P: '#EC4899' };
+const LIKELY = ['Not very', 'Maybe', 'Quite', 'Very'];   // index 0 shows the "long shot" note
+
+// One worked example, used for the hints on every step and for "See a full example"
+const EXAMPLE = {
+  wish: 'Swim one full length of the pool by June',
+  likely: 2,
+  outcome: 'I feel calm in deep water and can finally join my friends at the beach',
+  obstacle: 'When my 6 am alarm rings, I feel too tired and stay in bed',
+  ifPart: 'my 6 am alarm rings and I feel too tired',
+  thenPart: 'sit up, grab the swim bag I packed last night and leave within 10 minutes'
+};
+const WISH_IDEAS = ['Read 12 books this year', 'Learn 200 Marathi words', 'Walk 30 minutes after dinner', 'Finish my portfolio site'];
+const STARTERS = ['When I feel…', 'When I tell myself…', 'When I pick up my phone…', 'When I get home tired…'];
+
+// ---------- 3b. State: everything the tool remembers ----------
+// Example after the Wish step:
+// { wishes: [ { wish: 'Read 12 books this year', likely: 2, outcome: '', obstacle: '', ifPart: '', thenPart: '' } ],
+//   cur: 0,      ← which wish is on screen (0 = Wish 1)
+//   step: 2 }    ← which step was open last (1 Wish … 5 Your WOOP)
+const blank = () => ({ wish: '', likely: null, outcome: '', obstacle: '', ifPart: '', thenPart: '' });
+let state = { wishes: [blank()], cur: 0, step: 1 };
+const W = () => state.wishes[state.cur];                      // the wish on screen
+const isDone = (w) => !!(w.wish && w.outcome && w.obstacle && w.ifPart && w.thenPart);
+
+// Save after every change. try/catch: some browsers (private mode) refuse storage, and that's fine.
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && Array.isArray(s.wishes) && s.wishes.length) return s;
+  } catch (e) {}
+  return null;
+}
+
+// el('p', 'help', 'Hi') makes <p class="help">Hi</p>.
+// Text always goes in with textContent, so anything typed is shown as text and never run as code.
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+// Tidy a typed answer: trim spaces, drop a final full stop, capital first letter.
+// tidy('  i read at night. ') → 'I read at night'
+const tidy = (t) => { t = t.trim().replace(/[.\s]+$/, ''); return t ? t[0].toUpperCase() + t.slice(1) : ''; };
+// Small first letter, for the middle of a sentence: low('My alarm') → 'my alarm'.
+// Only when the next letter is small too, so 'I pick up…' and 'WhatsApp' style words stay as typed.
+const low = (t) => /^[A-Z][a-z]/.test(t || '') ? t[0].toLowerCase() + t.slice(1) : (t || '');
+// The if-then sentence: plan({ifPart:'my alarm rings', thenPart:'get up'}) → 'If my alarm rings, then I will get up.'
+const plan = (w) => `If ${low(w.ifPart)}, then I will ${low(w.thenPart)}.`;
+
+// ---------- 3c. Moving between the five steps ----------
+// goTo(3) shows only #stage3, colours the tracker, and fills that step's boxes from the state.
+// A step you haven't reached yet is locked: you can't skip to Plan without a Wish.
+function reachable(step) {
+  const w = W();
+  if (step >= 2 && !w.wish) return false;
+  if (step >= 3 && !w.outcome) return false;
+  if (step >= 4 && !w.obstacle) return false;
+  if (step >= 5 && !(w.ifPart && w.thenPart)) return false;
+  return true;
+}
+let started = false;
+function goTo(step) {
+  while (step > 1 && !reachable(step)) step--;
+  state.step = step; save();
+  [1, 2, 3, 4, 5].forEach(n => { $('#stage' + n).hidden = n !== step; });
+  $$('#track li').forEach((li, i) => {
+    li.classList.toggle('done', i + 1 < step || (i + 1 > step && reachable(i + 1) && i + 1 < 5));
+    li.classList.toggle('now', i + 1 === step);
+  });
+  renderTabs();
+  fill(step);
+  if (started) $('#track').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  started = true;
+}
+// Tap a lit step in the tracker to jump to it
+$$('#track li').forEach((li, i) => li.addEventListener('click', () => { if (li.classList.contains('done')) goTo(i + 1); }));
+// Every "← Back" button goes one step back
+$$('[data-back]').forEach(b => b.addEventListener('click', () => goTo(state.step - 1)));
+
+// Put the saved answers back in the boxes, and paint the reminders and examples
+function fill(step) {
+  const w = W();
+  if (step === 1) { $('#wish').value = w.wish; paintLikely(); paintResume(); }
+  if (step === 2) $('#outcome').value = w.outcome;
+  if (step === 3) $('#obstacle').value = w.obstacle;
+  if (step === 4) {
+    // First visit: copy the obstacle into "If", minus a starting "When"/"If".
+    // 'When my alarm rings, I feel tired' → 'my alarm rings, I feel tired'
+    $('#ifHelp').hidden = true;
+    if (!w.ifPart && w.obstacle) { w.ifPart = low(w.obstacle.replace(/^(when|if|whenever)\s+/i, '')); $('#ifHelp').hidden = false; save(); }
+    $('#ifPart').value = w.ifPart; $('#thenPart').value = w.thenPart; paintPreview();
+  }
+  if (step === 5) renderSummary();
+  paintRecaps();
+}
+
+// "Your wish: …" reminders at the top of steps 2–4 (each step shows what came before it)
+function paintRecaps() {
+  const w = W();
+  const lines = [['Wish', COLORS.W, w.wish], ['Outcome', COLORS.O1, w.outcome], ['Obstacle', COLORS.O2, w.obstacle]];
+  [2, 3, 4].forEach(step => {
+    const box = $('#stage' + step + ' [data-recap]');
+    box.innerHTML = '';
+    lines.slice(0, step - 1).forEach(([name, c, text]) => {
+      const d = el('div'); const s = el('small', null, name); s.style.color = c;
+      d.append(s, el('span', null, text)); box.appendChild(d);
+    });
+  });
+}
+
+// "Example: …" lines under each question, with "Use it" to drop it in the box
+const EG = { outcome: ['outcome', EXAMPLE.outcome], obstacle: ['obstacle', EXAMPLE.obstacle], plan: [null, plan(EXAMPLE)] };
+$$('[data-eg]').forEach(p => {
+  const [field, text] = EG[p.dataset.eg];
+  p.append('Example: ', el('i', null, text));
+  if (field) {
+    const b = el('button', 'link', 'Use it');
+    b.addEventListener('click', () => { $('#' + field).value = text; W()[field] = text; save(); $('#' + field).focus(); });
+    p.appendChild(b);
+  }
+});
+
+// Next buttons: check the box isn't empty, save it, move on.
+// If it's empty, the box shakes and gets the cursor.
+function need(id) {
+  const box = $('#' + id);
+  const t = tidy(box.value);
+  if (!t) { box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); box.focus(); return null; }
+  return t;
+}
+$('#next1').addEventListener('click', () => { const t = need('wish'); if (t) { W().wish = t; save(); goTo(2); $('#outcome').focus(); } });
+$('#next2').addEventListener('click', () => { const t = need('outcome'); if (t) { W().outcome = t; save(); goTo(3); $('#obstacle').focus(); } });
+$('#next3').addEventListener('click', () => { const t = need('obstacle'); if (t) { W().obstacle = t; save(); goTo(4); $('#thenPart').focus(); } });
+$('#next4').addEventListener('click', () => {
+  const a = need('ifPart'); if (!a) return;
+  const b = need('thenPart'); if (!b) return;
+  W().ifPart = a.replace(/^if\s+/i, ''); W().thenPart = b.replace(/^(then\s+)?(i will|i'll)\s+/i, '');
+  save(); goTo(5);
+});
+$('#wish').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#next1').click(); });
+// Save as you type too, so nothing is lost if the tab closes
+[['wish', 'wish'], ['outcome', 'outcome'], ['obstacle', 'obstacle'], ['ifPart', 'ifPart'], ['thenPart', 'thenPart']].forEach(([id, field]) => {
+  $('#' + id).addEventListener('input', () => { W()[field] = $('#' + id).value; save(); if (id === 'ifPart' || id === 'thenPart') paintPreview(); });
+});
+
+// ---------- 3d. Step W: wish ideas and "how likely?" ----------
+LIKELY.forEach((label, i) => {
+  const b = el('button', null, label);
+  b.addEventListener('click', () => { W().likely = W().likely === i ? null : i; save(); paintLikely(); });
+  $('#likely').appendChild(b);
+});
+function paintLikely() {
+  $$('#likely button').forEach((b, i) => b.setAttribute('aria-pressed', W().likely === i));
+  $('#lowNote').hidden = W().likely !== 0;
+}
+WISH_IDEAS.forEach(t => {
+  const b = el('button', null, t);
+  b.addEventListener('click', () => { $('#wish').value = t; W().wish = t; save(); $('#wish').focus(); });
+  $('#wishIdeas').appendChild(b);
+});
+// "When I feel…" starters for the obstacle: put the words in and place the cursor after them
+STARTERS.forEach(t => {
+  const b = el('button', null, t);
+  b.addEventListener('click', () => {
+    const box = $('#obstacle'); box.value = t.replace('…', ' '); box.focus();
+    box.setSelectionRange(box.value.length, box.value.length);
+  });
+  $('#starters').appendChild(b);
+});
+
+// "You have a WOOP in progress" box on the first step
+function paintResume() {
+  const n = state.wishes.filter(isDone).length;
+  $('#resume').hidden = !(n && !W().wish);
+  $('#resumeText').textContent = `You have ${n} finished ${n === 1 ? 'WOOP' : 'WOOPs'} on this device.`;
+}
+$('#resumeBtn').addEventListener('click', () => { state.cur = state.wishes.findIndex(isDone); goTo(5); });
+
+$('#sampleBtn').addEventListener('click', () => {
+  if (W().wish && !confirm('Replace this wish with the example?')) return;
+  state.wishes[state.cur] = { ...EXAMPLE };
+  save(); goTo(5);
+});
+
+// ---------- 3e. Step P: the live if-then sentence ----------
+// As you type "my alarm rings" and "get up", the preview reads "If my alarm rings, then I will get up."
+// Empty parts show as "…" in grey.
+function paintPreview() {
+  const box = $('#previewText'); box.innerHTML = '';
+  const a = $('#ifPart').value.trim().replace(/[.\s]+$/, '').replace(/^if\s+/i, '');
+  const b = $('#thenPart').value.trim().replace(/[.\s]+$/, '').replace(/^(then\s+)?(i will|i'll)\s+/i, '');
+  const part = (t) => t ? document.createTextNode(low(t)) : el('em', null, '…');
+  box.append('If ', part(a), ', then I will ', part(b), '.');
+}
+
+// ---------- 3f. Wish tabs: up to three wishes ----------
+function renderTabs() {
+  const tabs = $('#tabs');
+  tabs.hidden = state.wishes.length < 2;
+  tabs.innerHTML = '';
+  state.wishes.forEach((w, i) => {
+    const b = el('button', null, 'Wish ' + (i + 1) + (isDone(w) ? ' ✓' : ''));
+    b.setAttribute('aria-pressed', i === state.cur);
+    b.addEventListener('click', () => { state.cur = i; save(); goTo(isDone(w) ? 5 : 1); });
+    tabs.appendChild(b);
+  });
+}
+$('#addBtn').addEventListener('click', () => {
+  if (state.wishes.length >= MAX_WISHES) return;
+  state.wishes.push(blank()); state.cur = state.wishes.length - 1;
+  save(); goTo(1); $('#wish').focus();
+});
+
+// ---------- 3g. Step ✓: the summary cards ----------
+function row(letter, name, color, text, extra) {
+  const r = el('div', 'srow' + (extra || ''));
+  r.style.setProperty('--c', color);
+  const body = el('div');
+  body.append(el('small', null, name), el('p', null, text));
+  r.append(el('b', null, letter), body);
+  return r;
+}
+function renderSummary() {
+  const box = $('#sumBox'); box.innerHTML = '';
+  state.wishes.forEach((w, i) => {
+    const card = el('div', 'sum' + (isDone(w) ? '' : ' unfinished'));
+    const h = el('h3'); h.append(el('span', null, 'Wish ' + (i + 1)), el('span', 'grow'));
+    const edit = el('button', 'link', isDone(w) ? 'Edit' : 'Finish it →');
+    edit.addEventListener('click', () => { state.cur = i; save(); goTo(isDone(w) ? 1 : 5); });
+    h.appendChild(edit);
+    if (state.wishes.length > 1) {
+      const del = el('button', 'link', 'Delete');
+      del.addEventListener('click', () => {
+        if (!confirm('Delete wish ' + (i + 1) + '?')) return;
+        state.wishes.splice(i, 1); state.cur = 0; save(); goTo(5);
+      });
+      h.appendChild(del);
+    }
+    card.appendChild(h);
+    if (isDone(w)) {
+      card.append(
+        row('W', 'Wish', COLORS.W, w.wish),
+        row('O', 'Outcome', COLORS.O1, w.outcome),
+        row('O', 'Obstacle', COLORS.O2, w.obstacle),
+        row('P', 'Plan', COLORS.P, plan(w), ' plan'));
+    } else {
+      card.appendChild(el('p', 'todo', (w.wish || 'A new wish') + ' · not finished yet.'));
+    }
+    box.appendChild(card);
+  });
+  const full = state.wishes.length >= MAX_WISHES;
+  $('#addBtn').disabled = full;
+  $('#addHelp').textContent = full ? 'That’s three wishes, the most for one sheet.' : 'Up to three wishes.';
+  $('#saveBtn').disabled = $('#copyBtn').disabled = !state.wishes.some(isDone);
+}
+
+// Name and date for the sheet. The name is shared by all our tools (same key in every tool).
+const today = () => new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+$('#sheetDate').value = today();
+try { $('#sheetName').value = localStorage.getItem('ind-sheet-name') || ''; } catch (e) {}
+$('#sheetName').addEventListener('input', () => { try { localStorage.setItem('ind-sheet-name', $('#sheetName').value); } catch (e) {} });
+
+// Plain text version, for pasting into notes or WhatsApp
+function asText() {
+  const out = ['My WOOP'];
+  state.wishes.filter(isDone).forEach((w, i, all) => {
+    if (all.length > 1) out.push('', 'Wish ' + (i + 1));
+    out.push('W  Wish: ' + w.wish, 'O  Outcome: ' + w.outcome, 'O  Obstacle: ' + w.obstacle, 'P  Plan: ' + plan(w));
+  });
+  out.push('', 'Made with the WOOP tool · inventndiscover.com/toolkit/woop/ · WOOP by Gabriele Oettingen (woopmylife.org)');
+  return out.join('\n');
+}
+$('#copyBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(asText()); $('#copyBtn').textContent = 'Copied ✓'; }
+  catch (e) { prompt('Copy your WOOP:', asText()); }
+  setTimeout(() => { $('#copyBtn').textContent = 'Copy text'; }, 1600);
+});
+
+// ---------- 3h. Save A4 sheet (PNG) ----------
+// 1. Build a white A4 page (794 × 1123 px) off-screen, in .paper.
+// 2. html2canvas takes a "photo" of it at 2× for sharp print.
+// 3. Download the photo as a .png.
+async function saveSheet() {
+  if (!window.html2canvas) { alert('The image tool did not load. Check your connection and try again.'); return; }
+  const paper = $('#paper');
+  paper.innerHTML = '';
+  paper.appendChild(el('p', 'kick', 'WOOP · Wish, Outcome, Obstacle, Plan'));
+  paper.appendChild(el('h1', null, 'My WOOP'));
+  const who = $('#sheetName').value.trim();
+  paper.appendChild(el('p', 'meta', [who, $('#sheetDate').value.trim()].filter(Boolean).join(' · ')));
+  const done = state.wishes.filter(isDone);
+  done.forEach((w, i) => {
+    const box = el('div', 'pwish');
+    if (done.length > 1) box.appendChild(el('h2', null, 'Wish ' + (i + 1)));
+    [['W', 'Wish', COLORS.W, w.wish], ['O', 'Outcome', COLORS.O1, w.outcome], ['O', 'Obstacle', COLORS.O2, w.obstacle], ['P', 'Plan', COLORS.P, plan(w)]]
+      .forEach(([l, name, c, text]) => {
+        const r = el('div', 'prow' + (l === 'P' ? ' plan' : ''));
+        r.style.setProperty('--c', c);
+        const body = el('div'); body.append(el('small', null, name), el('div', null, text));
+        r.append(el('b', null, l), body);
+        box.appendChild(r);
+      });
+    paper.appendChild(box);
+  });
+  paper.appendChild(el('div', 'pfoot',
+    'Method: WOOP by Gabriele Oettingen (woopmylife.org), joining mental contrasting (Oettingen) and implementation intentions (Peter M. Gollwitzer). ' +
+    'Sources: G. Oettingen, Rethinking Positive Thinking (2014); P. M. Gollwitzer, American Psychologist (1999); Gollwitzer & Sheeran (2006); Wang, Wang & Gai, Frontiers in Psychology (2021). ' +
+    'WOOP can help, but it is no guarantee of success. Independent version, not affiliated with woopmylife.org. ' +
+    'Made with the WOOP tool · © Invent + Discover, Mumbai · inventndiscover.com/#tools · Educational project, not for commercial use.'));
+
+  $('#saveBtn').textContent = 'Saving…';
+  try {
+    await document.fonts.ready;                     // wait for Geist so the sheet uses it
+    const canvas = await html2canvas(paper, { backgroundColor: '#ffffff', scale: 2 });
+    const a = document.createElement('a');
+    a.download = 'my-woop.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  } catch (e) { alert('Could not save the sheet: ' + e.message); }
+  $('#saveBtn').textContent = 'Save A4 sheet (PNG)';
+}
+$('#saveBtn').addEventListener('click', saveSheet);
+
+$('#restartBtn').addEventListener('click', () => {
+  if (!confirm('Clear all your wishes and start again?')) return;
+  state = { wishes: [blank()], cur: 0, step: 1 }; save();
+  goTo(1); $('#wish').focus();
+});
+
+// ---------- 3i. Opening the page ----------
+// Work saved in this browser comes back where you left it.
+const saved = load();
+if (saved) { state = saved; if (!state.wishes[state.cur]) state.cur = 0; }
+goTo(state.step || 1);
+</script>
+<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

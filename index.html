@@ -180,6 +180,15 @@ h1,h2,h3{text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.03em}
 .tool-fold .fd-v{stroke:#00f0ff;filter:drop-shadow(0 0 5px #00f0ff)}
 .tool-fold .fd-m{stroke:#ff2bd6;filter:drop-shadow(0 0 5px #ff2bd6)}
 .tool-fold em{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font:600 12px var(--mono);font-style:normal;letter-spacing:.06em;color:var(--ink2);white-space:nowrap}
+/* ---- WOOP: four steps rising left to right (W O O P), each lights up in turn; not a ring, not a chain ---- */
+.tool-steps{position:relative;width:200px;height:200px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.tool-steps .st-row{display:flex;align-items:flex-end;gap:6px;height:128px}
+.tool-steps b{position:relative;width:38px;height:calc(44px + var(--i) * 28px);display:flex;flex-direction:column;align-items:center;padding-top:8px;border-radius:8px 8px 3px 3px;
+  font:700 17px var(--sans);color:var(--c);background:color-mix(in srgb,var(--c) 14%,#0B0D14);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);
+  animation:id-lit 4s ease-in-out infinite,id-ink 4s step-end infinite;animation-delay:calc(var(--i) * .8s),calc(var(--i) * .8s)}
+.tool-steps b small{position:absolute;bottom:-17px;font:500 7.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.tool-steps .hub{margin-top:8px;font:500 11px var(--mono);letter-spacing:.1em;color:var(--ink3)}
+@media (prefers-reduced-motion:reduce){.tool-steps b{animation:none}}
 @keyframes id-fold{0%,100%{transform:rotateX(0) rotateZ(0) scale(1)}50%{transform:rotateX(58deg) rotateZ(45deg) scale(.82)}}
 .tool-cube{position:relative;width:200px;height:200px;flex:none;display:grid;place-items:center;perspective:600px}
 .tool-cube::before{content:"";position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(47,209,197,.22),rgba(165,139,255,.12) 55%,transparent 70%)}
