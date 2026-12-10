@@ -238,7 +238,7 @@
         <div class="chips" data-side="left"></div>
         <span class="label">Right panel</span>
         <div class="chips" data-side="right"></div>
-        <span class="label">Ribbon border</span>
+        <span class="label">Frame colour</span>
         <div class="chips" id="borderChips"></div>
         <span class="label">MoB &amp; Gee (optional)</span>
         <div class="chips" id="charChips">
@@ -289,7 +289,8 @@
     <summary>Where it comes from: the first Christmas card, 1843</summary>
     <p>In December 1843, <b>Henry Cole</b> (1808–1882), a London civil servant who had helped bring in the Penny Post and who later became the first director of the museum we now call the <b>V&amp;A</b>, had too many Christmas letters to answer. He asked his friend, the artist <b>John Callcott Horsley</b> (1817–1903), to draw a card he could send instead. Cole's diary for 17 December 1843 says Horsley came that evening with his design.</p>
     <p>The card is a <b>triptych</b>, three panels in one: in the middle, three generations of a family raise a toast; on each side, black-and-white scenes of giving (feeding the hungry, clothing the poor), all framed by a rustic trellis. At the top is a “<b>To:</b>” line for the name, and under the picture the greeting “<b>A Merry Christmas and A Happy New Year to You</b>”. About <b>1,000 copies</b> were printed as lithographs and coloured by hand; those Cole didn't need were sold for a shilling each at his shop, Felix Summerly's Home Treasury, in London. It was the same year Charles Dickens published <i>A Christmas Carol</i>.</p>
-    <p>On the copy he sent to Cole, Horsley drew a tiny self-portrait in place of a signature, with the date “Xmasse 1843”. That's why your card carries a small “Xmas” date in the corner.</p>
+    <p>On the copy he sent to Cole, Horsley drew a tiny self-portrait in place of a signature, with the date “Xmasse 1843”. That's why your card carries “Xmas” and the year in the same corner.</p>
+    <p>The frame on your card is Horsley's own: the rustic twig trellis with ivy, the crossed twigs at the top and the hanging banner, taken from the 1843 design (now in the public domain) and redrawn as neon lines. The pictures inside are new.</p>
     <p>See the original card: <a href="https://www.vam.ac.uk/articles/the-first-christmas-card" target="_blank" rel="noopener">V&amp;A, “The first Christmas card”</a> · <a href="https://artsandculture.google.com/asset/the-first-commercially-produced-christmas-card-horsley-john-c/SgHtjUfdqg4UoA" target="_blank" rel="noopener">The Postal Museum's copy</a>.</p>
     <p><b>Sources</b></p>
     <ul>
@@ -304,7 +305,7 @@
 
   <footer>
     <a href="/">Home</a><a href="/#invent">Invent</a><a href="/#discover">Discover</a><a href="/#learn">Learn</a><a href="/#tools">Tools</a><a href="/#insights">Insights</a><a href="/about/">About</a><a href="mailto:hello@inventndiscover.com">hello@inventndiscover.com</a>
-    <div class="method">Layout after the first Christmas card, commissioned by <b>Henry Cole</b> and designed by <b>John Callcott Horsley</b>, London, 1843 (<a href="https://www.vam.ac.uk/articles/the-first-christmas-card" target="_blank" rel="noopener">V&amp;A</a>). Neon decorations drawn in code by Invent + Discover. Scenes and MoB &amp; Gee by Mohit V. Bhardwaj; MoB &amp; Gee first seen on Instagram on 3 June 2019.</div>
+    <div class="method">Layout after the first Christmas card, commissioned by <b>Henry Cole</b> and designed by <b>John Callcott Horsley</b>, London, 1843 (<a href="https://www.vam.ac.uk/articles/the-first-christmas-card" target="_blank" rel="noopener">V&amp;A</a>). Frame: Horsley's 1843 twig-and-ivy frame (public domain), redrawn in neon by Invent + Discover; neon decorations drawn in code by Invent + Discover. Scenes and MoB &amp; Gee by Mohit V. Bhardwaj; MoB &amp; Gee first seen on Instagram on 3 June 2019.</div>
     <p>© Invent + Discover, Mumbai</p>
     <p>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</p>
   </footer>
@@ -333,7 +334,7 @@ const $$ = (sel) => [...document.querySelectorAll(sel)];
 const W = 1300, H = 800;
 
 const SIDES = { candles: "Candles", bells: "Bells", star: "Star & holly", snow: "Snowflakes", tree: "Little tree" };
-const BORDERS = { pink: ["Pink & violet", "#ff2bd6", "#a78bfa"], ice: ["Ice blue", "#00f0ff", "#5b8cff"], gold: ["Gold & green", "#ffb300", "#b6ff3b"] };
+const BORDERS = { violet: ["Violet", "#b9a4ff"], ice: ["Ice blue", "#5fe8ff"], gold: ["Gold", "#ffc24a"] };   // colour of the twig frame
 const GREETINGS = [
   "A Merry Christmas and A Happy New Year to You",   // Cole's own words, 1843
   "Merry Christmas from Mumbai!",
@@ -342,8 +343,8 @@ const GREETINGS = [
   "Merry Christmas (क्रिसमस की शुभकामनाएँ)"
 ];
 const DEFAULT = {
-  scene: "family", left: "candles", right: "bells", border: "pink",
-  char: "", charX: 300, charY: 700, charH: 230,
+  scene: "family", left: "candles", right: "bells", border: "violet",
+  char: "", charX: 1075, charY: 690, charH: 220,
   to: "", greet: GREETINGS[0], from: ""
 };
 // Saved in this browser only (localStorage), so a refresh doesn't lose the card.
@@ -353,6 +354,7 @@ let state = { ...DEFAULT };
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 if (!state.from) state.from = localStorage.getItem("ind-sheet-name") || "";   // name shared with the other tools
 if (state.scene === "photo") state.scene = "family";                         // photos are never saved
+if (!BORDERS[state.border]) state.border = "violet";                         // older saved cards used the ribbon colours
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); if (state.from) localStorage.setItem("ind-sheet-name", state.from); } catch (e) {}
 }
@@ -504,7 +506,7 @@ const SIDE_DRAW = {
     candle(cx, base, 190, 34, C.pink);
     candle(cx + 58, base, 150, 30, C.violet);
     holly(cx, base + 8, 56, -Math.PI / 2);
-    star(cx, p.y + p.h * 0.27, 46, C.amber);
+    star(cx, p.y + p.h * 0.17, 34, C.amber);
     snowflake(p.x + 60, p.y + 60, 16); star(p.x + p.w - 55, p.y + 70, 14);
   },
   bells(p) {
@@ -538,16 +540,21 @@ const SIDE_DRAW = {
 };
 
 // ---------- 3d. The 1843 layout ----------
-// Positions on the 1300 × 800 board, following the 1843 card:
-// tall narrow side panels, a wide centre picture, and the greeting on a
-// banner hanging under it.
+// The frame is Horsley's own 1843 design (public domain), redrawn as neon
+// layers (see art/): the twigs, the ivy and the hanging banner. Our words go
+// exactly where Cole's card had them. All positions are on the 1300 × 800 board.
 const L = {
-  left:   { x: 105, y: 118, w: 250, h: 572 },
-  centre: { x: 395, y: 118, w: 510, h: 392 },
-  right:  { x: 945, y: 118, w: 250, h: 572 },
-  banner: { x: 425, y: 528, w: 450, h: 162 },
-  gap: 40
+  left:   { x: 122, y: 114, w: 214, h: 352 },      // side windows (above the ivy)
+  right:  { x: 966, y: 114, w: 214, h: 352 },
+  centre: { x: 395, y: 100, w: 510, h: 328 },      // the box the centre picture fits into (stops above the banner ornament)
+  banner: { x: 440, y: 514, w: 450, h: 220 },      // where the greeting is written
+  // the arched opening between the two curved branches (used to trim the photo)
+  window: [[350,470],[352,400],[362,300],[380,220],[410,160],[455,122],[510,102],[790,102],[845,122],[890,160],[920,220],[938,300],[948,400],[950,470]]
 };
+const FRAME = {};
+for (const name of ["frame-lines.webp", "frame-accent.webp", "frame-print.jpg"]) {
+  const im = new Image(); im.onload = () => render(); im.src = "art/" + name; FRAME[name] = im;
+}
 
 function background() {
   ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
@@ -557,104 +564,52 @@ function background() {
   for (let y = 0; y <= H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 }
 
-// A twisted ribbon: two wavy lines, half a wave apart, running round the edge.
-// pointAt(d) walks d pixels along the rectangle and returns where that is,
-// plus which way is "outwards" there, so the wave can push in and out.
-function ribbonBorder(x, y, w, h, colA, colB, amp = 7, waves = 0.045) {
-  const per = 2 * (w + h);
-  const pointAt = (d) => {
-    d = ((d % per) + per) % per;
-    if (d < w) return [x + d, y, 0, -1];
-    if (d < w + h) return [x + w, y + d - w, 1, 0];
-    if (d < 2 * w + h) return [x + w - (d - w - h), y + h, 0, 1];
-    return [x, y + h - (d - 2 * w - h), -1, 0];
-  };
-  for (const [phase, col] of [[0, colA], [Math.PI, colB]]) {
-    neon(() => {
-      for (let d = 0; d <= per; d += 4) {
-        const [px, py, nx, ny] = pointAt(d), o = Math.sin(d * waves + phase) * amp;
-        d ? ctx.lineTo(px + nx * o, py + ny * o) : ctx.moveTo(px + nx * o, py + ny * o);
-      }
-    }, col, 2);
+// The twig lines are stored WHITE, so we can paint them any colour:
+// draw the white lines, then fill with the colour using "source-in", which
+// keeps the colour only where the lines are. Example: white twigs + "#00f0ff"
+// → ice-blue twigs. Each colour is made once and kept (a "cache").
+const tintCache = {};
+function tintedLines(color) {
+  const im = FRAME["frame-lines.webp"];
+  if (!ready(im)) return null;
+  if (!tintCache[color]) {
+    const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const g = c.getContext("2d");
+    g.drawImage(im, 0, 0);
+    g.globalCompositeOperation = "source-in";
+    g.fillStyle = color; g.fillRect(0, 0, c.width, c.height);
+    tintCache[color] = c;
   }
+  return tintCache[color];
 }
-
-// The centre window shape: a rectangle with an arched top.
-function archPath(p) {
-  const r = p.w / 2;
-  ctx.moveTo(p.x, p.y + p.h); ctx.lineTo(p.x, p.y + r * 0.55);
-  ctx.ellipse(p.x + r, p.y + r * 0.55, r, r * 0.55, 0, Math.PI, 0);
-  ctx.lineTo(p.x + p.w, p.y + p.h); ctx.closePath();
-}
-
-// Cole's card had a trellis between the pictures: here, a diamond lattice.
-function trellis(x, y, w, h) {
-  neon(() => {
-    const step = 26;
-    for (const dir of [1, -1]) for (let yy = 0; yy <= h; yy += step) {
-      ctx.moveTo(x + (dir > 0 ? 0 : w), y + yy);
-      ctx.lineTo(x + (dir > 0 ? w : 0), y + Math.min(h, yy + step));
-    }
-  }, "#5b8cff", 1);
-}
-
-// A rustic twig, like the branches framing the 1843 card: two thin lines
-// side by side with a slight wobble, plus a few knots.
-// Example: twig(100, 100, 400, 100, C.blue) draws a 300px horizontal branch.
-function twig(x1, y1, x2, y2, color) {
-  const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len, nx = -uy, ny = ux;
-  for (const off of [-3, 3]) {
-    neon(() => {
-      for (let d = 0; d <= len; d += 6) {
-        const w = off + Math.sin(d * 0.05 + x1 * 0.01) * 1.2;     // the wobble
-        const x = x1 + ux * d + nx * w, y = y1 + uy * d + ny * w;
-        d ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-      }
-    }, color, 1.4);
+function drawFrame(color) {
+  if (printMode) {
+    // White paper: the original sepia drawing, blended with "multiply" so its
+    // white paper disappears (white × anything = that thing, like tracing paper).
+    const im = FRAME["frame-print.jpg"];
+    if (ready(im)) { ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.drawImage(im, 0, 0, W, H); ctx.restore(); }
+    return;
   }
-  for (const t of [0.27, 0.61, 0.86]) {                          // knots
-    const kx = x1 + ux * len * t, ky = y1 + uy * len * t;
-    neon(() => { ctx.moveTo(kx - nx * 6, ky - ny * 6); ctx.lineTo(kx + nx * 6 + ux * 5, ky + ny * 6 + uy * 5); }, color, 1.2);
-  }
+  const lines = tintedLines(color), acc = FRAME["frame-accent.webp"];
+  if (lines) ctx.drawImage(lines, 0, 0, W, H);
+  if (ready(acc)) ctx.drawImage(acc, 0, 0, W, H);
 }
-// A frame of four twigs whose ends cross at the corners (they overhang by 12px).
-function twigRect(p, color) {
-  const o = 12;
-  twig(p.x - o, p.y, p.x + p.w + o, p.y, color);
-  twig(p.x - o, p.y + p.h, p.x + p.w + o, p.y + p.h, color);
-  twig(p.x, p.y - o, p.x, p.y + p.h + o, color);
-  twig(p.x + p.w, p.y - o, p.x + p.w, p.y + p.h + o, color);
-}
-// An ivy leaf: three rounded lobes and a stem.
-function ivyLeaf(x, y, s, rot) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-  neon(() => {
-    ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(-s * 0.9, -s * 0.2, -s * 0.55, -s * 0.7);
-    ctx.quadraticCurveTo(-s * 0.3, -s * 1.15, 0, -s * 1.2);
-    ctx.quadraticCurveTo(s * 0.3, -s * 1.15, s * 0.55, -s * 0.7);
-    ctx.quadraticCurveTo(s * 0.9, -s * 0.2, 0, 0);
-    ctx.moveTo(0, 0); ctx.lineTo(0, -s * 0.9);
-  }, C.lime, 1.4, "rgba(182,255,59,0.10)");
+// A soft pink cloth behind the greeting, so the words stand out (screen only).
+function bannerCloth() {
+  if (printMode) return;
+  ctx.save();
+  ctx.beginPath();
+  [[392,460],[935,464],[928,690],[860,712],[700,735],[560,733],[450,712],[395,690]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.closePath(); ctx.fillStyle = "rgba(255,43,214,0.09)"; ctx.fill();
   ctx.restore();
 }
-// Ivy climbing the twigs, at fixed spots so the card looks the same every time.
-function ivy() {
-  const spots = [[105, 250, 0.4], [105, 470, -0.5], [355, 640, 2.6], [395, 300, -2.2], [905, 330, 2.3],
-                 [945, 560, -0.6], [1195, 210, 0.5], [1195, 430, -0.3], [250, 118, 3.0], [1050, 118, 3.3], [300, 690, 0.2], [1000, 690, -0.2]];
-  spots.forEach(([x, y, r]) => ivyLeaf(x, y, 18, r));
+// A dashed writing line, like the dotted lines on Cole's card.
+function dottedLine(x1, x2, y, color) {
+  ctx.save(); ctx.setLineDash([3, 6]);
+  neon(() => { ctx.moveTo(x1, y); ctx.lineTo(x2, y); }, color, 1.4);
+  ctx.restore();
 }
-// The hanging banner the greeting sits on (pink in Cole's card).
-function banner(b, colA) {
-  neon(() => {
-    ctx.moveTo(b.x, b.y + 10);
-    ctx.quadraticCurveTo(b.x + b.w / 2, b.y - 8, b.x + b.w, b.y + 10);        // top edge, gently lifted
-    ctx.lineTo(b.x + b.w - 8, b.y + b.h - 26);
-    ctx.quadraticCurveTo(b.x + b.w / 2, b.y + b.h + 12, b.x + 8, b.y + b.h - 26);   // the drape at the bottom
-    ctx.closePath();
-  }, colA, 2.2, "rgba(255,43,214,0.10)");
-  for (const x of [b.x, b.x + b.w]) neon(() => ctx.arc(x, b.y + 10, 7, 0, Math.PI * 2), colA, 1.8);   // rings it hangs from
-}
+
 // Split text into lines that fit a width, using as big a font as possible.
 // Example: "A Merry Christmas and A Happy New Year to You" at 38px in a 400px
 // banner → ["A MERRY CHRISTMAS", "AND A HAPPY", "NEW YEAR TO YOU"].
@@ -678,11 +633,11 @@ function greetingOnBanner(text, b, color) {
   if (text === GREETINGS[0]) {
     // Cole's own wording, set out as on the 1843 card: big lines, with the
     // small words "and" and "to you" in between.
-    [["A MERRY CHRISTMAS", 34, -52], ["AND", 18, -20], ["A HAPPY NEW YEAR", 34, 12], ["TO YOU", 18, 44]]
+    [["A MERRY CHRISTMAS", 36, -66], ["AND", 18, -26], ["A HAPPY NEW YEAR", 36, 14], ["TO YOU", 18, 56]]
       .forEach(([t, size, dy]) => label(t, b.x + b.w / 2, b.y + b.h / 2 - 4 + dy, size, color, 600, "center"));
     ctx.restore(); return;
   }
-  const { lines, size } = fitLines(text.toUpperCase(), b.w - 70, 3, 40, 18, 600);
+  const { lines, size } = fitLines(text.toUpperCase(), b.w - 60, 4, 40, 18, 600);
   const lh = size * 1.22, y0 = b.y + b.h / 2 - 6 - (lines.length - 1) * lh / 2;
   lines.forEach((l, i) => label(l, b.x + b.w / 2, y0 + i * lh, size, color, 600, "center"));
   ctx.restore();
@@ -719,60 +674,53 @@ function drawContained(im, box, pad = 10, glow = true) {
 // so the same code makes the preview, the A4 print and the phone image.
 function drawCard(target, opts = {}) {
   ctx = target; printMode = !!opts.print; C = printMode ? PRINT : NEON;
-  const [, colA, colB] = BORDERS[state.border] || BORDERS.pink;
+  const frameColor = (BORDERS[state.border] || BORDERS.violet)[1];
 
   background();
-  ribbonBorder(36, 36, W - 72, H - 72, colA, colB);
-  trellis(L.left.x + L.left.w + 8, L.centre.y + 140, L.gap - 16, L.left.h - 150);
-  trellis(L.centre.x + L.centre.w + 8, L.centre.y + 140, L.gap - 16, L.right.h - 150);
+  bannerCloth();
 
-  // Centre picture, clipped to the arched window (nothing spills outside it)
+  // Centre picture, trimmed to the arched opening (nothing spills outside it)
   const c = L.centre;
-  ctx.save(); ctx.beginPath(); archPath(c); ctx.clip();
+  ctx.save(); ctx.beginPath();
+  L.window.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.closePath(); ctx.clip();
   if (state.scene === "tree") {
-    tree(c.x + c.w / 2, c.y + c.h - 40, 330);
-    snowflake(c.x + 70, c.y + 150, 22); snowflake(c.x + c.w - 75, c.y + 200, 18); snowflake(c.x + 110, c.y + 330, 14);
-    snowflake(c.x + c.w - 100, c.y + 360, 24); star(c.x + c.w - 55, c.y + 110, 12, C.white);
+    tree(650, 455, 320);
+    snowflake(470, 230, 22); snowflake(835, 260, 18); snowflake(450, 380, 14); snowflake(850, 400, 22); star(800, 170, 12, C.white);
   } else if (state.scene === "photo" && photo) {
-    // "cover": fill the window, then zoom and slide by the drag offset
+    // "cover": fill the opening, then zoom and slide by the drag offset
     const s = Math.max(c.w / photo.naturalWidth, c.h / photo.naturalHeight) * photoZoom;
     const w = photo.naturalWidth * s, h = photo.naturalHeight * s;
     ctx.drawImage(photo, c.x + (c.w - w) / 2 + photoDX, c.y + (c.h - h) / 2 + photoDY, w, h);
   } else if (ART[state.scene] && ready(ART[state.scene])) {
-    drawContained(ART[state.scene], c, 14);
+    drawContained(ART[state.scene], c, 6);
   }
   ctx.restore();
 
-  // Centre: an arched window drawn as a double "twig" line
-  neon(() => archPath(c), C.violet, 2.2);
-  neon(() => archPath({ x: c.x - 7, y: c.y - 7, w: c.w + 14, h: c.h + 7 }), C.violet, 1.2);
-  // Two twigs crossing above the centre, as on Cole's card
-  twig(W / 2 - 60, 96, W / 2 + 60, 128, C.violet); twig(W / 2 + 60, 96, W / 2 - 60, 128, C.violet);
+  // Side windows. The decorations are designed for a 250 × 420 panel, so we
+  // shrink them to fit with ctx.scale (k ≈ 0.85 here).
   for (const side of ["left", "right"]) {
-    const p = L[side];
-    twigRect(p, C.blue);
+    const p = L[side], k = Math.min(p.w / 250, p.h / 420);
     ctx.save(); ctx.beginPath(); ctx.rect(p.x, p.y, p.w, p.h); ctx.clip();
-    (SIDE_DRAW[state[side]] || SIDE_DRAW.candles)(p);
+    ctx.translate(p.x + (p.w - 250 * k) / 2, p.y + (p.h - 420 * k) / 2); ctx.scale(k, k);
+    (SIDE_DRAW[state[side]] || SIDE_DRAW.candles)({ x: 0, y: 0, w: 250, h: 420 });
     ctx.restore();
   }
 
-  // Holly on the four corners of the ribbon
-  holly(70, 70, 50, Math.PI * 0.25); holly(W - 70, 70, 50, Math.PI * 0.75);
-  holly(70, H - 70, 50, -Math.PI * 0.25); holly(W - 70, H - 70, 50, -Math.PI * 0.75);
+  drawFrame(frameColor);
 
-  ivy();
-
-  // Words, placed as on the 1843 card: "To" at the top centre, the greeting
-  // on the banner under the picture, "From" at the bottom right
-  label("To", 455, 76, 28, C.cyan, 600, "left");
-  neon(() => { ctx.moveTo(500, 88); ctx.lineTo(850, 88); }, C.cyan, 1.4);
-  label(state.to, 512, 70, 26, C.white, 400, "left", 330);
-  banner(L.banner, colA);
+  // Words, where Cole's card had them
+  label("To", 322, 34, 30, C.cyan, 600, "left");
+  dottedLine(368, 968, 48, C.cyan);
+  label(state.to, 380, 30, 26, C.white, 400, "left", 570);
   greetingOnBanner(state.greet, L.banner, C.pink);
-  label("From", 905, H - 84, 24, C.cyan, 600, "left");
-  neon(() => { ctx.moveTo(975, H - 72); ctx.lineTo(1190, H - 72); }, C.cyan, 1.4);
-  if (state.from) label(state.from, 985, H - 90, 24, C.white, 400, "left", 200);
-  label("Xmas " + xmasYear(), 128, H - 76, 18, C.violet, 500, "left");   // a nod to Horsley's "Xmasse 1843"
+  label("From", 760, 766, 26, C.cyan, 600, "left");
+  dottedLine(832, 1052, 778, C.cyan);
+  if (state.from) label(state.from, 842, 762, 24, C.white, 400, "left", 205);
+  label("Xmas " + xmasYear(), 1250, 766, 26, C.violet, 600, "right");          // Horsley wrote "Xmasse 1843" here
+  // In place of "Published at Summerly's Home Treasury Office": the credit
+  label("After the first Christmas card, 1843:", 112, 754, 14, C.violet, 500, "left");
+  label("J. C. Horsley for Henry Cole, London", 112, 774, 14, C.violet, 500, "left");
 
   // MoB & Gee on top of everything, so they can be dragged anywhere
   const ch = charImage();
@@ -872,7 +820,7 @@ function refreshControls() {
   for (const side of ["left", "right"]) {
     chipRow($(`.chips[data-side="${side}"]`), Object.entries(SIDES), state[side], (v) => { state[side] = v; save(); render(); });
   }
-  chipRow($("#borderChips"), Object.entries(BORDERS).map(([k, [name, a, b]]) => [k, `<i style="background:linear-gradient(90deg,${a},${b})"></i>${name}`]),
+  chipRow($("#borderChips"), Object.entries(BORDERS).map(([k, [name, a]]) => [k, `<i style="background:${a}"></i>${name}`]),
     state.border, (v) => { state.border = v; save(); render(); });
   $$("#charChips .chip").forEach((c) => c.classList.toggle("on", c.dataset.char === state.char));
   $("#charTools").hidden = !state.char;
