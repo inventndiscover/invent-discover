@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gilli-Danda · गिल्ली-डंडा</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://inventndiscover.com/demos/gilli-danda/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Invent + Discover">
+<meta property="og:title" content="Gilli-Danda · Invent + Discover">
+<meta property="og:description" content="The street game Gilli-Danda in AR: the gilli lies on your real floor and your phone is the danda. Swing up to bounce it, swing sideways to hit it far. Longest hit wins.">
+<meta property="og:url" content="https://inventndiscover.com/demos/gilli-danda/"><meta property="og:image" content="https://inventndiscover.com/media/gilli-danda-cover.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#05060A">
+<meta name="description" content="Gilli-Danda in AR. A painted wooden gilli lies on your own floor and your phone is the danda: swing up to bounce it, swing sideways to hit it far. Play solo or with a friend; the longer hit wins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Neon site colours + warm "mitti" (earth) accents ---------- */
+  :root{
+    --bg:#05060A; --violet:#9b6bff; --blue:#4cc9ff; --pink:#ff4fd8;
+    --text:#ecebff; --muted:#8d8aab; --ok:#5dffb0; --no:#ff6b8a;
+    --marigold:#ffab1a; --wood:#d9a66b; --mitti:#c98b57;
+    --deva:'Tiro Devanagari Hindi', Geist, system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+    font-family:Geist,system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+
+  /* Layers, bottom to top: camera video → 3D canvas → HUD → home panel */
+  #cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:none}
+  #stage{position:fixed;inset:0;z-index:1}
+  #stage canvas{display:block;touch-action:none}
+
+  /* ---------- Home panel ---------- */
+  #home{position:fixed;inset:0;z-index:3;display:flex;align-items:flex-start;justify-content:center;padding:16px;
+    overflow-y:auto;background:var(--bg);
+    background-image:
+      radial-gradient(circle at 20% 12%,rgba(155,107,255,.18),transparent 45%),
+      radial-gradient(circle at 85% 88%,rgba(255,79,216,.12),transparent 45%),
+      radial-gradient(circle at 50% 0%,rgba(217,166,107,.12),transparent 40%),
+      linear-gradient(rgba(155,107,255,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(155,107,255,.07) 1px,transparent 1px);
+    background-size:auto,auto,auto,32px 32px,32px 32px}
+  .card{width:100%;max-width:440px;margin:auto 0;border:1px solid rgba(155,107,255,.35);border-radius:18px;padding:0 20px 22px;
+    background:rgba(10,11,20,.88);box-shadow:0 0 40px rgba(155,107,255,.18);overflow:hidden}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+  h1{margin:6px 0 0;font-size:30px;font-weight:700;text-shadow:0 0 18px rgba(155,107,255,.6)}
+  .deva-title{font-family:var(--deva);font-size:21px;color:var(--wood);margin:2px 0 8px;text-shadow:0 0 12px rgba(217,166,107,.45)}
+  .sub{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5}
+  .label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .steps{margin:0 0 14px;padding:0;list-style:none;font-size:13.5px;line-height:1.45}
+  .steps li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .steps .n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;
+    border:1px solid var(--wood);color:#ffe2b0;box-shadow:0 0 8px rgba(217,166,107,.4)}
+  .steps .dv{font-family:var(--deva);color:#ffe2b0}
+  .bestline{margin:0 0 14px;padding:10px 12px;border-radius:12px;border:1px solid rgba(217,166,107,.5);background:rgba(217,166,107,.08);font-size:14px;color:#ffe2b0}
+  .bestline:empty{display:none}
+  .bestline button{float:right;background:none;border:0;color:var(--muted);font:12px Geist,system-ui,sans-serif;cursor:pointer;text-decoration:underline}
+  .label .lite{letter-spacing:0;text-transform:none;color:var(--muted);opacity:.8;margin-left:4px}
+  .checks{list-style:none;margin:0 0 16px;padding:0;font-size:13.5px}
+  .checks li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .yes{color:var(--ok)} .noo{color:var(--no)} .wait{color:var(--muted)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 10px;padding:13px;border-radius:12px;
+    font:500 16px Geist,system-ui,sans-serif;color:var(--text);background:transparent;border:1px solid rgba(155,107,255,.5);cursor:pointer;text-decoration:none}
+  .btn.main{background:linear-gradient(90deg,rgba(155,107,255,.35),rgba(255,79,216,.22));
+    border-color:var(--violet);box-shadow:0 0 22px rgba(155,107,255,.45)}
+  .btn[hidden]{display:none}
+  .note{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+  .safety{margin:14px 0 0;padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.55;
+    border:1px solid rgba(255,107,138,.6);background:rgba(255,79,106,.07);color:#ffd6de}
+  .safety b{color:#fff}
+  details.know{margin:14px 0 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(76,201,255,.4);background:rgba(76,201,255,.05);font-size:12.5px;line-height:1.55;color:#cfe9f7}
+  details.know summary{cursor:pointer;color:#fff;font-weight:500}
+  details.know p{margin:8px 0 0}
+  #err{color:var(--no);font-size:13px;min-height:1em;margin:6px 0 0}
+  #qrbox{margin:14px 0 0;display:flex;gap:14px;align-items:center}
+  #qrbox[hidden]{display:none}
+  #qr{width:110px;height:110px;border-radius:10px;border:2px solid var(--violet);box-shadow:0 0 18px rgba(155,107,255,.5);image-rendering:pixelated}
+  #qrbox p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+  #qrbox b{color:var(--text)}
+  #stamp-home{margin:12px 0 0;font-size:10.5px;color:var(--muted)}
+
+
+  /* ---------- HUD (shown while playing; also the AR overlay) ---------- */
+  #hud{position:fixed;inset:0;z-index:2;display:none;pointer-events:none}
+  #hud::before{content:'';position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 70px rgba(155,107,255,.16), inset 0 0 2px rgba(255,79,216,.35)}
+  #topbar{position:absolute;top:calc(12px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:6px;align-items:center;justify-content:flex-end}
+  .pill{pointer-events:auto;white-space:nowrap;box-shadow:0 0 10px rgba(155,107,255,.28);padding:8px 12px;border-radius:999px;font:500 13.5px Geist,system-ui,sans-serif;
+    color:var(--text);background:rgba(5,6,10,.75);border:1px solid rgba(155,107,255,.5);cursor:pointer}
+  .pill[hidden]{display:none}
+  #exit{border-color:var(--pink);box-shadow:0 0 12px rgba(255,79,216,.4)}
+  #stamp{position:absolute;top:calc(18px + env(safe-area-inset-top));left:12px;font-size:10.5px;color:#c9c6e6;padding:4px 9px;border-radius:999px;background:rgba(5,6,10,.7);
+    border:1px solid rgba(155,107,255,.3);pointer-events:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
+
+  /* Scoreboard: players, who is batting, distances */
+  #board{position:absolute;top:calc(58px + env(safe-area-inset-top));left:10px;right:10px;display:flex;flex-direction:column;gap:6px;
+    padding:9px 12px;border-radius:14px;background:rgba(5,6,10,.74);border:1px solid rgba(155,107,255,.4);box-shadow:0 0 12px rgba(155,107,255,.2)}
+  .prow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .prow .who{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prow .who .dv{font-family:var(--deva);font-size:14px;margin-left:4px}
+  .prow .role{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:99px;border:1px solid rgba(255,255,255,.15)}
+  .prow .pts{font:700 20px/1 ui-monospace,Geist,monospace;color:#fff;min-width:44px;text-align:right}
+  .stats{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+  .stats b{display:block;font:700 17px/1.2 ui-monospace,Geist,monospace;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .prow.bat{color:var(--text)}
+  .prow.bat .role{border-color:var(--wood);color:#ffe2b0;box-shadow:0 0 8px rgba(217,166,107,.45)}
+  .prow.bat .pts{text-shadow:0 0 12px rgba(217,166,107,.7)}
+  .prow.field .role{border-color:var(--blue);color:#bfe9ff}
+  .prow.isout{opacity:.55}
+
+  #dist{position:absolute;top:calc(132px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;
+    font:500 14px Geist,system-ui,sans-serif;background:rgba(5,6,10,.78);border:1px solid rgba(217,166,107,.6);box-shadow:0 0 12px rgba(217,166,107,.35);white-space:nowrap}
+  #dist:empty{display:none}
+  #dist .dv{font-family:var(--deva);color:#ffe2b0}
+
+  /* Power meter after a swing */
+  #power{position:absolute;top:calc(172px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(70vw,300px);display:none}
+  #power.on{display:block}
+  #power .track{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(155,107,255,.35)}
+  #power .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4cc9ff,#9b6bff,#ff4fd8)}
+  #power .lbl{font-size:11px;color:var(--muted);text-align:center;margin-top:4px}
+
+  /* Big centre message: countdowns, "आउट!" */
+  #big{position:absolute;left:0;right:0;top:36%;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
+  #big.show{opacity:1}
+  #big .dv{font-family:var(--deva);font-size:44px;color:#ffe2b0;text-shadow:0 0 20px rgba(217,166,107,.75),0 2px 4px rgba(0,0,0,.8)}
+  #big .en{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+  #big.bad .dv{color:#ffc0cc;text-shadow:0 0 20px rgba(255,79,106,.8),0 2px 4px rgba(0,0,0,.8)}
+
+  /* Fielder's aim: crosshair in the middle of the screen */
+
+  /* Safety warning */
+  #warn{position:absolute;left:50%;top:calc(216px + env(safe-area-inset-top));transform:translateX(-50%);padding:9px 16px;border-radius:14px;white-space:nowrap;
+    background:rgba(40,4,14,.88);border:1px solid var(--no);box-shadow:0 0 20px rgba(255,79,106,.6);font-weight:600;font-size:15px;display:none}
+  #warn.on{display:block}
+  #warn .dv{font-family:var(--deva);font-weight:400;margin-right:6px;color:#ffc0cc}
+
+  /* Arrow that points to the gilli after a long hit */
+  #edgeArrow{position:absolute;width:0;height:0;display:none;pointer-events:none;z-index:4}
+  #edgeArrow svg{position:absolute;left:-22px;top:-22px;width:44px;height:44px;filter:drop-shadow(0 0 8px rgba(255,171,26,.9)) drop-shadow(0 0 14px rgba(255,79,216,.6))}
+  #edgeArrow span{position:absolute;left:-40px;top:24px;width:80px;text-align:center;font:600 13px Geist,system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(255,79,216,.8)}
+  #readout{position:absolute;bottom:calc(150px + env(safe-area-inset-bottom));z-index:5;left:10px;font:12px/1.45 ui-monospace,monospace;color:var(--ok);
+    background:rgba(5,6,10,.75);padding:5px 8px;border-radius:8px;display:none;white-space:pre}
+  #bottom{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 14px}
+  #hint{text-align:center;font-size:14.5px;line-height:1.4;padding:10px 14px;border-radius:12px;
+    background:rgba(5,6,10,.74);border:1px solid rgba(155,107,255,.45);max-width:460px;box-shadow:0 0 16px rgba(155,107,255,.22)}
+  #hint:empty{display:none}
+  #act{pointer-events:auto;min-width:240px;padding:13px 22px;border-radius:14px;font:600 16px Geist,system-ui,sans-serif;color:#fff;cursor:pointer;
+    background:linear-gradient(90deg,rgba(201,139,87,.6),rgba(255,79,216,.35));border:1px solid var(--wood);box-shadow:0 0 22px rgba(217,166,107,.5)}
+  #act .dv{font-family:var(--deva);font-size:18px;margin-right:8px}
+  #act[hidden]{display:none}
+  #fallback{border-color:var(--blue);box-shadow:0 0 12px rgba(76,201,255,.45)}
+  @media (min-width:700px){ #board{max-width:440px;left:50%;right:auto;transform:translateX(-50%);width:440px} }
+</style>
+<script src="/favicon-pulse.js" defer></script>
+</head>
+<body>
+
+<video id="cam" playsinline muted></video>
+<div id="stage"></div>
+
+<div id="hud">
+  <div id="stamp" title="Tap to show the sensor readout"></div>
+  <div id="topbar">
+    <button id="sound" class="pill">🔊</button>
+    <button id="exit" class="pill">Exit</button>
+  </div>
+  <div id="board">
+    <div class="prow bat"><span class="who">Gilli-Danda <span class="dv">गिल्ली-डंडा</span></span><span class="role">batting</span></div>
+    <div class="stats"><span>This hit <b id="plast">–</b></span><span>Your best <b id="pbest">–</b></span><span>Hits <b id="phits">0</b></span></div>
+  </div>
+  <div id="dist"></div>
+  <div id="power"><div class="track"><div class="fill" id="pfill"></div></div><div class="lbl" id="plbl"></div></div>
+  <div id="big"><div class="dv" id="big-dv"></div><div class="en" id="big-en"></div></div>
+  <div id="warn"><span class="dv">आराम से!</span>Easy! Swing, don't throw.</div>
+  <div id="edgeArrow"><svg viewBox="0 0 40 40"><path d="M20 3 L35 30 L20 23 L5 30 Z" fill="#ffab1a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span></span></div>
+  <div id="readout"></div>
+  <div id="bottom">
+    <button id="fallback" class="pill" hidden>Use camera view instead</button>
+    <div id="hint"></div>
+    <div class="acts"><button id="act" hidden></button></div>
+  </div>
+</div>
+
+<div id="home">
+  <div class="card">
+    <div id="start">
+      <div class="eyebrow" style="margin-top:18px">Invent · AR · Play</div>
+      <h1>Gilli-Danda</h1>
+      <div class="deva-title">गिल्ली-डंडा</div>
+      <p class="sub">The gali (street) game on your own floor. The gilli lies on the floor and your phone is the danda. Bounce it up, then hit it as far as you can, and keep trying to beat your best.</p>
+
+      <div class="label">How to play</div>
+      <ol class="steps">
+        <li><span class="n">1</span><span><b>Place</b> <span class="dv">रखो</span>: point at the floor and tap to put the gilli down, about 1 m in front of you.</span></li>
+        <li><span class="n">2</span><span><b>Bounce</b> <span class="dv">उछालो</span>: point at the gilli and swing the phone <b>up</b>. The gilli bounces into the air.</span></li>
+        <li><span class="n">3</span><span><b>Hit</b> <span class="dv">मारो</span>: while it's up, swing the phone <b>sideways</b>. The faster the swing, the farther it flies.</span></li>
+        <li><span class="n">4</span><span><b>Beat your best</b> <span class="dv">रिकॉर्ड तोड़ो</span>: we measure how far it went from the start. Keep hitting to beat your best. Long hits are hard!</span></li>
+      </ol>
+
+      <div class="bestline" id="bestline"></div>
+
+      <ul class="checks">
+        <li><span>Secure page (https)</span><span id="c-secure">…</span></li>
+        <li><span>Real AR (gilli on your floor)</span><span id="c-ar">…</span></li>
+        <li><span>Camera access</span><span id="c-cam">…</span></li>
+        <li><span>Motion sensor</span><span id="c-motion" class="wait">asked when you start</span></li>
+      </ul>
+
+      <button class="btn" id="b-ar" hidden>Start the game</button>
+      <button class="btn" id="b-cam" hidden>Open camera view</button>
+      <p id="err"></p>
+    </div>
+    <div class="safety">⚠️ <b>Notice before you begin.</b> Your phone is the danda, so: <b>hold it firmly</b> (use a wrist strap if you have one), <b>clear the space around you</b>, keep others <b>an arm's length away</b>, <b>swing gently</b>, and <b>never throw or let go of the phone</b>. A small, smooth wrist swing is all it takes; swings that are too hard don't count. Camera and motion data stay on your phone and are never stored or sent. Your best distance is saved only on this phone. Best with sound on. Educational demo. Made for learning and research, not for commercial use.</div>
+    <details class="know">
+      <summary>Know the game · खेल के बारे में</summary>
+      <p>Gilli-Danda is played with two sticks: a short gilli, tapered at both ends (about 3 in / 7.5 cm), and a longer danda (sources give 1.5 to 2 ft; we use 60 cm). It is one of South Asia's oldest street games and is often linked to the ancient game <i>ghaṭikā</i>; its age is commonly put at around 2,500 years.</p>
+      <p>It goes by many names: Viti-Dandu in Marathi, Chinni-Dandu in Kannada, Kitti-Pul in Tamil, Gooti-Billa in Telugu, Dangguli in Bengali, Dandi Biyo in Nepal, and Tip-cat in English. Rules change from street to street. Points are commonly counted in danda lengths, and in some versions hitting the gilli twice in the air doubles the score.</p>
+      <p>Our version keeps just the heart of the game: bounce the gilli up and hit it as far as you can, then try to beat your best.</p>
+    </details>
+    <div id="qrbox" hidden>
+      <canvas id="qr"></canvas>
+      <p><b>On a computer?</b><br>This game needs a phone. Scan with your phone to play on your own floor.</p>
+    </div>
+    <div id="stamp-home"></div>
+    <p class="note">Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
+
+const BUILD = 'Gilli-Danda · v12 · Build 10 Dec 2026';
+const $ = (id) => document.getElementById(id);
+$('stamp').textContent = BUILD;
+$('stamp-home').textContent = BUILD;
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = THREE.MathUtils.clamp;
+const D2R = Math.PI / 180;
+
+/* =====================================================================
+   PART 1 — What can this device do?
+   ===================================================================== */
+async function detect() {
+  const secure = window.isSecureContext;
+  let ar = false;
+  if ('xr' in navigator) { try { ar = await navigator.xr.isSessionSupported('immersive-ar'); } catch (e) { ar = false; } }
+  const cam = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  return { secure, ar, cam };
+}
+function mark(id, ok) { $(id).textContent = ok ? 'Yes' : 'No'; $(id).className = ok ? 'yes' : 'noo'; }
+const caps = await detect();
+const isDesk = matchMedia('(pointer: fine)').matches && !('ontouchstart' in window);
+mark('c-secure', caps.secure); mark('c-ar', caps.ar); mark('c-cam', caps.cam && caps.secure);
+if (caps.ar) $('b-ar').classList.add('main'); else $('b-cam').classList.add('main');
+if (isDesk || (!caps.ar && !(caps.cam && caps.secure))) $('err').textContent = 'This game needs a phone. Scan the QR code below with your phone to play.';
+
+/* =====================================================================
+   PART 2 — The rules and the "feel", in one place (easy to tune)
+   =====================================================================
+   The phone's motion sensor reports two things many times a second:
+     rot = how fast the phone is turning (degrees per second)
+     acc = how hard it is speeding up (m/s², gravity removed)
+   A flick or a swing is a short "burst" where these jump up and come back.
+   We measure each burst's peak and decide what it was:
+     bounce → peak above TAP  (a quick swing up: bounces the gilli into the air)
+     hit    → peak above SWING (a sideways swing while it's in the air)
+     too hard → above TOO_HARD: not counted, "Easy! Swing, don't throw."
+   Example: a relaxed wrist flick is about 150–300°/s; a smooth swing is
+   400–800°/s; above 1100°/s you are flinging the phone.                  */
+const T = {
+  onRot: 90, onAcc: 3.5,             // a burst starts above these
+  tapRot: 130, tapAcc: 4.5,          // a tap (pop-up) needs at least this
+  swingRot: 260, swingAcc: 8,        // a swing (hit) needs at least this
+  fullRot: 980, fullAcc: 26,         // full power only near this: very fast, still under the too-hard limit
+  hardRot: 1100, hardAcc: 28,        // too hard: not counted + warning
+  pop: [2.3, 3.3],                   // pop-up speed (m/s): soft → firm tap
+  slow: 0.42,                        // slow motion while the gilli is in the air (1 = real time)
+  launch: [4, 21],                   // hit speed (m/s): weakest → best swing (≈ 1.5 m → 40 m)
+  curve: 2.2,                        // power curve: >1 makes long hits HARD (see trySwing)
+  DANDA: 0.60,                       // one danda length = 60 cm = 1 point
+  reach: 2.0,                        // AR: you must stand this close to the gilli to bounce it (m)
+};
+
+/* =====================================================================
+   PART 3 — The 3D scene
+   ===================================================================== */
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.xr.enabled = true;
+$('stage').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.01, 200);
+camera.rotation.order = 'YXZ';
+const roomEnv = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environment = roomEnv;
+const hemi = new THREE.HemisphereLight(0xfff2e0, 0x3a2a1c, 0.7); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xffe8cc, 0.9); key.position.set(1.2, 3, 0.8); scene.add(key);
+let floorY = 0;
+
+/* ---------- Small textures drawn with code (no downloaded images) ---------- */
+function canvasTex(w, h, draw, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4;
+  return t;
+}
+const dustTex = canvasTex(128, 128, (g, w) => {
+  for (let i = 0; i < 26; i++) {   // a soft clumpy cloud, not a perfect circle
+    const x = 64 + rand(-22, 22), y = 64 + rand(-22, 22), r = rand(14, 30);
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,.22)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, w);
+  }
+});
+const glowTex = canvasTex(64, 64, (g, w) => {
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.3, 'rgba(255,255,255,.4)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, w, w);
+}, false);
+const blobTex = canvasTex(128, 128, (g, w) => {
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, 'rgba(0,0,0,.8)'); r.addColorStop(0.55, 'rgba(0,0,0,.4)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = r; g.fillRect(0, 0, w, w);
+});
+function shadowBlob(rx, rz, opacity) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(rx * 2, rz * 2).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity, depthWrite: false }));
+  m.renderOrder = 1; return m;
+}
+
+/* =====================================================================
+   PART 4 — The gilli and the danda
+   ===================================================================== */
+// The painted set: smooth turned wood with red and green bands (drawn in code, no photos).
+// The gilli is 7.5 cm long and the danda 60 cm.
+//
+// HOW THE SHAPES ARE MADE: LatheGeometry spins a side profile (the radius at each
+// point along the length) into a solid, like wood turned on a lathe.
+// Example: radius 1.1 cm in the middle, shrinking to 0.2 cm at each end = a gilli.
+// Fewer sides (9) look whittled; more sides (32) look machine-turned.
+const GILLI_L = 0.075;
+function latheAlong(n, len, radiusAt, sides) {       // points from one end (t=0) to the other (t=1)
+  const pts = [];
+  for (let i = 0; i <= n; i++) { const t = i / n; pts.push(new THREE.Vector2(Math.max(0.0008, radiusAt(t)), (t - 0.5) * len)); }
+  return new THREE.LatheGeometry(pts, sides);
+}
+// Painted bands go across the stick: in the texture, v runs along the length,
+// so a band is a horizontal stripe at that v. Example: {v:0.5, h:0.06} = a band in the middle.
+function bandTex(base, grain, bands) {
+  return canvasTex(256, 512, (g, W, H) => {
+    g.fillStyle = base; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(${grain},${rand(0.05, 0.16)})`; g.lineWidth = rand(0.5, 1.6); const x = rand(0, W), ph = rand(0, 6);
+      g.beginPath(); for (let y = 0; y <= H; y += 8) { const xx = x + Math.sin(y / 70 + ph) * 3; y ? g.lineTo(xx, y) : g.moveTo(xx, y); } g.stroke(); }
+    for (const b of bands) { g.fillStyle = b.c; g.fillRect(0, (1 - b.v) * H - b.h * H / 2, W, b.h * H);
+      for (let i = 0; i < 60; i++) { g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(rand(0, W), (1 - b.v) * H + rand(-1, 1) * b.h * H / 2, rand(1, 4), 1); } }   // worn paint
+  });
+}
+const SETS = {
+  rangeen: { en: 'Painted', dv: 'रंगीन', snd: 1.08,
+    gilli() {   // a straight middle and cone-shaped ends with small flat tips
+      const geo = latheAlong(40, GILLI_L, (t) => { const e = Math.abs(t - 0.5) * 2; return e < 0.3 ? 0.0105 : 0.0105 - (e - 0.3) / 0.7 * 0.0078; }, 32);
+      const map = bandTex('#c99a62', '120,75,35', [{ v: 0.2, h: 0.08, c: '#d4161c' }, { v: 0.5, h: 0.08, c: '#13804a' }, { v: 0.8, h: 0.08, c: '#d4161c' }]);
+      return [new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.4 }))];
+    },
+    danda() {   // a straight, smooth rod with rounded ends
+      const geo = latheAlong(64, T.DANDA, (t) => { const e = Math.min(t, 1 - t) * T.DANDA; return e < 0.016 ? Math.sqrt(Math.max(0, 0.016 * 0.016 - (0.016 - e) ** 2)) : 0.016; }, 32);
+      const map = bandTex('#c99a62', '120,75,35', [{ v: 0.07, h: 0.035, c: '#d4161c' }, { v: 0.36, h: 0.035, c: '#13804a' }, { v: 0.64, h: 0.035, c: '#13804a' }, { v: 0.93, h: 0.035, c: '#d4161c' }]);
+      return [new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.4 }))];
+    } },
+};
+let setKey = 'rangeen';
+// gilli and dandas are empty "holders"; applySet() puts the chosen set's pieces inside them.
+// The danda is built standing up and centred; we shift it so the grip end sits at the holder's origin
+// and the tip at -60 cm (that's where your hand holds it).
+const gilli = new THREE.Group(); scene.add(gilli); gilli.visible = false;
+const handDanda = new THREE.Group(); scene.add(handDanda); handDanda.visible = false;
+function fill(holder, parts, dy) {
+  holder.children.slice().forEach((c) => { holder.remove(c); c.geometry.dispose(); });
+  parts.forEach((m) => { if (m.geometry.type === 'LatheGeometry' && holder === gilli) m.geometry.rotateZ(Math.PI / 2); m.position.y += dy; holder.add(m); });
+}
+function applySet(key) {
+  setKey = SETS[key] ? key : 'rangeen'; const S0 = SETS[setKey];
+  fill(gilli, S0.gilli(), 0);
+  fill(handDanda, S0.danda(), -T.DANDA / 2);
+}
+applySet('rangeen');
+const gilliShadow = shadowBlob(0.05, 0.02, 0.55); scene.add(gilliShadow); gilliShadow.visible = false;
+
+// Floor ring that shows where a tap will put the gilli down (AR)
+const reticle = new THREE.Group();
+{
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.09, 0.105, 48).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xd9a66b, transparent: true, opacity: 0.9, toneMapped: false }));
+  const dot = new THREE.Mesh(new THREE.CircleGeometry(0.012, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff4fd8, toneMapped: false }));
+  reticle.add(ring, dot);
+}
+reticle.visible = false; reticle.matrixAutoUpdate = false; scene.add(reticle);
+
+// Dust puffs: a few soft sprites that grow, drift up and fade
+const puffs = [];
+function dustPuff(p, n = 9, size = 0.08) {
+  for (let i = 0; i < n; i++) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dustTex, color: 0xc8a27a, transparent: true, opacity: 0.85, depthWrite: false }));
+    s.position.copy(p).add(new THREE.Vector3(rand(-0.02, 0.02), 0.01, rand(-0.02, 0.02)));
+    s.userData = { v: new THREE.Vector3(rand(-0.25, 0.25), rand(0.08, 0.3), rand(-0.25, 0.25)), age: 0, life: rand(0.9, 1.6), s0: size * rand(0.6, 1.1) };
+    scene.add(s); puffs.push(s);
+  }
+}
+function updatePuffs(dt) {
+  for (let i = puffs.length - 1; i >= 0; i--) {
+    const s = puffs[i], u = s.userData; u.age += dt;
+    const k = u.age / u.life; if (k >= 1) { scene.remove(s); s.material.dispose(); puffs.splice(i, 1); continue; }
+    s.position.addScaledVector(u.v, dt); u.v.multiplyScalar(1 - dt * 2.5);
+    s.scale.setScalar(u.s0 * (1 + k * 2.2)); s.material.opacity = 0.75 * (1 - k) * (1 - k);
+  }
+}
+// A neon trail behind the flying gilli (our HUD style, on top of the real-looking wood)
+// WHERE DID IT LAND? A tall neon beam with a pointer at the landing spot (seen even through walls),
+// plus an arrow on the screen edge when the spot is off-screen.
+const marker = new THREE.Group(); marker.visible = false; scene.add(marker);
+{
+  const add = (m) => { m.material.depthTest = false; m.renderOrder = 10; marker.add(m); return m; };
+  const beamTex = canvasTex(8, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,1)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const beam = add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3, 16, 1, true), new THREE.MeshBasicMaterial({ map: beamTex, color: 0xff4fd8, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })));
+  beam.position.y = 1.5;
+  const cone = add(new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.4, 24), new THREE.MeshBasicMaterial({ color: 0xffab1a, transparent: true, opacity: 0.95, toneMapped: false })));
+  cone.rotation.x = Math.PI; cone.position.y = 0.9; marker.userData.cone = cone;
+  const ring = add(new THREE.Mesh(new THREE.RingGeometry(0.35, 0.45, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff4fd8, transparent: true, opacity: 0.8, toneMapped: false, side: THREE.DoubleSide })));
+  ring.position.y = 0.01;
+}
+const _np = new THREE.Vector3();
+function updateArrow(t) {
+  const show = G.state === 'landed' || (G.state === 'flight' && G.flightD > 2.5);
+  marker.visible = G.state === 'landed';
+  if (marker.visible) { marker.position.set(G.gp.x, spot.y, G.gp.z); marker.userData.cone.position.y = 0.9 + Math.sin(t * 4) * 0.12; marker.scale.setScalar(clamp(G.flightD / 6, 1, 4)); }
+  const el = $('edgeArrow');
+  if (!show) { el.style.display = 'none'; return; }
+  // project the gilli's 3D position onto the screen: x,y from -1 to 1 (z > 1 means behind you)
+  _np.copy(G.gp).project(camera);
+  const behind = _np.z > 1; let x = _np.x, y = _np.y; if (behind) { x = -x; y = -y; }
+  const TOP = 0.42, BOT = -0.5, SIDE = 0.85;                                             // keep clear of the score panel and buttons
+  const onScreen = !behind && Math.abs(x) < SIDE && y < TOP && y > BOT;
+  const W = innerWidth, H = innerHeight;
+  let px, py, ang;
+  if (onScreen && G.state === 'landed') { el.style.display = 'none'; return; }        // the beam is in view: no arrow needed
+  if (onScreen) { px = (x + 1) / 2 * W; py = (1 - y) / 2 * H - 46; ang = 180; }          // right above it, pointing down
+  else {
+    const k = 1 / Math.max(Math.abs(x) / SIDE, y > 0 ? y / TOP : -y / -BOT, 1e-3);       // push the point to the screen edge
+    x *= k; y *= k; px = (x + 1) / 2 * W; py = (1 - y) / 2 * H;
+    ang = Math.atan2(x, y) / D2R;                                                         // 0° = up, 90° = right
+  }
+  el.style.display = 'block'; el.style.left = px + 'px'; el.style.top = py + 'px';
+  el.querySelector('svg').style.transform = `rotate(${ang}deg)`;
+  el.querySelector('span').textContent = `${G.flightD.toFixed(1)} m`;
+}
+const trail = [];
+for (let i = 0; i < 18; i++) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: i % 2 ? 0xff4fd8 : 0x9b6bff, transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  s.scale.setScalar(0.03); scene.add(s); trail.push(s);
+}
+let trailI = 0;
+function dropTrail(p) { const s = trail[trailI++ % trail.length]; s.position.copy(p); s.material.opacity = 0.8; }
+function fadeTrail(dt) { trail.forEach((s) => { s.material.opacity = Math.max(0, s.material.opacity - dt * 1.6); }); }
+
+/* =====================================================================
+   PART 5 — SOUND (made live in the browser, no audio files)
+   ===================================================================== */
+const A = { ctx: null, on: true };
+function ensureAudio() {
+  try {
+    if (!A.ctx) {
+      const ctx = A.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      A.master = ctx.createGain(); A.master.gain.value = A.on ? 1 : 0;
+      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5;
+      A.master.connect(comp); comp.connect(ctx.destination);
+      A.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const d = A.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    A.ctx.resume();
+  } catch (e) {}
+}
+function burst({ type = 'lowpass', freq = 900, q = 0.7, gain = 0.3, attack = 0.004, dur = 0.3, delay = 0, sweep = 0 }) {
+  if (!A.ctx) return;
+  const ctx = A.ctx, t = ctx.currentTime + delay;
+  const s = ctx.createBufferSource(); s.buffer = A.noise;
+  const f = ctx.createBiquadFilter(); f.type = type; f.frequency.setValueAtTime(freq, t); f.Q.value = q;
+  if (sweep) f.frequency.exponentialRampToValueAtTime(Math.max(60, freq * sweep), t + dur);
+  const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f); f.connect(g); g.connect(A.master); s.start(t, Math.random()); s.stop(t + dur + 0.05);
+}
+function tone(freq, gain, dur, delay = 0, type = 'sine', drop = 1) {
+  if (!A.ctx) return; const ctx = A.ctx, t = ctx.currentTime + delay;
+  const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (drop !== 1) o.frequency.exponentialRampToValueAtTime(freq * drop, t + dur);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(A.master); o.start(t); o.stop(t + dur + 0.05);
+}
+// Wood sounds are short and "hollow": a click of noise plus two quick resonant tones.
+// Wood pitch for this set (1 = our base tone; painted beech is a touch brighter)
+const snd = () => SETS[setKey].snd;
+const tock = (v = 1) => { const k = snd(); burst({ type: 'bandpass', freq: 1500 * k, q: 3, gain: 0.35 * v, dur: 0.05 }); tone(820 * k, 0.28 * v, 0.07 / k); tone(1340 * k, 0.12 * v, 0.05); };
+const crackHit = (v = 1) => {   // the danda meeting the gilli at speed: sharp and bright
+  burst({ type: 'highpass', freq: 2400, gain: 0.5 * v, attack: 0.001, dur: 0.06 });
+  burst({ type: 'bandpass', freq: 1200, q: 2.5, gain: 0.45 * v, attack: 0.001, dur: 0.12 });
+  tone(1050 * snd(), 0.3 * v, 0.12, 0, 'triangle', 0.85); tone(1720 * snd(), 0.16 * v, 0.08);
+};
+const thud = (v = 1) => { burst({ type: 'lowpass', freq: 380, gain: 0.35 * v, attack: 0.003, dur: 0.16 }); tone(110, 0.22 * v, 0.12, 0, 'sine', 0.7); };
+const clackDanda = () => { tock(1.2); tone(560, 0.25, 0.18, 0.02, 'triangle'); };
+const whoosh = (v = 1) => burst({ type: 'bandpass', freq: 500, q: 1.2, gain: 0.25 * v, attack: 0.04, dur: 0.3, sweep: 5 });
+// SWISH: the sound of a stick cutting the air. Noise through a filter that sweeps from high to low;
+// a faster swing is louder and brighter. Example: 300°/s → soft "fff"; 900°/s → sharp "SHWOOP".
+function whistle(len = 0.6) {   // a pea whistle for "OUT!"
+  if (!A.ctx) return; const ctx = A.ctx, t = ctx.currentTime;
+  const o = ctx.createOscillator(); o.frequency.value = 2900; const lfo = ctx.createOscillator(); lfo.frequency.value = 32; const lg = ctx.createGain(); lg.gain.value = 140;
+  lfo.connect(lg); lg.connect(o.frequency); const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.14, t + 0.02); g.gain.setValueAtTime(0.14, t + len - 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.connect(g); g.connect(A.master); o.start(t); lfo.start(t); o.stop(t + len + 0.05); lfo.stop(t + len + 0.05);
+}
+function cheer() { for (let k = 0; k < 22; k++) burst({ type: 'bandpass', freq: rand(900, 2200), q: 1.2, gain: rand(0.05, 0.13), attack: 0.002, dur: 0.05, delay: rand(0.05, 1.4) }); }
+const tick = () => tone(1150, 0.1, 0.08);
+$('sound').addEventListener('click', () => {
+  A.on = !A.on; $('sound').textContent = A.on ? '🔊' : '🔇';
+  if (A.master) A.master.gain.setTargetAtTime(A.on ? 1 : 0, A.ctx.currentTime, 0.05);
+});
+document.addEventListener('visibilitychange', () => { if (A.ctx) document.hidden ? A.ctx.suspend() : A.ctx.resume(); });
+
+/* =====================================================================
+   PART 6 — Feeling the phone move (the sensor pipeline)
+   =====================================================================
+   devicemotion gives:
+     e.rotationRate  → turning speed around 3 axes (°/s)
+     e.acceleration  → speeding up along 3 axes (m/s², without gravity)
+   We keep the BIGGEST value seen since the last frame, so a quick spike
+   between two frames is never missed. If the sensor is silent (some
+   Android AR sessions), we work the same numbers out from how the tracked
+   phone moves and turns from frame to frame instead.                      */
+const M = { rot: 0, acc: 0, rotMax: 0, accMax: 0, seen: 0, asked: false };
+function onMotion(e) {
+  const r = e.rotationRate, a = e.acceleration, ag = e.accelerationIncludingGravity;
+  let rot = 0, acc = 0;
+  if (r && r.alpha != null) rot = Math.hypot(r.alpha || 0, r.beta || 0, r.gamma || 0);
+  if (a && a.x != null) acc = Math.hypot(a.x, a.y, a.z);
+  else if (ag && ag.x != null) acc = Math.abs(Math.hypot(ag.x, ag.y, ag.z) - 9.81);
+  M.rot = rot; M.acc = acc; M.rotMax = Math.max(M.rotMax, rot); M.accMax = Math.max(M.accMax, acc); M.seen = performance.now();
+}
+// iPhone asks the person first; this MUST be called straight from a tap
+function askMotion() {
+  if (M.asked) return; M.asked = true;
+  const listen = () => window.addEventListener('devicemotion', onMotion);
+  const set = (ok) => { $('c-motion').textContent = ok ? 'Yes' : 'No'; $('c-motion').className = ok ? 'yes' : 'noo'; };
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+    DeviceMotionEvent.requestPermission().then((r) => { listen(); set(r === 'granted'); }).catch(() => { listen(); });
+  } else { listen(); set(true); }
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+    M.orientAsk = DeviceOrientationEvent.requestPermission().catch(() => {});
+  }
+}
+const lastQ = new THREE.Quaternion(), lastP = new THREE.Vector3(), lastV = new THREE.Vector3(), poseV = new THREE.Vector3();
+let poseReady = false, mSrc = '—';
+const S = { rot: 0, acc: 0 };   // this frame's motion, whichever source it came from
+function senseMotion(dt) {
+  let pRot = 0, pAcc = 0;
+  if (poseReady && dt > 0) {
+    pRot = Math.min(2000, 2 * Math.acos(Math.min(1, Math.abs(lastQ.dot(camQ)))) / dt / D2R);
+    const v = new THREE.Vector3().subVectors(camPos, lastP).divideScalar(dt);
+    poseV.lerp(v, 0.5); pAcc = Math.min(40, new THREE.Vector3().subVectors(poseV, lastV).length() / dt); lastV.copy(poseV);
+  }
+  lastQ.copy(camQ); lastP.copy(camPos); poseReady = true;
+  if (performance.now() - M.seen < 400) { S.rot = M.rotMax; S.acc = M.accMax; mSrc = 'sensor'; }
+  else if (mode === 'ar') { S.rot = pRot; S.acc = pAcc; mSrc = 'tracking'; }
+  else { S.rot = 0; S.acc = 0; mSrc = 'none'; }
+  M.rotMax = M.rot; M.accMax = M.acc;             // start the next "biggest since last frame"
+  S.rot += inject.rot; S.acc += inject.acc; inject.rot *= 0.4; inject.acc *= 0.4; if (inject.rot < 5) inject.rot = inject.acc = 0;
+}
+const inject = { rot: 0, acc: 0 };   // (testing on a computer only)
+
+// Where was the phone pointing a moment ago? (the flick itself turns the phone,
+// so for aiming we use the direction from just before the flick started)
+const qHist = [];
+function rememberAim(t) { qHist.push({ t, q: camQ.clone(), p: camPos.clone() }); while (qHist.length && t - qHist[0].t > 0.5) qHist.shift(); }
+function aimBefore(t, back = 0.09) { for (let i = qHist.length - 1; i >= 0; i--) if (t - qHist[i].t >= back) return qHist[i]; return qHist[0] || { q: camQ.clone(), p: camPos.clone() }; }
+
+// The burst detector: starts when motion jumps up, ends when it settles, then reports the peak.
+const BR = { on: false, t: 0, rot: 0, acc: 0, quiet: 0, cool: 0, aim: null, h0: 0 };
+function detectBurst(dt, now) {
+  if (BR.cool > 0) { BR.cool -= dt; return; }
+  if (!BR.on) {
+    if (S.rot > T.onRot || S.acc > T.onAcc) {
+      Object.assign(BR, { on: true, t: 0, rot: S.rot, acc: S.acc, quiet: 0, aim: aimBefore(now), early: G.state === 'air' && G.stateT < 0.15 });
+      onBurstStart();
+    }
+    return;
+  }
+  BR.t += dt; BR.rot = Math.max(BR.rot, S.rot); BR.acc = Math.max(BR.acc, S.acc);
+  if (S.rot < BR.rot * 0.45 && S.acc < Math.max(2.5, BR.acc * 0.45)) BR.quiet += dt; else BR.quiet = 0;
+  if (BR.quiet > 0.05 || BR.t > 0.28) { BR.on = false; BR.cool = 0.12; onBurst(BR.rot, BR.acc, BR.aim); }
+}
+const tooHard = (rot, acc) => rot > T.hardRot || acc > T.hardAcc;
+const strength = (rot, acc, lo, hi, loA, hiA) => Math.max(clamp((rot - lo) / (hi - lo), 0, 1), clamp((acc - loA) / (hiA - loA), 0, 1));
+
+/* =====================================================================
+   PART 7 — Where is the phone? (AR tracking or camera view)
+   ===================================================================== */
+let mode = 'home', hitSource = null, stream = null, xrLight = null;
+const camM = new THREE.Matrix4(), camPos = new THREE.Vector3(), camQ = new THREE.Quaternion(), _sc = new THREE.Vector3();
+const fwd = new THREE.Vector3(), fwdH = new THREE.Vector3();
+const spot = new THREE.Vector3(), spotAxis = new THREE.Vector3(0, 0, 1);   // spot: where the gilli starts; spotAxis: from it towards the player
+const EYE = 1.35;                                                            // camera view: phone height above the floor (m)
+
+/* =====================================================================
+   PART 8 — The game: players, turns and distance
+   =====================================================================
+   States, in order:
+     place  → (AR) find the floor and tap to put the gilli down
+     ready  → gilli lies on the floor; swing the phone UP to bounce it
+     air    → gilli in the air (slow motion); swing SIDEWAYS to hit it
+     flight → gilli flies off; the distance counts up
+     landed → distance shown; hit again, or pick the next player
+   A bounce that is never hit just lands again: no penalty, try again.      */
+const ME = { best: 0, hits: 0 };                  // your record on this phone: best distance (m) and number of hits
+const G = { state: 'idle', stateT: 0, cur: 0, last: null, gp: new THREE.Vector3(), gv: new THREE.Vector3(), spin: new THREE.Vector3(),
+  apex: 0, h0: 0, flightD: 0, inAir: false, freeze: false, timeScale: 1, hardWarnT: 0, swingAnim: 0, tapAnim: 0 };
+const cur = () => ME;
+const GILLI_R = 0.0105;                           // the gilli's radius: lying flat, its centre is this high off the floor
+
+function setState(s) {
+  G.state = s; G.stateT = 0;
+  $('act').hidden = true;
+  handDanda.visible = ['ready', 'air', 'flight'].includes(s);
+  if (s === 'place') hint('Point your phone at the floor. When the ring appears, tap to put the gilli down about 1 m in front of you.');
+  if (s === 'ready') { restGilli(); hint('Point at the gilli and swing the phone UP to bounce it.'); }
+  if (s === 'air') { bigMsg('', ''); hint('Now swing SIDEWAYS to hit it far! मारो!'); }
+  if (s === 'flight') hint('Shot! शाबाश!');
+  if (s === 'landed') {
+    hint('Hit again to beat your best!');
+    act('फिर से', 'Hit again');
+  }
+  updateHUD();
+}
+function act(dv, en) { $('act').innerHTML = `<span class="dv">${dv}</span>`; $('act').append(en); $('act').hidden = false; }
+$('act').addEventListener('click', () => {
+  ensureAudio(); tick();
+  if (G.state === 'landed') { if (mode !== 'ar') putSpotAhead(); bigMsg('', ''); setState('ready'); }   // same player, same start spot
+});
+function putSpotAhead() { spot.copy(camPos).addScaledVector(fwdH, 0.9); spot.y = floorY; spotAxis.copy(fwdH).negate(); }
+// Gilli at rest: lying flat on the floor, across your view (left to right). Nothing under it.
+function restGilli() {
+  const yaw = Math.atan2(spotAxis.x, spotAxis.z);
+  gilli.quaternion.setFromEuler(new THREE.Euler(0, yaw, 0, 'YXZ'));
+  G.gp.set(spot.x, spot.y + GILLI_R, spot.z); gilli.position.copy(G.gp);
+  gilli.visible = true; gilliShadow.visible = true;
+  gilliShadow.position.set(spot.x, spot.y + 0.002, spot.z); gilliShadow.rotation.y = yaw; gilliShadow.scale.setScalar(1); gilliShadow.material.opacity = 0.55;
+  G.gv.set(0, 0, 0); G.spin.set(0, 0, 0); G.inAir = false; G.freeze = false; G.timeScale = 1; G.flightD = 0;
+}
+
+/* ---------- What a burst means, depending on the moment ---------- */
+function onBurstStart() {
+  // the moment a swing starts while the gilli is up, time almost stops: we decide the hit
+  if (G.state === 'air' && G.inAir) { G.freeze = true; G.h0 = G.gp.y - spot.y - GILLI_R; }
+}
+function onBurst(rot, acc, aim) {
+  if (tooHard(rot, acc)) { warnHard(); if (G.state === 'air') { G.freeze = false; noBall(); } return; }
+  if (G.state === 'ready') tryBounce(rot, acc, aim);
+  else if (G.state === 'air') trySwing(rot, acc, aim);
+}
+function warnHard() {
+  G.hardWarnT = 2.2; $('warn').classList.add('on');
+  if (navigator.vibrate) try { navigator.vibrate([60, 40, 60]); } catch (e) {}
+}
+function noBall() { G.state = 'wait'; bigMsg('नो बॉल', 'Too hard: not counted. Try again, gently.', 'bad'); setTimeout(() => { if (G.state === 'wait') { bigMsg('', ''); setState('ready'); } }, 1200); }
+
+// 1) BOUNCE: swing the phone up while pointing at the gilli → it jumps into the air
+function tryBounce(rot, acc, aim) {
+  if (rot < T.tapRot && acc < T.tapAcc) return;
+  const dh = Math.hypot(aim.p.x - spot.x, aim.p.z - spot.z);
+  if (mode === 'ar' && dh > T.reach) { hint(`Step closer to the gilli (you're ${dh.toFixed(1)} m away).`); return; }
+  const look = new THREE.Vector3(0, 0, -1).applyQuaternion(aim.q);     // where the phone pointed just BEFORE the swing
+  if (look.y > -0.15) { hint('Point the phone down at the gilli first, then swing up.'); return; }
+  const s = strength(rot, acc, T.tapRot, T.swingRot * 1.6, T.tapAcc, T.swingAcc * 1.4);
+  const vy = T.pop[0] + (T.pop[1] - T.pop[0]) * s;
+  G.gv.set(0, vy, 0).addScaledVector(spotAxis, rand(0.05, 0.2));       // up, and a little towards you
+  G.spin.set(rand(-4, 4), rand(-3, 3), rand(14, 22));                   // it flips end over end
+  G.apex = vy * vy / (2 * 9.81); G.inAir = true; G.freeze = false; G.timeScale = T.slow;
+  G.tapAnim = 1; tock(0.8 + 0.4 * s); dustPuff(spot.clone(), 4, 0.04);
+  setState('air');
+}
+// 2) HIT: swing sideways while it's up. Faster swing = faster gilli = farther.
+//    Long hits are made HARD in two ways:
+//      a) power curve: power = (how fast, 0–1) ^ 2.2, so you have to swing really fast.
+//         Example: 50% of top speed gives only 22% power; 90% gives 79%.
+//      b) timing: hitting near the TOP of the bounce gives full power; early or late loses up to 40%.
+//    Rough guide: a 500°/s swing ≈ 3 m, 700°/s ≈ 9 m, 900°/s at the top of the bounce ≈ 28 m.
+function trySwing(rot, acc, aim) {
+  if (rot < T.swingRot && acc < T.swingAcc) {       // not fast enough to be a hit
+    G.freeze = false;
+    if (BR.early) return;                            // just the tail of the bounce: ignore it
+    hint('Too soft! Swing sideways a bit quicker (smoothly).'); return;
+  }
+  if (G.h0 < 0.02) { G.freeze = false; return; }   // it had already come down
+  const raw = strength(rot, acc, T.swingRot, T.fullRot, T.swingAcc, T.fullAcc);  // 0 = slowest hit, 1 = fastest
+  const q = clamp(0.6 + 0.4 * (G.h0 / Math.max(0.05, G.apex)), 0.6, 1);        // timing: 1 = hit at the top
+  const p = Math.pow(raw, T.curve) * q;
+  const speed = T.launch[0] + (T.launch[1] - T.launch[0]) * p;
+  const ang = (35 + rand(-3, 3)) * D2R;
+  // direction: where the phone was facing when the swing started (top edge counts as "ahead" when pointing down)
+  const f = new THREE.Vector3(0, 0, -1).applyQuaternion(aim.q).add(new THREE.Vector3(0, 1, 0).applyQuaternion(aim.q)); f.y = 0;
+  if (f.lengthSq() < 1e-4) f.copy(fwdH); f.normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), rand(-5, 5) * D2R);
+  G.gv.copy(f).multiplyScalar(speed * Math.cos(ang)); G.gv.y = speed * Math.sin(ang);
+  G.spin.set(rand(-20, 20), rand(-10, 10), rand(30, 45));
+  G.freeze = false; G.timeScale = 1; G.flightD = 0;
+  G.swingAnim = 1; crackHit(0.7 + 0.5 * p);
+  $('pfill').style.width = `${Math.round(100 * p)}%`; $('plbl').textContent = `Swing ${Math.round(rot)}°/s · timing ${Math.round(100 * q)}% · power ${Math.round(100 * p)}%`; $('power').classList.add('on');
+  setState('flight');
+}
+
+/* ---------- Every frame: move the gilli ---------- */
+const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _e = new THREE.Euler();
+function spinGilli(dt) { _e.set(G.spin.x * dt, G.spin.y * dt, G.spin.z * dt); _q.setFromEuler(_e); gilli.quaternion.multiply(_q); }
+function updateGilli(dt) {
+  const y0 = spot.y + GILLI_R;
+  if (G.state === 'air') {
+    const tdt = dt * (G.freeze ? 0.06 : G.timeScale);
+    G.gv.y -= 9.81 * tdt; G.gp.addScaledVector(G.gv, tdt); spinGilli(tdt);
+    if (G.gp.y <= y0 && G.gv.y < 0 && !G.freeze) {        // it came down without being hit: just try again
+      G.gp.y = y0; thud(0.6); dustPuff(G.gp.clone().setY(spot.y + 0.004), 5, 0.05);
+      G.inAir = false; G.state = 'wait';
+      bigMsg('चूक', 'Missed! Try again', 'bad');
+      setTimeout(() => { if (G.state === 'wait') { bigMsg('', ''); setState('ready'); } }, 1100);
+    }
+  } else if (G.state === 'flight') {
+    G.gv.multiplyScalar(1 - 0.06 * dt);                     // a little air drag
+    G.gv.y -= 9.81 * dt; G.gp.addScaledVector(G.gv, dt); spinGilli(dt);
+    if (Math.random() < 0.9) dropTrail(G.gp);
+    G.flightD = Math.hypot(G.gp.x - spot.x, G.gp.z - spot.z);   // distance from the START spot, along the floor
+    if (G.gp.y <= y0 && G.gv.y < 0) {
+      G.gp.y = y0; thud(clamp(3 / Math.max(1, G.flightD), 0.15, 1)); dustPuff(G.gp.clone(), 10, 0.12);
+      const me = cur(), n = Math.floor(G.flightD / T.DANDA), isBest = G.flightD > (me.best || 0);
+      G.last = G.flightD; me.hits = (me.hits || 0) + 1; if (isBest) me.best = G.flightD; saveBest();
+      if (isBest && me.hits > 1) { bigMsg('नया रिकॉर्ड!', `New best: ${G.flightD.toFixed(1)} m · ${n} danda lengths`); cheer(); }
+      else bigMsg(`${G.flightD.toFixed(1)} m`, `${n} danda lengths`);
+      setState('landed');
+    }
+  }
+  if (gilli.visible) {
+    gilli.position.copy(G.gp);
+    if (G.state !== 'ready') {
+      gilliShadow.visible = G.flightD < 6;
+      gilliShadow.position.set(G.gp.x, spot.y + 0.002, G.gp.z);
+      const h = G.gp.y - y0;
+      gilliShadow.scale.setScalar(clamp(1 + h * 3, 1, 3)); gilliShadow.material.opacity = clamp(0.55 - h * 0.8, 0.08, 0.55);
+    }
+  }
+}
+// The danda in your hand: from the bottom-right of the screen, angled into the view.
+// A tap dips it; a swing sweeps it across.
+const holdPos = new THREE.Vector3(0.16, -0.3, -0.12);   // just off the bottom-right of the screen
+const tipAt = new THREE.Vector3(0.0, -0.17, -0.62);       // where the tip points: a little below the middle
+const holdDir = new THREE.Vector3().subVectors(tipAt, holdPos).normalize(), downY = new THREE.Vector3(0, -1, 0), _hd = new THREE.Vector3();
+function updateHandDanda(dt) {
+  if (!handDanda.visible) return;
+  G.tapAnim = Math.max(0, G.tapAnim - dt * 6); G.swingAnim = Math.max(0, G.swingAnim - dt * 3);
+  const dip = Math.sin(G.tapAnim * Math.PI) * 0.35, sweep = Math.sin(G.swingAnim * Math.PI) * 1.4;
+  _v.copy(holdPos).applyQuaternion(camQ).add(camPos);
+  handDanda.position.copy(_v);
+  // point the stick forward-down-left (it hangs from the grip at the origin along -Y)
+  // the stick hangs along -Y from its grip; turn -Y to point along holdDir (in the phone's own frame),
+  // then dip it down for a tap or sweep it sideways for a swing
+  _hd.copy(holdDir).applyAxisAngle(new THREE.Vector3(1, 0, 0), -dip).applyAxisAngle(new THREE.Vector3(0, 1, 0), sweep);
+  handDanda.quaternion.copy(camQ).multiply(_q.setFromUnitVectors(downY, _hd));
+}
+
+/* =====================================================================
+   PART 9 — HUD
+   ===================================================================== */
+function bigMsg(dv, en, cls) { $('big-dv').textContent = dv; $('big-en').textContent = en; $('big').classList.toggle('show', !!(dv || en)); $('big').classList.toggle('bad', cls === 'bad'); }
+function hint(s) { $('hint').textContent = s; }
+let fpsTxt = '';
+function updateHUD() {
+  $('plast').textContent = G.last != null ? `${G.last.toFixed(1)} m` : '–';
+  $('pbest').textContent = ME.best ? `${ME.best.toFixed(1)} m` : '–';
+  $('phits').textContent = ME.hits || 0;
+  if (G.state === 'flight' || G.state === 'landed') {
+    const n = Math.floor(G.flightD / T.DANDA);
+    $('dist').innerHTML = `${G.flightD.toFixed(1)} m · ${n} <span class="dv">${n === 1 ? 'डंडा' : 'डंडे'}</span> danda`;
+  } else $('dist').textContent = '';
+  if (!['flight', 'landed'].includes(G.state)) $('power').classList.remove('on');
+  if ($('readout').style.display === 'block') {
+    $('readout').textContent = `${mode} · ${G.state}\nmotion: ${mSrc}  rot ${S.rot.toFixed(0)}°/s  acc ${S.acc.toFixed(1)}\nlast burst: rot ${BR.rot.toFixed(0)}  acc ${BR.acc.toFixed(1)}\nfacing down ${(-Math.asin(clamp(fwd.y, -1, 1)) / D2R).toFixed(0)}°  to gilli ${Math.hypot(camPos.x - spot.x, camPos.z - spot.z).toFixed(2)} m\n${fpsTxt}`;
+  }
+}
+$('stamp').addEventListener('click', () => { const r = $('readout'); r.style.display = r.style.display === 'block' ? 'none' : 'block'; });
+
+/* =====================================================================
+   PART 10 — Starting each mode
+   ===================================================================== */
+/* ---------- Your best, saved on this phone ----------
+   localStorage is the browser's small notebook for this site, kept only on this phone.
+   We save just two numbers, e.g. { best: 23.4, hits: 7 }, and read them back next time.
+   No names and no typing anywhere, so the iPhone's "Shake to Undo" popup can never appear.
+   (Wrapped in try/catch because some private-browsing modes refuse storage; the game still works.) */
+const STORE = 'gilli-danda-best-v1';
+function loadBest() { try { const a = JSON.parse(localStorage.getItem(STORE) || '{}'); ME.best = +a.best || 0; ME.hits = +a.hits || 0; } catch (e) {} }
+function saveBest() { try { localStorage.setItem(STORE, JSON.stringify(ME)); } catch (e) {} }
+function renderBest() {
+  const el = $('bestline'); el.textContent = '';
+  if (!ME.best) return;
+  el.append(`🏆 Your best: ${ME.best.toFixed(1)} m (${Math.floor(ME.best / T.DANDA)} danda lengths)`);
+  const r = document.createElement('button'); r.textContent = 'Reset';
+  r.addEventListener('click', () => {   // tap twice to reset, so it isn't wiped by accident
+    if (r.textContent === 'Reset') { r.textContent = 'Tap again to reset'; setTimeout(() => { r.textContent = 'Reset'; }, 2500); return; }
+    ME.best = 0; ME.hits = 0; saveBest(); renderBest();
+  });
+  el.append(r);
+}
+function showStart() {
+  $('b-ar').hidden = !caps.ar;
+  $('b-cam').hidden = !(caps.cam && caps.secure && !isDesk);
+}
+function resetGame() {
+  G.flightD = 0; G.last = null;
+  gilli.visible = false; gilliShadow.visible = false; bigMsg('', ''); $('warn').classList.remove('on');
+}
+function enterViewing() { $('home').style.display = 'none'; $('hud').style.display = 'block'; document.querySelector('.card').classList.remove('after'); }
+function firstTurn() { bigMsg('तैयार?', 'Ready? Bounce it up!'); setTimeout(() => { if (G.state === 'ready') bigMsg('', ''); }, 1800); setState('ready'); }
+let placingTimer = null, switchToCamera = false;
+async function startAR() {
+  try {
+    $('hud').style.display = 'block';
+    const session = await navigator.xr.requestSession('immersive-ar', {
+      requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay', 'light-estimation'], domOverlay: { root: $('hud') } });
+    renderer.xr.setReferenceSpaceType('local');
+    await renderer.xr.setSession(session);
+    mode = 'ar'; resetGame(); enterViewing();
+    try {
+      xrLight = new XREstimatedLight(renderer);
+      xrLight.addEventListener('estimationstart', () => { scene.add(xrLight); hemi.visible = key.visible = false; if (xrLight.environment) scene.environment = xrLight.environment; });
+      xrLight.addEventListener('estimationend', () => { scene.remove(xrLight); hemi.visible = key.visible = true; scene.environment = roomEnv; });
+    } catch (e) { xrLight = null; }
+    const viewerSpace = await session.requestReferenceSpace('viewer');
+    hitSource = await session.requestHitTestSource({ space: viewerSpace });
+    setState('place');
+    placingTimer = setTimeout(() => { if (!reticle.visible) { hint("Can't find the floor yet. Turn on a light, point at a rug or a textured floor and move slowly."); $('fallback').hidden = false; } }, 9000);
+    session.addEventListener('select', () => {
+      if (G.state !== 'place' || !reticle.visible) return;
+      const p = new THREE.Vector3().setFromMatrixPosition(reticle.matrix);
+      const d = Math.hypot(p.x - camPos.x, p.z - camPos.z);
+      if (d < 0.4) { hint('Too close to your feet. Point a little further ahead and tap.'); return; }
+      if (d > 2.5) { hint(`That's ${d.toFixed(1)} m away. Put the gilli within 2 m of you.`); return; }
+      spot.copy(p); floorY = p.y; spotAxis.subVectors(camPos, spot).setY(0).normalize();   // this is the start spot for everyone
+      reticle.visible = false; ensureAudio(); tock(0.6);
+      firstTurn();
+    });
+    session.addEventListener('end', () => {
+      hitSource = null; reticle.visible = false; clearTimeout(placingTimer);
+      if (xrLight) { scene.remove(xrLight); hemi.visible = key.visible = true; scene.environment = roomEnv; xrLight = null; }
+      if (G.state !== 'idle' && !G.finishing) backHome(false);
+      if (switchToCamera) { switchToCamera = false; setTimeout(startCamera, 300); }
+    });
+  } catch (e) { $('hud').style.display = 'none'; $('err').textContent = 'Could not start AR: ' + e.message; }
+}
+['topbar', 'act', 'fallback', 'stamp', 'hint'].forEach((id) => $(id).addEventListener('beforexrselect', (e) => e.preventDefault()));
+$('fallback').addEventListener('click', () => { switchToCamera = true; const s = renderer.xr.getSession(); if (s) s.end(); });
+
+// Camera view (iPhone): no floor tracking, so we turn the phone's tilt and compass
+// into the camera's direction and pretend the phone is 1.35 m above a flat floor.
+let orient = null, alpha0 = null;
+const q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5)), qTmp = new THREE.Quaternion(), eTmp = new THREE.Euler(), zAxis = new THREE.Vector3(0, 0, 1);
+function onOrient(e) { if (e.alpha == null) return; if (alpha0 === null) alpha0 = e.alpha; orient = e; }
+function applyOrientation() {
+  if (!orient) return;
+  const a = (orient.alpha - alpha0) * D2R, b = orient.beta * D2R, g = orient.gamma * D2R;
+  const so = ((screen.orientation && screen.orientation.angle) || window.orientation || 0) * D2R;
+  eTmp.set(b, a, -g, 'YXZ'); camera.quaternion.setFromEuler(eTmp); camera.quaternion.multiply(q1);
+  camera.quaternion.multiply(qTmp.setFromAxisAngle(zAxis, -so));
+}
+async function startCamera() {
+  try {
+    if (M.orientAsk) await M.orientAsk;
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    const v = $('cam'); v.srcObject = stream; v.style.display = 'block'; await v.play();
+    mode = 'camera'; resetGame(); enterViewing(); floorY = 0;
+    camera.position.set(0, EYE, 0); camera.quaternion.set(0, 0, 0, 1);
+    alpha0 = null; orient = null;
+    window.addEventListener('deviceorientation', onOrient);
+    spot.set(0, 0, -0.9); spotAxis.set(0, 0, 1);
+    firstTurn();
+  } catch (e) { $('err').textContent = 'Camera not available: ' + e.message; stopCamera(); }
+}
+function stopCamera() {
+  window.removeEventListener('deviceorientation', onOrient);
+  if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; $('cam').style.display = 'none';
+}
+
+function backHome(showFinale) {
+  G.finishing = true;
+  const s = renderer.xr.getSession(); if (s) s.end();
+  G.finishing = false;
+  stopCamera(); [gilli, gilliShadow, handDanda, reticle, marker].forEach((o) => { o.visible = false; });
+  mode = 'home'; G.state = 'idle'; $('hud').style.display = 'none'; $('home').style.display = 'flex'; $('fallback').hidden = true;
+  $('act').hidden = true; bigMsg('', ''); $('warn').classList.remove('on');
+  renderBest();   // home shows your updated best
+  $('home').scrollTop = 0;
+}
+$('exit').addEventListener('click', () => backHome(false));
+$('b-ar').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startAR(); });
+$('b-cam').addEventListener('click', () => { askMotion(); ensureAudio(); $('err').textContent = ''; startCamera(); });
+
+function makeQR() {
+  if (typeof qrcode === 'undefined') return;
+  const qr = qrcode(0, 'M'); qr.addData(location.href.split('?')[0]); qr.make();
+  const n = qr.getModuleCount(), cell = 6, quiet = 4, c = $('qr'); c.width = c.height = (n + quiet * 2) * cell;
+  const g = c.getContext('2d'); g.fillStyle = '#ecebff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#05060A';
+  for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) if (qr.isDark(r, q)) g.fillRect((q + quiet) * cell, (r + quiet) * cell, cell, cell);
+  $('qrbox').hidden = false;
+}
+if (isDesk) makeQR();
+loadBest(); renderBest(); showStart();
+
+/* =====================================================================
+   PART 11 — Every frame
+   ===================================================================== */
+const clock = new THREE.Clock();
+let simT = 0, fpsAcc = 0, fpsN = 0, loopErr = '';
+const _rh = new THREE.Vector3();
+renderer.setAnimationLoop((time, frame) => { try { loop(frame); } catch (e) { if (!loopErr) { loopErr = e.message || String(e); console.error(e); } } });
+function loop(frame) {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (mode === 'home') return;
+  simT += dt;
+  if (frame && mode === 'ar') {
+    const ref = renderer.xr.getReferenceSpace(), pose = frame.getViewerPose(ref);
+    if (pose) camM.fromArray(pose.transform.matrix);
+    if (hitSource && G.state === 'place') {
+      const res = frame.getHitTestResults(hitSource);
+      if (res.length) {
+        const hp = res[0].getPose(ref);
+        reticle.visible = true; reticle.matrix.fromArray(hp.transform.matrix);
+        _rh.setFromMatrixPosition(reticle.matrix); floorY = _rh.y;
+        if (placingTimer) { clearTimeout(placingTimer); placingTimer = null; $('fallback').hidden = true; }
+      } else reticle.visible = false;
+    } else reticle.visible = false;
+  } else {
+    if (mode === 'camera') applyOrientation();
+    camera.updateMatrixWorld(); camM.copy(camera.matrixWorld);
+  }
+  camM.decompose(camPos, camQ, _sc);
+  fwd.set(0, 0, -1).applyQuaternion(camQ);
+  fwdH.copy(fwd).add(_rh.set(0, 1, 0).applyQuaternion(camQ)).setY(0); if (fwdH.lengthSq() < 1e-5) fwdH.set(0, 0, -1); fwdH.normalize();   // "ahead", even when looking straight down
+  G.stateT += dt;
+  senseMotion(dt); rememberAim(simT); detectBurst(dt, simT);
+  if (G.hardWarnT > 0) { G.hardWarnT -= dt; if (G.hardWarnT <= 0) $('warn').classList.remove('on'); }
+  else if (G.state !== 'idle' && mSrc === 'sensor' && tooHard(S.rot, S.acc)) warnHard();      // too hard at ANY moment, even between turns
+  updateGilli(dt); updateHandDanda(dt); updatePuffs(dt); fadeTrail(dt); updateArrow(simT);
+  updateHUD();
+  fpsAcc += dt; fpsN++; if (fpsAcc > 0.5) { fpsTxt = `${(fpsN / fpsAcc).toFixed(0)} fps${loopErr ? ' · ' + loopErr : ''}`; fpsAcc = 0; fpsN = 0; }
+  renderer.render(scene, camera);
+}
+window.addEventListener('resize', () => {
+  if (renderer.xr.isPresenting) return;
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);
+});
+
+// For testing on a computer (no sensors): GD.flick(400) pretends a 400°/s flick
+window.GD = { G, ME, T, THREE, scene, renderer, setState, get state() { return G.state; }, camera, gilli, handDanda, dustPuff,
+  flick: (rot, acc = 0) => { inject.rot = rot; inject.acc = acc; },
+  look: (pitchDeg, yawDeg = 0) => { camera.rotation.set(pitchDeg * D2R, yawDeg * D2R, 0); },
+  startTest: () => { mode = 'test'; resetGame(); enterViewing(); camera.position.set(0, EYE, 0); spot.set(0, 0, -0.9); spotAxis.set(0, 0, 1); firstTurn(); },
+  bg: (c) => { renderer.setClearColor(c, 1); } };
+</script>
+<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
