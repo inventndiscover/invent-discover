@@ -215,20 +215,66 @@
   }
 
   /* ---------- The A4 sheet (off-screen, white paper, print colours) ---------- */
-  .paper { position: absolute; left: -10000px; top: 0; width: 794px; min-height: 1123px; padding: 40px; background: #fff; color: #15161C;
-           font-family: "Geist", sans-serif; }
-  .paper h1 { font-size: 30px; text-shadow: none; line-height: 1.2; margin: 0 0 4px; color: #15161C; }
-  .paper .meta { font-size: 13px; color: #555; margin: 0; }
-  .paper .kick { font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #7C3AED; margin: 0 0 6px; }
-  .paper .pwish { margin-top: 20px; border: 1px solid #D6D7E0; border-radius: 10px; padding: 4px 14px; }
-  .paper .pwish h2 { font: 500 10px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #666; margin: 10px 0 2px; }
-  .paper .prow { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ECEDF2; }
-  .paper .prow:last-child { border-bottom: none; }
-  .paper .prow b { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; font-size: 13px; color: #fff; background: var(--c); }
-  .paper .prow small { display: block; font: 500 9px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #666; }
-  .paper .prow div { font-size: 14px; line-height: 1.4; }
-  .paper .prow.plan div { font-size: 15px; font-weight: 700; }
-  .paper .pfoot { margin-top: 28px; padding-top: 12px; border-top: 1px solid #D6D7E0; font-size: 11px; color: #555; line-height: 1.5; }
+  /* A4 sheet, layout v2: header with name/date fields, each wish reads as a short story
+     (Wish → Outcome | Obstacle → If-then plan), check-ins and credits pinned to the bottom.
+     n1 / n2 / n3 = how many wishes are on the sheet; fewer wishes get bigger type. */
+  .paper { position: absolute; left: -10000px; top: 0; width: 794px; min-height: 1123px; padding: 0 52px 34px; background: #fff; color: #15161C;
+           font-family: "Geist", sans-serif; display: flex; flex-direction: column; }
+  .paper .pbar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 -52px 30px; height: 8px; }
+  .paper .pbar i { background: var(--c); }
+  .paper .phead { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; padding-bottom: 18px; border-bottom: 1.5px solid #15161C; }
+  .paper .kick { font: 500 11px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: #6D28D9; margin: 0 0 8px; }
+  .paper h1 { font-size: 36px; text-shadow: none; line-height: 1.05; margin: 0; color: #15161C; letter-spacing: -0.02em; }
+  .paper h1 span { color: #DB2777; }
+  .paper .fields { display: grid; gap: 10px; width: 250px; flex: none; }
+  .paper .field { display: grid; grid-template-columns: 46px 1fr; align-items: end; gap: 8px; }
+  .paper .field small { font: 500 9px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #777; padding-bottom: 3px; }
+  .paper .field span { border-bottom: 1px solid #9A9BA8; min-height: 22px; font-size: 14px; padding-bottom: 2px; }
+  .paper .pwish { margin-top: 22px; }
+  .paper .pnum { font: 500 10px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: #888; margin: 0 0 8px; }
+  .paper .pw { display: flex; align-items: center; gap: 12px; }
+  .paper .badge { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; flex: none; font-size: 15px; font-weight: 700; color: #fff; background: var(--c); }
+  .paper .pw div { font-size: 23px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+  .paper .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .paper .cell { border-left: 4px solid var(--c); background: var(--bgc); border-radius: 0 8px 8px 0; padding: 10px 14px 12px; }
+  .paper .cell small, .paper .plan small { display: flex; align-items: center; gap: 7px; font: 500 9.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #555; margin-bottom: 6px; }
+  .paper .cell small b, .paper .plan small b { width: 17px; height: 17px; border-radius: 4px; display: grid; place-items: center; font: 700 10px "Geist", sans-serif; color: #fff; background: var(--c); letter-spacing: 0; }
+  .paper .cell div { font-size: 14px; line-height: 1.45; }
+  .paper .plan { margin-top: 12px; border: 2px solid #EC4899; background: #FFF3F9; border-radius: 10px; padding: 12px 16px 14px; --c: #EC4899; }
+  .paper .pline { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: baseline; font-size: 16px; font-weight: 700; line-height: 1.4; }
+  .paper .pline + .pline { margin-top: 6px; }
+  .paper .pline em { font: 500 10px var(--mono); font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; color: #BE185D; text-align: right; }
+  .paper.n1 .pwish { margin-top: 34px; }
+  .paper.n1 .pw div { font-size: 30px; }
+  .paper.n1 .cell { padding: 16px 18px 18px; } .paper.n1 .cell div { font-size: 17px; }
+  .paper.n1 .plan { padding: 18px 20px 20px; margin-top: 18px; } .paper.n1 .pline { font-size: 20px; }
+  .paper.n1 .pair { margin-top: 18px; gap: 16px; }
+  .paper.n3 .pwish { margin-top: 16px; }
+  .paper.n3 .pw div { font-size: 19px; } .paper.n3 .badge { width: 26px; height: 26px; font-size: 13px; }
+  .paper.n3 .cell { padding: 8px 12px 9px; } .paper.n3 .cell div { font-size: 12.5px; }
+  .paper.n3 .plan { padding: 9px 14px 10px; margin-top: 9px; } .paper.n3 .pline { font-size: 14px; } .paper.n3 .pair { margin-top: 9px; }
+  .paper .pend { margin-top: auto; padding-top: 22px; }
+  /* Progress tracker (1 or 2 wishes): tick a month when you kept your plan */
+  .paper .ptrack { margin-top: 26px; }
+  .paper .ptrack p { margin: 0 0 8px; font: 500 9.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #555; }
+  .paper .trow { display: grid; grid-template-columns: 64px repeat(12, 1fr); gap: 5px; align-items: center; }
+  .paper .trow + .trow { margin-top: 5px; }
+  .paper .trow > span { font-size: 11px; color: #555; }
+  .paper .trow i { height: 30px; border: 1.5px solid #C9CAD6; border-radius: 6px; font: 500 9px var(--mono); font-style: normal; color: #999; display: grid; place-items: start center; padding-top: 3px; }
+  .paper .trow.months i { border: none; height: auto; padding: 0; color: #777; }
+  .paper.n1 .trow:not(.months) i { height: 38px; }
+  /* Notes (1 wish only): ruled lines that fill the rest of the page */
+  .paper .pnotes { flex: 1; margin-top: 22px; display: flex; flex-direction: column; min-height: 120px; }
+  .paper .pnotes p { margin: 0 0 4px; font: 500 9.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #555; }
+  /* Real line elements, not a CSS stripe pattern: html2canvas can't draw repeating gradients */
+  .paper .pnotes div { flex: 1 1 0; min-height: 0; overflow: hidden; }
+  .paper .pnotes div i { display: block; height: 32px; border-bottom: 1px solid #DADBE4; }
+  .paper .checks { display: flex; align-items: flex-end; gap: 14px; font-size: 12.5px; color: #333; }
+  .paper .checks b { font-weight: 700; }
+  .paper .checks span { flex: 1; border-bottom: 1px solid #9A9BA8; height: 20px; }
+  .paper .tips { margin: 10px 0 0; font-size: 12px; color: #555; }
+  .paper .pfoot { margin-top: 14px; padding-top: 10px; border-top: 1px solid #D6D7E0; font-size: 10px; color: #666; line-height: 1.5; }
+  .paper .pfoot strong { color: #15161C; }
 </style>
 <script src="/favicon-pulse.js" defer></script></head>
 
@@ -664,36 +710,92 @@ $('#copyBtn').addEventListener('click', async () => {
 });
 
 // ---------- 3h. Save A4 sheet (PNG) ----------
-// 1. Build a white A4 page (794 × 1123 px) off-screen, in .paper.
+// The sheet is built by buildSheet(); saveSheet() then photographs it.
+// Example: 2 finished wishes → <div class="paper n2"> with two .pwish blocks.
+function buildSheet() {
+  const paper = $('#paper');
+  const done = state.wishes.filter(isDone);
+  paper.innerHTML = '';
+  paper.className = 'paper n' + Math.max(1, done.length);
+  // 1. Colour bar: one segment per WOOP letter
+  const bar = el('div', 'pbar');
+  [COLORS.W, COLORS.O1, COLORS.O2, COLORS.P].forEach(c => { const i = el('i'); i.style.setProperty('--c', c); bar.appendChild(i); });
+  paper.appendChild(bar);
+  // 2. Header: title on the left, Name and Date "form lines" on the right.
+  // The year is the coming year in December, else this year: 10 Dec 2026 → "for 2027".
+  const d = new Date(), year = d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear();
+  const head = el('div', 'phead'), left = el('div'), h1 = el('h1', null, 'My WOOP for ');
+  h1.appendChild(el('span', null, String(year)));
+  left.append(el('p', 'kick', 'WOOP · Wish, Outcome, Obstacle, Plan'), h1);
+  const fields = el('div', 'fields');
+  [['Name', $('#sheetName').value.trim()], ['Date', $('#sheetDate').value.trim()]].forEach(([k, v]) => {
+    const f = el('div', 'field'); f.append(el('small', null, k), el('span', null, v)); fields.appendChild(f);
+  });
+  head.append(left, fields);
+  paper.appendChild(head);
+  // 3. One block per wish: Wish → (Outcome | Obstacle) → If-then plan
+  const cell = (letter, name, c, bgc, text) => {
+    const box = el('div', 'cell'); box.style.setProperty('--c', c); box.style.setProperty('--bgc', bgc);
+    const lab = el('small'); lab.append(el('b', null, letter), name);
+    box.append(lab, el('div', null, text)); return box;
+  };
+  done.forEach((w, i) => {
+    const box = el('div', 'pwish');
+    if (done.length > 1) box.appendChild(el('p', 'pnum', 'Wish ' + (i + 1) + ' of ' + done.length));
+    const pw = el('div', 'pw'), badge = el('span', 'badge', 'W');
+    badge.style.setProperty('--c', COLORS.W);
+    pw.append(badge, el('div', null, w.wish));
+    const pair = el('div', 'pair');
+    pair.append(cell('O', 'Best outcome', COLORS.O1, '#EEF5FF', w.outcome), cell('O', 'Inner obstacle', COLORS.O2, '#EAFAF8', w.obstacle));
+    const pl = el('div', 'plan'), lab = el('small');
+    lab.append(el('b', null, 'P'), 'My if-then plan');
+    const line = (k, v) => { const r = el('div', 'pline'); r.append(el('em', null, k), el('span', null, v)); return r; };
+    pl.append(lab, line('If', low(w.ifPart) + ','), line('then I will', low(w.thenPart) + '.'));
+    box.append(pw, pair, pl);
+    paper.appendChild(box);
+  });
+  // 4. With room to spare (1 or 2 wishes): a 12-month tracker, one row per wish.
+  //    Example for 2 wishes: a row of month letters, then "Wish 1" + 12 boxes, "Wish 2" + 12 boxes.
+  if (done.length < 3) {
+    const tr = el('div', 'ptrack');
+    tr.appendChild(el('p', null, 'Tick a month when you kept your plan · ' + year));
+    const months = el('div', 'trow months'); months.appendChild(el('span'));
+    'JFMAMJJASOND'.split('').forEach(m => months.appendChild(el('i', null, m)));
+    tr.appendChild(months);
+    done.forEach((w, i) => {
+      const r = el('div', 'trow'); r.appendChild(el('span', null, done.length > 1 ? 'Wish ' + (i + 1) : 'My plan'));
+      for (let m = 0; m < 12; m++) r.appendChild(el('i'));
+      tr.appendChild(r);
+    });
+    paper.appendChild(tr);
+  }
+  //    With one wish there is still space: ruled lines for notes, filling the rest of the page
+  if (done.length === 1) {
+    const nt = el('div', 'pnotes'); const lines = el('div');
+    for (let k = 0; k < 24; k++) lines.appendChild(el('i'));   // extra lines are simply cut off at the bottom
+    nt.append(el('p', null, 'Notes: what helped, what got in the way'), lines);
+    paper.appendChild(nt);
+  }
+  // 5. Bottom (pinned by margin-top:auto): check-in dates to fill in by hand, a tip, credits
+  const end = el('div', 'pend'), checks = el('div', 'checks');
+  checks.append(el('b', null, 'Check-ins:'), el('span'), el('span'), el('span'));
+  const foot = el('div', 'pfoot');
+  foot.append(el('strong', null, 'Method: '),
+    'WOOP by Gabriele Oettingen (woopmylife.org), joining mental contrasting (Oettingen) and implementation intentions (Peter M. Gollwitzer). ' +
+    'Sources: G. Oettingen, Rethinking Positive Thinking (2014); P. M. Gollwitzer, American Psychologist (1999); Gollwitzer & Sheeran (2006); Wang, Wang & Gai, Frontiers in Psychology (2021). ' +
+    'WOOP can help, but it is no guarantee of success. Independent version, not affiliated with woopmylife.org. ' +
+    'Made with the WOOP tool · © Invent + Discover, Mumbai · inventndiscover.com/toolkit/woop · Educational project, not for commercial use.');
+  end.append(checks, el('p', 'tips', 'Say your if-then plan aloud once or twice. When things change, do a new WOOP.'), foot);
+  paper.appendChild(end);
+  return paper;
+}
+
+// 1. Build the white A4 page (794 × 1123 px) off-screen with buildSheet().
 // 2. html2canvas takes a "photo" of it at 2× for sharp print.
 // 3. Download the photo as a .png.
 async function saveSheet() {
   if (!window.html2canvas) { alert('The image tool did not load. Check your connection and try again.'); return; }
-  const paper = $('#paper');
-  paper.innerHTML = '';
-  paper.appendChild(el('p', 'kick', 'WOOP · Wish, Outcome, Obstacle, Plan'));
-  paper.appendChild(el('h1', null, 'My WOOP'));
-  const who = $('#sheetName').value.trim();
-  paper.appendChild(el('p', 'meta', [who, $('#sheetDate').value.trim()].filter(Boolean).join(' · ')));
-  const done = state.wishes.filter(isDone);
-  done.forEach((w, i) => {
-    const box = el('div', 'pwish');
-    if (done.length > 1) box.appendChild(el('h2', null, 'Wish ' + (i + 1)));
-    [['W', 'Wish', COLORS.W, w.wish], ['O', 'Outcome', COLORS.O1, w.outcome], ['O', 'Obstacle', COLORS.O2, w.obstacle], ['P', 'Plan', COLORS.P, plan(w)]]
-      .forEach(([l, name, c, text]) => {
-        const r = el('div', 'prow' + (l === 'P' ? ' plan' : ''));
-        r.style.setProperty('--c', c);
-        const body = el('div'); body.append(el('small', null, name), el('div', null, text));
-        r.append(el('b', null, l), body);
-        box.appendChild(r);
-      });
-    paper.appendChild(box);
-  });
-  paper.appendChild(el('div', 'pfoot',
-    'Method: WOOP by Gabriele Oettingen (woopmylife.org), joining mental contrasting (Oettingen) and implementation intentions (Peter M. Gollwitzer). ' +
-    'Sources: G. Oettingen, Rethinking Positive Thinking (2014); P. M. Gollwitzer, American Psychologist (1999); Gollwitzer & Sheeran (2006); Wang, Wang & Gai, Frontiers in Psychology (2021). ' +
-    'WOOP can help, but it is no guarantee of success. Independent version, not affiliated with woopmylife.org. ' +
-    'Made with the WOOP tool · © Invent + Discover, Mumbai · inventndiscover.com/#tools · Educational project, not for commercial use.'));
+  const paper = buildSheet();
 
   $('#saveBtn').textContent = 'Saving…';
   try {
