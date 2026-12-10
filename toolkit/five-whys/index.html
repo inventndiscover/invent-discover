@@ -158,8 +158,6 @@
   .rc-list button small { flex: none; font: 500 11px var(--mono); letter-spacing: 0.1em; color: var(--c); width: 46px; }
   .rc-list button[aria-pressed=true] { border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink), 0 0 20px rgba(236,72,153,0.35); }
   .rc-list button[aria-pressed=true]::after { content: "ROOT"; margin-left: auto; font: 500 10px var(--mono); letter-spacing: 0.14em; color: #F9A8D4; }
-  .tohmw { margin-top: 10px; padding: 7px 12px; font-size: 14px; color: #F9A8D4; border-color: rgba(236,72,153,0.45); }
-  .tohmw:hover { border-color: var(--pink); box-shadow: 0 0 14px rgba(236,72,153,0.4); }
   .help { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 6px 0 0; }
   .sheet-fields { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
   .sheet-fields .t { grid-column: 1 / -1; font: 500 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
@@ -290,7 +288,7 @@
 
   <footer id="credits">
     <a href="/">Home</a><a href="/#invent">Invent</a><a href="/#discover">Discover</a><a href="/#learn">Learn</a><a href="/#tools">Tools</a><a href="/#insights">Insights</a><a href="/about/">About</a><a href="mailto:hello@inventndiscover.com">hello@inventndiscover.com</a>
-    <div class="method">Method: <b>5 Whys</b>, from the Toyota Production System (usually credited to Sakichi Toyoda; made famous by Taiichi Ohno). Next in the chain: <a href="/toolkit/impact-effort/">Impact–Effort</a> → 5 Whys → <a href="/toolkit/how-might-we/">How Might We</a> → <a href="/toolkit/crazy-8s/">Crazy 8s</a>.</div>
+    <div class="method">Method: <b>5 Whys</b>, from the Toyota Production System (usually credited to Sakichi Toyoda; made famous by Taiichi Ohno).</div>
     <div style="margin-top:8px">© <a href="https://inventndiscover.com/#tools" style="margin:0;display:inline">Invent + Discover</a>, Mumbai</div>
     <div class="edu">Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</div>
   </footer>
@@ -555,11 +553,6 @@ $('#backTo1').addEventListener('click', () => goTo(1));
 $('#toRoot').addEventListener('click', () => goTo(3));
 
 // ---------- 3f. Step 3: root cause + countermeasure ----------
-// The link to How Might We carries the root cause in the address:
-//   /toolkit/how-might-we/?problem=There%20is%20no%20fixed%20spot…
-// encodeURIComponent turns spaces into %20 so the sentence travels safely.
-const hmwLink = (text) => '/toolkit/how-might-we/?problem=' + encodeURIComponent(text);
-
 function renderRoot() {
   const box = $('#rcBox');
   box.innerHTML = '';
@@ -584,9 +577,6 @@ function renderRoot() {
     ta.placeholder = 'One change that stops it happening again (e.g. a bowl and hook by the door)';
     ta.addEventListener('input', () => { c.fix = ta.value; save(); });
     sec.append(lab, ta, el('p', 'help', 'Ask: if we do this, does the problem stay fixed? If it only helps today, it’s a patch.'));
-    const to = el('a', 'btn tohmw', 'Turn this root cause into a How Might We →');
-    to.href = hmwLink(list[rootIndex(c)]);
-    sec.appendChild(to);
     box.appendChild(sec);
   });
 }
