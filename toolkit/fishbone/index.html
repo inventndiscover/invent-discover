@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fishbone Diagram · Invent + Discover</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Map the many causes of one problem on a fishbone (Ishikawa, cause-and-effect) diagram. Drag notes onto six bones, star the likely causes, dig in with 5 Whys and save a printable A4 sheet. Free, in your browser.">
+<meta name="description" content="Map the many causes of one problem on a fishbone (Ishikawa, cause-and-effect) diagram. Drag causes onto six bones, star the likely ones, dig in with 5 Whys and save a printable A4 sheet. Free, in your browser.">
 <link rel="canonical" href="https://inventndiscover.com/toolkit/fishbone/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Invent + Discover">
 <meta property="og:title" content="Fishbone Diagram · Invent + Discover">
@@ -33,7 +33,7 @@ body{
   background-size:40px 40px;
 }
 a{color:var(--cyan)}
-.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 40px}
+.wrap{max-width:1160px;margin:0 auto;padding:18px 16px 40px}
 .hidden{display:none !important}
 
 /* Type hierarchy: kicker < h1 (title) > h2 (step title) > body > .help > labels */
@@ -48,12 +48,12 @@ h2 .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;f
 label{display:block;margin:0 0 4px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
 .panel{background:var(--panel);border:1px solid rgba(165,139,255,.28);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 0 22px rgba(124,96,255,.08)}
-textarea,input[type=text],input[type=date]{
+textarea,input[type=text],input[type=date],select{
   width:100%;padding:10px 12px;font:inherit;font-size:1rem;color:var(--ink);
   background:#07070f;border:1px solid rgba(255,123,184,.45);border-radius:9px;
 }
 textarea{resize:vertical;min-height:52px}
-textarea:focus,input:focus{outline:none;box-shadow:0 0 0 2px rgba(255,123,184,.35)}
+textarea:focus,input:focus,select:focus{outline:none;box-shadow:0 0 0 2px rgba(255,123,184,.35)}
 button{
   padding:9px 14px;font:inherit;font-size:.92rem;cursor:pointer;
   color:var(--cyan);background:transparent;border:1px solid var(--cyan);border-radius:9px;box-shadow:0 0 10px rgba(0,240,255,.3);
@@ -67,73 +67,78 @@ button.main{color:#07070f;border:0;font-weight:600;background:linear-gradient(13
 .restore{margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px dashed rgba(255,179,0,.6);color:var(--ink);font-size:.9rem}
 .restore button{margin-left:6px;padding:5px 10px;font-size:.82rem;color:var(--amber);border-color:var(--amber);box-shadow:none}
 
-/* ---------- The fishbone board ----------
-   Phone (default): head at the top, bones stacked below as sections.
-   Wide (class "wide", set by JS at 820px+ and always on the A4 sheet): the classic fish. */
-.fb{display:grid;grid-template-columns:1fr;gap:12px}
-.fb-head{order:-1;position:relative;padding:14px 16px;border-radius:14px;
-  border:1.5px solid var(--pink);background:rgba(255,123,184,.08);box-shadow:0 0 22px rgba(255,123,184,.25),inset 0 0 18px rgba(255,123,184,.08)}
-.fb-head .lbl{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
-.fb-head p{margin:4px 0 0;font-size:1.05rem;font-weight:600;color:#fff;overflow-wrap:anywhere}
-.fb-head p.empty{color:var(--muted);font-weight:400}
-.fb-spine,.bone svg{display:none}
+/* ---------- Add-a-cause row (wide screens) ---------- */
+.addrow{display:grid;grid-template-columns:170px 1fr auto;gap:8px;margin:0 0 12px}
+.addrow select{padding:9px 10px;font-size:.92rem}
+.addrow input{padding:9px 12px;font-size:.95rem}
 
-.bone{position:relative;padding:10px 12px 12px 14px;border-radius:12px;background:rgba(255,255,255,.02);
-  border:1px solid var(--cs);border-left:3px solid var(--c);box-shadow:-6px 0 16px -10px var(--c)}
-.bone-name{
-  width:100%;padding:2px 4px;margin:0 0 6px -4px;border:1px solid transparent;border-radius:6px;background:transparent;
-  font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-shadow:0 0 10px var(--c);
-}
-.bone-name:hover{border-color:var(--cs)}
-.bone-name:focus{border-color:var(--c);background:#07070f;box-shadow:none}
-.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-height:8px}
+/* ---------- WIDE: the fish (one SVG for the drawing + HTML on top for text) ---------- */
+.fish{position:relative;width:100%;user-select:none}
+.fish svg.draw{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.draw .sp{stroke:#d9d6ff;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(217,214,255,.6))}
+.draw .tail{fill:rgba(165,139,255,.12);stroke:var(--violet);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--violet))}
+.draw .head{fill:rgba(255,123,184,.08);stroke:var(--pink);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(255,123,184,.7))}
+.draw .eye{fill:var(--pink)}
+.draw .bn{stroke-width:2.5;stroke-linecap:round}
+.draw .tg{filter:drop-shadow(0 0 7px var(--g))}
+.draw .hx{stroke:#05060A;stroke-width:1.5}
+.draw .hx.star{stroke:var(--amber);stroke-width:2.5;filter:drop-shadow(0 0 6px var(--amber))}
+.draw .dim{opacity:.25}
+.draw .drop{fill:#fff;filter:drop-shadow(0 0 6px #fff)}
+
+.fh-pill{position:absolute;transform:translateY(-50%);padding:10px 12px;border-radius:12px;text-align:center;
+  font-weight:600;font-size:14px;line-height:1.3;color:#fff;overflow-wrap:anywhere;
+  background:linear-gradient(135deg,rgba(255,123,184,.9),rgba(165,139,255,.85));box-shadow:0 0 18px rgba(255,123,184,.55)}
+.fh-pill.empty{font-weight:400;color:rgba(255,255,255,.8)}
+.tname{position:absolute;transform:translate(-50%,-50%);height:26px;border:0;background:transparent;box-shadow:none;padding:0 4px;text-align:center;
+  font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#07070f;border-radius:6px}
+.tname:focus{background:rgba(255,255,255,.35);box-shadow:none}
+.tplus{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;padding:0;border-radius:50%;
+  font-size:15px;line-height:20px;color:var(--c);border-color:var(--c);background:#07070f;box-shadow:0 0 8px var(--c)}
+.cz{position:absolute;width:0;height:0;touch-action:none;cursor:grab}
+.cz .hit{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%}
+.cz .ct{position:absolute;right:13px;top:0;transform:translateY(-50%);text-align:right;font-size:12.5px;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+.cz:hover .ct{color:#fff;text-shadow:0 0 8px var(--c)}
+.cz.star .ct{color:#ffe2a8}
+.cz.star .ct::before{content:"★ ";color:var(--amber)}
+.cz.dim .ct{opacity:.25}
+.ghost{position:fixed;z-index:50;pointer-events:none;padding:5px 10px;border-radius:8px;font-size:13px;color:#fff;
+  background:#0b0b18;border:1px solid var(--c);box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 16px var(--c);transform:translate(-50%,-130%)}
+body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
+
+/* Popover when you tap a cause */
+.pop{position:absolute;z-index:20;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border-radius:10px;
+  background:#0b0b18;border:1px solid rgba(165,139,255,.5);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 16px rgba(165,139,255,.3);max-width:340px}
+.pop button,.pop a{padding:6px 10px;font-size:.85rem;border-radius:7px;box-shadow:none}
+.pop a{border:1px solid var(--violet);color:var(--violet);text-decoration:none}
+.pop .del{color:#ff8a8a;border-color:#ff8a8a}
+.pop input{flex:1 1 200px;padding:7px 10px;font-size:.9rem}
+
+/* ---------- PHONE: head at the top, bones as stacked sections ---------- */
+.stack{display:grid;gap:12px}
+.st-head{padding:14px 16px;border-radius:14px 40px 40px 14px;border:1.5px solid var(--pink);background:rgba(255,123,184,.08);box-shadow:0 0 22px rgba(255,123,184,.25)}
+.st-head .lbl{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+.st-head p{margin:4px 0 0;font-size:1.05rem;font-weight:600;color:#fff;overflow-wrap:anywhere}
+.st-head p.empty{color:var(--muted);font-weight:400}
+.bone{position:relative;padding:10px 12px 12px 14px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid var(--cs);border-left:3px solid var(--c)}
 .bone.over{background:var(--cs)}
-.note{
-  position:relative;display:flex;align-items:flex-start;gap:4px;padding:5px 4px 5px 2px;border-radius:9px;
-  background:#0b0b18;border:1px solid var(--cs);font-size:.9rem;
-}
+.btag{display:inline-block;margin:0 0 8px;padding:0 18px;background:var(--c);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.btag input{width:150px;padding:4px 0;border:0;background:transparent;box-shadow:none;text-align:center;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#07070f}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-height:8px}
+.note{display:flex;align-items:center;gap:4px;padding:4px;border-radius:9px;background:#0b0b18;border:1px solid var(--cs);font-size:.92rem}
 .note.star{border-color:var(--amber);box-shadow:0 0 12px rgba(255,179,0,.35)}
-.grip{flex:none;width:22px;align-self:stretch;display:grid;place-items:center;color:var(--muted);cursor:grab;touch-action:none;user-select:none;font-size:15px;line-height:1}
-.txt{flex:1;min-width:0;padding:1px 2px;border-radius:4px;outline:none;overflow-wrap:anywhere;cursor:text}
+.grip{flex:none;width:32px;height:32px;display:grid;place-items:center;cursor:grab;touch-action:none}
+.grip svg{width:16px;height:16px;fill:var(--c);filter:drop-shadow(0 0 4px var(--c))}
+.txt{flex:1;min-width:0;padding:2px;border-radius:4px;outline:none;overflow-wrap:anywhere}
 .txt:focus{background:#07070f;box-shadow:0 0 0 1px var(--c)}
-.note button,.note .dig{flex:none;padding:0 5px;height:22px;border:0;box-shadow:none;background:transparent;font-size:.95rem;line-height:22px;color:var(--muted);text-decoration:none;border-radius:5px}
-.fb:not(.wide) .note button,.fb:not(.wide) .note .dig{height:32px;min-width:32px;line-height:32px;text-align:center}
-.note .dig{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.04em;color:var(--violet)}
-.note button:hover,.note .dig:hover{background:rgba(255,255,255,.07);color:var(--ink)}
+.note button,.note .dig{flex:none;min-width:32px;height:32px;padding:0 5px;border:0;box-shadow:none;background:transparent;font-size:1rem;line-height:32px;text-align:center;color:var(--muted);text-decoration:none;border-radius:6px}
+.note .dig{font-family:var(--mono);font-size:10.5px;color:var(--violet)}
 .note .st[aria-pressed=true]{color:var(--amber);text-shadow:0 0 8px var(--amber)}
 .note.placeholder{opacity:.25}
-.ghost{position:fixed;z-index:50;pointer-events:none;margin:0;transform:rotate(-2deg) scale(1.03);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 18px var(--c)}
-body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
+.ghost.li{transform:none}
 .add{display:flex;gap:6px;margin-top:8px}
-.add input{padding:7px 10px;font-size:.9rem;border-color:var(--cs)}
+.add input{padding:7px 10px;font-size:.92rem;border-color:var(--cs)}
 .add button{padding:6px 12px;color:var(--c);border-color:var(--c);box-shadow:none}
-
-.fb.wide{grid-template-columns:repeat(3,minmax(0,1fr)) 200px;grid-template-rows:auto 34px auto;gap:0 10px;
-  grid-template-areas:"t0 t1 t2 hd" "sp sp sp hd" "b0 b1 b2 hd"}
-.fb.wide .fb-head{grid-area:hd;align-self:center;margin-left:6px;border-radius:14px 60px 60px 14px;padding:18px 26px 18px 18px}
-.fb.wide .fb-spine{display:block;grid-area:sp;position:relative}
-.fb.wide .fb-spine::before{content:"";position:absolute;left:0;right:-16px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;
-  background:linear-gradient(90deg,var(--violet),var(--blue),var(--pink));box-shadow:0 0 12px rgba(165,139,255,.7)}
-.fb.wide .fb-spine::after{content:"";position:absolute;left:-14px;top:50%;width:18px;height:28px;margin-top:-14px;
-  border:3px solid var(--violet);border-right:0;border-radius:14px 0 0 14px;filter:drop-shadow(0 0 6px var(--violet))}
-.fb.wide .bone{border:0;border-radius:0;background:transparent;box-shadow:none;padding:6px 22px 8px 6px;min-height:170px;display:flex;flex-direction:column}
-.fb.wide .bone.over{background:var(--cs);border-radius:12px}
-/* Grid spots for the wide fish: 3 bones on top, 3 below (only in the wide layout) */
-.fb.wide [data-bone="0"]{grid-area:t0}.fb.wide [data-bone="1"]{grid-area:t1}.fb.wide [data-bone="2"]{grid-area:t2}
-.fb.wide [data-bone="3"]{grid-area:b0}.fb.wide [data-bone="4"]{grid-area:b1}.fb.wide [data-bone="5"]{grid-area:b2}
-/* The bone line starts just past the bone's name, so it never crosses the label */
-.fb.wide .bone.top svg{top:30px;bottom:auto;height:calc(100% - 30px)}
-.fb.wide .bone.bot svg{bottom:30px;top:auto;height:calc(100% - 30px)}
-.fb.wide .bone svg{display:block;position:absolute;left:0;width:100%;pointer-events:none;overflow:visible}
-.fb.wide .bone svg line{stroke:var(--c);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--c))}
-.fb.wide .bone > *:not(svg){position:relative}
-.fb.wide .bone.bot{flex-direction:column-reverse}
-.fb.wide .bone.bot .bone-name{margin:6px 0 0 -4px}
-.fb.wide .bone.top .notes{margin-bottom:auto}
-.fb.wide .bone.bot .notes{margin-top:auto}
-.fb.wide .bone.top .add{margin:8px 0 0}
-.fb.wide .bone.bot .add{margin:0 0 8px}
-.fb.wide .notes{padding-right:12%}
 
 /* Step 3 */
 .likely{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -155,18 +160,19 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
 .paper h1{color:#111;text-shadow:none;font-size:24px;margin:0 0 4px}
 .paper .meta{margin:0 0 4px;color:#444;font-size:13px}
 .paper .kick{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6a4fd6;margin:0}
-.paper .fb.wide{grid-template-columns:repeat(3,minmax(0,1fr)) 150px;margin:18px 0 10px}
-.paper .fb-head{background:#fff;border-color:#c2185b;box-shadow:none}
-.paper .fb-head .lbl{color:#c2185b}
-.paper .fb-head p{color:#111;font-size:14px}
-.paper .fb-spine::before{background:#333;box-shadow:none}
-.paper .fb-spine::after{border-color:#333;filter:none}
-.paper .bone svg line{stroke:var(--cp);filter:none}
-.paper .bone-name{color:var(--cp);text-shadow:none;font-size:11px}
-.paper .note{background:#fff;border:1px solid var(--cp);color:#111;font-size:11.5px;padding:3px 6px}
-.paper .note.star{border:2px solid #b26a00;box-shadow:none}
-.paper .note .sp{color:#b26a00;font-weight:700;margin-right:3px}
-.paper .bone{min-height:140px}
+.paper .fish{margin:18px 0 6px}
+.paper .draw .sp{stroke:#555;filter:none}
+.paper .draw .tail{fill:#ececf2;stroke:#777;filter:none}
+.paper .draw .head{fill:#ececf2;stroke:#777;filter:none}
+.paper .draw .eye{fill:#fff;stroke:#777}
+.paper .draw .tg{filter:none}
+.paper .draw .hx{stroke:#fff}
+.paper .draw .hx.star{stroke:#b26a00;filter:none}
+.paper .fh-pill{background:#c2185b;box-shadow:none;font-size:12.5px;color:#fff}
+.paper .tname{color:#fff;font-size:10.5px}
+.paper .cz .ct{color:var(--cp);font-size:11px}
+.paper .cz.star .ct{color:#111;font-weight:600}
+.paper .cz.star .ct::before{color:#b26a00}
 .paper h3{font-size:15px;margin:16px 0 6px;color:#111}
 .paper .likely li{border:1px solid #ccc;background:#fff;padding:6px 10px;font-size:12px;color:#111}
 .paper .likely .cat{color:var(--cp)}
@@ -182,7 +188,7 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
     <p class="sub">When a problem has many causes, put it at the head of the fish and hang every cause on a bone. Then pick the likely ones to dig into.</p>
   </header>
 
-  <div id="restore" class="restore hidden">You opened this with a new problem, so you have a fresh board. <button id="restoreBtn" type="button">Bring back my previous board</button></div>
+  <div id="restore" class="restore hidden">You have a fresh board. <button id="restoreBtn" type="button">Bring back my previous board</button></div>
 
   <section class="panel">
     <h2><span class="n" style="--c:var(--pink)">1</span>What's the problem?</h2>
@@ -194,13 +200,18 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
 
   <section class="panel">
     <h2><span class="n" style="--c:var(--blue)">2</span>Add causes on the bones</h2>
-    <p class="help">For each bone, ask “why does this happen?” and add short notes. Drag a note by its ⠿ handle to move it. Tap a bone's name to rename it, or tap a note to edit it.</p>
-    <div id="fb" class="fb"></div>
+    <p class="help" id="help2"></p>
+    <form id="addRow" class="addrow hidden">
+      <select id="addBone" aria-label="Which bone"></select>
+      <input id="addText" type="text" maxlength="120" placeholder="Add a cause… (why does this happen?)" aria-label="Cause">
+      <button type="submit">Add</button>
+    </form>
+    <div id="fb"></div>
   </section>
 
   <section class="panel">
     <h2><span class="n" style="--c:var(--amber)">3</span>Star the likely causes, then dig in</h2>
-    <p class="help">Tap ☆ on the notes you think matter most. Each one can go to 5 Whys, which follows one cause down to its root.</p>
+    <p class="help">Star the causes you think matter most. Each one can go to 5 Whys, which follows one cause down to its root.</p>
     <ul id="likely" class="likely"></ul>
   </section>
 
@@ -244,9 +255,10 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
    Fishbone Diagram · Invent + Discover
    The whole board is one object ("state") saved in localStorage.
    Every change: update state → save() → render().
+   Big screens draw a real fish; phones get stacked sections.
    ============================================================ */
 const KEY = "ind-fishbone-v1";          // where this board lives in the browser
-const PREV_KEY = "ind-fishbone-prev";   // a backup when a link brings a new problem
+const PREV_KEY = "ind-fishbone-prev";   // a backup when the board gets replaced
 const MAX_NOTES = 12, MAX_TEXT = 120;
 
 // Six bones. Each has a screen colour (c), a soft tint (cs) and a darker print colour (cp).
@@ -265,6 +277,8 @@ const fb = $("fb");
 const uid = () => Math.random().toString(36).slice(2, 9);
 // esc() turns < > & " into safe text, so a note like "<b>" shows as text, not HTML.
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[ch]));
+const styleVars = i => `--c:${BONE_STYLE[i].c};--cs:${BONE_STYLE[i].cs};--cp:${BONE_STYLE[i].cp}`;
+const HEX = "5,1 15,1 20,10 15,19 5,19 0,10";   // a hexagon, 20 × 20
 
 function blank(problem = "") {
   return { problem, bones: DEFAULT_NAMES.map(name => ({ id: uid(), name, notes: [] })) };
@@ -274,14 +288,18 @@ function load() {
   return blank();
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function backup() {
+  if (!state.problem.trim() && !state.bones.some(b => b.notes.length)) return;
+  try { localStorage.setItem(PREV_KEY, JSON.stringify(state)); } catch (e) {}
+  $("restore").classList.remove("hidden");
+}
 
 let state = load();
 
 /* ---------- A link can bring a problem: /toolkit/fishbone/?problem=... ---------- */
 const fromLink = (new URLSearchParams(location.search).get("problem") || "").trim().slice(0, 140);
 if (fromLink && fromLink !== state.problem) {
-  const hasWork = state.bones.some(b => b.notes.length);
-  if (hasWork) { try { localStorage.setItem(PREV_KEY, JSON.stringify(state)); } catch (e) {} $("restore").classList.remove("hidden"); }
+  if (state.bones.some(b => b.notes.length)) backup();
   state = blank(fromLink);
   save();
 }
@@ -290,168 +308,329 @@ $("restoreBtn").onclick = () => {
   $("restore").classList.add("hidden");
 };
 
-/* ---------- Drawing the board ----------
-   Example of one note in the HTML:
-   <li class="note" data-id="k3f9a2">⠿ Late nights ☆ 5W→ ×</li>  */
 const fiveWhys = text => "/toolkit/five-whys/?problem=" + encodeURIComponent(text);
+const findNote = id => { for (const [i, b] of state.bones.entries()) { const n = b.notes.find(x => x.id === id); if (n) return { b, n, i }; } return null; };
 
-function boneHTML(b, i) {
-  const s = BONE_STYLE[i], top = i < 3;
-  // The slanted bone line: from the outer corner to the spine (100 = far edge of the box).
-  const line = top ? '<line x1="4%" y1="0" x2="96%" y2="100%"/>' : '<line x1="4%" y1="100%" x2="96%" y2="0"/>';
-  const notes = b.notes.map(n => `
-    <li class="note${n.star ? " star" : ""}" data-id="${n.id}">
-      <span class="grip" title="Drag to move" aria-hidden="true">⠿</span>
-      <span class="txt" contenteditable="plaintext-only" spellcheck="false" data-edit="${n.id}">${esc(n.text)}</span>
-      <button class="st" type="button" data-star="${n.id}" aria-pressed="${!!n.star}" title="Likely cause">${n.star ? "★" : "☆"}</button>
-      <a class="dig" href="${fiveWhys(n.text)}" title="Dig into this with 5 Whys">5W→</a>
-      <button class="del" type="button" data-del="${n.id}" aria-label="Delete note">×</button>
-    </li>`).join("");
-  return `<div class="bone ${top ? "top" : "bot"}" data-bone="${i}" style="--c:${s.c};--cs:${s.cs};--cp:${s.cp}">
-    <svg aria-hidden="true">${line}</svg>
-    <input class="bone-name" data-name="${i}" value="${esc(b.name)}" maxlength="24" aria-label="Bone name">
-    <ul class="notes" data-list="${i}">${notes}</ul>
-    <form class="add" data-add="${i}"><input type="text" maxlength="${MAX_TEXT}" placeholder="Add a cause…" aria-label="Add a cause to ${esc(b.name)}"><button type="submit" aria-label="Add">+</button></form>
-  </div>`;
+/* =====================================================================
+   WIDE VIEW: the fish
+   Geometry example at width 1000: the spine runs along the middle,
+   bone ends touch the spine at x = 300, 500 and 700, and each bone
+   slants up (or down) to its hexagon tag.
+   ===================================================================== */
+const tAt = (k, n) => 0.14 + (k + 0.5) * (0.74 / n);   // where note k of n sits along its bone (0 = tag end, 1 = spine)
+
+function fishGeom(W) {
+  const counts = state.bones.map(b => b.notes.length);
+  const topMax = Math.max(1, ...counts.slice(0, 3)), botMax = Math.max(1, ...counts.slice(3));
+  const tagH = 28, pad = 6;
+  const halfTop = Math.max(W * 0.24, 72 + 46 * topMax);   // more notes → taller bones
+  const halfBot = Math.max(W * 0.24, 72 + 46 * botMax);
+  const sy = halfTop, H = halfTop + halfBot;
+  const ends = [0.30, 0.50, 0.70].map(f => f * W);
+  const bones = state.bones.map((b, i) => {
+    const top = i < 3, xe = ends[i % 3];
+    const tagY = top ? pad + tagH / 2 : H - pad - tagH / 2;
+    const y0 = top ? tagY + tagH / 2 + 2 : tagY - tagH / 2 - 2;
+    const dx = Math.min(Math.abs(sy - y0) * 0.6, W * 0.2);
+    return { i, top, A: { x: xe - dx, y: y0 }, B: { x: xe, y: sy }, tag: { x: xe - dx, y: tagY } };
+  });
+  const hh = Math.min(Math.min(halfTop, halfBot) - 14, W * 0.17);   // head half-height
+  return { W, H, sy, hx: W * 0.80, hh, tagW: Math.round(W * 0.13), tagH, textW: Math.round(W * 0.2 - 30), bones };
 }
+const lerp = (A, B, t) => ({ x: A.x + (B.x - A.x) * t, y: A.y + (B.y - A.y) * t });
+
+function fishHTML(W, print) {
+  const g = fishGeom(W), { H, sy, hx, hh } = g;
+  let svg = "", html = "";
+  // Tail (a chevron) and the spine
+  svg += `<path class="tail" d="M${W*.105} ${sy} L${W*.03} ${sy-hh*.7} L${W*.012} ${sy-hh*.62} L${W*.07} ${sy} L${W*.012} ${sy+hh*.62} L${W*.03} ${sy+hh*.7} Z"/>`;
+  svg += `<line class="sp" x1="${W*.07}" y1="${sy}" x2="${hx}" y2="${sy}"/>`;
+  // Head: a rounded fish head with a mouth notch and an eye
+  // Head: back edge curves gently into the head, the top arcs to the nose, then a mouth notch and the chin
+  svg += `<path class="head" d="M${hx} ${sy-hh} C${hx+W*.09} ${sy-hh*1.08} ${W*.985} ${sy-hh*.55} ${W*.995} ${sy-hh*.08} L${W*.925} ${sy+hh*.2} L${W*.975} ${sy+hh*.3} C${W*.955} ${sy+hh*.85} ${hx+W*.07} ${sy+hh*1.04} ${hx} ${sy+hh} Q${hx+W*.03} ${sy} ${hx} ${sy-hh} Z"/>`;
+  svg += `<circle class="eye" cx="${W*.92}" cy="${sy-hh*.5}" r="${Math.max(4, W*.006)}"/>`;
+  const p = state.problem.trim();
+  html += `<div class="fh-pill${p ? "" : " empty"}" data-problem style="left:${hx + W*.025}px;top:${sy}px;width:${W*.12}px;max-height:${hh*1.7}px">${p ? esc(p) : "Your problem"}</div>`;
+
+  g.bones.forEach(bg => {
+    const b = state.bones[bg.i], s = BONE_STYLE[bg.i], n = b.notes.length;
+    svg += `<line class="bn" x1="${bg.A.x}" y1="${bg.A.y}" x2="${bg.B.x}" y2="${bg.B.y}" style="${print ? "stroke:#8a8a96" : `stroke:${s.c};filter:drop-shadow(0 0 4px ${s.c})`}"/>`;
+    // Hexagon tag at the outer end of the bone
+    // Tag width fits the name: e.g. "MEASUREMENT" (11 letters) gets a wider tag than "TOOLS"
+    const tw = Math.max(g.tagW, b.name.length * (print ? 7.6 : 8.8) + 34);
+    const { x, y } = bg.tag, w = tw / 2, h = g.tagH / 2;
+    svg += `<polygon class="tg" style="--g:${s.c}" fill="${print ? s.cp : s.c}" points="${x-w+10},${y-h} ${x+w-10},${y-h} ${x+w},${y} ${x+w-10},${y+h} ${x-w+10},${y+h} ${x-w},${y}"/>`;
+    html += print
+      ? `<div class="tname" style="left:${x}px;top:${y}px;width:${tw - 20}px;line-height:26px">${esc(b.name)}</div>`
+      : `<input class="tname" data-name="${bg.i}" value="${esc(b.name)}" maxlength="24" aria-label="Bone name" style="left:${x}px;top:${y}px;width:${tw - 20}px">
+         <button class="tplus" type="button" data-plus="${bg.i}" style="left:${x + w + 16}px;top:${y}px;${styleVars(bg.i)}" aria-label="Add a cause to ${esc(b.name)}">+</button>`;
+    // Each cause: a hexagon on the bone, its text to the left
+    b.notes.forEach((nt, k) => {
+      const P = lerp(bg.A, bg.B, tAt(k, n));
+      svg += `<polygon class="hx${nt.star ? " star" : ""}" data-hx="${nt.id}" fill="${print ? s.cp : s.c}" points="${HEX}" transform="translate(${P.x - 8} ${P.y - 8}) scale(.8)"/>`;
+      html += `<div class="cz${nt.star ? " star" : ""}" data-id="${nt.id}" style="left:${P.x}px;top:${P.y}px;${styleVars(bg.i)}"><i class="hit"></i><span class="ct" style="width:${g.textW}px">${esc(nt.text)}</span></div>`;
+    });
+  });
+  return { H, html: `<div class="fish" style="height:${H}px"><svg class="draw" viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}<circle class="drop hidden" r="6"/></svg>${html}</div>` };
+}
+
+/* =====================================================================
+   PHONE VIEW: head at the top, bones stacked below
+   ===================================================================== */
+function stackHTML() {
+  const p = state.problem.trim();
+  const bones = state.bones.map((b, i) => `
+    <div class="bone" data-bone="${i}" style="${styleVars(i)}">
+      <div class="btag"><input data-name="${i}" value="${esc(b.name)}" maxlength="24" aria-label="Bone name"></div>
+      <ul class="notes" data-list="${i}">${b.notes.map(n => `
+        <li class="note${n.star ? " star" : ""}" data-id="${n.id}">
+          <span class="grip" title="Drag to move" aria-label="Drag to move"><svg viewBox="0 0 20 20"><polygon points="${HEX}"/></svg></span>
+          <span class="txt" contenteditable="plaintext-only" spellcheck="false" data-edit="${n.id}">${esc(n.text)}</span>
+          <button class="st" type="button" data-star="${n.id}" aria-pressed="${!!n.star}" title="Likely cause">${n.star ? "★" : "☆"}</button>
+          <a class="dig" href="${fiveWhys(n.text)}" title="Dig into this with 5 Whys">5W→</a>
+          <button type="button" data-del="${n.id}" aria-label="Delete">×</button>
+        </li>`).join("")}</ul>
+      <form class="add" data-add="${i}"><input type="text" maxlength="${MAX_TEXT}" placeholder="Add a cause…" aria-label="Add a cause to ${esc(b.name)}"><button type="submit" aria-label="Add">+</button></form>
+    </div>`).join("");
+  return `<div class="stack"><div class="st-head"><span class="lbl">Problem</span><p class="${p ? "" : "empty"}" data-problem>${p ? esc(p) : "Write your problem in step 1"}</p></div>${bones}</div>`;
+}
+
+/* ---------- Draw everything ---------- */
+const wideMQ = matchMedia("(min-width:820px)");
+let isWide = wideMQ.matches, lastGeom = null;
 
 function render() {
-  const p = state.problem.trim();
-  fb.innerHTML = `
-    <div class="fb-head"><span class="lbl">Problem</span><p class="${p ? "" : "empty"}">${p ? esc(p) : "Write your problem in step 1"}</p></div>
-    <div class="fb-spine" aria-hidden="true"></div>
-    ${state.bones.map(boneHTML).join("")}`;
+  closePop();
+  isWide = wideMQ.matches;
+  $("addRow").classList.toggle("hidden", !isWide);
+  $("help2").textContent = isWide
+    ? "For each bone, ask “why does this happen?” and add causes with the row below (or a bone's + button). Drag a cause to move it. Tap a cause to star, edit or delete it. Tap a bone's name to rename it."
+    : "For each bone, ask “why does this happen?” and add short causes. Drag a cause by its hexagon to move it. Tap a bone's name to rename it, or tap a cause to edit it.";
+  if (isWide) {
+    const W = fb.clientWidth;
+    fb.innerHTML = fishHTML(W, false).html + `<div id="pop" class="pop hidden"></div>`;
+    lastGeom = fishGeom(W);
+    const sel = $("addBone"), keep = sel.value;
+    sel.innerHTML = state.bones.map((b, i) => `<option value="${i}">${esc(b.name)}</option>`).join("");
+    if (keep) sel.value = keep;
+  } else {
+    fb.innerHTML = stackHTML();
+  }
   renderLikely();
 }
+wideMQ.addEventListener("change", render);
+let lastW = 0;
+new ResizeObserver(() => { const w = fb.clientWidth; if (isWide && Math.abs(w - lastW) > 2 && !drag) { lastW = w; render(); } }).observe(fb);
 
 function renderLikely() {
   const rows = [];
-  state.bones.forEach((b, i) => b.notes.forEach(n => { if (n.star) rows.push({ n, b, s: BONE_STYLE[i] }); }));
+  state.bones.forEach((b, i) => b.notes.forEach(n => { if (n.star) rows.push({ n, b, i }); }));
   $("likely").innerHTML = rows.length
-    ? rows.map(r => `<li style="--c:${r.s.c};--cp:${r.s.cp}"><span><span class="cat">${esc(r.b.name)}</span>${esc(r.n.text)}</span><a href="${fiveWhys(r.n.text)}">Dig into this with 5 Whys →</a></li>`).join("")
-    : `<p class="empty-list">No starred causes yet. Tap ☆ on a note in step 2.</p>`;
+    ? rows.map(r => `<li style="${styleVars(r.i)}"><span><span class="cat">${esc(r.b.name)}</span>${esc(r.n.text)}</span><a href="${fiveWhys(r.n.text)}">Dig into this with 5 Whys →</a></li>`).join("")
+    : `<p class="empty-list">No starred causes yet. Star a cause in step 2.</p>`;
 }
-
-/* Wide fish on big screens, stacked sections on phones (never squeezed). */
-const wideMQ = matchMedia("(min-width:820px)");
-const applyWide = () => fb.classList.toggle("wide", wideMQ.matches);
-wideMQ.addEventListener("change", applyWide);
-applyWide();
 
 /* ---------- Problem box ---------- */
 const problemBox = $("problem");
 function syncProblem() { problemBox.value = state.problem; }
 problemBox.addEventListener("input", () => {
   state.problem = problemBox.value.slice(0, 140); save();
-  const p = fb.querySelector(".fb-head p");             // update just the head, so typing stays smooth
-  p.textContent = state.problem.trim() || "Write your problem in step 1";
-  p.classList.toggle("empty", !state.problem.trim());
+  const el = fb.querySelector("[data-problem]");             // update just the head, so typing stays smooth
+  if (!el) return;
+  el.textContent = state.problem.trim() || (isWide ? "Your problem" : "Write your problem in step 1");
+  el.classList.toggle("empty", !state.problem.trim());
 });
 
-/* ---------- Clicks, typing and forms on the board (one listener each, "event delegation") ---------- */
-const findNote = id => { for (const b of state.bones) { const n = b.notes.find(x => x.id === id); if (n) return { b, n }; } return null; };
-
-fb.addEventListener("submit", e => {                       // + Add a cause
-  e.preventDefault();
-  const i = +e.target.dataset.add, input = e.target.querySelector("input");
-  const text = input.value.trim().slice(0, MAX_TEXT);
-  if (!text) return;
-  if (state.bones[i].notes.length >= MAX_NOTES) { flash(`That bone is full (${MAX_NOTES} notes). Try another bone.`); return; }
+/* ---------- Adding causes ---------- */
+function addCause(i, text) {
+  text = text.trim().slice(0, MAX_TEXT);
+  if (!text) return false;
+  if (state.bones[i].notes.length >= MAX_NOTES) { flash(`That bone is full (${MAX_NOTES} causes). Try another bone.`); return false; }
   state.bones[i].notes.push({ id: uid(), text, star: false });
-  save(); render();
-  fb.querySelector(`[data-add="${i}"] input`).focus();    // keep typing the next cause
+  save(); render(); return true;
+}
+$("addRow").addEventListener("submit", e => {          // wide: the row above the fish
+  e.preventDefault();
+  if (addCause(+$("addBone").value, $("addText").value)) { $("addText").value = ""; $("addText").focus(); }
+});
+fb.addEventListener("submit", e => {                   // phone: the form under each bone
+  e.preventDefault();
+  const i = +e.target.dataset.add;
+  if (addCause(i, e.target.querySelector("input").value)) fb.querySelector(`[data-add="${i}"] input`).focus();
 });
 
+/* ---------- Clicks and typing on the board (one listener each: "event delegation") ---------- */
 fb.addEventListener("click", e => {
+  const plus = e.target.closest("[data-plus]");
+  if (plus) { $("addBone").value = plus.dataset.plus; $("addText").focus(); return; }
   const del = e.target.closest("[data-del]"), st = e.target.closest("[data-star]");
   if (del) { const f = findNote(del.dataset.del); f.b.notes = f.b.notes.filter(n => n !== f.n); save(); render(); }
   if (st)  { const f = findNote(st.dataset.star); f.n.star = !f.n.star; save(); render(); }
 });
-
-fb.addEventListener("change", e => {                       // renaming a bone
-  if (e.target.matches("[data-name]")) {
-    state.bones[+e.target.dataset.name].name = e.target.value.trim().slice(0, 24) || DEFAULT_NAMES[+e.target.dataset.name];
-    save(); render();
-  }
+fb.addEventListener("change", e => {                   // renaming a bone
+  if (!e.target.matches("[data-name]")) return;
+  const i = +e.target.dataset.name;
+  state.bones[i].name = e.target.value.trim().slice(0, 24) || DEFAULT_NAMES[i];
+  save(); render();
 });
 fb.addEventListener("keydown", e => {
-  if (e.target.matches("[data-name]") && e.key === "Enter") { e.preventDefault(); e.target.blur(); }
-  if (e.target.matches("[data-edit]") && e.key === "Enter") { e.preventDefault(); e.target.blur(); }
+  if (e.target.matches("[data-name],[data-edit]") && e.key === "Enter") { e.preventDefault(); e.target.blur(); }
 });
-fb.addEventListener("focusout", e => {                     // editing a note's text
+fb.addEventListener("focusout", e => {                 // phone: editing a cause's text
   if (!e.target.matches("[data-edit]")) return;
   const f = findNote(e.target.dataset.edit); if (!f) return;
   const text = e.target.textContent.trim().slice(0, MAX_TEXT);
-  if (!text) { f.b.notes = f.b.notes.filter(n => n !== f.n); save(); setTimeout(render, 0); return; }   // emptied = deleted
+  if (!text) { f.b.notes = f.b.notes.filter(n => n !== f.n); save(); setTimeout(render, 0); return; }
   if (text === f.n.text) return;
   f.n.text = text; save();
-  // Only touch what changed (a full redraw here could swallow a tap on another button).
-  const li = e.target.closest(".note");
-  li.querySelector(".dig").href = fiveWhys(text);
+  e.target.closest(".note").querySelector(".dig").href = fiveWhys(text);
   renderLikely();
 });
 
+/* ---------- Wide: the small menu when you tap a cause ---------- */
+function openPop(id) {
+  const f = findNote(id), cz = fb.querySelector(`.cz[data-id="${id}"]`), pop = $("pop");
+  if (!f || !cz || !pop) return;
+  pop.innerHTML = `<button type="button" data-a="star">${f.n.star ? "★ Unstar" : "☆ Likely cause"}</button>
+    <button type="button" data-a="edit">Edit</button>
+    <a href="${fiveWhys(f.n.text)}">5 Whys →</a>
+    <button type="button" class="del" data-a="del">Delete</button>`;
+  pop.dataset.id = id;
+  pop.classList.remove("hidden");
+  const fr = fb.getBoundingClientRect(), r = cz.getBoundingClientRect();
+  pop.style.left = Math.max(0, Math.min(r.left - fr.left - 160, fb.clientWidth - 340)) + "px";
+  pop.style.top = (r.top - fr.top + 18) + "px";
+}
+function closePop() { const p = $("pop"); if (p) p.classList.add("hidden"); }
+fb.addEventListener("click", e => {
+  const pop = e.target.closest("#pop"); if (!pop) return;
+  const btn = e.target.closest("[data-a]"); if (!btn) return;
+  const f = findNote(pop.dataset.id); if (!f) return;
+  if (btn.dataset.a === "star") { f.n.star = !f.n.star; save(); render(); }
+  if (btn.dataset.a === "del")  { f.b.notes = f.b.notes.filter(n => n !== f.n); save(); render(); }
+  if (btn.dataset.a === "edit") {
+    pop.innerHTML = `<input type="text" maxlength="${MAX_TEXT}" value="${esc(f.n.text)}" aria-label="Edit cause"><button type="button" data-a="save">Save</button>`;
+    const inp = pop.querySelector("input"); inp.focus(); inp.select();
+    inp.addEventListener("keydown", k => { if (k.key === "Enter") { k.preventDefault(); pop.querySelector('[data-a="save"]').click(); } });
+  }
+  if (btn.dataset.a === "save") {
+    const t = pop.querySelector("input").value.trim().slice(0, MAX_TEXT);
+    if (t) f.n.text = t; else f.b.notes = f.b.notes.filter(n => n !== f.n);
+    save(); render();
+  }
+});
+document.addEventListener("pointerdown", e => { if (!e.target.closest("#pop,.cz")) closePop(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
+
 /* ---------- Drag and drop (mouse or finger) ----------
-   1. Press on the ⠿ handle (or anywhere on a note with a mouse).
-   2. After moving 5px the drag starts: a "ghost" copy follows the pointer,
-      and the real note moves inside the lists to show where it will land.
-   3. Let go: we read the new order straight from the page and save it.  */
+   Wide: press a cause and move. We find the nearest bone and the spot on it,
+         show a white dot there, and drop the cause in that spot.
+   Phone: press the hexagon handle and move; the cause slides between lists.
+   A press without moving is a tap (opens the menu on wide screens).  */
 let drag = null;
 fb.addEventListener("pointerdown", e => {
-  const note = e.target.closest(".note"); if (!note) return;
-  const onGrip = e.target.closest(".grip");
-  if (!onGrip && (e.pointerType !== "mouse" || e.target.closest(".txt,button,a"))) return;
   if (e.button > 0) return;
-  e.preventDefault();
-  drag = { note, x0: e.clientX, y0: e.clientY, started: false, ghost: null, dx: 0, dy: 0 };
+  if (isWide) {
+    const cz = e.target.closest(".cz"); if (!cz) return;
+    e.preventDefault();
+    drag = { mode: "wide", id: cz.dataset.id, el: cz, x0: e.clientX, y0: e.clientY, started: false };
+  } else {
+    const grip = e.target.closest(".grip"); if (!grip) return;
+    e.preventDefault();
+    drag = { mode: "stack", note: grip.closest(".note"), x0: e.clientX, y0: e.clientY, started: false };
+  }
 });
+
+function startGhost(text, c) {
+  const g = document.createElement("div");
+  g.className = "ghost"; g.textContent = text; g.style.setProperty("--c", c);
+  document.body.appendChild(g); document.body.classList.add("dragging");
+  return g;
+}
+
+// Nearest bone to a point, and how far along it (t from 0 to 1)
+function nearestBone(x, y) {
+  let best = null;
+  lastGeom.bones.forEach(bg => {
+    const vx = bg.B.x - bg.A.x, vy = bg.B.y - bg.A.y;
+    let t = ((x - bg.A.x) * vx + (y - bg.A.y) * vy) / (vx * vx + vy * vy);
+    t = Math.max(0.05, Math.min(0.95, t));
+    const P = lerp(bg.A, bg.B, t), d = Math.hypot(P.x - x, P.y - y);
+    if (!best || d < best.d) best = { i: bg.i, t, P, d };
+  });
+  return best;
+}
+
 window.addEventListener("pointermove", e => {
   if (!drag) return;
   if (!drag.started) {
-    if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 5) return;
-    const r = drag.note.getBoundingClientRect();
-    drag.dx = drag.x0 - r.left; drag.dy = drag.y0 - r.top;
-    const g = drag.note.cloneNode(true);
-    g.classList.add("ghost"); g.style.width = r.width + "px";
-    g.style.setProperty("--c", getComputedStyle(drag.note).getPropertyValue("--c"));
-    g.style.setProperty("--cs", getComputedStyle(drag.note).getPropertyValue("--cs"));
-    document.body.appendChild(g);
-    drag.ghost = g; drag.started = true;
-    drag.note.classList.add("placeholder"); document.body.classList.add("dragging");
-  }
-  e.preventDefault();
-  drag.ghost.style.left = (e.clientX - drag.dx) + "px";
-  drag.ghost.style.top = (e.clientY - drag.dy) + "px";
-  // Which bone is under the finger?
-  const under = document.elementFromPoint(e.clientX, e.clientY);
-  const bone = under && under.closest(".fb .bone");
-  fb.querySelectorAll(".bone.over").forEach(b => b !== bone && b.classList.remove("over"));
-  if (bone) {
-    bone.classList.add("over");
-    const list = bone.querySelector(".notes");
-    const before = [...list.children].find(li => li !== drag.note && li.getBoundingClientRect().top + li.offsetHeight / 2 > e.clientY);
-    const full = list.children.length >= MAX_NOTES && drag.note.parentNode !== list;
-    if (!full) {
-      if (before) { if (before.previousElementSibling !== drag.note) list.insertBefore(drag.note, before); }
-      else if (list.lastElementChild !== drag.note) list.appendChild(drag.note);
+    if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
+    drag.started = true;
+    if (drag.mode === "wide") {
+      const f = findNote(drag.id);
+      drag.ghost = startGhost(f.n.text, BONE_STYLE[f.i].c);
+      drag.el.classList.add("dim");
+      const hx = fb.querySelector(`[data-hx="${drag.id}"]`); if (hx) hx.classList.add("dim");
+    } else {
+      const r = drag.note.getBoundingClientRect();
+      drag.ghost = startGhost(drag.note.querySelector(".txt").textContent, getComputedStyle(drag.note).getPropertyValue("--c"));
+      drag.ghost.classList.add("li"); drag.ghost.style.width = r.width + "px";
+      drag.dx = drag.x0 - r.left; drag.dy = drag.y0 - r.top;
+      drag.note.classList.add("placeholder");
     }
   }
-  // Scroll the page when dragging near the top or bottom edge (useful on phones).
+  e.preventDefault();
+  if (drag.mode === "wide") {
+    drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px";
+    const fr = fb.querySelector(".fish").getBoundingClientRect();
+    drag.hit = nearestBone(e.clientX - fr.left, e.clientY - fr.top);
+    const dot = fb.querySelector(".drop");
+    dot.classList.remove("hidden"); dot.setAttribute("cx", drag.hit.P.x); dot.setAttribute("cy", drag.hit.P.y);
+  } else {
+    drag.ghost.style.left = (e.clientX - drag.dx) + "px"; drag.ghost.style.top = (e.clientY - drag.dy) + "px";
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const bone = under && under.closest("#fb .bone");
+    fb.querySelectorAll(".bone.over").forEach(b => b !== bone && b.classList.remove("over"));
+    if (bone) {
+      bone.classList.add("over");
+      const list = bone.querySelector(".notes");
+      const before = [...list.children].find(li => li !== drag.note && li.getBoundingClientRect().top + li.offsetHeight / 2 > e.clientY);
+      const full = list.children.length >= MAX_NOTES && drag.note.parentNode !== list;
+      if (!full) {
+        if (before) { if (before.previousElementSibling !== drag.note) list.insertBefore(drag.note, before); }
+        else if (list.lastElementChild !== drag.note) list.appendChild(drag.note);
+      }
+    }
+  }
+  // Scroll the page when dragging near the top or bottom edge.
   if (e.clientY < 60) scrollBy(0, -12); else if (e.clientY > innerHeight - 60) scrollBy(0, 12);
 }, { passive: false });
+
 function endDrag() {
   if (!drag) return;
-  if (drag.started) {
-    drag.ghost.remove(); document.body.classList.remove("dragging");
+  const d = drag; drag = null;
+  if (d.ghost) { d.ghost.remove(); document.body.classList.remove("dragging"); }
+  if (!d.started) { if (d.mode === "wide") openPop(d.id); return; }
+  if (d.mode === "wide") {
+    const f = findNote(d.id), hit = d.hit;
+    if (f && hit) {
+      const target = state.bones[hit.i];
+      if (target !== f.b && target.notes.length >= MAX_NOTES) { flash("That bone is full."); render(); return; }
+      f.b.notes = f.b.notes.filter(n => n !== f.n);
+      // Example: target has 3 causes at t = .26, .51, .75; dropping at t = .6 puts it 3rd.
+      const n = target.notes.length + 1;
+      let idx = 0; while (idx < target.notes.length && tAt(idx, n) < hit.t) idx++;
+      target.notes.splice(idx, 0, f.n);
+    }
+  } else {
     fb.querySelectorAll(".bone.over").forEach(b => b.classList.remove("over"));
     // Read the new order from the page: e.g. list 2 now holds ids [a, c, b].
     const all = {}; state.bones.forEach(b => b.notes.forEach(n => all[n.id] = n));
     fb.querySelectorAll(".notes").forEach(ul => {
       state.bones[+ul.dataset.list].notes = [...ul.children].map(li => all[li.dataset.id]).filter(Boolean);
     });
-    save(); render();
   }
-  drag = null;
+  save(); render();
 }
 window.addEventListener("pointerup", endDrag);
 window.addEventListener("pointercancel", endDrag);
@@ -462,15 +641,14 @@ const EXAMPLE = {
   notes: [
     ["Late nights before class", "Friends wait for each other", "★Not sure the class matters"],
     ["Attendance taken only at 9:15", "No recap of what was missed"],
-    ["Phone alarm snoozed"],
+    ["Phone alarm snoozed", "Projector takes 5 min to start"],
     ["★Local train delays on the Western line", "Long queue at the campus lift"],
     ["Breakfast canteen opens at 8:45"],
     ["No record of how late, or why"]
   ]
 };
 $("tryEx").onclick = () => {
-  const hasWork = state.bones.some(b => b.notes.length) || state.problem.trim();
-  if (hasWork) { try { localStorage.setItem(PREV_KEY, JSON.stringify(state)); } catch (e) {} $("restore").classList.remove("hidden"); }
+  backup();
   state = blank(EXAMPLE.problem);
   EXAMPLE.notes.forEach((list, i) => list.forEach(t => state.bones[i].notes.push({ id: uid(), text: t.replace("★", ""), star: t.startsWith("★") })));
   save(); syncProblem(); render();
@@ -479,7 +657,7 @@ let clearArmed = false;
 $("clearBtn").onclick = () => {                 // two taps, so one slip doesn't wipe the board
   if (!clearArmed) { clearArmed = true; $("clearBtn").textContent = "Tap again to clear"; setTimeout(() => { clearArmed = false; $("clearBtn").textContent = "Clear board"; }, 3000); return; }
   clearArmed = false; $("clearBtn").textContent = "Clear board";
-  state = blank(); save(); syncProblem(); render();
+  backup(); state = blank(); save(); syncProblem(); render();
 };
 
 let flashT;
@@ -493,8 +671,8 @@ dateBox.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).to
 
 /* ---------- Save A4 sheet (PNG) ----------
    We build a white A4 page off-screen (794 × 1123 px = A4 at 96 dpi),
-   copy the board into it in its wide "fish" shape, then html2canvas
-   takes a picture of it and we download that picture.  */
+   draw the fish again at the sheet's width (714 px inside the margins),
+   then html2canvas takes a picture of it and we download that picture.  */
 $("savePng").onclick = async () => {
   if (!window.html2canvas) { alert("The PNG maker didn't load. Check your connection and reload the page."); return; }
   const sheet = $("sheet");
@@ -502,18 +680,8 @@ $("savePng").onclick = async () => {
   const who = nameBox.value.trim();
   sheet.innerHTML = `<p class="kick">Fishbone diagram · Invent + Discover</p>
     <h1>${esc(state.problem.trim() || "Untitled problem")}</h1>
-    <p class="meta">${who ? "Name: " + esc(who) + " · " : ""}${when ? "Date: " + esc(when) : ""}</p>`;
-
-  const board = fb.cloneNode(true);
-  board.removeAttribute("id"); board.classList.add("wide");
-  board.querySelectorAll(".add,.grip,.del,.dig,.st").forEach(el => el.remove());
-  board.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
-  board.querySelectorAll(".note.star .txt").forEach(el => el.insertAdjacentHTML("afterbegin", '<span class="sp">★</span>'));
-  board.querySelectorAll(".bone-name").forEach(inp => {      // inputs → plain text, so they print cleanly
-    const d = document.createElement("div"); d.className = "bone-name"; d.textContent = inp.value; inp.replaceWith(d);
-  });
-  sheet.appendChild(board);
-
+    <p class="meta">${who ? "Name: " + esc(who) + " · " : ""}${when ? "Date: " + esc(when) : ""}</p>
+    ${fishHTML(714, true).html}`;
   if ($("likely").querySelector("li")) {
     sheet.insertAdjacentHTML("beforeend", "<h3>Most likely causes (to check with 5 Whys)</h3>");
     const list = $("likely").cloneNode(true); list.removeAttribute("id");
