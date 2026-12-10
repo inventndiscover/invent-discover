@@ -977,6 +977,34 @@
   "timeNote": "Time not shown",
   "firstSeen": "2026-12-04"
  },
+ "esummit-ai-native-startup-microsoft": {
+  "id": "esummit-ai-native-startup-microsoft",
+  "title": "E-Summit'26 Workshop: Build an AI-Native Startup on Cloud (Microsoft)",
+  "cat": "Startup",
+  "tags": [
+   "AI startups",
+   "Cloud",
+   "Workshop"
+  ],
+  "area": "Powai",
+  "venue": "IIT Bombay, Powai",
+  "start": "2026-12-12T09:00",
+  "end": "11:00",
+  "fmt": "Offline",
+  "price": 1999,
+  "priceNote": "Workshop pass ₹1,999 via AllEvents",
+  "aud": [
+   "Student",
+   "Founder",
+   "Developer"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/e-summit26-workshop-build-an-ai-native-startup-on-cloud-from-idea-to-scale-microsoft-tickets/80003014967873",
+  "org": "E-Cell IIT Bombay",
+  "access": "open",
+  "desc": "A two-hour E-Summit workshop with Microsoft guidance on taking an idea to a scalable AI-native startup on the cloud, aimed at student founders and builders.",
+  "firstSeen": "2026-12-10"
+ },
  "esummit-genai-workshop-iitb": {
   "id": "esummit-genai-workshop-iitb",
   "title": "E-Summit'26 Workshop: Generative AI Unleashed with Google Cloud",
@@ -1089,6 +1117,34 @@
   "access": "approval",
   "desc": "A 24-hour hackathon for 50 to 60 builders that judges teams on real user traction rather than slides. The winning team gets an investor screening with Venture Catalysts, plus a ₹1 lakh prize pool.",
   "firstSeen": "2026-09-28"
+ },
+ "fetchai-mumbai-meetup-dec13": {
+  "id": "fetchai-mumbai-meetup-dec13",
+  "title": "Fetch.ai Mumbai Meetup",
+  "cat": "AI",
+  "tags": [
+   "AI agents",
+   "Workshop",
+   "No-code"
+  ],
+  "area": "Mumbai",
+  "venue": "DevX, Mumbai",
+  "start": "2026-12-13T10:00",
+  "end": "12:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free; limited seats",
+  "aud": [
+   "Founder",
+   "Developer",
+   "Student"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/fetchai-mumbai-meetup/4700031205663753",
+  "org": "Fetch.ai",
+  "access": "open",
+  "desc": "A two-hour hands-on session where attendees learn the basics of agentic AI and build their own business AI agent on the Fetch platform. No coding needed; bring a laptop.",
+  "firstSeen": "2026-12-10"
  },
  "founders-investors-d2c-dec6": {
   "id": "founders-investors-d2c-dec6",
@@ -1864,6 +1920,61 @@
   "desc": "A two-day Web3 conference for builders, founders and investors held just before Devcon in Mumbai. Student passes include workshop access and hackathon eligibility.",
   "firstSeen": "2026-09-30"
  },
+ "klaudepod-12-cybersecurity-dec20": {
+  "id": "klaudepod-12-cybersecurity-dec20",
+  "title": "Neuralarc KlaudePod 12: Cybersecurity",
+  "cat": "AI",
+  "tags": [
+   "AI security",
+   "Hands-on",
+   "Community"
+  ],
+  "area": "Oshiwara",
+  "venue": "Grandmama's Cafe, Oshiwara",
+  "start": "2026-12-20T12:00",
+  "end": "14:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free",
+  "aud": [
+   "Founder",
+   "Developer"
+  ],
+  "src": "AllEvents",
+  "also": "hiddenevents",
+  "url": "https://allevents.in/mumbai/neuralarc-klaudepod-12-cybersecurity/4700031226718049",
+  "org": "KlaudePod",
+  "access": "approval",
+  "desc": "An in-person session on using AI to find weak spots in your own apps and keeping AI tools and agents safe, with short demos and open building time. Bring a laptop.",
+  "firstSeen": "2026-12-10"
+ },
+ "lakehouse-lagers-legends-dec12": {
+  "id": "lakehouse-lagers-legends-dec12",
+  "title": "Lakehouse, Lagers & Legends: Databricks Lakebase",
+  "cat": "Tech",
+  "tags": [
+   "Data engineering",
+   "Databricks",
+   "Postgres"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue shared after RSVP",
+  "start": "2026-12-12T12:00",
+  "end": "15:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free; lunch and drinks provided",
+  "aud": [
+   "Developer"
+  ],
+  "src": "AllEvents",
+  "also": "Luma",
+  "url": "https://allevents.in/mumbai/lakehouse-lagers-and-legends-mumbai-databricks-lakebase-serverless-postgres-zero-etl-and-instant-bra/4700031205663344",
+  "org": "Lakehouse, Lagers & Legends",
+  "access": "open",
+  "desc": "A community meetup on Databricks Lakebase, a serverless Postgres service, with a live demo, use cases such as AI agent memory, Q&A and networking.",
+  "firstSeen": "2026-12-10"
+ },
  "lunch-and-learn-meta": {
   "id": "lunch-and-learn-meta",
   "title": "Lunch & Learn: AI for the festive rush",
@@ -2362,6 +2473,36 @@
   "access": "approval",
   "desc": "A meetup on turning digital designs into physical objects with 3D printing and making them interactive with AR. Open to beginners and experienced makers discussing XR and spatial computing.",
   "firstSeen": "2026-11-26"
+ },
+ "producttank-ai-pm-dec19": {
+  "id": "producttank-ai-pm-dec19",
+  "title": "AI Product Management Meetup",
+  "cat": "AI",
+  "tags": [
+   "Product management",
+   "AI products",
+   "Panel"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue shared after approval",
+  "start": "2026-12-19T11:00",
+  "end": "13:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free listing; limited seats",
+  "aud": [
+   "Designer",
+   "Founder",
+   "Developer",
+   "Student"
+  ],
+  "src": "AllEvents",
+  "also": "Luma, Techsnap",
+  "url": "https://allevents.in/mumbai/ai-product-management-meetup/4700031123357307",
+  "org": "ProductTank Mumbai",
+  "access": "approval",
+  "desc": "A ProductTank Mumbai edition on building AI products people trust, with a panel, live Q&A and networking for PMs, designers, founders and developers.",
+  "firstSeen": "2026-12-10"
  },
  "rca-meet-mumbai-dec12": {
   "id": "rca-meet-mumbai-dec12",

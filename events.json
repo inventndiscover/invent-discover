@@ -1,33 +1,6 @@
 {
- "REFRESHED": "2026-12-09T22:28:38+05:30",
+ "REFRESHED": "2026-12-10T22:28:39+05:30",
  "EVENTS_RAW": [
-  {
-   "id": "emojis-ai-words-nmacc",
-   "title": "Are Emojis & AI Killing Words? (Kommune lecture)",
-   "cat": "Culture",
-   "tags": [
-    "AI",
-    "Language",
-    "Talk"
-   ],
-   "area": "BKC",
-   "venue": "The Library at NMACC, Jio World Centre, BKC",
-   "start": "2026-12-09T18:00",
-   "end": "19:00",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Ticketed; amount not shown on the page",
-   "aud": [
-    "Creator",
-    "Designer",
-    "Student"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/are-emojis-and-ai-killing-words/3900031116926340",
-   "org": "Kommune",
-   "access": "open",
-   "desc": "A talk on how emojis, stickers, GIFs and AI are moving communication from words to images and reactions. Ages 16+, photo ID needed."
-  },
   {
    "id": "clean-architecture-masterclass-dec10",
    "title": "Clean Architecture Masterclass",
@@ -215,6 +188,33 @@
    "desc": "A hands-on workshop guided by Google Cloud on using generative AI to learn faster and build practical things. Aimed at students, creators and working professionals."
   },
   {
+   "id": "esummit-ai-native-startup-microsoft",
+   "title": "E-Summit'26 Workshop: Build an AI-Native Startup on Cloud (Microsoft)",
+   "cat": "Startup",
+   "tags": [
+    "AI startups",
+    "Cloud",
+    "Workshop"
+   ],
+   "area": "Powai",
+   "venue": "IIT Bombay, Powai",
+   "start": "2026-12-12T09:00",
+   "end": "11:00",
+   "fmt": "Offline",
+   "price": 1999,
+   "priceNote": "Workshop pass ₹1,999 via AllEvents",
+   "aud": [
+    "Student",
+    "Founder",
+    "Developer"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/e-summit26-workshop-build-an-ai-native-startup-on-cloud-from-idea-to-scale-microsoft-tickets/80003014967873",
+   "org": "E-Cell IIT Bombay",
+   "access": "open",
+   "desc": "A two-hour E-Summit workshop with Microsoft guidance on taking an idea to a scalable AI-native startup on the cloud, aimed at student founders and builders."
+  },
+  {
    "id": "claude-in-action-mumbai",
    "title": "Claude in Action: A Hands-on AI Workshop",
    "cat": "AI",
@@ -298,6 +298,32 @@
    "desc": "Founders and operators compare the AI tools they use for coding, product, marketing, sales and operations, including what they have dropped."
   },
   {
+   "id": "lakehouse-lagers-legends-dec12",
+   "title": "Lakehouse, Lagers & Legends: Databricks Lakebase",
+   "cat": "Tech",
+   "tags": [
+    "Data engineering",
+    "Databricks",
+    "Postgres"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue shared after RSVP",
+   "start": "2026-12-12T12:00",
+   "end": "15:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free; lunch and drinks provided",
+   "aud": [
+    "Developer"
+   ],
+   "src": "AllEvents",
+   "also": "Luma",
+   "url": "https://allevents.in/mumbai/lakehouse-lagers-and-legends-mumbai-databricks-lakebase-serverless-postgres-zero-etl-and-instant-bra/4700031205663344",
+   "org": "Lakehouse, Lagers & Legends",
+   "access": "open",
+   "desc": "A community meetup on Databricks Lakebase, a serverless Postgres service, with a live demo, use cases such as AI agent memory, Q&A and networking."
+  },
+  {
    "id": "rca-meet-mumbai-dec12",
    "title": "Meet the Royal College of Art in Mumbai",
    "cat": "Education",
@@ -322,6 +348,33 @@
    "org": "Royal College of Art",
    "access": "open",
    "desc": "An in-person session for people considering postgraduate study in art and design at the RCA, with a presentation, questions and a creative workshop. For ages 18 and over."
+  },
+  {
+   "id": "fetchai-mumbai-meetup-dec13",
+   "title": "Fetch.ai Mumbai Meetup",
+   "cat": "AI",
+   "tags": [
+    "AI agents",
+    "Workshop",
+    "No-code"
+   ],
+   "area": "Mumbai",
+   "venue": "DevX, Mumbai",
+   "start": "2026-12-13T10:00",
+   "end": "12:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free; limited seats",
+   "aud": [
+    "Founder",
+    "Developer",
+    "Student"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/fetchai-mumbai-meetup/4700031205663753",
+   "org": "Fetch.ai",
+   "access": "open",
+   "desc": "A two-hour hands-on session where attendees learn the basics of agentic AI and build their own business AI agent on the Fetch platform. No coding needed; bring a laptop."
   },
   {
    "id": "voice-ai-60db-mumbai",
@@ -431,6 +484,35 @@
    "desc": "A one-day hackathon on monitoring and observability for developers, SRE and DevOps engineers, with students welcome."
   },
   {
+   "id": "producttank-ai-pm-dec19",
+   "title": "AI Product Management Meetup",
+   "cat": "AI",
+   "tags": [
+    "Product management",
+    "AI products",
+    "Panel"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue shared after approval",
+   "start": "2026-12-19T11:00",
+   "end": "13:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free listing; limited seats",
+   "aud": [
+    "Designer",
+    "Founder",
+    "Developer",
+    "Student"
+   ],
+   "src": "AllEvents",
+   "also": "Luma, Techsnap",
+   "url": "https://allevents.in/mumbai/ai-product-management-meetup/4700031123357307",
+   "org": "ProductTank Mumbai",
+   "access": "approval",
+   "desc": "A ProductTank Mumbai edition on building AI products people trust, with a panel, live Q&A and networking for PMs, designers, founders and developers."
+  },
+  {
    "id": "opensearch-mumbai-dec19",
    "title": "OpenSearch Mumbai User Group: December Meetup",
    "cat": "Tech",
@@ -480,6 +562,33 @@
    "org": "Business Viewpoint Magazine",
    "access": "open",
    "desc": "A one-day conclave on AI's role in Indian business, with transformation sessions, an innovation showcase, networking and an awards segment."
+  },
+  {
+   "id": "klaudepod-12-cybersecurity-dec20",
+   "title": "Neuralarc KlaudePod 12: Cybersecurity",
+   "cat": "AI",
+   "tags": [
+    "AI security",
+    "Hands-on",
+    "Community"
+   ],
+   "area": "Oshiwara",
+   "venue": "Grandmama's Cafe, Oshiwara",
+   "start": "2026-12-20T12:00",
+   "end": "14:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free",
+   "aud": [
+    "Founder",
+    "Developer"
+   ],
+   "src": "AllEvents",
+   "also": "hiddenevents",
+   "url": "https://allevents.in/mumbai/neuralarc-klaudepod-12-cybersecurity/4700031226718049",
+   "org": "KlaudePod",
+   "access": "approval",
+   "desc": "An in-person session on using AI to find weak spots in your own apps and keeping AI tools and agents safe, with short demos and open building time. Bring a laptop."
   },
   {
    "id": "iitb-generative-ai-dec22",
@@ -910,21 +1019,6 @@
    }
   },
   {
-   "qid": "q-ai-pm",
-   "title": "AI Product Management Meetup (ProductTank Mumbai)",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "Luma",
-   "url": "https://luma.com/gi3oi2yc",
-   "access": "approval",
-   "why": "No date on the page; 10:45 to 13:00 panel and networking, address after approval.",
-   "conf": {
-    "date": 0,
-    "place": 20,
-    "category": 85
-   }
-  },
-  {
    "qid": "q-google-data-challenge",
    "title": "Building Mumbai's AI Talent | Launch of the Google Mumbai Data Challenge",
    "cat": "Climate",
@@ -1053,12 +1147,13 @@
    "src": "Luma",
    "url": "https://luma.com/b2scefde",
    "access": "approval",
-   "why": "Moved from published: AllEvents had 12 Dec, but the Luma page calls it a Devcon-week edition (Devcon was in early November).",
+   "why": "AllEvents lists 12 Dec 17:00, but the Luma page calls it a Devcon-week edition; dates conflict.",
    "conf": {
     "date": 10,
     "place": 30,
     "category": 90
-   }
+   },
+   "hint": "2026-12-12"
   },
   {
    "qid": "q-arch-scale",
@@ -1075,38 +1170,6 @@
     "category": 90
    },
    "hint": "2026-12-16"
-  },
-  {
-   "qid": "q-producttank-dec19",
-   "title": "AI Product Management Meetup (19 Dec edition)",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "Techsnap",
-   "url": "https://techsnap.in/events/ai-product-management-meetup-2af9e348",
-   "access": "approval",
-   "why": "Only aggregators state 19 Dec; the organiser page was not confirmed.",
-   "conf": {
-    "date": 60,
-    "place": 30,
-    "category": 90
-   },
-   "hint": "2026-12-19"
-  },
-  {
-   "qid": "q-lakehouse-dec12",
-   "title": "Lakehouse, Lagers & Legends (Databricks Lakebase)",
-   "cat": "Tech",
-   "area": "Mumbai",
-   "src": "Luma",
-   "url": "https://luma.com/sm1b6co3",
-   "access": "open",
-   "why": "Luma page shows no date; only Techsnap says 12 Dec.",
-   "hint": "2026-12-12",
-   "conf": {
-    "date": 55,
-    "place": 50,
-    "category": 85
-   }
   },
   {
    "qid": "q-build-codex-dec13",
@@ -1170,38 +1233,6 @@
     "date": 60,
     "place": 50,
     "category": 85
-   }
-  },
-  {
-   "qid": "q-fetchai-dec13",
-   "title": "Fetch.ai Mumbai Meetup",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "Web search",
-   "url": "https://moments.community/event/c227eccc-b8db-431e-a1ab-4be56f4ac8fa",
-   "access": "open",
-   "why": "Only an aggregator states 13 Dec, with conflicting end times.",
-   "hint": "2026-12-13",
-   "conf": {
-    "date": 60,
-    "place": 60,
-    "category": 90
-   }
-  },
-  {
-   "qid": "q-payout-api-dec9",
-   "title": "Cybersecurity: Inside the 2026 Payout API Attacks",
-   "cat": "Tech",
-   "area": "Mumbai",
-   "src": "Luma",
-   "url": "https://luma.com/bloofocus-ok8e",
-   "access": "open",
-   "why": "Luma shows no date; only aggregators list 9 Dec.",
-   "hint": "2026-12-09",
-   "conf": {
-    "date": 50,
-    "place": 70,
-    "category": 75
    }
   },
   {
@@ -1394,54 +1425,38 @@
     "category": 85
    },
    "hint": "2026-12-12"
-  },
-  {
-   "qid": "q-klaudepod12-dec20",
-   "title": "Neuralarc KlaudePod 12: Cybersecurity",
-   "cat": "AI",
-   "area": "Oshiwara",
-   "src": "hiddenevents",
-   "url": "https://hiddenevents.online/mumbai/",
-   "access": "approval",
-   "why": "Only the Luma mirror states 20 Dec.",
-   "conf": {
-    "date": 55,
-    "place": 85,
-    "category": 85
-   },
-   "hint": "2026-12-20"
   }
  ],
  "RUNS": [
   {
+   "src": "AllEvents",
+   "what": "AI, data-science and startup category pages plus event pages",
+   "found": 15,
+   "pub": 5,
+   "review": 1,
+   "dup": 7,
+   "skip": 3,
+   "note": "Pages loaded (AI page fresh, data-science page an October copy). Published Lakehouse, Fetch.ai, AI PM Meetup, KlaudePod 12 and the Microsoft E-Summit workshop; Cafe Compute stays queued over a date conflict; skipped SME Growth Summit, AI GRCS Summit (corporate compliance audience) and stale October items. The queued Luma AI PM Meetup was merged into the published ProductTank entry."
+  },
+  {
    "src": "dev.events",
-   "what": "Mumbai conference, meetup and tech listings",
-   "found": 6,
+   "what": "Mumbai, tech and meetups listings",
+   "found": 2,
    "pub": 0,
    "review": 0,
    "dup": 1,
-   "skip": 5,
-   "note": "Pages loaded (fresh stored copies of 8-9 Dec). Only Clean Architecture Masterclass is in range and already published; the meetups page lists mostly online or non-Mumbai events."
-  },
-  {
-   "src": "AllEvents",
-   "what": "AI, data-science, entrepreneurship and Mumbai city pages",
-   "found": 6,
-   "pub": 0,
-   "review": 0,
-   "dup": 0,
-   "skip": 6,
-   "note": "Pages loaded but were stale October copies. Nothing new in Mumbai within range; HackWithAditya is in Kakinada, and the expos (furniture, heat treatment, recycling, HRM) are off-topic."
+   "skip": 1,
+   "note": "Pages loaded. Clean Architecture Masterclass still listed; DrupalAsia Connect (28-30 Jan) is beyond the 45-day window. Meetups page shows only online or non-Mumbai items."
   },
   {
    "src": "Luma",
-   "what": "City listing and event pages surfaced by search",
-   "found": 5,
+   "what": "Event pages surfaced by search",
+   "found": 2,
    "pub": 0,
    "review": 0,
-   "dup": 1,
-   "skip": 4,
-   "note": "Pages loaded but were October copies without dates or already past/closed; nothing new could be confirmed. Existing queue items left in place."
+   "dup": 0,
+   "skip": 2,
+   "note": "Pages loaded but were past Mumbai Meets AI editions (Oct 2026, Dec 2025); nothing new in range."
   },
   {
    "src": "hiddenevents",
@@ -1451,17 +1466,17 @@
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search did not surface the hiddenevents page this run, so it was not opened."
+   "note": "Search did not surface the hiddenevents page, so it was not opened."
   },
   {
    "src": "web search",
-   "what": "Organiser sites and AI meetup searches",
-   "found": 1,
+   "what": "AI meetup, hackathon and organiser searches",
+   "found": 3,
    "pub": 0,
    "review": 0,
    "dup": 1,
-   "skip": 0,
-   "note": "eChai How Founders Use AI page loaded and confirmed 12 Dec, 11:00-13:00, DevX Dynasty, free; still published. Meetup results not opened by rule."
+   "skip": 2,
+   "note": "AI Tinkerers Mumbai page loaded but lists no upcoming events; GDG Build and Grow Hackathon page loaded but is the Jan 2026 edition (past). Meetup results not opened by rule."
   }
  ],
  "COMMUNITIES": [
@@ -1686,6 +1701,19 @@
    ],
    "area": "Mumbai",
    "url": "https://opensearch.org/event/mumbai-user-group-december-19-2026/"
+  },
+  {
+   "id": "producttank-mumbai",
+   "name": "ProductTank Mumbai",
+   "org": "ProductTank Mumbai",
+   "focus": "Mumbai chapter of the ProductTank product management meetup network.",
+   "cats": [
+    "AI",
+    "UX",
+    "Startup"
+   ],
+   "area": "Mumbai",
+   "url": "https://allevents.in/mumbai/ai-product-management-meetup/4700031123357307"
   }
  ]
 }
