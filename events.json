@@ -1,59 +1,6 @@
 {
- "REFRESHED": "2026-12-11T22:28:33+05:30",
+ "REFRESHED": "2026-12-12T22:28:35+05:30",
  "EVENTS_RAW": [
-  {
-   "id": "clean-architecture-masterclass-dec10",
-   "title": "Clean Architecture Masterclass",
-   "cat": "Tech",
-   "tags": [
-    "Software architecture",
-    "Masterclass",
-    "Developers"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue not listed",
-   "start": "2026-12-10",
-   "end": null,
-   "endDate": "2026-12-11",
-   "timeNote": "Time and venue not listed",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Paid; amount not listed",
-   "aud": [
-    "Developer"
-   ],
-   "src": "dev.events",
-   "url": "https://clean.re",
-   "org": "Clean Architecture Masterclass",
-   "access": "open",
-   "desc": "A two-day masterclass for software developers on clean architecture practices, listed for Mumbai."
-  },
-  {
-   "id": "mv-day-healthcare-dec11",
-   "title": "MV Day 2026: Healthcare Edition",
-   "cat": "Startup",
-   "tags": [
-    "Founders",
-    "HealthTech",
-    "Investors"
-   ],
-   "area": "Powai",
-   "venue": "SINE, IIT Bombay",
-   "start": "2026-12-11T17:30",
-   "end": "21:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; apply and wait for confirmation",
-   "aud": [
-    "Founder",
-    "Professional"
-   ],
-   "src": "Official event site",
-   "url": "https://malpaniventures.substack.com/p/good-reads-239-mv-day-2026-healthcare",
-   "org": "Malpani Ventures",
-   "access": "approval",
-   "desc": "An evening on healthcare startups hosted by Malpani Ventures with IIT Bombay's incubator SINE. Applications are reviewed before attendance is confirmed."
-  },
   {
    "tags": [
     "Pitch",
@@ -299,33 +246,6 @@
    "desc": "An in-person session for people considering postgraduate study in art and design at the RCA, with a presentation, questions and a creative workshop. For ages 18 and over."
   },
   {
-   "id": "fetchai-mumbai-meetup-dec13",
-   "title": "Fetch.ai Mumbai Meetup",
-   "cat": "AI",
-   "tags": [
-    "AI agents",
-    "Workshop",
-    "No-code"
-   ],
-   "area": "Mumbai",
-   "venue": "DevX, Mumbai",
-   "start": "2026-12-13T10:00",
-   "end": "12:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; limited seats",
-   "aud": [
-    "Founder",
-    "Developer",
-    "Student"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/fetchai-mumbai-meetup/4700031205663753",
-   "org": "Fetch.ai",
-   "access": "open",
-   "desc": "A two-hour hands-on session where attendees learn the basics of agentic AI and build their own business AI agent on the Fetch platform. No coding needed; bring a laptop."
-  },
-  {
    "id": "voice-ai-60db-mumbai",
    "title": "Let's Discuss Voice AI by 60db.ai",
    "cat": "AI",
@@ -432,6 +352,33 @@
    "desc": "A two-day hands-on workshop on building internet-of-things projects with Arduino or Raspberry Pi at IIT Bombay."
   },
   {
+   "id": "zoho-mumbai-connect-dec17",
+   "title": "Zoho Mumbai Connect by Sarvo",
+   "cat": "Tech",
+   "tags": [
+    "Zoho",
+    "Founders",
+    "IT"
+   ],
+   "area": "Bandra West",
+   "venue": "Bandra West (exact venue not listed)",
+   "start": "2026-12-17T16:00",
+   "end": "18:30",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Listing starts at free; confirm before going",
+   "aud": [
+    "Founder",
+    "Developer",
+    "Professional"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/zoho-mumbai-connect-by-sarvo/4700031093435139",
+   "org": "Sarvo",
+   "access": "open",
+   "desc": "An in-person meetup around Zoho for founders, business owners, tech leads and implementation partners."
+  },
+  {
    "id": "eminence-founders-dec17",
    "title": "Eminence: Where Founders Come Together",
    "cat": "Startup",
@@ -480,6 +427,33 @@
    "org": "Grafana & Friends Mumbai",
    "access": "open",
    "desc": "A one-day hackathon on monitoring and observability for developers, SRE and DevOps engineers, with students welcome."
+  },
+  {
+   "id": "cloud-native-thane-dec19",
+   "title": "Cloud Native Thane: December Meetup",
+   "cat": "Tech",
+   "tags": [
+    "Cloud native",
+    "Open source",
+    "Agentic AI"
+   ],
+   "area": "Thane",
+   "venue": "Venue not yet listed (Mumbai region)",
+   "start": "2026-12-19T10:00",
+   "end": "14:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free; page shows a sold-out label but still takes ticket requests until 18 Dec",
+   "aud": [
+    "Developer",
+    "Student",
+    "Professional"
+   ],
+   "src": "Organiser site",
+   "url": "https://ocgroups.dev/cncf/group/cncfthane/event/5zt343a",
+   "org": "CNCF Cloud Native Thane",
+   "access": "approval",
+   "desc": "Technical talks on virtualisation, agentic AI, open source and platform engineering, co-hosted with Women in Cloud Native, plus community networking."
   },
   {
    "id": "producttank-ai-pm-dec19",
@@ -825,6 +799,33 @@
    "desc": "An application-based small mixer for founders and investors in education technology and skilling."
   },
   {
+   "id": "global-startups-club-dec26",
+   "title": "Global Startups Club: Startup Networking Mumbai",
+   "cat": "Startup",
+   "tags": [
+    "Networking",
+    "Founders",
+    "MSME"
+   ],
+   "area": "Andheri East",
+   "venue": "DevX, Dynasty Business Park, J B Nagar",
+   "start": "2026-12-26T14:00",
+   "end": "17:00",
+   "fmt": "Offline",
+   "price": 499,
+   "priceNote": "₹499 plus fees; non-refundable",
+   "aud": [
+    "Founder",
+    "Professional"
+   ],
+   "src": "AllEvents",
+   "also": "District; also listed as WFC Entrepreneurs Meet",
+   "url": "https://allevents.in/mumbai/global-startups-club-startup-networking-mumbai-26-december-2026-tickets/80002958141880",
+   "org": "Global Startups Club",
+   "access": "open",
+   "desc": "An afternoon networking meetup where founders, small-business owners and consultants introduce their work and look for collaborations."
+  },
+  {
    "id": "webathon-3-mhsscoe-2027",
    "title": "Webathon 3.0 Hackathon (M.H. Saboo Siddik College)",
    "cat": "Tech",
@@ -1164,22 +1165,6 @@
    }
   },
   {
-   "qid": "q-cafe-compute",
-   "title": "Cafe Compute Meetup: Mumbai",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "Luma",
-   "url": "https://luma.com/b2scefde",
-   "access": "approval",
-   "why": "AllEvents lists 12 Dec 17:00, but the Luma page calls it a Devcon-week edition; dates conflict.",
-   "conf": {
-    "date": 10,
-    "place": 30,
-    "category": 90
-   },
-   "hint": "2026-12-12"
-  },
-  {
    "qid": "q-arch-scale",
    "title": "Architecting Systems at Scale: Lessons from the Real World",
    "cat": "Tech",
@@ -1207,22 +1192,6 @@
    "hint": "2026-12-20",
    "conf": {
     "date": 50,
-    "place": 50,
-    "category": 85
-   }
-  },
-  {
-   "qid": "q-hacknova-dec11",
-   "title": "Hacknova'27 2.0 (Bharati Vidyapeeth)",
-   "cat": "Education",
-   "area": "Kharghar, Navi Mumbai",
-   "src": "Techsnap",
-   "url": "https://techsnap.in/hackathons/hacknova-27-2-0-15164151",
-   "access": "open",
-   "why": "Aggregator says it opens 11 Dec (apply by 10 Dec); the Unstop page could not be read.",
-   "hint": "2026-12-11",
-   "conf": {
-    "date": 55,
     "place": 50,
     "category": 85
    }
@@ -1275,22 +1244,6 @@
    }
   },
   {
-   "qid": "q-mumbai-ai-saturdays-dec12",
-   "title": "MumbAI AI Saturdays (co-working)",
-   "cat": "AI",
-   "area": "BKC",
-   "src": "Web search",
-   "url": "https://moments.community/event/943d849a-9573-4357-8e5a-dee37b97d611",
-   "access": "open",
-   "why": "Only an aggregator states 12 Dec; the ticket page found shows older dates.",
-   "conf": {
-    "date": 45,
-    "place": 85,
-    "category": 92
-   },
-   "hint": "2026-12-12"
-  },
-  {
    "qid": "q-tatva-design-dec17",
    "title": "TATVA 2026: Heist in the Lost (design challenge)",
    "cat": "Design",
@@ -1321,22 +1274,6 @@
     "category": 90
    },
    "hint": "2026-12-16"
-  },
-  {
-   "qid": "q-mumbai-creatives-dec12",
-   "title": "Mumbai Creatives Meetup",
-   "cat": "Art",
-   "area": "Mumbai",
-   "src": "Web search",
-   "url": "https://moments.community/event/74754afd-3a32-495d-9e69-1a13a0cea0bd",
-   "access": "open",
-   "why": "Only an aggregator states 12 Dec; venue not given.",
-   "conf": {
-    "date": 45,
-    "place": 30,
-    "category": 70
-   },
-   "hint": "2026-12-12"
   },
   {
    "qid": "q-mumbai-climate-week-2027",
@@ -1435,52 +1372,68 @@
    "hint": "2027-01-16"
   },
   {
-   "qid": "q-startup-mixer-navimumbai-dec12",
-   "title": "Startup Mixer (Navi Mumbai)",
-   "cat": "Startup",
-   "area": "Navi Mumbai",
+   "qid": "q-beyond-ai-agents-dec13",
+   "title": "Beyond AI Agents: The AI Stack for PMs",
+   "cat": "AI",
+   "area": "Andheri East",
+   "src": "Web search",
+   "url": "https://oazis.app/en/event/beyond-ai-agents-the-ai-stack-for-pms",
+   "access": "open",
+   "why": "Only aggregators state 13 Dec, 1 PM at Marol; organiser page not opened.",
+   "conf": {
+    "date": 60,
+    "place": 80,
+    "category": 92
+   },
+   "hint": "2026-12-13"
+  },
+  {
+   "qid": "q-mug-agentic-dec20",
+   "title": "MUG Mumbai: Building Agentic AI Apps with MongoDB",
+   "cat": "AI",
+   "area": "Mumbai",
    "src": "Techsnap",
    "url": "https://techsnap.in/events/city/mumbai",
    "access": "open",
-   "why": "Only an aggregator states 12 Dec, free; ticket page not found.",
+   "why": "Only aggregators state 20 Dec; no organiser page found.",
    "conf": {
     "date": 55,
-    "place": 75,
-    "category": 85
+    "place": 20,
+    "category": 95
    },
-   "hint": "2026-12-12"
+   "hint": "2026-12-20"
   }
  ],
  "RUNS": [
   {
    "src": "AllEvents",
-   "what": "AI, data-science and entrepreneurship category pages",
-   "found": 31,
-   "pub": 4,
-   "review": 1,
-   "dup": 12,
-   "skip": 14,
-   "note": "Pages loaded (AI and entrepreneurship fresh; data-science an October copy). Added Founders Running Club, BharatNext founder meet, Eminence (17 Dec) and Founders X Investors Pitch. Cafe Compute stays queued; skipped expos, SME/procurement summits, speed networking and AI GRCS Summit."
+   "what": "Category and area pages (AI, data-science, technology, startups, investors and others)",
+   "found": 16,
+   "pub": 2,
+   "review": 0,
+   "dup": 8,
+   "skip": 6,
+   "note": "Pages loaded; only the startups page had December listings, most others were October copies. Added Zoho Mumbai Connect and Global Startups Club (26 Dec, merged with WFC Entrepreneurs Meet)."
   },
   {
    "src": "dev.events",
-   "what": "Mumbai and meetups listing pages",
+   "what": "Mumbai, tech and meetups listing pages",
+   "found": 5,
+   "pub": 0,
+   "review": 0,
+   "dup": 0,
+   "skip": 5,
+   "note": "Pages loaded. Everything listed is in late January 2027 or later (beyond 45 days), or online."
+  },
+  {
+   "src": "Luma",
+   "what": "Mumbai listing and event pages surfaced by search",
    "found": 3,
    "pub": 0,
    "review": 0,
    "dup": 1,
    "skip": 2,
-   "note": "Pages loaded (main page showed a server error, listing may be partial). Only Clean Architecture (ended) and DrupalAsia Connect (28 Jan, beyond 45 days); meetups page is mostly global online events."
-  },
-  {
-   "src": "Luma",
-   "what": "Event pages surfaced by search",
-   "found": 1,
-   "pub": 0,
-   "review": 0,
-   "dup": 0,
-   "skip": 1,
-   "note": "Search surfaced mainly past Mumbai Meets AI editions; the one fetched page loaded but was a 2025 event."
+   "note": "Pages loaded (city listing was an October copy). Removed Fetch.ai meetup: its Luma page says registration is closed."
   },
   {
    "src": "hiddenevents",
@@ -1494,13 +1447,13 @@
   },
   {
    "src": "web search",
-   "what": "Mumbai AI/design meetup searches, AI Tinkerers page",
-   "found": 2,
-   "pub": 0,
-   "review": 0,
-   "dup": 1,
-   "skip": 1,
-   "note": "Pages loaded; AI Tinkerers Mumbai lists no upcoming events. Existing event pages were not individually re-checked this run due to the sync deadline."
+   "what": "Searches plus CNCF, Techsnap, Oazis, AllAI and organiser pages",
+   "found": 7,
+   "pub": 1,
+   "review": 2,
+   "dup": 0,
+   "skip": 4,
+   "note": "Added Cloud Native Thane (19 Dec). Unstop pages loaded without event details. Ended events removed: Clean Architecture Masterclass, MV Day Healthcare."
   }
  ],
  "COMMUNITIES": [
@@ -1738,6 +1691,17 @@
    ],
    "area": "Mumbai",
    "url": "https://allevents.in/mumbai/ai-product-management-meetup/4700031123357307"
+  },
+  {
+   "id": "cloud-native-thane",
+   "name": "Cloud Native Thane",
+   "org": "CNCF Cloud Native Thane",
+   "focus": "CNCF community group running meetups on cloud-native and open-source technology.",
+   "cats": [
+    "Tech"
+   ],
+   "area": "Thane",
+   "url": "https://ocgroups.dev/cncf/group/cncfthane"
   }
  ]
 }

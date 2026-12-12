@@ -525,6 +525,34 @@
   "desc": "A community-run day of talks on Google Cloud, cloud engineering and AI, organised by the GDG Cloud Mumbai and GDG MAD chapters.",
   "firstSeen": "2026-10-28"
  },
+ "cloud-native-thane-dec19": {
+  "id": "cloud-native-thane-dec19",
+  "title": "Cloud Native Thane: December Meetup",
+  "cat": "Tech",
+  "tags": [
+   "Cloud native",
+   "Open source",
+   "Agentic AI"
+  ],
+  "area": "Thane",
+  "venue": "Venue not yet listed (Mumbai region)",
+  "start": "2026-12-19T10:00",
+  "end": "14:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free; page shows a sold-out label but still takes ticket requests until 18 Dec",
+  "aud": [
+   "Developer",
+   "Student",
+   "Professional"
+  ],
+  "src": "Organiser site",
+  "url": "https://ocgroups.dev/cncf/group/cncfthane/event/5zt343a",
+  "org": "CNCF Cloud Native Thane",
+  "access": "approval",
+  "desc": "Technical talks on virtualisation, agentic AI, open source and platform engineering, co-hosted with Women in Cloud Native, plus community networking.",
+  "firstSeen": "2026-12-13"
+ },
  "code-to-capital": {
   "id": "code-to-capital",
   "title": "Code to Capital Summit",
@@ -1475,6 +1503,34 @@
   "desc": "A two-hour session on how generative AI tools work and how to get dependable results from them. Shows how to apply them in studies, jobs or startups.",
   "also": "AllEvents (E-Summit workshop listing)",
   "firstSeen": "2026-11-11"
+ },
+ "global-startups-club-dec26": {
+  "id": "global-startups-club-dec26",
+  "title": "Global Startups Club: Startup Networking Mumbai",
+  "cat": "Startup",
+  "tags": [
+   "Networking",
+   "Founders",
+   "MSME"
+  ],
+  "area": "Andheri East",
+  "venue": "DevX, Dynasty Business Park, J B Nagar",
+  "start": "2026-12-26T14:00",
+  "end": "17:00",
+  "fmt": "Offline",
+  "price": 499,
+  "priceNote": "₹499 plus fees; non-refundable",
+  "aud": [
+   "Founder",
+   "Professional"
+  ],
+  "src": "AllEvents",
+  "also": "District; also listed as WFC Entrepreneurs Meet",
+  "url": "https://allevents.in/mumbai/global-startups-club-startup-networking-mumbai-26-december-2026-tickets/80002958141880",
+  "org": "Global Startups Club",
+  "access": "open",
+  "desc": "An afternoon networking meetup where founders, small-business owners and consultants introduce their work and look for collaborations.",
+  "firstSeen": "2026-12-13"
  },
  "global-startups-club-oct10": {
   "id": "global-startups-club-oct10",
@@ -3210,5 +3266,33 @@
   "access": "open",
   "desc": "A two-round web development hackathon: teams submit an idea online, and shortlisted teams build at the Byculla campus.",
   "firstSeen": "2026-12-08"
+ },
+ "zoho-mumbai-connect-dec17": {
+  "id": "zoho-mumbai-connect-dec17",
+  "title": "Zoho Mumbai Connect by Sarvo",
+  "cat": "Tech",
+  "tags": [
+   "Zoho",
+   "Founders",
+   "IT"
+  ],
+  "area": "Bandra West",
+  "venue": "Bandra West (exact venue not listed)",
+  "start": "2026-12-17T16:00",
+  "end": "18:30",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Listing starts at free; confirm before going",
+  "aud": [
+   "Founder",
+   "Developer",
+   "Professional"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/zoho-mumbai-connect-by-sarvo/4700031093435139",
+  "org": "Sarvo",
+  "access": "open",
+  "desc": "An in-person meetup around Zoho for founders, business owners, tech leads and implementation partners.",
+  "firstSeen": "2026-12-13"
  }
 }
