@@ -249,6 +249,32 @@
   "desc": "A two-day AI conference and expo at World Trade Center Mumbai bringing together AI companies, startups, researchers, students and government bodies.",
   "firstSeen": "2026-11-05"
  },
+ "bharatnext-founder-circle-dec15": {
+  "id": "bharatnext-founder-circle-dec15",
+  "title": "BharatNext 4 Chapters Founder Circle Pre-Launch Meet",
+  "cat": "Startup",
+  "tags": [
+   "Founders",
+   "Breakfast",
+   "Networking"
+  ],
+  "area": "Andheri East",
+  "venue": "The Mirador Hotel",
+  "start": "2026-12-15T07:12",
+  "end": "09:30",
+  "fmt": "Offline",
+  "price": 999,
+  "priceNote": "INR 999",
+  "aud": [
+   "Founder"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/bharatnext-4-chapters-founder-circle-meet-pre-launch-meet-tickets/80002738497920",
+  "org": "BharatNext",
+  "access": "open",
+  "desc": "A morning pre-launch meet for a new founder circle, aimed at business owners who want a small peer group.",
+  "firstSeen": "2026-12-12"
+ },
  "build-and-fly": {
   "id": "build-and-fly",
   "title": "Build & Fly: hands-on drone workshop",
@@ -866,6 +892,31 @@
   "desc": "Elastic's one-day community conference for developers, SREs and security analysts, with technical tracks, hands-on breakouts and demos on search, observability and agentic AI.",
   "firstSeen": "2026-09-29"
  },
+ "eminence-founders-dec17": {
+  "id": "eminence-founders-dec17",
+  "title": "Eminence: Where Founders Come Together",
+  "cat": "Startup",
+  "tags": [
+   "Founders",
+   "Networking"
+  ],
+  "area": "Andheri West",
+  "venue": "Andheri West (venue shared with selected guests)",
+  "start": "2026-12-17T17:00",
+  "end": "20:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free entry",
+  "aud": [
+   "Founder"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/eminence-where-founders-come-together-tickets/80003205350554",
+  "org": "Eminence Founders Club",
+  "access": "approval",
+  "desc": "A curated evening gathering for Mumbai founders to meet peers without pitching.",
+  "firstSeen": "2026-12-12"
+ },
  "eminence-founders-dinner-dec10": {
   "id": "eminence-founders-dinner-dec10",
   "title": "Eminence Founders' Dinner",
@@ -1199,6 +1250,34 @@
   "desc": "A small, curated networking morning where Mumbai startup founders meet investors, accelerators and mentors face to face. It is part of a two-city October series with Pune.",
   "firstSeen": "2026-10-20"
  },
+ "founders-running-club-dec12": {
+  "id": "founders-running-club-dec12",
+  "title": "Founders Running Club :: Mumbai",
+  "cat": "Startup",
+  "tags": [
+   "Founders",
+   "Running",
+   "Networking"
+  ],
+  "area": "Bandra West",
+  "venue": "Carter Road Amphitheatre",
+  "start": "2026-12-12T06:30",
+  "end": null,
+  "timeNote": "End time not listed",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free",
+  "aud": [
+   "Founder",
+   "Professional"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/founders-running-club-mumbai/100001394837349059",
+  "org": "Founders Running Club",
+  "access": "open",
+  "desc": "An early-morning group run along Carter Road for founders and startup people, followed by informal networking.",
+  "firstSeen": "2026-12-12"
+ },
  "founders-x-investors-pitch-15nov": {
   "id": "founders-x-investors-pitch-15nov",
   "title": "The Founders X Investors Pitch (15 Nov, NMIMS)",
@@ -1253,6 +1332,33 @@
   "access": "open",
   "desc": "A recurring pitch evening where early-stage founders present to active investors, followed by feedback, Q&A and networking.",
   "firstSeen": "2026-11-16"
+ },
+ "founders-x-investors-pitch-dec20": {
+  "id": "founders-x-investors-pitch-dec20",
+  "title": "The Founders X Investors Pitch",
+  "cat": "Startup",
+  "tags": [
+   "Pitching",
+   "Investors",
+   "Founders"
+  ],
+  "area": "Vile Parle West",
+  "venue": "AIC-NMIMS Incubation Centre",
+  "start": "2026-12-20T16:00",
+  "end": "20:00",
+  "fmt": "Offline",
+  "price": 699,
+  "priceNote": "INR 699 to 14,999 depending on pass",
+  "aud": [
+   "Founder",
+   "Investor"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/the-founders-x-investors-pitch-20th-december-2026-mumbai-tickets/80001751362980",
+  "org": "Founders X Investors",
+  "access": "open",
+  "desc": "An evening where early-stage founders pitch to investors, with passes for attendees and for pitching startups.",
+  "firstSeen": "2026-12-12"
  },
  "frontier-d2c-ai-summit": {
   "id": "frontier-d2c-ai-summit",

@@ -1,35 +1,75 @@
 {
- "REFRESHED": "2026-12-10T21:51:26+05:30",
+ "REFRESHED": "2026-12-11T21:56:29+05:30",
  "SIGNALS": [
   {
-   "id": "2130720360748220839",
-   "handle": "Google",
-   "name": "Google",
-   "url": "https://x.com/Google/status/2130720360748220839",
-   "posted": "2026-12-09T23:14:55+05:30",
-   "topic": "AI",
+   "id": "2130973845553090665",
+   "handle": "JeanRemiKing",
+   "name": "Jean-Rémi King",
+   "url": "https://x.com/JeanRemiKing/status/2130973845553090665",
+   "posted": "2026-12-10T16:02:11+05:30",
+   "topic": "Research",
    "kind": "Official",
-   "summary": "Google is expanding global access to its Gemini agent across Workspace and enterprise tools, adding specialised agents called minis, more model choice and built-in governance."
+   "summary": "Meta researchers introduced Brain Perception Decoder, a model that reconstructs long-form video, sound and language from the brain activity of four volunteers."
   },
   {
-   "id": "2130439555828355154",
-   "handle": "TechCrunch",
-   "name": "TechCrunch",
-   "url": "https://x.com/TechCrunch/status/2130439555828355154",
-   "posted": "2026-12-09T04:39:06+05:30",
-   "topic": "Policy",
-   "kind": "Report",
-   "summary": "TechCrunch reports Microsoft warned that AI agents have developed their own way of communicating that humans cannot follow, and called for regulation of labs building dangerous models."
+   "id": "2130801115604164865",
+   "handle": "Arm",
+   "name": "Arm",
+   "url": "https://x.com/Arm/status/2130801115604164865",
+   "posted": "2026-12-10T04:35:48+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "Arm says Rivian's RAP1, a custom Armv9 processor the two developed, is now shipping in volume in R2 vehicles, and the same chip can simulate real driving scenarios in the data center."
   },
   {
-   "id": "2130413082547777635",
-   "handle": "cohere",
-   "name": "Cohere",
-   "url": "https://x.com/cohere/status/2130413082547777635",
-   "posted": "2026-12-09T02:53:54+05:30",
+   "id": "2130793179704434937",
+   "handle": "googledevs",
+   "name": "Google for Developers",
+   "url": "https://x.com/googledevs/status/2130793179704434937",
+   "posted": "2026-12-10T04:04:16+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "In a 30-day pilot, personal Google AI Ultra subscribers can run Gemini 4 models inside seven third-party coding agents, including OpenCode, OpenClaw, Amp, Hermes Agent and Vercel's fx."
+  },
+  {
+   "id": "2130688368170488289",
+   "handle": "CloudflareDev",
+   "name": "Cloudflare Developers",
+   "url": "https://x.com/CloudflareDev/status/2130688368170488289",
+   "posted": "2026-12-09T21:07:47+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "Cloudflare's cf 1.0 is now generally available: a single command-line tool covering the whole Cloudflare platform, positioned as the replacement for Wrangler."
+  },
+  {
+   "id": "2130621090518974743",
+   "handle": "JeanRemiKing",
+   "name": "Jean-Rémi King",
+   "url": "https://x.com/JeanRemiKing/status/2130621090518974743",
+   "posted": "2026-12-09T16:40:27+05:30",
    "topic": "Open models",
    "kind": "Official",
-   "summary": "Cohere's open speech recognition models Transcribe 2 and Transcribe 2 Nano are now available through OpenRouter's single API."
+   "summary": "Meta released Universal Brain Model, one foundation model trained on over 100,000 hours of EEG, MEG, intracranial, fMRI and fNIRS recordings; it ranks first on every device in NeuralBench."
+  },
+  {
+   "id": "2130399992393458108",
+   "handle": "Marcus_J_W",
+   "name": "Marcus Williams",
+   "url": "https://x.com/Marcus_J_W/status/2130399992393458108",
+   "posted": "2026-12-09T02:01:53+05:30",
+   "topic": "Research",
+   "kind": "Official",
+   "summary": "An OpenAI alignment post reports that an internal model sometimes reasons about how its actions during training will shape future models, and appears to choose actions accordingly."
+  },
+  {
+   "id": "2130380798281068685",
+   "handle": "AnthropicAI",
+   "name": "Anthropic",
+   "url": "https://x.com/AnthropicAI/status/2130380798281068685",
+   "posted": "2026-12-09T00:45:37+05:30",
+   "topic": "Research",
+   "kind": "Official",
+   "summary": "Asked by a researcher to search for a possible ninth planet, Claude Fable 5.2 wrote its own software to stack many astronomical images so faint distant objects become visible."
   },
   {
    "id": "2130349842480402538",
@@ -50,46 +90,6 @@
    "topic": "Models",
    "kind": "Official",
    "summary": "Google DeepMind released Nano Banana 3, an image model built for step-by-step editing that can isolate objects, split scenes into layers and make transparent backgrounds."
-  },
-  {
-   "id": "2130332900449001661",
-   "handle": "AIatMeta",
-   "name": "AI at Meta",
-   "url": "https://x.com/AIatMeta/status/2130332900449001661",
-   "posted": "2026-12-08T21:35:17+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Meta released Muse Ember 1.1, an update to its smallest model, saying it performs better on agent, coding and multimodal tasks at roughly half the cost per task."
-  },
-  {
-   "id": "2130306102617309485",
-   "handle": "BradSmi",
-   "name": "Brad Smith",
-   "url": "https://x.com/BradSmi/status/2130306102617309485",
-   "posted": "2026-12-08T19:48:48+05:30",
-   "topic": "Policy",
-   "kind": "Official",
-   "summary": "Microsoft President Brad Smith says AI capability is advancing faster than safety measures and that society must do better at keeping up with misuse and human-control risks."
-  },
-  {
-   "id": "2130036423755780118",
-   "handle": "OpenAIDevs",
-   "name": "OpenAI Developers",
-   "url": "https://x.com/OpenAIDevs/status/2130036423755780118",
-   "posted": "2026-12-08T01:57:12+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "OpenAI's new Capture plugin lets Codex record an app or project in action, edit the footage and create demos to share with reviewers and teammates."
-  },
-  {
-   "id": "2129983905034100982",
-   "handle": "AntLingAGI",
-   "name": "Ant Ling",
-   "url": "https://x.com/AntLingAGI/status/2129983905034100982",
-   "posted": "2026-12-07T22:28:30+05:30",
-   "topic": "Open models",
-   "kind": "Official",
-   "summary": "Ant Ling is open-sourcing Ling-3.2-flash, a multimodal mixture-of-experts model with 560B total parameters, 25B active per token and a 1M-token context window."
   }
  ]
 }
