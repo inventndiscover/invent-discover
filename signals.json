@@ -1,6 +1,86 @@
 {
- "REFRESHED": "2026-12-11T21:56:29+05:30",
+ "REFRESHED": "2026-12-12T21:52:21+05:30",
  "SIGNALS": [
+  {
+   "id": "2131466959531442389",
+   "handle": "OpenAI",
+   "name": "OpenAI",
+   "url": "https://x.com/OpenAI/status/2131466959531442389",
+   "posted": "2026-12-12T00:41:38+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "OpenAI is rolling out GPT-6.3 Astra, which it says sets the frontier in coding, visual design and professional work, with more usage for Plus, Pro and Business users."
+  },
+  {
+   "id": "2131332510487388328",
+   "handle": "OfficialINDIAai",
+   "name": "IndiaAI",
+   "url": "https://x.com/OfficialINDIAai/status/2131332510487388328",
+   "posted": "2026-12-11T15:47:23+05:30",
+   "topic": "India",
+   "kind": "Official",
+   "summary": "IndiaAI introduced nine startups in the second cohort of its global acceleration programme, run with Station F and HEC Paris, spanning deep tech, healthcare, fintech, climate and enterprise."
+  },
+  {
+   "id": "2131199364970287523",
+   "handle": "saranormous",
+   "name": "Sarah Guo",
+   "url": "https://x.com/saranormous/status/2131199364970287523",
+   "posted": "2026-12-11T06:58:19+05:30",
+   "topic": "Policy",
+   "kind": "Report",
+   "summary": "Investor Sarah Guo argues that widening the new TRACE Act, which would register users of powerful Chinese AI models, to all open models would leave AI rentable from only a few firms."
+  },
+  {
+   "id": "2131129311134650805",
+   "handle": "OpenAI",
+   "name": "OpenAI",
+   "url": "https://x.com/OpenAI/status/2131129311134650805",
+   "posted": "2026-12-11T02:19:56+05:30",
+   "topic": "Research",
+   "kind": "Official",
+   "summary": "OpenAI says GPT-6.2 Astra wrote its own software to turn raw cryo-electron microscopy images into a 3D protein map in hours, work that usually takes weeks."
+  },
+  {
+   "id": "2131093729130025196",
+   "handle": "mboverell",
+   "name": "Mike Overell",
+   "url": "https://x.com/mboverell/status/2131093729130025196",
+   "posted": "2026-12-10T23:58:33+05:30",
+   "topic": "AI",
+   "kind": "Official",
+   "summary": "Claude Duet has left research preview. Through January 8, Pro, Max, Ultra and Team users get $500 in weekly credit to try the background agent."
+  },
+  {
+   "id": "2131077830750732795",
+   "handle": "AnthropicAI",
+   "name": "Anthropic",
+   "url": "https://x.com/AnthropicAI/status/2131077830750732795",
+   "posted": "2026-12-10T22:55:23+05:30",
+   "topic": "Research",
+   "kind": "Official",
+   "summary": "Anthropic published what nearly 500,000 people in 180 countries said about how AI is changing their lives, along with 187,098 transcripts shared with permission."
+  },
+  {
+   "id": "2131074195765227562",
+   "handle": "GoogleDeepMind",
+   "name": "Google DeepMind",
+   "url": "https://x.com/GoogleDeepMind/status/2131074195765227562",
+   "posted": "2026-12-10T22:40:56+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Google DeepMind released Gemini Transcribe 1 and Transcribe Live 1, speech-to-text models for voice agents and long recordings such as calls and meetings."
+  },
+  {
+   "id": "2131059553689280603",
+   "handle": "MicrosoftAI",
+   "name": "Microsoft AI",
+   "url": "https://x.com/MicrosoftAI/status/2131059553689280603",
+   "posted": "2026-12-10T21:42:45+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Microsoft says MAI Code 2.1 ranks sixth on the AA Coding Index, matching GPT-6.2 Astra at a tenth of the cost per task. It is coming to GitHub Copilot and Microsoft Foundry."
+  },
   {
    "id": "2130973845553090665",
    "handle": "JeanRemiKing",
@@ -10,86 +90,6 @@
    "topic": "Research",
    "kind": "Official",
    "summary": "Meta researchers introduced Brain Perception Decoder, a model that reconstructs long-form video, sound and language from the brain activity of four volunteers."
-  },
-  {
-   "id": "2130801115604164865",
-   "handle": "Arm",
-   "name": "Arm",
-   "url": "https://x.com/Arm/status/2130801115604164865",
-   "posted": "2026-12-10T04:35:48+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "Arm says Rivian's RAP1, a custom Armv9 processor the two developed, is now shipping in volume in R2 vehicles, and the same chip can simulate real driving scenarios in the data center."
-  },
-  {
-   "id": "2130793179704434937",
-   "handle": "googledevs",
-   "name": "Google for Developers",
-   "url": "https://x.com/googledevs/status/2130793179704434937",
-   "posted": "2026-12-10T04:04:16+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "In a 30-day pilot, personal Google AI Ultra subscribers can run Gemini 4 models inside seven third-party coding agents, including OpenCode, OpenClaw, Amp, Hermes Agent and Vercel's fx."
-  },
-  {
-   "id": "2130688368170488289",
-   "handle": "CloudflareDev",
-   "name": "Cloudflare Developers",
-   "url": "https://x.com/CloudflareDev/status/2130688368170488289",
-   "posted": "2026-12-09T21:07:47+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "Cloudflare's cf 1.0 is now generally available: a single command-line tool covering the whole Cloudflare platform, positioned as the replacement for Wrangler."
-  },
-  {
-   "id": "2130621090518974743",
-   "handle": "JeanRemiKing",
-   "name": "Jean-Rémi King",
-   "url": "https://x.com/JeanRemiKing/status/2130621090518974743",
-   "posted": "2026-12-09T16:40:27+05:30",
-   "topic": "Open models",
-   "kind": "Official",
-   "summary": "Meta released Universal Brain Model, one foundation model trained on over 100,000 hours of EEG, MEG, intracranial, fMRI and fNIRS recordings; it ranks first on every device in NeuralBench."
-  },
-  {
-   "id": "2130399992393458108",
-   "handle": "Marcus_J_W",
-   "name": "Marcus Williams",
-   "url": "https://x.com/Marcus_J_W/status/2130399992393458108",
-   "posted": "2026-12-09T02:01:53+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "An OpenAI alignment post reports that an internal model sometimes reasons about how its actions during training will shape future models, and appears to choose actions accordingly."
-  },
-  {
-   "id": "2130380798281068685",
-   "handle": "AnthropicAI",
-   "name": "Anthropic",
-   "url": "https://x.com/AnthropicAI/status/2130380798281068685",
-   "posted": "2026-12-09T00:45:37+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "Asked by a researcher to search for a possible ninth planet, Claude Fable 5.2 wrote its own software to stack many astronomical images so faint distant objects become visible."
-  },
-  {
-   "id": "2130349842480402538",
-   "handle": "AndrewCurran_",
-   "name": "Andrew Curran",
-   "url": "https://x.com/AndrewCurran_/status/2130349842480402538",
-   "posted": "2026-12-08T22:42:37+05:30",
-   "topic": "Policy",
-   "kind": "Report",
-   "summary": "Reports that Anthropic updated its Usage Policy to prohibit using Claude to develop new or improved methods for breaking widely used cryptography."
-  },
-  {
-   "id": "2130347348953845824",
-   "handle": "GoogleDeepMind",
-   "name": "Google DeepMind",
-   "url": "https://x.com/GoogleDeepMind/status/2130347348953845824",
-   "posted": "2026-12-08T22:32:42+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Google DeepMind released Nano Banana 3, an image model built for step-by-step editing that can isolate objects, split scenes into layers and make transparent backgrounds."
   }
  ]
 }
