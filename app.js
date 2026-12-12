@@ -465,6 +465,7 @@ function commCard(c){
 const NEW_DAYS=30;
 // Interviews live on the blog. For now they are listed here; later the 3-hourly refresh can read the blog's feed.
 const INTERVIEWS=[
+ {id:"iv-pushkaran",name:"Pushkaran Vaid",board:"PUSHKARAN VAID",added:"2026-12-12",url:"https://journal.inventndiscover.com/2026/12/12/pushkaran-vaid-decade-of-lutherie/"},
  {id:"iv-namit",name:"Namit Kapoor",board:"NAMIT KAPOOR",added:"2026-11-07",url:"https://journal.inventndiscover.com/2026/11/07/namit-kapoor-chekout-ai-closing-the-intent-gap/"},
  {id:"iv-carlo",name:"Carlo Edoardo Ferraris",board:"CARLO FERRARIS",added:"2026-10-07",url:"https://journal.inventndiscover.com/2026/02/23/ai-agents-in-design-part-3-carlo-edoardo-ferraris-on-ai-that-fits-human-nature/"},
  {id:"iv-patrick",name:"Patrick Henz",board:"PATRICK HENZ",added:"2026-10-07",url:"https://journal.inventndiscover.com/2026/02/05/ai-agents-in-design-part-2-patrick-henz-on-ethics-governance-and-keeping-humans-in-charge/"},
