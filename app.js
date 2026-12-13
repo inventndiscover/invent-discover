@@ -1241,11 +1241,66 @@ function deckAt(t){ // point and depth along the deck, t from 0 (near, left) to 
   const f=t*(DECK.length-1), i=Math.min(DECK.length-2,Math.floor(f)), k=f-i;
   return [DECK[i][0]+(DECK[i+1][0]-DECK[i][0])*k, DECK[i][1]+(DECK[i+1][1]-DECK[i][1])*k];
 }
+/* Depth parallax for the hero photo.
+   images/sealink-depth.png is a grey "depth map": white = near (trees, near deck), black = far (sky, skyline).
+   When the pointer moves (or the phone tilts), each pixel shifts by an amount set by its depth,
+   so near things slide more than far things and the flat photo feels 3D. */
+const heroDepth=new Image();heroDepth.src="images/sealink-depth.png";
+function heroGL(cv){
+  let c=document.getElementById("neckgl");
+  if(!c){c=document.createElement("canvas");c.id="neckgl";c.setAttribute("aria-hidden","true");
+    c.style.cssText="position:absolute;inset:0;width:100%;height:100%;z-index:-3;display:block;pointer-events:none";
+    cv.parentElement.insertBefore(c,cv)}
+  const gl=c.getContext("webgl",{antialias:false,alpha:false}); if(!gl)return null;
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;
+    uniform sampler2D img,dep; uniform vec2 res,orig,size,base,off; uniform float time;
+    void main(){
+      vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
+      vec2 uv=(px-orig)/size;
+      float d=texture2D(dep,clamp(uv,0.,1.)).r;          // depth here (0 far .. 1 near)
+      uv=(px-orig-(base+off*d))/size;                    // shift by depth
+      d=texture2D(dep,clamp(uv,0.,1.)).r;                 // look again at the shifted spot
+      uv=(px-orig-(base+off*d))/size;
+      // gentle ripple, only where the water mask (green channel) says "sea";
+      // ripples get smaller toward the horizon, like real perspective
+      float w=texture2D(dep,clamp(uv,0.,1.)).g, near=clamp((uv.y-.38)*1.6,0.,1.);
+      float ph=7./max(uv.y-.34,.03)+uv.x*3.+time*.7;      // slow swells
+      uv+=w*near*vec2(.0045*sin(ph),.006*cos(ph*.7));
+      vec4 c=texture2D(img,clamp(uv,0.,1.));
+      float band=sin(uv.x*22.-uv.y*40.+time*.9)*.5+.5; band*=band*band;  // soft drifting light on the water
+      gl_FragColor=vec4(c.rgb*(1.+w*near*(.07*sin(ph*1.3-time)+.22*band)),1.);
+    }`));
+  gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null; gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const tex=(unit,im)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+    for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+    for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);return t};
+  const U=n=>gl.getUniformLocation(pr,n);
+  gl.uniform1i(U("img"),0);gl.uniform1i(U("dep"),1);
+  let imgTex=null,shown=null;
+  return {canvas:c,draw(photo,W,H,dpr,dx,dy,s,bx,by,ox,oy,t){
+    if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+    if(shown!==photo){if(imgTex)gl.deleteTexture(imgTex);imgTex=tex(0,photo);if(!shown)tex(1,heroDepth);shown=photo}
+    gl.viewport(0,0,c.width,c.height);
+    gl.uniform2f(U("res"),c.width,c.height);gl.uniform2f(U("orig"),dx*dpr,dy*dpr);
+    gl.uniform2f(U("size"),photo.width*s*dpr,photo.height*s*dpr);
+    gl.uniform2f(U("base"),bx*dpr,by*dpr);gl.uniform2f(U("off"),ox*dpr,oy*dpr);gl.uniform1f(U("time"),t||0);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }};
+}
+let heroGLx;
 function startNecklace(){
   cancelAnimationFrame(neckRAF);
   const cv=document.getElementById("necklace"); if(!cv)return;
   const heroPhoto=heroPhotos[PHASE], LT=TOD_LIGHT[PHASE];
   if(!heroPhoto.complete){heroPhoto.onload=startNecklace;return}
+  if(!heroDepth.complete){heroDepth.onload=startNecklace;return}
   const ctx=cv.getContext("2d"), reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W=0,H=0,s=1,dx=0,dy=0,mx=0,my=0,tx=0,ty=0;
   const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -1257,33 +1312,40 @@ function startNecklace(){
     const iw=heroPhoto.width,ih=heroPhoto.height; s=Math.max(W/iw,H/ih)*1.04;
     const fx=W<700?.78:.62; dx=(W-iw*s)*fx; dy=(H-ih*s)*.55;
   }
-  const P=(u,v)=>[dx+u*heroPhoto.width*s+tx*-12, dy+v*heroPhoto.height*s+ty*-6];
+  // Parallax amounts in CSS pixels: far things (depth 0) move 4 px, near things (depth 1) move 4+28 px.
+  const BX=-4,BY=-2,OX=-28,OY=-14;
+  const P=(u,v,d=.5)=>[dx+u*heroPhoto.width*s+tx*(BX+OX*d), dy+v*heroPhoto.height*s+ty*(BY+OY*d)];
+  if(heroGLx===undefined||(heroGLx&&!heroGLx.canvas.isConnected))heroGLx=heroGL(cv); // remake after leaving Home and coming back
+  let lastMove=-1e9,tilt=false;
   let last=0;
   function frame(ts){
     const time=(ts||0)/1000, dt=Math.min(.05,time-last); last=time;
+    // no mouse or tilt for 4 s: a slow sway, so phones without tilt still see the depth
+    if(!reduce&&!tilt&&ts-lastMove>4000){mx=.32*Math.sin(time*.23);my=.16*Math.sin(time*.17)}
     tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
     ctx.clearRect(0,0,W,H);
-    ctx.drawImage(heroPhoto,dx+tx*-12,dy+ty*-6,heroPhoto.width*s,heroPhoto.height*s);
+    if(heroGLx)heroGLx.draw(heroPhoto,W,H,Math.min(devicePixelRatio||1,2),dx,dy,s,tx*BX,ty*BY,tx*OX,ty*OY,reduce?0:time);
+    else ctx.drawImage(heroPhoto,dx+tx*-12,dy+ty*-6,heroPhoto.width*s,heroPhoto.height*s);
     // warm city haze behind the skyline
     let g=ctx.createRadialGradient(W*.55,H*.42,0,W*.55,H*.42,W*.6);
     g.addColorStop(0,`rgba(${LT.haze},.14)`);g.addColorStop(1,`rgba(${LT.haze},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     ctx.save();ctx.globalCompositeOperation="lighter";
     // lamps along the deck, smaller as the bridge recedes
     if(LT.lamp>0)for(const L of lamps){
-      const [u,v]=deckAt(L.t), [x,y]=P(u,v-.012), depth=1-L.t*.7;
+      const [u,v]=deckAt(L.t), [x,y]=P(u,v-.012,.7-.4*L.t), depth=1-L.t*.7;
       const tw=(reduce?1:.8+.2*Math.sin(time*2.2+L.ph))*LT.lamp, r=(2.2*depth+.6)*tw*Math.max(.7,s*1.2);
       const gl=ctx.createRadialGradient(x,y,0,x,y,r*6);
       gl.addColorStop(0,"rgba(255,220,150,.95)");gl.addColorStop(.3,"rgba(255,170,70,.35)");gl.addColorStop(1,"rgba(255,140,40,0)");
       ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,y,r*6,0,6.283);ctx.fill();
       // reflection in the water below the deck
-      const [,wy]=P(u,v+.06);const rg=ctx.createLinearGradient(0,wy,0,wy+50*depth);
+      const [,wy]=P(u,v+.06,.7-.4*L.t);const rg=ctx.createLinearGradient(0,wy,0,wy+50*depth);
       rg.addColorStop(0,`rgba(255,170,70,${.22*LT.lamp})`);rg.addColorStop(1,"rgba(255,170,70,0)");
       ctx.fillStyle=rg;ctx.fillRect(x-1+(reduce?0:Math.sin(time*1.5+L.ph)),wy,2,50*depth);
     }
     // traffic: white headlights one way, red tail lights the other
     for(const c of cars){
       if(!reduce){c.t+=c.dir*c.v*dt*(1.2-c.t*.6);if(c.t>1)c.t=0;if(c.t<0)c.t=1}
-      const [u,v]=deckAt(c.t),[x,y]=P(u,v+(c.dir>0?.012:.02)),depth=1-c.t*.7,r=1.6*depth+.5;
+      const [u,v]=deckAt(c.t),[x,y]=P(u,v+(c.dir>0?.012:.02),.7-.4*c.t),depth=1-c.t*.7,r=1.6*depth+.5;
       const col=c.dir>0?"255,70,60":"235,240,255";
       const gl=ctx.createRadialGradient(x,y,0,x,y,r*5);gl.addColorStop(0,`rgba(${col},${.95*LT.car})`);gl.addColorStop(1,`rgba(${col},0)`);
       ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,y,r*5,0,6.283);ctx.fill();
@@ -1296,7 +1358,10 @@ function startNecklace(){
     if(!reduce&&document.getElementById("necklace")===cv)neckRAF=requestAnimationFrame(frame);
   }
   layout();frame(0);
-  cv.parentElement.onpointermove=e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5};
+  cv.parentElement.onpointermove=e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;lastMove=performance.now()};
+  // phone tilt (works on Android; iPhone asks for permission, so it keeps the slow sway)
+  window.__heroTilt=e=>{if(e.gamma==null)return;tilt=true;mx=Math.max(-.5,Math.min(.5,e.gamma/40));my=Math.max(-.5,Math.min(.5,(e.beta-45)/50))};
+  if(!window.__tiltOn){window.__tiltOn=1;addEventListener("deviceorientation",e=>window.__heroTilt&&window.__heroTilt(e))}
   if(!window.__neckResize){window.__neckResize=1;addEventListener("resize",()=>{if(document.getElementById("necklace"))startNecklace()})}
 }
 
