@@ -699,6 +699,11 @@ function photoCredit(k){const c=PHOTO_CREDIT[k];if(!c)return"";
    Display: storiesBlock() shows live stories as a big card (newest) plus small cards on Home
    and Discover. Each also needs img (1280x720 jpg in media/stories/), alt and read. */
 const STORIES=[
+{id:"the-spot-that-makes-a-drum-sing",added:"2026-12-21T12:30:00+05:30",title:"The Spot That Makes a Drum Sing",board:"TABLA SYAHI",
+  line:"Most drums thud. The tabla's black spot, the syahi, loads the skin so its overtones line up like a string's, as C. V. Raman showed in 1920. Engineers now stick small weights on thin skins to block sound.",
+  url:"discover/the-spot-that-makes-a-drum-sing/", img:"media/stories/the-spot-that-makes-a-drum-sing.jpg",
+  alt:"A neon pair of tabla seen from above, the dayan with its black spot in the middle and five neat overtone bars, beside a grid of thin skins each with a small weight, sound waves arriving",
+  read:"6 min read"},
 {id:"a-garland-in-a-grid",added:"2026-12-14T12:30:00+05:30",title:"A Garland in a Grid",board:"VARNAMALA GRID",
   line:"The Sanskrit alphabet follows the mouth, from throat to lips, and its 25 main consonants form a five-by-five grid you can read like a table in code. Pāṇini even named whole groups of sounds with two letters, a bit like [a-z].",
   url:"discover/a-garland-in-a-grid/", img:"media/stories/a-garland-in-a-grid.jpg",
