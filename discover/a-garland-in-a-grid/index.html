@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Garland in a Grid</title>
+<meta name="description" content="The Sanskrit alphabet follows the mouth, throat to lips, and its 25 main consonants form a grid you can read like a 2D array. Pāṇini named whole groups with two letters, a bit like [a-z] in code.">
+<link rel="canonical" href="https://inventndiscover.com/discover/a-garland-in-a-grid/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Invent + Discover">
+<meta property="og:title" content="A Garland in a Grid"><meta property="og:description" content="The Sanskrit alphabet follows the mouth, throat to lips, and its 25 main consonants form a grid you can read like a 2D array. Pāṇini named whole groups with two letters, a bit like [a-z] in code.">
+<meta property="og:url" content="https://inventndiscover.com/discover/a-garland-in-a-grid/">
+<meta property="og:image" content="https://inventndiscover.com/media/stories/a-garland-in-a-grid-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>:root {
+  --bg: #05060A;
+  --panel: #0C0E18;
+  --line: #1C2033;
+  --fg: #E6E4F2;
+  --muted: #9A97B5;
+  --violet: #A78BFA;
+  --blue: #60A5FA;
+  --pink: #F472B6;
+  --zari: #FBBF24;
+  --wine: #4A0E28;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 1.18rem; line-height: 1.65;
+  background-image:
+    linear-gradient(rgba(167,139,250,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167,139,250,.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.wrap {
+  max-width: 1000px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.col { max-width: 38rem; margin-left: auto; margin-right: auto; }
+.eyebrow { font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 6.4vw, 3.9rem); line-height: 1.04; letter-spacing: -.02em; margin: .5rem 0 1rem; text-wrap: balance; }
+h1 .glow { color: var(--pink); text-shadow: 0 0 18px rgba(244,114,182,.55); }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; letter-spacing: -.01em; margin: 0 0 1rem; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; margin: 2.4rem 0 .9rem; text-wrap: balance; }
+h3 small { display: block; font-family: var(--mono); font-weight: 400; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); margin-bottom: .35rem; }
+p { margin: 0 0 1.15rem; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.listen { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: .8rem; letter-spacing: .06em; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px 8px 10px; cursor: pointer; }
+.listen:hover { border-color: var(--violet); }
+.listen:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.switch { width: 34px; height: 18px; border-radius: 999px; background: var(--line); position: relative; transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); transition: transform .2s, background .2s; }
+.listen[aria-pressed="true"] .switch { background: rgba(244,114,182,.35); }
+.listen[aria-pressed="true"] .switch::after { transform: translateX(16px); background: var(--pink); box-shadow: 0 0 10px var(--pink); }
+.listen-note { font-size: .72rem; color: var(--muted); }
+
+figure { margin: 2.4rem 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-top: .6rem; text-align: right; }
+.wide { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.wide svg { min-width: 680px; }
+
+.tldr { border: 1px solid var(--line); background: rgba(12,14,24,.85); border-radius: 14px; padding: 22px 24px; margin-bottom: 3rem; }
+.tldr ul { margin: .8rem 0 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+.tldr li { padding-left: 1.4rem; position: relative; font-size: 1.05rem; line-height: 1.5; }
+.tldr li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+.tldr li.num::before { background: var(--zari); box-shadow: 0 0 8px var(--zari); }
+.tldr strong { font-family: var(--mono); font-weight: 600; color: var(--zari); font-size: .95em; }
+
+section { margin-bottom: 2.4rem; }
+.part { display: flex; align-items: baseline; gap: 14px; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.part .tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 3px 10px; }
+.then .tag { color: var(--blue); }
+.imagine .tag { color: var(--pink); }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 2rem 0 2.6rem; padding: 0; list-style: none; }
+.steps li { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 16px; display: grid; gap: 8px; align-content: start; }
+.steps .n { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
+.steps b { font-family: var(--display); font-weight: 600; font-size: .92rem; }
+.steps p { margin: 0; font-size: .95rem; line-height: 1.4; color: var(--muted); }
+
+.timeline { list-style: none; padding: 0; margin: 1.6rem 0 2.2rem; position: relative; display: grid; gap: 14px; }
+.timeline::before { content: ""; position: absolute; left: 5.2rem; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--zari), var(--pink), var(--violet), var(--blue)); opacity: .7; }
+.timeline li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1.4rem; align-items: baseline; position: relative; }
+.timeline li::after { content: ""; position: absolute; left: calc(5.2rem - 4px); top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--pink); box-shadow: 0 0 8px var(--pink); }
+.timeline .yr { font-family: var(--mono); font-weight: 600; font-size: .9rem; color: var(--zari); text-align: right; }
+.timeline .ev { font-size: 1rem; line-height: 1.45; min-width: 0; }
+
+.turn { margin: 3.5rem auto 2.5rem; max-width: 38rem; font-family: var(--display); font-weight: 400; font-size: 1.05rem; color: var(--muted); display: flex; align-items: center; gap: 16px; }
+.turn::before, .turn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--violet), transparent); }
+
+.demo { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin: 2.2rem 0; }
+.demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 14px; }
+.demo-head .eyebrow { color: var(--pink); }
+.demo-head small { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.demo-intro { font-size: 1.02rem; line-height: 1.5; color: var(--muted); margin: 0 0 16px; max-width: 46rem; }
+#stitch { display: block; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); overflow: hidden; }
+#stitch svg { display: block; width: 100%; height: auto; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+.toolbar select { flex: 1 1 200px; min-width: 0; font-family: var(--mono); font-size: .88rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.toolbar select:focus-visible, .stepbtn:focus-visible, .modebtn:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.modes { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.modebtn { font-family: var(--mono); font-size: .78rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; cursor: pointer; }
+.modebtn[aria-pressed="true"] { color: var(--fg); border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
+.steprow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.stepbtn { font-family: var(--mono); font-size: .74rem; line-height: 1.3; text-align: left; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; cursor: pointer; min-width: 0; }
+.stepbtn span { display: block; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); margin-bottom: 2px; }
+.stepbtn[aria-current="step"] { color: var(--bg); background: var(--pink); border-color: var(--pink); }
+.stepbtn[aria-current="step"] span { color: var(--bg); }
+.stepbtn.done { color: var(--fg); border-color: rgba(244,114,182,.5); }
+.stepnote { margin: 12px 0 0; font-size: 1.02rem; line-height: 1.5; min-height: 3em; }
+@media (max-width: 640px) { .steprow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.ttable { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .95rem; line-height: 1.4; }
+.ttable th { font-family: var(--mono); font-weight: 400; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 10px 8px 0; border-bottom: 1px solid var(--line); }
+.ttable td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ttable tr:last-child td { border-bottom: 0; }
+.ttable .tnum { font-family: var(--mono); font-weight: 600; color: var(--zari); white-space: nowrap; }
+@media (max-width: 560px) { .ttable th:last-child, .ttable td:last-child { display: none; } }
+
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 2.6rem; }
+.strip.s7 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.strip.s7 .panel { grid-column: span 3; }
+.strip.s7 .panel:nth-child(n+5) { grid-column: span 2; }
+@media (max-width: 820px) { .strip.s7 .panel, .strip.s7 .panel:nth-child(n+5) { grid-column: span 6; } .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.panel { display: flex; flex-direction: column; min-width: 0; background: var(--panel); border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+.panel img { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--line); }
+.panel .art { aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; border-bottom: 2px dashed var(--line); font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(167,139,250,.04) 14px 28px); }
+.panel .art span { color: var(--pink); font-family: var(--display); font-weight: 800; font-size: 1.6rem; display: block; text-align: center; margin-bottom: 4px; letter-spacing: 0; }
+.panel p { margin: 0; padding: 12px 14px 14px; font-size: 1rem; line-height: 1.45; }
+.strip-credit { font-family: var(--mono); font-size: .72rem; color: var(--muted); text-align: right; margin: -1.8rem 0 2.6rem; }
+
+.ask { margin-top: 2.4rem; padding: 26px 24px; border-radius: 16px; text-align: center; border: 1px solid rgba(251,191,36,.35); background: radial-gradient(ellipse at top, rgba(251,191,36,.10), transparent 70%); }
+.ask p { font-family: var(--display); font-weight: 600; font-size: 1.25rem; line-height: 1.35; margin: .4rem 0 0; text-wrap: balance; }
+
+[data-read] { transition: color .3s, text-shadow .3s, border-color .3s; }
+[data-read].speaking { color: #fff; text-shadow: 0 0 12px rgba(167,139,250,.45); }
+.panel.speaking { border-color: var(--pink); }
+
+footer { border-top: 1px solid var(--line); padding-top: 1.4rem; font-family: var(--mono); font-size: .74rem; color: var(--muted); line-height: 1.7; }
+footer a { color: var(--blue); }
+footer ul { padding-left: 1.1rem; margin: .4rem 0 0; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  body { font-size: 1.08rem; }
+  .strip, .readout { grid-template-columns: 1fr; }
+  .tldr { padding: 18px; }
+  .timeline::before { left: 4.2rem; }
+  .timeline li { grid-template-columns: 3.6rem 1fr; }
+  .timeline li::after { left: calc(4.2rem - 4px); }
+}
+
+.vcstage { border-radius: 12px; border: 1px solid var(--line); background: var(--bg); padding: 6px; transition: border-color .3s, box-shadow .3s; }
+.vcstage canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; border-radius: 8px; }
+.vcstage canvas:active { cursor: grabbing; }
+.vcstage.done { border-color: rgba(245,240,230,.45); box-shadow: 0 0 24px rgba(245,240,230,.08) inset; }
+.kcount { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+.kcount b { font-family: var(--display); font-size: 1.6rem; color: var(--fg); }
+.slide { display: grid; gap: 6px; margin-top: 12px; font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+.slide input { width: 100%; accent-color: #F472B6; min-height: 32px; }
+.kbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.kbtns button { font-family: var(--mono); font-size: .8rem; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; cursor: pointer; min-height: 44px; }
+.kbtns button:hover { border-color: var(--violet); }
+.kbtns button.primary { border-color: var(--pink); color: var(--pink); }
+.kbtns button:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.eduline { margin-top: .8rem; }
+.strip.s5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.strip.s5 .panel { grid-column: span 3; }
+.strip.s5 .panel:nth-child(n+3) { grid-column: span 2; }
+@media (max-width: 820px) { .strip.s5 .panel, .strip.s5 .panel:nth-child(n+3) { grid-column: 1 / -1; } }
+
+.istage { border-radius: 12px; border: 1px solid var(--line); background: var(--bg); padding: 6px; transition: border-color .3s, box-shadow .3s; }
+.istage canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; border-radius: 8px; }
+.istage.done { border-color: rgba(232,236,244,.5); box-shadow: 0 0 24px rgba(232,236,244,.08) inset; }
+.kbtns button:disabled { opacity: .35; cursor: default; }
+.kbtns button[hidden] { display: none; }
+.tl3 td:first-child { font-family: var(--mono); font-size: .8rem; color: var(--pink); white-space: nowrap; }
+@media (max-width: 560px) { .tl3 th:last-child, .tl3 td:last-child { display: table-cell; } .modes { width: 100%; } }
+
+.dv { font-family: "Noto Sans Devanagari", var(--body); }
+code, .code { font-family: var(--mono); }
+code { font-size: .86em; color: var(--blue); background: rgba(96,165,250,.08); border: 1px solid rgba(96,165,250,.2); border-radius: 6px; padding: 0 5px; }
+.code { display: block; font-size: .86rem; line-height: 1.6; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 1.4rem; overflow-x: auto; white-space: pre; }
+.code .cm { color: var(--muted); }
+.code .k3 { color: var(--zari); } .code .k4 { color: var(--pink); }
+.code.small { font-size: .8rem; margin: 14px 0 0; white-space: pre-wrap; }
+
+/* ---- demo 1: varga grid ---- */
+.vg { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; }
+.vg-left { display: grid; gap: 12px; }
+.mini { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 6px; }
+.mini svg { display: block; width: 100%; height: auto; }
+.mini .md { transition: opacity .25s, r .25s; }
+.readout { display: flex; align-items: center; gap: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--bg); }
+.readout .big { font-size: 3.4rem; line-height: 1.1; font-weight: 600; color: #fff; text-shadow: 0 0 18px rgba(244,114,182,.7); min-width: 1.2em; text-align: center; }
+.readout b { display: block; font-family: var(--mono); font-size: 1.2rem; color: var(--blue); }
+.readout span { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chip { font-family: var(--mono); font-size: .74rem; line-height: 1.25; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; cursor: pointer; min-height: 36px; text-align: left; }
+.chip i { font-style: normal; display: block; font-size: .62rem; letter-spacing: .08em; opacity: .8; }
+.chip[aria-pressed="true"] { color: var(--fg); border-color: var(--c, var(--pink)); box-shadow: 0 0 0 1px var(--c, var(--pink)) inset, 0 0 12px color-mix(in srgb, var(--c, var(--pink)) 35%, transparent); }
+.chip:focus-visible, .cell:focus-visible, .snd:focus-visible, .mk:focus-visible, .pre:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.vgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.cell { aspect-ratio: 1 / 1; min-height: 44px; display: grid; place-items: center; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line)); background: var(--bg); color: var(--c); font-family: "Noto Sans Devanagari", sans-serif; font-weight: 600; font-size: clamp(1.2rem, 4.4vw, 1.7rem); cursor: pointer; transition: background .2s, box-shadow .2s, color .2s, opacity .2s; padding: 0; }
+.cell small { display: block; font-family: var(--mono); font-weight: 400; font-size: .56rem; color: var(--muted); margin-top: -4px; }
+.cell.dim { opacity: .38; }
+.cell.on { background: color-mix(in srgb, var(--pink) 18%, var(--bg)); border-color: var(--pink); color: #fff; box-shadow: 0 0 18px rgba(244,114,182,.45); opacity: 1; }
+.cell.line { opacity: .85; }
+
+/* ---- demo 2: pratyahara builder ---- */
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.pre { font-family: var(--mono); font-size: .8rem; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; cursor: pointer; min-height: 36px; }
+.pre i { font-style: normal; color: var(--muted); font-size: .7rem; margin-left: 4px; }
+.pre[aria-pressed="true"] { border-color: var(--zari); color: var(--zari); }
+.sutras { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; counter-reset: s; }
+.sutras li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; counter-increment: s; padding: 3px 0; border-bottom: 1px dashed rgba(28,32,51,.8); }
+.sutras li::before { content: counter(s); font-family: var(--mono); font-size: .68rem; color: var(--muted); width: 1.7rem; flex: none; }
+.snd, .mk { font-family: var(--mono); font-size: .78rem; line-height: 1.1; min-height: 36px; min-width: 40px; padding: 4px 7px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: #8B88A6; cursor: pointer; display: inline-grid; justify-items: center; transition: background .15s, color .15s, box-shadow .15s, border-color .15s; }
+.snd .d, .mk .d { font-family: "Noto Sans Devanagari", sans-serif; font-size: 1rem; line-height: 1.2; color: inherit; }
+.mk { color: var(--pink); border-color: rgba(244,114,182,.45); border-style: dashed; background: transparent; }
+.snd.in { color: var(--bg); background: var(--zari); border-color: var(--zari); box-shadow: 0 0 10px rgba(251,191,36,.45); }
+.snd.start { box-shadow: 0 0 0 2px #fff inset, 0 0 12px rgba(251,191,36,.6); }
+.snd.pick { border-color: #fff; color: #fff; }
+.mk.end { background: var(--pink); color: var(--bg); border-style: solid; box-shadow: 0 0 12px rgba(244,114,182,.6); }
+.prout { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 12px 14px; font-size: 1rem; line-height: 1.5; min-height: 4.5em; }
+.prout .nm { font-family: var(--display); font-weight: 600; font-size: 1.3rem; color: var(--zari); text-shadow: 0 0 12px rgba(251,191,36,.4); }
+.prout .nm .d { font-family: "Noto Sans Devanagari", sans-serif; margin-left: 8px; }
+.prout .row { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 4px 10px; margin-top: 6px; }
+.prout .row span:first-child { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: .25em; }
+.prout .rx { font-family: "Noto Sans Devanagari", var(--mono); color: var(--blue); word-break: break-all; }
+.prout .warn { color: var(--pink); }
+.prout .hint { color: var(--muted); }
+@media (max-width: 720px) {
+  .vg { grid-template-columns: 1fr; }
+  .vg-left { grid-template-columns: 1fr; }
+  .prout .row { grid-template-columns: 1fr; gap: 0; }
+}
+
+
+/* ---- alphabet chart: whole alphabet by place ---- */
+.chart { margin: 0 auto 2rem; max-width: 980px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 8px 18px 14px; }
+.ch-head, .ch-row { display: grid; grid-template-columns: 7.5rem 7rem minmax(0, 1fr) 4.2rem 6rem; gap: 10px; align-items: center; }
+.ch-head { font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 10px 0 8px; border-bottom: 1px solid var(--line); }
+.ch-head .st { text-align: center; }
+.ch-row { padding: 9px 0; border-bottom: 1px dashed rgba(28,32,51,.9); }
+.pl { border-left: 3px solid var(--c); padding-left: 10px; }
+.pl b { display: block; font-family: "Noto Sans Devanagari", sans-serif; font-size: 1.05rem; color: var(--c); text-shadow: 0 0 10px color-mix(in srgb, var(--c) 50%, transparent); }
+.pl i, .lt i { font-style: normal; font-family: var(--mono); font-size: .66rem; color: var(--muted); }
+.g { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.g.st { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; gap: 4px; }
+.lt { display: inline-flex; align-items: baseline; gap: 4px; }
+.lt.s { flex-direction: column; align-items: center; gap: 0; }
+.lt b { font-family: "Noto Sans Devanagari", sans-serif; font-weight: 600; font-size: 1.3rem; color: var(--c, var(--fg)); line-height: 1.2; }
+.lt.s b { font-size: 1.55rem; text-shadow: 0 0 12px color-mix(in srgb, var(--c) 45%, transparent); }
+.no { color: #3A3F5C; font-family: var(--mono); }
+.ch-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; padding: 12px 0 2px; }
+.ch-foot .k { font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.ch-foot em { font-style: normal; font-family: var(--mono); font-size: .66rem; color: var(--pink); margin-right: 10px; }
+.ch-note { font-family: var(--mono); font-size: .68rem; color: var(--muted); margin: 8px 0 0; }
+.lede { font-size: 1.22rem; line-height: 1.55; color: var(--fg); }
+@media (max-width: 680px) {
+  .chart { padding: 6px 12px 12px; }
+  .ch-head { display: none; }
+  .ch-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; padding: 12px 0; }
+  .pl { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; }
+  .g.st { grid-column: 1 / -1; order: -1; }
+  .pl { order: -2; }
+  .g:not(.st)::before { content: attr(data-l); display: block; width: 100%; font-family: var(--mono); font-size: .56rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .g.v { grid-column: 1 / -1; }
+}
+
+.hero2 { display: grid; grid-template-columns: minmax(0, 64fr) minmax(0, 36fr); background: #05060A linear-gradient(rgba(167,139,250,.06) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgba(167,139,250,.06) 1px, transparent 1px) 0 0 / 32px 32px; border-radius: 14px; overflow: hidden; }
+.hero2 svg { display: block; width: 100%; height: auto; }
+.hero2 .h-grid { align-self: center; }
+@media (max-width: 680px) {
+  .hero2 { grid-template-columns: 1fr; }
+  .hero2 .h-grid { width: 78%; margin: -10px auto 10px; }
+  .ch-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pl, .g.st { grid-column: 1 / -1; }
+  .g.v { grid-column: auto; }
+}
+
+.imgfig img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+figure.imgfig:not(.wide) { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+.tract { position: relative; }
+.tract img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.tract svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tract .md { transition: r .3s, opacity .3s; }
+.mini { padding: 0; overflow: hidden; }
+</style>
+<link rel="stylesheet" href="../listen.css">
+<script src="/favicon-pulse.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="col">
+    <div class="eyebrow">Discover &middot; Analog stories &middot; Monday</div>
+    <h1>A Garland in a <span class="glow">Grid</span></h1>
+    <div class="meta">
+      <span>About 5 minutes</span>
+      <button class="listen" id="listen" type="button" aria-pressed="false">
+        <span class="switch" aria-hidden="true"></span><span id="listen-label">Listen: off</span>
+      </button>
+      <button class="speed" id="speed" type="button" aria-label="Reading speed, click to change">1x</button>
+      <span class="listen-note" id="listen-note" hidden>Your browser can't read this page aloud.</span>
+    </div>
+  </header>
+
+  <figure class="wide imgfig">
+    <img src="places-grid.jpg" width="2000" height="992" alt="Places of articulation. A neon side view of a head with five glowing points, from the throat to the lips, each labelled in Devanagari and English with its five letters: kaṇṭhya, throat, ka to ṅa; tālavya, palate, ca to ña; mūrdhanya, roof, ṭa to ṇa; dantya, teeth, ta to na; oṣṭhya, lips, pa to ma. On the right, the same 25 letters as a five by five grid, one row per place, labelled varga row column.">
+    <figcaption>Illustration: Invent + Discover</figcaption>
+  </figure>
+
+  <aside class="tldr col" aria-label="TLDR">
+    <div class="eyebrow" data-read data-say="Too long, didn't read.">TLDR</div>
+    <ul>
+      <li data-read>The Sanskrit alphabet is sorted by where each sound is made in the mouth, from the throat to the lips.</li>
+      <li data-read data-say="Its 25 main consonants form a five-by-five grid, so you can look up any of them with two keys, like a cell in a table. Row 3, column 4 is na.">Its 25 main consonants form a 5&times;5 grid: two keys find any letter, like a cell in a table. <code>varga[3][4]</code> is <span class="dv">न</span> (na).</li>
+      <li data-read data-say="Panini named whole groups with two letters: ac for all vowels, hal for all consonants. Much like a to z in square brackets in code.">Pāṇini named whole groups with two letters: <i>ac</i> = all vowels, <i>hal</i> = all consonants. Much like <code>[a-z]</code> in code.</li>
+      <li class="num" data-read data-say="Number to remember: 5 by 5. Five places, five ways.">Number to remember: <strong>5 &times; 5</strong>. Five places, five ways.</li>
+    </ul>
+  </aside>
+
+  <section class="then col">
+    <div class="part"><span class="tag">Then</span><h2 data-read data-say="Then. Follow the mouth.">Follow the mouth</h2></div>
+    <p class="lede" data-read data-say="Varnamala means garland of letters. Indian phonetics, called shiksha, sorted every sound by two questions: where in the mouth is it made, and how?">Varṇamālā means &ldquo;garland of letters&rdquo;. Indian phonetics, <i>śikṣā</i>, sorted every sound by two questions: <b>where</b> in the mouth is it made, and <b>how</b>?</p>
+
+    <h3><small>Where</small><span data-read data-say="Five places, back to front.">Five places, back to front</span></h3>
+    <p class="say" data-read data-say="Try it now. Say ka, cha, retroflex ta, ta, pa slowly, and feel the contact point move forward.">Try it now: say <span class="dv">क च ट त प</span> slowly and feel the contact point move forward.</p>
+    <p data-read data-say="Throat, palate, roof, teeth, lips. In Sanskrit: kanthya, talavya, murdhanya, dantya, oshthya. Each place is a row, and every kind of letter has a home in one: vowels, stops, semivowels and the hissing sounds.">Throat, palate, roof, teeth, lips (<i>kaṇṭhya, tālavya, mūrdhanya, dantya, oṣṭhya</i>). Each place is a row, and every kind of letter has a home in one: vowels, stops, semivowels, hissing sounds.</p>
+  </section>
+
+  <figure class="wide chartfig">
+    <div class="chart" role="group" aria-label="The Sanskrit alphabet sorted by place in the mouth">
+<div class="ch-head"><span>Place</span><span>Vowels</span><span class="st">The 5 stops: unvoiced · + breath · voiced · + breath · nasal</span><span>Semi&shy;vowel</span><span>Hiss / breath</span></div>
+<div class="ch-row" style="--c:#A78BFA"><span class="pl"><b>कण्ठ्य</b><i>throat</i></span><span class="g v" data-l="Vowels"><span class="lt"><b>अ</b><i>a</i></span><span class="lt"><b>आ</b><i>ā</i></span></span><span class="g st" data-l="Stops"><span class="lt s"><b>क</b><i>ka</i></span><span class="lt s"><b>ख</b><i>kha</i></span><span class="lt s"><b>ग</b><i>ga</i></span><span class="lt s"><b>घ</b><i>gha</i></span><span class="lt s"><b>ङ</b><i>ṅa</i></span></span><span class="g" data-l="Semivowel"><span class="no">–</span></span><span class="g" data-l="Hiss / breath"><span class="lt"><b>ह</b><i>ha</i></span><span class="lt"><b>अः</b><i>ḥ</i></span></span></div>
+<div class="ch-row" style="--c:#60A5FA"><span class="pl"><b>तालव्य</b><i>palate</i></span><span class="g v" data-l="Vowels"><span class="lt"><b>इ</b><i>i</i></span><span class="lt"><b>ई</b><i>ī</i></span></span><span class="g st" data-l="Stops"><span class="lt s"><b>च</b><i>ca</i></span><span class="lt s"><b>छ</b><i>cha</i></span><span class="lt s"><b>ज</b><i>ja</i></span><span class="lt s"><b>झ</b><i>jha</i></span><span class="lt s"><b>ञ</b><i>ña</i></span></span><span class="g" data-l="Semivowel"><span class="lt"><b>य</b><i>ya</i></span></span><span class="g" data-l="Hiss / breath"><span class="lt"><b>श</b><i>śa</i></span></span></div>
+<div class="ch-row" style="--c:#2EE6C8"><span class="pl"><b>मूर्धन्य</b><i>roof</i></span><span class="g v" data-l="Vowels"><span class="lt"><b>ऋ</b><i>ṛ</i></span><span class="lt"><b>ॠ</b><i>ṝ</i></span></span><span class="g st" data-l="Stops"><span class="lt s"><b>ट</b><i>ṭa</i></span><span class="lt s"><b>ठ</b><i>ṭha</i></span><span class="lt s"><b>ड</b><i>ḍa</i></span><span class="lt s"><b>ढ</b><i>ḍha</i></span><span class="lt s"><b>ण</b><i>ṇa</i></span></span><span class="g" data-l="Semivowel"><span class="lt"><b>र</b><i>ra</i></span></span><span class="g" data-l="Hiss / breath"><span class="lt"><b>ष</b><i>ṣa</i></span></span></div>
+<div class="ch-row" style="--c:#FBBF24"><span class="pl"><b>दन्त्य</b><i>teeth</i></span><span class="g v" data-l="Vowels"><span class="lt"><b>ऌ</b><i>ḷ</i></span></span><span class="g st" data-l="Stops"><span class="lt s"><b>त</b><i>ta</i></span><span class="lt s"><b>थ</b><i>tha</i></span><span class="lt s"><b>द</b><i>da</i></span><span class="lt s"><b>ध</b><i>dha</i></span><span class="lt s"><b>न</b><i>na</i></span></span><span class="g" data-l="Semivowel"><span class="lt"><b>ल</b><i>la</i></span></span><span class="g" data-l="Hiss / breath"><span class="lt"><b>स</b><i>sa</i></span></span></div>
+<div class="ch-row" style="--c:#F472B6"><span class="pl"><b>ओष्ठ्य</b><i>lips</i></span><span class="g v" data-l="Vowels"><span class="lt"><b>उ</b><i>u</i></span><span class="lt"><b>ऊ</b><i>ū</i></span></span><span class="g st" data-l="Stops"><span class="lt s"><b>प</b><i>pa</i></span><span class="lt s"><b>फ</b><i>pha</i></span><span class="lt s"><b>ब</b><i>ba</i></span><span class="lt s"><b>भ</b><i>bha</i></span><span class="lt s"><b>म</b><i>ma</i></span></span><span class="g" data-l="Semivowel"><span class="no">–</span></span><span class="g" data-l="Hiss / breath"><span class="no">–</span></span></div>
+<div class="ch-foot"><span class="k">Two places</span><span class="lt"><b>ए</b><i>e</i></span><span class="lt"><b>ऐ</b><i>ai</i></span><em>throat + palate</em><span class="lt"><b>ओ</b><i>o</i></span><span class="lt"><b>औ</b><i>au</i></span><em>throat + lips</em><span class="lt"><b>व</b><i>va</i></span><em>teeth + lips</em><span class="lt"><b>अं</b><i>aṃ</i></span><em>nose</em></div>
+<p class="ch-note">Common Pāṇinian grouping. Older phonetics texts differ on a few edge cases, such as where r and v sit.</p>
+</div>
+  </figure>
+
+  <section class="then col">
+    <h3><small>How</small><span data-read data-say="Five ways, left to right.">Five ways, left to right</span></h3>
+    <p data-read data-say="The stops repeat the same five steps in every row: unvoiced, then with a puff of breath, voiced, voiced with breath, and nasal. Ka, kha, ga, gha, nga. Pa, pha, ba, bha, ma. So ga is to ka what ba is to pa.">The stops repeat the same five steps in every row: unvoiced &rarr; + breath &rarr; voiced &rarr; + breath &rarr; nasal. <span class="dv">क ख ग घ ङ</span>, <span class="dv">प फ ब भ म</span>. So ga is to ka what ba is to pa.</p>
+    <p data-read>Some call this the most scientific alphabet. Judge for yourself. What&rsquo;s plain is that the order isn&rsquo;t random: it follows the mouth.</p>
+    <ul class="steps">
+      <li><span class="n">Step 1</span><b>Pick a place</b><p>That&rsquo;s the row.</p></li>
+      <li><span class="n">Step 2</span><b>Pick a way</b><p>That&rsquo;s the column.</p></li>
+      <li><span class="n">Step 3</span><b>Read the letter</b><p>One cell, one sound.</p></li>
+      <li><span class="n">Step 4</span><b>Move one cell</b><p>Only one thing about the sound changes.</p></li>
+    </ul>
+  </section>
+
+  <div class="turn" aria-hidden="true">now, imagine</div>
+
+  <section class="imagine col">
+    <div class="part"><span class="tag">Imagine</span><h2 data-read data-say="Imagine. Two keys, one letter.">Two keys, one letter</h2></div>
+    <p data-read data-say="A program keeps a table like this as a two-dimensional array: a list of rows, each row a list. Give it two numbers and it hands back one letter.">A program keeps a table like this as a <b>2D array</b>: a list of rows, each row a list. Give it two numbers, get one letter.</p>
+    <pre class="code" aria-label="Code example">varga = [ ["क","ख","ग","घ","ङ"],   <span class="cm">// 0 throat</span>
+          ["च","छ","ज","झ","ञ"],   <span class="cm">// 1 palate</span>
+          ["ट","ठ","ड","ढ","ण"],   <span class="cm">// 2 roof</span>
+          ["त","थ","द","ध","न"],   <span class="cm">// 3 teeth</span>
+          ["प","फ","ब","भ","म"] ]  <span class="cm">// 4 lips</span>
+
+varga[<span class="k3">3</span>][<span class="k4">4</span>]   <span class="cm">// → "न"</span></pre>
+    <p data-read data-say="Programmers count from zero, so row 3 is the fourth row, the teeth. Panini even had a name for a whole row: ku means ka, kha, ga, gha, nga. In code, that's varga zero.">Programmers count from 0, so row 3 is the 4th row (teeth). Pāṇini even had a name for a whole row: <i>ku</i> = <span class="dv">क ख ग घ ङ</span>. In code: <code>varga[0]</code>.</p>
+
+    <h3><small>Stored as numbers</small><span data-read data-say="Same order inside your phone.">Same order inside your phone</span></h3>
+    <p data-read data-say="Computers store each letter as a number. Unicode, based on India's ISCII 1988 standard, keeps the varga order: ka is 0915, kha 0916, and so on up to ma at 092E. One exception: an extra letter, used for a Dravidian n, sits just before the lips row. A neat formula still needs a check for the exception.">Computers store each letter as a number. Unicode (based on India&rsquo;s ISCII-1988) keeps the varga order: <span class="dv">क</span> U+0915, <span class="dv">ख</span> U+0916 &hellip; <span class="dv">म</span> U+092E. One exception: an extra letter, <span class="dv">ऩ</span> (U+0929, a Dravidian n), sits just before the lips row. A neat formula still needs a check for the exception.</p>
+  </section>
+
+  <figure class="wide">
+    <svg viewBox="0 0 940 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The consonants as stored by Unicode: five runs of five, from U+0915 ka to U+092E ma, in grid order, with one extra letter, U+0929, slipped in after na, before the lips row.">
+<defs>
+<filter id="glow_1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glow2_1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="g32_1" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="rgba(167,139,250,.06)"/></pattern>
+</defs>
+<rect width="940" height="286" fill="#05060A"/><rect width="940" height="286" fill="url(#g32_1)"/>
+<text x="104.5" y="220" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#A78BFA">kaṇṭhya</text>
+<path d="M25,202 H184" stroke="#A78BFA" stroke-width="1.4"/>
+<rect x="24" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#A78BFA" stroke-opacity=".5"/>
+<text x="38.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#A78BFA" filter="url(#glow_1)">क</text>
+<text x="38.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0915</text>
+<rect x="57" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#A78BFA" stroke-opacity=".5"/>
+<text x="71.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#A78BFA" filter="url(#glow_1)">ख</text>
+<text x="71.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0916</text>
+<rect x="90" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#A78BFA" stroke-opacity=".5"/>
+<text x="104.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#A78BFA" filter="url(#glow_1)">ग</text>
+<text x="104.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0917</text>
+<rect x="123" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#A78BFA" stroke-opacity=".5"/>
+<text x="137.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#A78BFA" filter="url(#glow_1)">घ</text>
+<text x="137.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0918</text>
+<rect x="156" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#A78BFA" stroke-opacity=".5"/>
+<text x="170.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#A78BFA" filter="url(#glow_1)">ङ</text>
+<text x="170.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0919</text>
+<text x="275.5" y="220" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#60A5FA">tālavya</text>
+<path d="M196,202 H355" stroke="#60A5FA" stroke-width="1.4"/>
+<rect x="195" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#60A5FA" stroke-opacity=".5"/>
+<text x="209.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#60A5FA" filter="url(#glow_1)">च</text>
+<text x="209.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">091A</text>
+<rect x="228" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#60A5FA" stroke-opacity=".5"/>
+<text x="242.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#60A5FA" filter="url(#glow_1)">छ</text>
+<text x="242.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">091B</text>
+<rect x="261" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#60A5FA" stroke-opacity=".5"/>
+<text x="275.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#60A5FA" filter="url(#glow_1)">ज</text>
+<text x="275.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">091C</text>
+<rect x="294" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#60A5FA" stroke-opacity=".5"/>
+<text x="308.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#60A5FA" filter="url(#glow_1)">झ</text>
+<text x="308.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">091D</text>
+<rect x="327" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#60A5FA" stroke-opacity=".5"/>
+<text x="341.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#60A5FA" filter="url(#glow_1)">ञ</text>
+<text x="341.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">091E</text>
+<text x="446.5" y="220" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#2EE6C8">mūrdhanya</text>
+<path d="M367,202 H526" stroke="#2EE6C8" stroke-width="1.4"/>
+<rect x="366" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#2EE6C8" stroke-opacity=".5"/>
+<text x="380.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#2EE6C8" filter="url(#glow_1)">ट</text>
+<text x="380.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">091F</text>
+<rect x="399" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#2EE6C8" stroke-opacity=".5"/>
+<text x="413.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#2EE6C8" filter="url(#glow_1)">ठ</text>
+<text x="413.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0920</text>
+<rect x="432" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#2EE6C8" stroke-opacity=".5"/>
+<text x="446.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#2EE6C8" filter="url(#glow_1)">ड</text>
+<text x="446.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0921</text>
+<rect x="465" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#2EE6C8" stroke-opacity=".5"/>
+<text x="479.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#2EE6C8" filter="url(#glow_1)">ढ</text>
+<text x="479.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0922</text>
+<rect x="498" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#2EE6C8" stroke-opacity=".5"/>
+<text x="512.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#2EE6C8" filter="url(#glow_1)">ण</text>
+<text x="512.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0923</text>
+<text x="617.5" y="220" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#FBBF24">dantya</text>
+<path d="M538,202 H697" stroke="#FBBF24" stroke-width="1.4"/>
+<rect x="537" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#FBBF24" stroke-opacity=".5"/>
+<text x="551.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#FBBF24" filter="url(#glow_1)">त</text>
+<text x="551.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0924</text>
+<rect x="570" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#FBBF24" stroke-opacity=".5"/>
+<text x="584.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#FBBF24" filter="url(#glow_1)">थ</text>
+<text x="584.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0925</text>
+<rect x="603" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#FBBF24" stroke-opacity=".5"/>
+<text x="617.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#FBBF24" filter="url(#glow_1)">द</text>
+<text x="617.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0926</text>
+<rect x="636" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#FBBF24" stroke-opacity=".5"/>
+<text x="650.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#FBBF24" filter="url(#glow_1)">ध</text>
+<text x="650.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0927</text>
+<rect x="669" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#FBBF24" stroke-opacity=".5"/>
+<text x="683.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#FBBF24" filter="url(#glow_1)">न</text>
+<text x="683.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">0928</text>
+<rect x="708" y="90" width="29" height="70" rx="6" fill="rgba(244,114,182,.12)" stroke="#F472B6" stroke-dasharray="3 3"/>
+<text x="722.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" fill="#F472B6">ऩ</text>
+<text x="722.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#F472B6">0929</text>
+<path d="M722.5,82 L722.5,56" stroke="#F472B6" stroke-width="1.2"/>
+<text x="722.5" y="48" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" fill="#F472B6">extra: Dravidian alveolar n</text>
+<text x="827.5" y="220" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#F472B6">oṣṭhya</text>
+<path d="M748,202 H907" stroke="#F472B6" stroke-width="1.4"/>
+<rect x="747" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#F472B6" stroke-opacity=".5"/>
+<text x="761.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#F472B6" filter="url(#glow_1)">प</text>
+<text x="761.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">092A</text>
+<rect x="780" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#F472B6" stroke-opacity=".5"/>
+<text x="794.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#F472B6" filter="url(#glow_1)">फ</text>
+<text x="794.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">092B</text>
+<rect x="813" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#F472B6" stroke-opacity=".5"/>
+<text x="827.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#F472B6" filter="url(#glow_1)">ब</text>
+<text x="827.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">092C</text>
+<rect x="846" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#F472B6" stroke-opacity=".5"/>
+<text x="860.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#F472B6" filter="url(#glow_1)">भ</text>
+<text x="860.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">092D</text>
+<rect x="879" y="90" width="29" height="70" rx="6" fill="#0C0E18" stroke="#F472B6" stroke-opacity=".5"/>
+<text x="893.5" y="128" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="22" font-weight="600" fill="#F472B6" filter="url(#glow_1)">म</text>
+<text x="893.5" y="182" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#9A97B5">092E</text>
+<text x="22" y="34" font-family="'JetBrains Mono',monospace" font-size="14" fill="#E6E4F2">Unicode code points, U+0915 → U+092E</text>
+<text x="22" y="264" font-family="'JetBrains Mono',monospace" font-size="14" fill="#9A97B5">code = 0x0915 + 5 × row + col  <tspan fill="#F472B6">(+1 for the lips row)</tspan></text>
+</svg>
+    <figcaption>Illustration: Invent + Discover &middot; code points from the Unicode Devanagari chart</figcaption>
+  </figure>
+
+  <div class="demo" aria-label="Try it: the varga grid">
+    <div class="demo-head">
+      <span class="eyebrow">Try it &middot; 1 &middot; the varga grid</span>
+      <small>Everything happens in your browser</small>
+    </div>
+    <p class="demo-intro">Pick a <b>place</b> in the mouth and a <b>manner</b>. The letter where they meet lights up, with the code that would fetch it. Or tap any cell. (No audio: we&rsquo;d rather stay silent than play a recording we can&rsquo;t vouch for.)</p>
+    <div class="vg">
+      <div class="vg-left">
+        <div class="mini" id="vgMouth"><div class="tract"><img src="vocal-tract.jpg" width="1400" height="1257" alt="Cross-section of the mouth and throat with the five places marked: throat, palate, roof, teeth and lips. A ring shows the place you picked."><svg viewBox="0 0 1400 1257" aria-hidden="true"><defs><filter id="rg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#rg)"><circle class="md" cx="333" cy="698" r="34" fill="none" stroke="#A78BFA" stroke-width="9" opacity="0"/><circle class="md" cx="572" cy="374" r="34" fill="none" stroke="#60A5FA" stroke-width="9" opacity="0"/><circle class="md" cx="791" cy="343" r="34" fill="none" stroke="#2EE6C8" stroke-width="9" opacity="0"/><circle class="md" cx="998" cy="436" r="34" fill="none" stroke="#FBBF24" stroke-width="9" opacity="0"/><circle class="md" cx="1081" cy="494" r="34" fill="none" stroke="#F472B6" stroke-width="9" opacity="0"/></g></svg></div></div>
+        <div class="readout" aria-live="polite">
+          <div class="big dv" id="vgBig">न</div>
+          <div><b id="vgName">na</b><span id="vgDesc">teeth · nasal</span></div>
+        </div>
+      </div>
+      <div class="vg-right">
+        <div class="chips" role="group" aria-label="Place in the mouth" id="vgRows"></div>
+        <div class="chips" role="group" aria-label="Manner" id="vgCols"></div>
+        <div class="vgrid" id="vgGrid" role="grid" aria-label="The 25 stop consonants"></div>
+      </div>
+    </div>
+    <pre class="code small" id="vgCode" aria-live="polite"></pre>
+    <div class="kbtns">
+      <button type="button" class="primary" id="vgAuto">Do it for me</button>
+    </div>
+  </div>
+
+
+  <section class="imagine col">
+    <h3><small>Two letters for a whole group</small><span data-read data-say="Panini's shortcut.">Pāṇini&rsquo;s shortcut</span></h3>
+    <p data-read data-say="Panini, the grammarian usually dated between the sixth and fourth centuries BCE, wrote about 4,000 very short rules. Before them comes a list of sounds in 14 lines, the Maheshvara or Shiva Sutras. Each line ends in a silent marker letter.">Pāṇini (usually dated between the 6th and 4th centuries BCE) wrote about 4,000 very short rules. Before them comes a list of sounds in 14 lines, the Māheśvara (Śiva) Sūtras. Each line ends in a silent marker.</p>
+    <p data-read data-say="The trick: a sound plus a marker names everything in between. A plus the marker C gives ac, all vowels. Ha plus the last marker L gives hal, all consonants. So one tiny rule, ik becomes yan before ac, explains why dadhi plus atra becomes dadhyatra.">The trick: <b>a sound + a marker = everything in between</b>. <i>a</i> + C &rarr; <b>ac</b>, all vowels. <i>ha</i> + L &rarr; <b>hal</b>, all consonants. So one tiny rule, &ldquo;<i>ik</i> &rarr; <i>yaṇ</i> before <i>ac</i>&rdquo;, explains why <i>dadhi + atra</i> becomes <i>dadhyatra</i>.</p>
+    <p data-read data-say="In code, a to z in square brackets means every letter from a to z. Same idea: name a group by its two ends.">In code, <code>[a-z]</code> means every letter from a to z. Same idea: name a group by its two ends.</p>
+  </section>
+
+  <div class="demo" aria-label="Try it: build a pratyahara">
+    <div class="demo-head">
+      <span class="eyebrow">Try it &middot; 2 &middot; build a two-letter name</span>
+      <small>Tap a sound, then a marker</small>
+    </div>
+    <p class="demo-intro">Tap a <b>sound</b> to start from, then a pink <b>marker</b> at the end of a line. The range lights up, with its name and the regex that would match the same letters. Or try a ready-made one.</p>
+    <div class="presets" role="group" aria-label="Ready-made names" id="prPresets"></div>
+    <ol class="sutras" id="prList" aria-label="The 14 Maheshvara Sutras"></ol>
+    <div class="prout" aria-live="polite" id="prOut"></div>
+    <div class="kbtns">
+      <button type="button" class="primary" id="prAuto">Do it for me</button>
+      <button type="button" id="prClear">Clear</button>
+    </div>
+  </div>
+
+
+  <section class="imagine col">
+    <h3><small>Where it breaks</small><span data-read data-say="Who sets the order?">Who sets the order?</span></h3>
+    <p data-read data-say="A to z works because the alphabet's order is already fixed. Panini went the other way: he arranged his list so the groups his rules needed came out as unbroken runs. That's why the 14 lines don't follow the grid, and why ha appears twice. Use the same two ends in Unicode's order and you get a different set. A range only means something against its own list.">[a-z] works because the alphabet&rsquo;s order is already fixed. Pāṇini went the other way: he <b>arranged his list</b> so the groups his rules needed came out as unbroken runs. That&rsquo;s why the 14 lines don&rsquo;t follow the grid, and why <i>ha</i> appears twice. Use the same two ends in Unicode&rsquo;s order and you get a different set: a range only means something against its own list.</p>
+  </section>
+
+  <figure class="wide">
+    <svg viewBox="0 0 940 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: the 14 Maheshvara Sutras, each ending in a silent marker; a bracket runs from ja in line 10 back up to jha in line 8, naming jhaś, the voiced stops. Right: the alphabet a to z with a bracket from a to z, labelled with the regex [a-z]. Both name a group by its two ends.">
+<defs>
+<filter id="glow_3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glow2_3" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="g32_3" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="rgba(167,139,250,.06)"/></pattern>
+</defs>
+<rect width="940" height="420" fill="#05060A"/><rect width="940" height="420" fill="url(#g32_3)"/>
+<text x="30" y="34" font-family="'JetBrains Mono',monospace" font-size="13" fill="#F472B6">PĀṆINI · 14 lines, each ends in a silent marker</text>
+<text x="30" y="66" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5"> 1</text>
+<text x="58" y="66" font-family="'JetBrains Mono',monospace" font-size="14" fill="#6E6B88">a i u <tspan fill="#F472B6" font-weight="600">Ṇ</tspan></text>
+<text x="30" y="90" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5"> 2</text>
+<text x="58" y="90" font-family="'JetBrains Mono',monospace" font-size="14" fill="#6E6B88">ṛ ḷ <tspan fill="#F472B6" font-weight="600">K</tspan></text>
+<text x="30" y="114" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5"> 3</text>
+<text x="58" y="114" font-family="'JetBrains Mono',monospace" font-size="14" fill="#6E6B88">e o <tspan fill="#F472B6" font-weight="600">Ṅ</tspan></text>
+<text x="30" y="138" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5"> 4</text>
+<text x="58" y="138" font-family="'JetBrains Mono',monospace" font-size="14" fill="#6E6B88">ai au <tspan fill="#F472B6" font-weight="600">C</tspan></text>
+<text x="30" y="162" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5"> 5</text>
+<text x="58" y="162" font-family="'JetBrains Mono',monospace" font-size="14" fill="#6E6B88">ha ya va ra <tspan fill="#F472B6" font-weight="600">Ṭ</tspan></text>
+<text x="30" y="186" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5"> 6</text>
+<text x="58" y="186" font-family="'JetBrains Mono',monospace" font-size="14" fill="#6E6B88">la <tspan fill="#F472B6" font-weight="600">Ṇ</tspan></text>
+<text x="30" y="210" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5"> 7</text>
+<text x="58" y="210" font-family="'JetBrains Mono',monospace" font-size="14" fill="#6E6B88">ña ma ṅa ṇa na <tspan fill="#F472B6" font-weight="600">M</tspan></text>
+<text x="30" y="234" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5"> 8</text>
+<text x="58" y="234" font-family="'JetBrains Mono',monospace" font-size="14" fill="#E6E4F2">jha bha <tspan fill="#F472B6" font-weight="600">Ñ</tspan></text>
+<text x="30" y="258" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5"> 9</text>
+<text x="58" y="258" font-family="'JetBrains Mono',monospace" font-size="14" fill="#E6E4F2">gha ḍha dha <tspan fill="#F472B6" font-weight="600">Ṣ</tspan></text>
+<text x="30" y="282" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5">10</text>
+<text x="58" y="282" font-family="'JetBrains Mono',monospace" font-size="14" fill="#E6E4F2">ja ba ga ḍa da <tspan fill="#F472B6" font-weight="600">Ś</tspan></text>
+<text x="30" y="306" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5">11</text>
+<text x="58" y="306" font-family="'JetBrains Mono',monospace" font-size="14" fill="#6E6B88">kha pha cha ṭha tha ca ṭa ta <tspan fill="#F472B6" font-weight="600">V</tspan></text>
+<text x="30" y="330" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5">12</text>
+<text x="58" y="330" font-family="'JetBrains Mono',monospace" font-size="14" fill="#6E6B88">ka pa <tspan fill="#F472B6" font-weight="600">Y</tspan></text>
+<text x="30" y="354" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5">13</text>
+<text x="58" y="354" font-family="'JetBrains Mono',monospace" font-size="14" fill="#6E6B88">śa ṣa sa <tspan fill="#F472B6" font-weight="600">R</tspan></text>
+<text x="30" y="378" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5">14</text>
+<text x="58" y="378" font-family="'JetBrains Mono',monospace" font-size="14" fill="#6E6B88">ha <tspan fill="#F472B6" font-weight="600">L</tspan></text>
+<path d="M370,220 h14 v66 h-14" fill="none" stroke="#FBBF24" stroke-width="2" filter="url(#glow_3)"/>
+<text x="396" y="254" font-family="'JetBrains Mono',monospace" font-size="18" fill="#FBBF24" filter="url(#glow_3)">jhaś</text>
+<text x="396" y="276" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5">jha … Ś = voiced stops</text>
+<path d="M548,40 V390" stroke="#1C2033"/>
+<text x="580" y="34" font-family="'JetBrains Mono',monospace" font-size="13" fill="#60A5FA">REGEX · a fixed order</text>
+<text x="580" y="80" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">a</text>
+<text x="616" y="80" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">b</text>
+<text x="652" y="80" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">c</text>
+<text x="688" y="80" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">d</text>
+<text x="724" y="80" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">e</text>
+<text x="760" y="80" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">f</text>
+<text x="796" y="80" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">g</text>
+<text x="832" y="80" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">h</text>
+<text x="868" y="80" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">i</text>
+<text x="580" y="126" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">j</text>
+<text x="616" y="126" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">k</text>
+<text x="652" y="126" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">l</text>
+<text x="688" y="126" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">m</text>
+<text x="724" y="126" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">n</text>
+<text x="760" y="126" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">o</text>
+<text x="796" y="126" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">p</text>
+<text x="832" y="126" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">q</text>
+<text x="868" y="126" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">r</text>
+<text x="580" y="172" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">s</text>
+<text x="616" y="172" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">t</text>
+<text x="652" y="172" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">u</text>
+<text x="688" y="172" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">v</text>
+<text x="724" y="172" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">w</text>
+<text x="760" y="172" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">x</text>
+<text x="796" y="172" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">y</text>
+<text x="832" y="172" font-family="'JetBrains Mono',monospace" font-size="20" fill="#E6E4F2" filter="url(#glow_3)">z</text>
+<path d="M576,230 h324" stroke="#FBBF24" stroke-width="2"/><path d="M576,222 v16 M900,222 v16" stroke="#FBBF24" stroke-width="2"/>
+<text x="738" y="272" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="26" fill="#FBBF24" filter="url(#glow_3)">[a-z]</text>
+<text x="738" y="300" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9A97B5">every letter from a to z</text>
+<text x="580" y="356" font-family="'JetBrains Mono',monospace" font-size="13" fill="#E6E4F2">Both name a group by its two ends.</text>
+<text x="580" y="380" font-family="'JetBrains Mono',monospace" font-size="12" fill="#9A97B5">The difference: regex takes the order as given;</text>
+<text x="580" y="398" font-family="'JetBrains Mono',monospace" font-size="12" fill="#9A97B5">Pāṇini arranged his list so the groups fit.</text>
+</svg>
+    <figcaption>Illustration: Invent + Discover</figcaption>
+  </figure>
+
+  <section class="imagine col">
+    <p data-read data-say="In 1967 the computer scientist Peter Ingerman even suggested the name Panini Backus form for the notation that defines programming languages. But that's a grammar story, and the kolam already told one.">In 1967 the computer scientist Peter Ingerman even suggested the name &ldquo;Pāṇini–Backus form&rdquo; for the notation that defines programming languages. But that&rsquo;s a grammar story, and the kolam already told one.</p>
+    <p class="lede" data-read>A table you can feel in your mouth, and a list you can name in two letters. Next time you type <code>[a-z]</code>, remember the garland.</p>
+  </section>
+
+  <div class="col" style="margin-bottom:1rem">
+    <h3><small>Storyboard</small><span data-read data-say="MoB and Gee, in panels.">MoB &amp; Gee, in panels</span></h3>
+  </div>
+  <div class="strip s5">
+    <div class="panel" data-read data-say="Panel one. Mumbai, Sunday evening. Why is the alphabet in jail? It's a range, genius. A to z."><img src="storyboard-1.webp" alt="MoB, holding two glasses of chai, stares in horror at Gee's laptop, which shows a range in square brackets; Gee grins." loading="lazy"></div>
+    <div class="panel" data-read data-say="Panel two. MoB remembers Sanskrit class. Ka, kha, ga, gha, nga! Throat to lips. Sanskrit did ranges first. You got 52 in Sanskrit. Out of 50!"><img src="storyboard-2.webp" alt="MoB counts on his fingers, beaming; Gee, chai in hand, rolls her eyes." loading="lazy"></div>
+    <div class="panel" data-read data-say="Panel three. Two keys, one letter. Row 3, column 4? Na. Teeth. Nasal. Okay... that's actually a 2D array."><img src="storyboard-3.webp" alt="Gee points at na on a whiteboard grid of the 25 letters; MoB answers with his eyes closed and a hand on his throat." loading="lazy"></div>
+    <div class="panel" data-read data-say="Panel four. The order matters. Panini wrote ac and meant every vowel. Regex copied him. Source? Trust me."><img src="storyboard-4.webp" alt="MoB plays a tabla dramatically; Gee, her chai on the table, raises an eyebrow." loading="lazy"></div>
+    <div class="panel" data-read data-say="Panel five. Still arguing. Still sharing chai. Then why does your grid have a bug? That's Unicode's fault! Name the bug in two letters. ...Gee. Haha!"><img src="storyboard-5.webp" alt="Gee laughs mid-sip, holding a laptop where an extra letter glows between na and pa; MoB, arms crossed, points at her." loading="lazy"></div>
+  </div>
+  <p class="strip-credit">Storyboard: MoB &amp; Gee by Mohit V. Bhardwaj, first seen on Instagram on 3 June 2019.</p>
+
+  <section class="imagine col">
+    <div class="ask">
+      <div class="eyebrow" style="color:var(--zari)">Over to you</div>
+      <p data-read data-say="Over to you. If you laid out your own language as a grid, what would the rows and columns be?">If you laid out your own language as a grid, what would the rows and columns be?</p>
+    </div>
+  </section>
+
+  <footer class="col">
+    Illustrations and demos by Invent + Discover. Storyboard characters MoB &amp; Gee by Mohit V. Bhardwaj (Instagram, since 3 June 2019). No real individuals are depicted. Transliteration follows IAST.
+    <p class="eduline">Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</p>
+    Sources
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/Devanagari" target="_blank" rel="noopener">Wikipedia: Devanagari (varṇamālā, consonant table by place and manner)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Shiksha" target="_blank" rel="noopener">Wikipedia: Shiksha (Vedāṅga of phonetics; places and manners of articulation)</a></li>
+      <li><a href="https://www.varnam.org/2022/11/25/samskritam-notes-sounds-and-vibrations/" target="_blank" rel="noopener">Varnam: Samskritam Notes, Sounds and Vibrations (places of articulation; ku for the k row)</a></li>
+      <li><a href="https://www.wisdomlib.org/hinduism/essay/some-important-shiksha-vedangas-study/d/doc1597992.html" target="_blank" rel="noopener">Mala Laha: Some Important Shiksha Vedangas (letters by place in the Yājñavalkya and Pāṇinīya Śikṣās)</a></li>
+      <li><a href="https://linguindic.com/data/browse/linguisticnotions/17/" target="_blank" rel="noopener">LinguIndic: sthāna, point of articulation (e/ai, o/au as two places)</a></li>
+      <li><a href="https://www.britannica.com/biography/Panini-Indian-grammarian" target="_blank" rel="noopener">Britannica: Pāṇini (6th–5th century BCE, Aṣṭādhyāyī, about 4,000 sutras)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Shiva_Sutras" target="_blank" rel="noopener">Wikipedia: Shiva Sutras (the 14 lines, pratyāhāras, 41 used, dadhyatra)</a></li>
+      <li><a href="https://www.scientificamerican.com/blog/roots-of-unity/a-feat-of-mathematical-eponymy/" target="_blank" rel="noopener">Scientific American: A Feat of Mathematical Eponymy (Pāṇini as 4th century BCE; Pāṇini–Backus form)</a></li>
+      <li><a href="https://web.stanford.edu/~kiparsky/Papers/siva-t.pdf" target="_blank" rel="noopener">Paul Kiparsky: Economy and the Construction of the Śivasūtras (PDF)</a></li>
+      <li><a href="https://user.phil.hhu.de/~petersen/paper/petersen_jolli_proof.pdf" target="_blank" rel="noopener">Wiebke Petersen: A Mathematical Analysis of Pāṇini&rsquo;s Śivasūtras (2004, PDF)</a></li>
+      <li><a href="https://www.statsig.com/perspectives/what-is-regex-a-beginner%27s-guide-to-pattern-matching" target="_blank" rel="noopener">Statsig: What is regex? A beginner&rsquo;s guide to pattern matching (character classes and ranges such as [a-z])</a></li>
+      <li><a href="https://www.unicode.org/charts/PDF/U0900.pdf" target="_blank" rel="noopener">Unicode: Devanagari code chart (U+0915 to U+092E, U+0929)</a></li>
+      <li><a href="https://www.unicode.org/versions/latest/core-spec/chapter-12/" target="_blank" rel="noopener">The Unicode Standard, chapter 12 (based on ISCII-1988; common plan for Indian scripts)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form" target="_blank" rel="noopener">Wikipedia: Backus–Naur form (Ingerman&rsquo;s 1967 suggestion; P. Z. Ingerman, &ldquo;Pāṇini–Backus form suggested&rdquo;, Communications of the ACM 10(3), p. 137)</a></li>
+    </ul>
+  </footer>
+</div>
+
+<script>(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function hex(n) { return n.toString(16).toUpperCase().padStart(4, "0"); }
+
+  /* ---------- Try it 1: the varga grid ----------
+     How it works, in plain words:
+     - GRID is a 2D array: a list of 5 rows, each row a list of 5 letters.
+       GRID[3][4] means "row 3, then item 4 in that row" (counting from 0) = "न".
+     - row = place in the mouth (0 throat ... 4 lips), col = manner (0 unvoiced ... 4 nasal).
+     - Unicode stores the letters as numbers in the same order, so
+       code = 0x0915 + 5*row + col, plus 1 on the lips row (Unicode's extra letter ऩ sits before it). */
+  var GRID = [["क","ख","ग","घ","ङ"],["च","छ","ज","झ","ञ"],["ट","ठ","ड","ढ","ण"],["त","थ","द","ध","न"],["प","फ","ब","भ","म"]];
+  var IAST = [["ka","kha","ga","gha","ṅa"],["ca","cha","ja","jha","ña"],["ṭa","ṭha","ḍa","ḍha","ṇa"],["ta","tha","da","dha","na"],["pa","pha","ba","bha","ma"]];
+  var ROWS = [["kaṇṭhya","throat"],["tālavya","palate"],["mūrdhanya","roof"],["dantya","teeth"],["oṣṭhya","lips"]];
+  var COLS = [["unvoiced","aghoṣa"],["unvoiced + breath","aghoṣa, mahāprāṇa"],["voiced","saghoṣa"],["voiced + breath","saghoṣa, mahāprāṇa"],["nasal","anunāsika"]];
+  var RC = ["#A78BFA","#60A5FA","#2EE6C8","#FBBF24","#F472B6"];
+  var row = 3, col = 4, touring = false;
+
+  var rowsEl = document.getElementById("vgRows"), colsEl = document.getElementById("vgCols"), gridEl = document.getElementById("vgGrid");
+  var rowBtns = ROWS.map(function (r, i) {
+    var b = el("button", "chip", r[1] + "<i>" + i + " · " + r[0] + "</i>"); b.type = "button"; b.style.setProperty("--c", RC[i]);
+    b.addEventListener("click", function () { if (!touring) set(i, col); }); rowsEl.appendChild(b); return b;
+  });
+  var colBtns = COLS.map(function (c, i) {
+    var b = el("button", "chip", c[0] + "<i>" + i + "</i>"); b.type = "button";
+    b.addEventListener("click", function () { if (!touring) set(row, i); }); colsEl.appendChild(b); return b;
+  });
+  var cells = [];
+  GRID.forEach(function (r, ri) {
+    cells.push(r.map(function (ch, ci) {
+      var b = el("button", "cell", ch + "<small>" + IAST[ri][ci] + "</small>"); b.type = "button"; b.style.setProperty("--c", RC[ri]);
+      b.setAttribute("aria-label", IAST[ri][ci] + ", " + ROWS[ri][1] + ", " + COLS[ci][0]);
+      b.addEventListener("click", function () { if (!touring) set(ri, ci); }); gridEl.appendChild(b); return b;
+    }));
+  });
+
+  function set(r, c) {
+    row = r; col = c;
+    rowBtns.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === r)); });
+    colBtns.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === c)); });
+    cells.forEach(function (rr, ri) { rr.forEach(function (b, ci) {
+      b.classList.toggle("on", ri === r && ci === c);
+      b.classList.toggle("dim", ri !== r && ci !== c);       // keep the chosen row and column bright
+    }); });
+    document.querySelectorAll("#vgMouth .md").forEach(function (d, i) {
+      d.setAttribute("opacity", i === r ? "1" : "0"); d.setAttribute("r", i === r ? "58" : "30");   // ring grows round the chosen place
+    });
+    var ch = GRID[r][c], cp = ch.codePointAt(0), extra = r === 4 ? 1 : 0;
+    document.getElementById("vgBig").textContent = ch;
+    document.getElementById("vgName").textContent = IAST[r][c];
+    document.getElementById("vgDesc").textContent = ROWS[r][1] + " · " + COLS[c][0];
+    document.getElementById("vgCode").textContent =
+      "varga[" + r + "][" + c + "]   // → \"" + ch + "\" " + IAST[r][c] + " (row " + r + " = " + ROWS[r][1] + ", column " + c + " = " + COLS[c][0] + ")\n" +
+      "0x0915 + 5×" + r + " + " + c + (extra ? " + 1" : "") + " = 0x" + hex(cp) + "   // Unicode U+" + hex(cp) +
+      (extra ? "  (+1: Unicode's extra letter ऩ U+0929 sits before the lips row)" : "");
+  }
+
+  // "Do it for me": walk every cell in order, so you can watch the code point count up, then stop on pa (the +1 case)
+  document.getElementById("vgAuto").addEventListener("click", function () {
+    if (touring) return;
+    if (reduce) { set(4, 0); return; }
+    touring = true; var k = 0;
+    (function step() {
+      if (k < 25) { set(Math.floor(k / 5), k % 5); k++; setTimeout(step, 240); }
+      else { set(4, 0); touring = false; }
+    })();
+  });
+  set(row, col);
+
+  /* ---------- Try it 2: build a pratyāhāra ----------
+     SUTRAS is the list of 14 lines. Each line has its sounds and one silent marker (the "it" letter).
+     A name = start sound + marker. It stands for every sound from the start up to the end of the marker's line.
+     In code terms: find the start's position, find the end position, and take everything in between
+     (like list.slice(start, end + 1)), skipping the markers. */
+  function S(s) { return s.split(" ").map(function (p) { var a = p.split("|"); return { t: a[0], d: a[1] }; }); }
+  var SUTRAS = [
+    [S("a|अ i|इ u|उ"), { t: "ṇ", d: "ण्" }], [S("ṛ|ऋ ḷ|ऌ"), { t: "k", d: "क्" }], [S("e|ए o|ओ"), { t: "ṅ", d: "ङ्" }],
+    [S("ai|ऐ au|औ"), { t: "c", d: "च्" }], [S("ha|ह ya|य va|व ra|र"), { t: "ṭ", d: "ट्" }], [S("la|ल"), { t: "ṇ", d: "ण्" }],
+    [S("ña|ञ ma|म ṅa|ङ ṇa|ण na|न"), { t: "m", d: "म्" }], [S("jha|झ bha|भ"), { t: "ñ", d: "ञ्" }], [S("gha|घ ḍha|ढ dha|ध"), { t: "ṣ", d: "ष्" }],
+    [S("ja|ज ba|ब ga|ग ḍa|ड da|द"), { t: "ś", d: "श्" }], [S("kha|ख pha|फ cha|छ ṭha|ठ tha|थ ca|च ṭa|ट ta|त"), { t: "v", d: "व्" }],
+    [S("ka|क pa|प"), { t: "y", d: "य्" }], [S("śa|श ṣa|ष sa|स"), { t: "r", d: "र्" }], [S("ha|ह"), { t: "l", d: "ल्" }]
+  ];
+  // ready-made names: [start line, start index, end line, meaning]  (lines counted from 0 here)
+  var PRESETS = [["ac", 0, 0, 3, "all the vowels"], ["ik", 0, 1, 1, "i u ṛ ḷ"], ["yaṇ", 4, 1, 5, "the semivowels y v r l"],
+                 ["hal", 4, 0, 13, "all the consonants"], ["jhaś", 7, 0, 9, "the voiced stops"], ["śar", 12, 0, 12, "the sibilants ś ṣ s"]];
+  var listEl = document.getElementById("prList"), outEl = document.getElementById("prOut"), preEl = document.getElementById("prPresets");
+  var sndBtns = [], mkBtns = [], start = null, end = null, busy = false, showUpTo = Infinity;
+
+  SUTRAS.forEach(function (line, li) {
+    var item = el("li"); sndBtns[li] = [];
+    line[0].forEach(function (s, si) {
+      var b = el("button", "snd", '<span class="d">' + s.d + "</span>" + s.t); b.type = "button";
+      b.setAttribute("aria-label", "Start from " + s.t + ", line " + (li + 1));
+      b.addEventListener("click", function () { if (busy) return; start = { l: li, i: si }; if (end !== null && end < li) end = null; showUpTo = Infinity; render(); });
+      item.appendChild(b); sndBtns[li].push(b);
+    });
+    var m = el("button", "mk", '<span class="d">' + line[1].d + "</span>" + line[1].t.toUpperCase()); m.type = "button";
+    m.setAttribute("aria-label", "Marker " + line[1].t + ", end of line " + (li + 1));
+    m.addEventListener("click", function () { if (busy) return; end = li; showUpTo = Infinity; render(); });
+    item.appendChild(m); mkBtns.push(m); listEl.appendChild(item);
+  });
+  var preBtns = PRESETS.map(function (p) {
+    var b = el("button", "pre", p[0] + "<i>" + p[4] + "</i>"); b.type = "button";
+    b.addEventListener("click", function () { if (busy) return; start = { l: p[1], i: p[2] }; end = p[3]; showUpTo = Infinity; render(); });
+    preEl.appendChild(b); return b;
+  });
+
+  function members() {                     // every sound from the start to the end of the marker's line
+    var out = [];
+    if (!start || end === null || end < start.l) return out;
+    for (var l = start.l; l <= end; l++) SUTRAS[l][0].forEach(function (s, i) { if (l > start.l || i >= start.i) out.push({ l: l, i: i, s: s }); });
+    return out;
+  }
+  function render() {
+    sndBtns.forEach(function (r) { r.forEach(function (b) { b.classList.remove("in", "start", "pick"); }); });
+    mkBtns.forEach(function (b, i) { b.classList.toggle("end", i === end); });
+    var mem = members();
+    mem.forEach(function (m, k) { if (k < showUpTo) sndBtns[m.l][m.i].classList.add("in"); });
+    if (start) sndBtns[start.l][start.i].classList.add(mem.length ? "start" : "pick");
+    var preset = null;
+    preBtns.forEach(function (b, k) { var p = PRESETS[k]; var on = !!start && start.l === p[1] && start.i === p[2] && end === p[3]; b.setAttribute("aria-pressed", String(on)); if (on) preset = p; });
+
+    if (!start) { outEl.innerHTML = '<span class="hint">Tap a sound to start from (for example <b>a</b> in line 1), then a pink marker.</span>'; return; }
+    var st = SUTRAS[start.l][0][start.i];
+    if (end === null) { outEl.innerHTML = '<span class="hint">Starting from <b>' + st.t + '</b>. Now tap a pink marker in line ' + (start.l + 1) + ' or later.</span>'; return; }
+    if (end < start.l) { outEl.innerHTML = '<span class="warn">That marker comes before the start. A range only runs forwards.</span>'; return; }
+    var mk = SUTRAS[end][1], name = st.t + mk.t, dname = st.d + mk.d;
+    var chars = mem.map(function (m) { return m.s.d; });
+    var a = chars[0].codePointAt(0), z = chars[chars.length - 1].codePointAt(0), uni = [];
+    if (a <= z) for (var c = a; c <= z; c++) uni.push(String.fromCodePoint(c));
+    var same = uni.length === chars.length && uni.every(function (u) { return chars.indexOf(u) >= 0; });
+    var uniTxt = a > z ? "nothing: in Unicode " + chars[0] + " comes after " + chars[chars.length - 1]
+      : (same ? "the same letters (lucky!)" : uni.length + " code points, a different set" + (uni.length <= 30 ? ": " + uni.join(" ") : ""));
+    outEl.innerHTML =
+      '<div class="nm">' + name + '<span class="d">' + dname + "</span></div>" +
+      '<div class="row"><span>Means</span><span>' + (preset ? preset[4] + ", " : "") + mem.length + " sound" + (mem.length === 1 ? "" : "s") + ": " + mem.map(function (m) { return m.s.t; }).join(" ") + "</span></div>" +
+      '<div class="row"><span>Regex</span><span class="rx">[' + chars.join("") + "]</span></div>" +
+      '<div class="row"><span>Unicode range</span><span><span class="rx">[' + chars[0] + "-" + chars[chars.length - 1] + "]</span> would give " + uniTxt + "</span></div>";
+  }
+
+  // "Do it for me": build ac, then hal, then jhaś, lighting each range one sound at a time
+  document.getElementById("prAuto").addEventListener("click", function () {
+    if (busy) return;
+    var seq = [0, 3, 4], k = 0;
+    if (reduce) { var p = PRESETS[4]; start = { l: p[1], i: p[2] }; end = p[3]; showUpTo = Infinity; render(); return; }
+    busy = true;
+    (function next() {
+      if (k >= seq.length) { busy = false; return; }
+      var p = PRESETS[seq[k++]]; start = { l: p[1], i: p[2] }; end = p[3]; showUpTo = 0; render();
+      var n = members().length;
+      (function grow() {
+        showUpTo++; render();
+        if (showUpTo < n) setTimeout(grow, 70); else { showUpTo = Infinity; render(); setTimeout(next, 1700); }
+      })();
+    })();
+  });
+  document.getElementById("prClear").addEventListener("click", function () { if (busy) return; start = null; end = null; render(); });
+  start = { l: 0, i: 0 }; end = 3; render();       // open on "ac"
+  window.__demo = { setGrid: set, preset: function (k) { var p = PRESETS[k]; start = { l: p[1], i: p[2] }; end = p[3]; showUpTo = Infinity; render(); } };
+})();
+</script>
+<script src="../listen-engine.js" defer></script>
+<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -699,6 +699,11 @@ function photoCredit(k){const c=PHOTO_CREDIT[k];if(!c)return"";
    Display: storiesBlock() shows live stories as a big card (newest) plus small cards on Home
    and Discover. Each also needs img (1280x720 jpg in media/stories/), alt and read. */
 const STORIES=[
+{id:"a-garland-in-a-grid",added:"2026-12-14T12:30:00+05:30",title:"A Garland in a Grid",board:"VARNAMALA GRID",
+  line:"The Sanskrit alphabet follows the mouth, from throat to lips, and its 25 main consonants form a five-by-five grid you can read like a table in code. Pāṇini even named whole groups of sounds with two letters, a bit like [a-z].",
+  url:"discover/a-garland-in-a-grid/", img:"media/stories/a-garland-in-a-grid.jpg",
+  alt:"A neon side view of a head with five glowing points from throat to lips, each with its five Devanagari letters, beside the same 25 letters as a five by five grid",
+  read:"5 min read"},
 {id:"bidri-and-the-damascene-chip",added:"2026-12-07T12:30:00+05:30",title:"Bidri and the Damascene Chip",board:"BIDRI CHIP",
   line:"In Bidar, artisans cut a pattern into dark metal, hammer silver into the grooves and file it flat. Chipmakers wire copper the same way: etch, fill, polish. They even named it after inlay: damascene.",
   url:"discover/bidri-and-the-damascene-chip/", img:"media/stories/bidri-and-the-damascene-chip.jpg",
