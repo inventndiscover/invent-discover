@@ -1251,6 +1251,33 @@
   "desc": "A pitch forum for direct-to-consumer founders and investors, with curated pitches and open networking.",
   "firstSeen": "2026-12-06"
  },
+ "founders-investors-mixer-dec20": {
+  "id": "founders-investors-mixer-dec20",
+  "title": "Founders & Investors Mixer (Mumbai)",
+  "cat": "Startup",
+  "tags": [
+   "Networking",
+   "AI startups",
+   "Investors"
+  ],
+  "area": "Bandra West",
+  "venue": "Cafe in Bandra West (address shared after approval)",
+  "start": "2026-12-20T17:00",
+  "end": "20:00",
+  "fmt": "In person",
+  "price": 0,
+  "priceNote": "Free entry; food and drinks paid separately",
+  "aud": [
+   "Founder",
+   "Developer"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/founders-and-investors-mixer-mumbai/4700031282048433",
+  "org": "PATHSDATA",
+  "access": "approval",
+  "desc": "A small, pitch-free evening for up to 20 AI startup founders, tech leads and investors, with open discussion on what investors look for.",
+  "firstSeen": "2026-12-14"
+ },
  "founders-meetup-mumbai-oct23": {
   "id": "founders-meetup-mumbai-oct23",
   "title": "Founder's Meetup Mumbai 2026",
@@ -1805,6 +1832,34 @@
   "desc": "IBM's large one-day conference for business and technology leaders on scaling AI in enterprises, hybrid cloud and data sovereignty.",
   "firstSeen": "2026-09-29"
  },
+ "ie-university-shaping-future-jan23": {
+  "id": "ie-university-shaping-future-jan23",
+  "title": "IE University: Shaping the Future of Education and Careers",
+  "cat": "Education",
+  "tags": [
+   "Careers",
+   "Panels",
+   "Networking"
+  ],
+  "area": "Bandra West",
+  "venue": "Taj Lands End, Bandstand",
+  "start": "2027-01-23T10:00",
+  "end": "14:00",
+  "fmt": "In person",
+  "price": 0,
+  "priceNote": "Listed as free",
+  "aud": [
+   "Student",
+   "Professional",
+   "Founder"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/ie-university-shaping-the-future-education-careers-and-the-next-generation/100002005972348293",
+  "org": "IE India",
+  "access": "open",
+  "desc": "A morning of talks, panels and lunch on how AI and changing work are reshaping education, careers and entrepreneurship for young people.",
+  "firstSeen": "2026-12-14"
+ },
  "ifp-festival-16": {
   "id": "ifp-festival-16",
   "title": "IFP Festival Season 16",
@@ -2273,6 +2328,34 @@
   "access": "approval",
   "desc": "MongoDB's one-day developer event on taking AI apps from pilot to production and modernising older systems, with technical sessions and time to meet the MongoDB team.",
   "firstSeen": "2026-09-30"
+ },
+ "mug-mongodb-agentic-dec20": {
+  "id": "mug-mongodb-agentic-dec20",
+  "title": "MUG Mumbai: Building Agentic AI Apps with MongoDB",
+  "cat": "AI",
+  "tags": [
+   "MongoDB",
+   "Agentic AI",
+   "RAG"
+  ],
+  "area": "Mumbai",
+  "venue": "ITM Institute of Design and Media",
+  "start": "2026-12-20T10:00",
+  "end": "14:00",
+  "fmt": "In person",
+  "price": 0,
+  "priceNote": "Free; confirmed registration needed",
+  "aud": [
+   "Developer",
+   "Student"
+  ],
+  "src": "AllEvents",
+  "also": "Techsnap",
+  "url": "https://allevents.in/mumbai/mug-mumbai-building-agentic-ai-apps-with-mongodb/4700031244209358",
+  "org": "MongoDB User Group Mumbai",
+  "access": "approval",
+  "desc": "A developer meetup on building modern and agentic AI apps with MongoDB, including a talk on apps that can answer questions about videos, followed by lunch.",
+  "firstSeen": "2026-12-14"
  },
  "mumbai-ai-saturdays": {
   "tags": [

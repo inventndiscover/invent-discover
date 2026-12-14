@@ -1,6 +1,36 @@
 {
- "REFRESHED": "2026-12-12T21:52:21+05:30",
+ "REFRESHED": "2026-12-13T21:56:47+05:30",
  "SIGNALS": [
+  {
+   "id": "2131805215082828086",
+   "handle": "kimmonismus",
+   "name": "Chubby",
+   "url": "https://x.com/kimmonismus/status/2131805215082828086",
+   "posted": "2026-12-12T23:05:44+05:30",
+   "topic": "Research",
+   "kind": "Report",
+   "summary": "OpenAI released 12 new mathematics papers claiming solutions to major open problems, including the extended Riemann hypothesis and the abc conjecture."
+  },
+  {
+   "id": "2131524202494824745",
+   "handle": "RashiShrivast18",
+   "name": "Rashi Shrivastava",
+   "url": "https://x.com/RashiShrivast18/status/2131524202494824745",
+   "posted": "2026-12-12T04:29:06+05:30",
+   "topic": "AI",
+   "kind": "Report",
+   "summary": "Sources say Google has suspended work with AI data firm Mercor, days after a public fight over whether Mercor supplied training data to Chinese labs."
+  },
+  {
+   "id": "2131511935833387159",
+   "handle": "AndrewCurran_",
+   "name": "Andrew Curran",
+   "url": "https://x.com/AndrewCurran_/status/2131511935833387159",
+   "posted": "2026-12-12T03:40:21+05:30",
+   "topic": "Policy",
+   "kind": "Report",
+   "summary": "The White House issued NSPM-19, ordering federal civilian agencies to scan and harden internet-facing systems and prepare for simultaneous cross-agency incidents."
+  },
   {
    "id": "2131466959531442389",
    "handle": "OpenAI",
@@ -10,6 +40,16 @@
    "topic": "Models",
    "kind": "Official",
    "summary": "OpenAI is rolling out GPT-6.3 Astra, which it says sets the frontier in coding, visual design and professional work, with more usage for Plus, Pro and Business users."
+  },
+  {
+   "id": "2131458910078873619",
+   "handle": "michellechen",
+   "name": "michelle",
+   "url": "https://x.com/michellechen/status/2131458910078873619",
+   "posted": "2026-12-12T00:09:39+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Cloudflare's Clef 2 decision models are out, described as smarter and twice as fast, with higher scores than rival decision models on most public benchmarks."
   },
   {
    "id": "2131332510487388328",
@@ -22,34 +62,14 @@
    "summary": "IndiaAI introduced nine startups in the second cohort of its global acceleration programme, run with Station F and HEC Paris, spanning deep tech, healthcare, fintech, climate and enterprise."
   },
   {
-   "id": "2131199364970287523",
-   "handle": "saranormous",
-   "name": "Sarah Guo",
-   "url": "https://x.com/saranormous/status/2131199364970287523",
-   "posted": "2026-12-11T06:58:19+05:30",
-   "topic": "Policy",
-   "kind": "Report",
-   "summary": "Investor Sarah Guo argues that widening the new TRACE Act, which would register users of powerful Chinese AI models, to all open models would leave AI rentable from only a few firms."
-  },
-  {
-   "id": "2131129311134650805",
-   "handle": "OpenAI",
-   "name": "OpenAI",
-   "url": "https://x.com/OpenAI/status/2131129311134650805",
-   "posted": "2026-12-11T02:19:56+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "OpenAI says GPT-6.2 Astra wrote its own software to turn raw cryo-electron microscopy images into a 3D protein map in hours, work that usually takes weeks."
-  },
-  {
-   "id": "2131093729130025196",
-   "handle": "mboverell",
-   "name": "Mike Overell",
-   "url": "https://x.com/mboverell/status/2131093729130025196",
-   "posted": "2026-12-10T23:58:33+05:30",
+   "id": "2131134938934124764",
+   "handle": "Google",
+   "name": "Google",
+   "url": "https://x.com/Google/status/2131134938934124764",
+   "posted": "2026-12-11T02:42:18+05:30",
    "topic": "AI",
    "kind": "Official",
-   "summary": "Claude Duet has left research preview. Through January 8, Pro, Max, Ultra and Team users get $500 in weekly credit to try the background agent."
+   "summary": "Google's Search Live now shows visual responses on screen during voice conversations, such as step-by-step guides, comparisons and web links, using Gemini 4 Live."
   },
   {
    "id": "2131077830750732795",
@@ -70,26 +90,6 @@
    "topic": "Models",
    "kind": "Official",
    "summary": "Google DeepMind released Gemini Transcribe 1 and Transcribe Live 1, speech-to-text models for voice agents and long recordings such as calls and meetings."
-  },
-  {
-   "id": "2131059553689280603",
-   "handle": "MicrosoftAI",
-   "name": "Microsoft AI",
-   "url": "https://x.com/MicrosoftAI/status/2131059553689280603",
-   "posted": "2026-12-10T21:42:45+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Microsoft says MAI Code 2.1 ranks sixth on the AA Coding Index, matching GPT-6.2 Astra at a tenth of the cost per task. It is coming to GitHub Copilot and Microsoft Foundry."
-  },
-  {
-   "id": "2130973845553090665",
-   "handle": "JeanRemiKing",
-   "name": "Jean-Rémi King",
-   "url": "https://x.com/JeanRemiKing/status/2130973845553090665",
-   "posted": "2026-12-10T16:02:11+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "Meta researchers introduced Brain Perception Decoder, a model that reconstructs long-form video, sound and language from the brain activity of four volunteers."
   }
  ]
 }

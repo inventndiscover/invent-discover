@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-12T22:28:35+05:30",
+ "REFRESHED": "2026-12-13T22:28:38+05:30",
  "EVENTS_RAW": [
   {
    "tags": [
@@ -28,222 +28,6 @@
    "url": "https://foundercal.com/events/e-summit-2026-iit-bombay",
    "org": "E-Cell IIT Bombay",
    "desc": "The 22nd edition of IIT Bombay's student-run entrepreneurship conference, with a pitch competition, a startup expo, the I-Hack hackathon and workshops."
-  },
-  {
-   "id": "founders-running-club-dec12",
-   "title": "Founders Running Club :: Mumbai",
-   "cat": "Startup",
-   "tags": [
-    "Founders",
-    "Running",
-    "Networking"
-   ],
-   "area": "Bandra West",
-   "venue": "Carter Road Amphitheatre",
-   "start": "2026-12-12T06:30",
-   "end": null,
-   "timeNote": "End time not listed",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free",
-   "aud": [
-    "Founder",
-    "Professional"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/founders-running-club-mumbai/100001394837349059",
-   "org": "Founders Running Club",
-   "access": "open",
-   "desc": "An early-morning group run along Carter Road for founders and startup people, followed by informal networking."
-  },
-  {
-   "id": "esummit-genai-workshop-iitb",
-   "title": "E-Summit'26 Workshop: Generative AI Unleashed with Google Cloud",
-   "cat": "AI",
-   "tags": [
-    "GenAI",
-    "Workshop",
-    "Google Cloud"
-   ],
-   "area": "Powai",
-   "venue": "IIT Bombay, Powai",
-   "start": "2026-12-12T09:00",
-   "end": "11:00",
-   "fmt": "Offline",
-   "price": 1999,
-   "priceNote": "Workshop pass ₹1,999 via AllEvents",
-   "aud": [
-    "Student",
-    "Developer",
-    "Creator"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/e-summit26-workshop-generative-ai-unleashed-hands-on-with-google-cloud-e-cell-iit-bombay-tickets/80002934487451",
-   "org": "E-Cell IIT Bombay",
-   "access": "open",
-   "desc": "A hands-on workshop guided by Google Cloud on using generative AI to learn faster and build practical things. Aimed at students, creators and working professionals."
-  },
-  {
-   "id": "esummit-ai-native-startup-microsoft",
-   "title": "E-Summit'26 Workshop: Build an AI-Native Startup on Cloud (Microsoft)",
-   "cat": "Startup",
-   "tags": [
-    "AI startups",
-    "Cloud",
-    "Workshop"
-   ],
-   "area": "Powai",
-   "venue": "IIT Bombay, Powai",
-   "start": "2026-12-12T09:00",
-   "end": "11:00",
-   "fmt": "Offline",
-   "price": 1999,
-   "priceNote": "Workshop pass ₹1,999 via AllEvents",
-   "aud": [
-    "Student",
-    "Founder",
-    "Developer"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/e-summit26-workshop-build-an-ai-native-startup-on-cloud-from-idea-to-scale-microsoft-tickets/80003014967873",
-   "org": "E-Cell IIT Bombay",
-   "access": "open",
-   "desc": "A two-hour E-Summit workshop with Microsoft guidance on taking an idea to a scalable AI-native startup on the cloud, aimed at student founders and builders."
-  },
-  {
-   "id": "claude-in-action-mumbai",
-   "title": "Claude in Action: A Hands-on AI Workshop",
-   "cat": "AI",
-   "tags": [
-    "Claude",
-    "AI Workshop",
-    "Productivity"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue shared with registered attendees",
-   "start": "2026-12-12T10:00",
-   "end": "13:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free entry",
-   "aud": [
-    "Student",
-    "Professional",
-    "Developer"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/claude-in-action-a-hands-on-ai-workshop/4700031093432810",
-   "org": "Community-driven initiative",
-   "access": "approval",
-   "desc": "A free in-person, hands-on introduction to using Claude for everyday work, with Claude Code, Artifacts, Projects and agent workflows. Attendees should bring a laptop; no prior experience needed.",
-   "also": "Luma"
-  },
-  {
-   "id": "genai-unleashed-iitb-26",
-   "title": "Generative AI Unleashed by Google Cloud @IIT B",
-   "cat": "AI",
-   "tags": [
-    "GenAI",
-    "Workshop",
-    "Students"
-   ],
-   "area": "Powai",
-   "venue": "CSRE Building, IIT Bombay",
-   "start": "2026-12-12T11:00",
-   "end": "13:00",
-   "fmt": "In person",
-   "price": null,
-   "priceNote": "Price not stated on the page",
-   "aud": [
-    "Student",
-    "Developer",
-    "Founder"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/generative-ai-unleashed-by-google-cloud-iit-b/3900031011921736",
-   "org": "Google Cloud (presenter) at IIT Bombay",
-   "access": "open",
-   "desc": "A two-hour session on how generative AI tools work and how to get dependable results from them. Shows how to apply them in studies, jobs or startups.",
-   "also": "AllEvents (E-Summit workshop listing)"
-  },
-  {
-   "id": "echai-how-founders-use-ai-dec12",
-   "title": "How Founders Use AI (eChai Mumbai)",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "founders",
-    "meetup"
-   ],
-   "area": "Andheri East",
-   "venue": "DevX Dynasty, Dynasty Business Park, J B Nagar",
-   "start": "2026-12-12T11:00",
-   "end": "13:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free",
-   "aud": [
-    "Student",
-    "Professional",
-    "Developer"
-   ],
-   "src": "Organiser site",
-   "url": "https://echai.ventures/events/how-founders-use-ai-dec-12-2026",
-   "org": "eChai Ventures",
-   "access": "open",
-   "desc": "Founders and operators compare the AI tools they use for coding, product, marketing, sales and operations, including what they have dropped."
-  },
-  {
-   "id": "lakehouse-lagers-legends-dec12",
-   "title": "Lakehouse, Lagers & Legends: Databricks Lakebase",
-   "cat": "Tech",
-   "tags": [
-    "Data engineering",
-    "Databricks",
-    "Postgres"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue shared after RSVP",
-   "start": "2026-12-12T12:00",
-   "end": "15:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; lunch and drinks provided",
-   "aud": [
-    "Developer"
-   ],
-   "src": "AllEvents",
-   "also": "Luma",
-   "url": "https://allevents.in/mumbai/lakehouse-lagers-and-legends-mumbai-databricks-lakebase-serverless-postgres-zero-etl-and-instant-bra/4700031205663344",
-   "org": "Lakehouse, Lagers & Legends",
-   "access": "open",
-   "desc": "A community meetup on Databricks Lakebase, a serverless Postgres service, with a live demo, use cases such as AI agent memory, Q&A and networking."
-  },
-  {
-   "id": "rca-meet-mumbai-dec12",
-   "title": "Meet the Royal College of Art in Mumbai",
-   "cat": "Education",
-   "tags": [
-    "Design",
-    "Art",
-    "Postgraduate study"
-   ],
-   "area": "Andheri East",
-   "venue": "ICONIQA Hotel Mumbai International Airport",
-   "start": "2026-12-12T17:00",
-   "end": "20:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; pre-booking essential",
-   "aud": [
-    "Student",
-    "Creator"
-   ],
-   "src": "Official event site",
-   "url": "https://www.rca.ac.uk/news-and-events/events/meet-the-royal-college-of-art-Mumbai/",
-   "org": "Royal College of Art",
-   "access": "open",
-   "desc": "An in-person session for people considering postgraduate study in art and design at the RCA, with a presentation, questions and a creative workshop. For ages 18 and over."
   },
   {
    "id": "voice-ai-60db-mumbai",
@@ -536,6 +320,33 @@
    "desc": "A one-day conclave on AI's role in Indian business, with transformation sessions, an innovation showcase, networking and an awards segment."
   },
   {
+   "id": "mug-mongodb-agentic-dec20",
+   "title": "MUG Mumbai: Building Agentic AI Apps with MongoDB",
+   "cat": "AI",
+   "tags": [
+    "MongoDB",
+    "Agentic AI",
+    "RAG"
+   ],
+   "area": "Mumbai",
+   "venue": "ITM Institute of Design and Media",
+   "start": "2026-12-20T10:00",
+   "end": "14:00",
+   "fmt": "In person",
+   "price": 0,
+   "priceNote": "Free; confirmed registration needed",
+   "aud": [
+    "Developer",
+    "Student"
+   ],
+   "src": "AllEvents",
+   "also": "Techsnap",
+   "url": "https://allevents.in/mumbai/mug-mumbai-building-agentic-ai-apps-with-mongodb/4700031244209358",
+   "org": "MongoDB User Group Mumbai",
+   "access": "approval",
+   "desc": "A developer meetup on building modern and agentic AI apps with MongoDB, including a talk on apps that can answer questions about videos, followed by lunch."
+  },
+  {
    "id": "klaudepod-12-cybersecurity-dec20",
    "title": "Neuralarc KlaudePod 12: Cybersecurity",
    "cat": "AI",
@@ -587,6 +398,32 @@
    "org": "Founders X Investors",
    "access": "open",
    "desc": "An evening where early-stage founders pitch to investors, with passes for attendees and for pitching startups."
+  },
+  {
+   "id": "founders-investors-mixer-dec20",
+   "title": "Founders & Investors Mixer (Mumbai)",
+   "cat": "Startup",
+   "tags": [
+    "Networking",
+    "AI startups",
+    "Investors"
+   ],
+   "area": "Bandra West",
+   "venue": "Cafe in Bandra West (address shared after approval)",
+   "start": "2026-12-20T17:00",
+   "end": "20:00",
+   "fmt": "In person",
+   "price": 0,
+   "priceNote": "Free entry; food and drinks paid separately",
+   "aud": [
+    "Founder",
+    "Developer"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/founders-and-investors-mixer-mumbai/4700031282048433",
+   "org": "PATHSDATA",
+   "access": "approval",
+   "desc": "A small, pitch-free evening for up to 20 AI startup founders, tech leads and investors, with open discussion on what investors look for."
   },
   {
    "id": "iitb-generative-ai-dec22",
@@ -905,6 +742,33 @@
    "org": "PROSYNC INFOTECH PRIVATE LIMITED",
    "access": "open",
    "desc": "A paid one-day summit on using AI in e-commerce businesses."
+  },
+  {
+   "id": "ie-university-shaping-future-jan23",
+   "title": "IE University: Shaping the Future of Education and Careers",
+   "cat": "Education",
+   "tags": [
+    "Careers",
+    "Panels",
+    "Networking"
+   ],
+   "area": "Bandra West",
+   "venue": "Taj Lands End, Bandstand",
+   "start": "2027-01-23T10:00",
+   "end": "14:00",
+   "fmt": "In person",
+   "price": 0,
+   "priceNote": "Listed as free",
+   "aud": [
+    "Student",
+    "Professional",
+    "Founder"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/ie-university-shaping-the-future-education-careers-and-the-next-generation/100002005972348293",
+   "org": "IE India",
+   "access": "open",
+   "desc": "A morning of talks, panels and lunch on how AI and changing work are reshaping education, careers and entrepreneurship for young people."
   }
  ],
  "QUEUE_RAW": [
@@ -1329,9 +1193,9 @@
    "cat": "Tech",
    "area": "Navi Mumbai",
    "src": "Techsnap",
-   "url": "https://techsnap.in/events/city/mumbai",
+   "url": "https://techsnap.in/events/stripe-community-navi-mumbai-launch-building-software-in-the-age-of-ai-a4ace6ff",
    "access": "open",
-   "why": "Only an aggregator states 20 Dec; not on the Stripe Community events page.",
+   "why": "Only an aggregator states 20 Dec (11 am); not on the Stripe Community events page.",
    "conf": {
     "date": 45,
     "place": 40,
@@ -1345,9 +1209,9 @@
    "cat": "Tech",
    "area": "Mumbai",
    "src": "Techsnap",
-   "url": "https://techsnap.in/events/city/mumbai",
+   "url": "https://techsnap.in/events/unleash-the-power-of-atlassian-ai-7c7aa7a7",
    "access": "open",
-   "why": "Only an aggregator states 19 Dec; organiser page showed no listing.",
+   "why": "Only an aggregator states 19 Dec (10:30 am); organiser page could not be found.",
    "conf": {
     "date": 50,
     "place": 20,
@@ -1361,9 +1225,9 @@
    "cat": "Tech",
    "area": "Mumbai",
    "src": "Techsnap",
-   "url": "https://techsnap.in/events/city/mumbai",
+   "url": "https://techsnap.in/events/mumbai-ai-build-connect-with-elastic-search-observability-and-security-b25dc557",
    "access": "open",
-   "why": "Only an aggregator states 16 Jan; no organiser page found.",
+   "why": "Three aggregators state 16 Jan, 10 am; the organiser's Luma page could not be opened.",
    "conf": {
     "date": 50,
     "place": 20,
@@ -1372,68 +1236,116 @@
    "hint": "2027-01-16"
   },
   {
-   "qid": "q-beyond-ai-agents-dec13",
-   "title": "Beyond AI Agents: The AI Stack for PMs",
-   "cat": "AI",
-   "area": "Andheri East",
-   "src": "Web search",
-   "url": "https://oazis.app/en/event/beyond-ai-agents-the-ai-stack-for-pms",
+   "qid": "q-hellopm-dec19",
+   "title": "The HelloPM Meetup: Mumbai Edition",
+   "cat": "UX",
+   "area": "Lower Parel",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/events/the-hellopm-meetup-mumbai-edition-3e4d9696",
    "access": "open",
-   "why": "Only aggregators state 13 Dec, 1 PM at Marol; organiser page not opened.",
+   "why": "Only an aggregator states 19 Dec (2 pm); organiser page could not be found.",
    "conf": {
     "date": 60,
-    "place": 80,
-    "category": 92
+    "place": 85,
+    "category": 90
    },
-   "hint": "2026-12-13"
+   "hint": "2026-12-19"
   },
   {
-   "qid": "q-mug-agentic-dec20",
-   "title": "MUG Mumbai: Building Agentic AI Apps with MongoDB",
+   "qid": "q-startups-meetup-seawoods-dec18",
+   "title": "Startups Meetup: Entrepreneurs, Founders, Investors",
+   "cat": "Startup",
+   "area": "Navi Mumbai",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/events/startups-meetup-entrepreneurs-founders-investors-senior-management-770a1b05",
+   "access": "open",
+   "why": "Only an aggregator states 18 Dec.",
+   "conf": {
+    "date": 50,
+    "place": 75,
+    "category": 75
+   },
+   "hint": "2026-12-18"
+  },
+  {
+   "qid": "q-codesummit-rait",
+   "title": "Codesummit 3.0 National Coding Competition (RAIT)",
+   "cat": "Tech",
+   "area": "Navi Mumbai",
+   "src": "Unstop (via Techsnap)",
+   "url": "https://techsnap.in/events/codesummit-3-0-national-level-coding-competition-e872dc17",
+   "access": "open",
+   "why": "Sources disagree on the first round: 18 Dec (aggregator) or 28 Dec (college chapter page).",
+   "conf": {
+    "date": 40,
+    "place": 60,
+    "category": 90
+   },
+   "hint": "2026-12-18"
+  },
+  {
+   "qid": "q-codathon-ict-dec18",
+   "title": "Codathon (Institute of Chemical Technology)",
+   "cat": "Tech",
+   "area": "Mumbai",
+   "src": "Unstop (via Techsnap)",
+   "url": "https://techsnap.in/events/codathon-5ce4483b",
+   "access": "open",
+   "why": "Organiser page showed no date or venue; only an aggregator states 18 Dec.",
+   "conf": {
+    "date": 50,
+    "place": 40,
+    "category": 90
+   },
+   "hint": "2026-12-18"
+  },
+  {
+   "qid": "q-ai-agents-build-circle-dec27",
+   "title": "AI Agents Build Circle | Mumbai",
    "cat": "AI",
    "area": "Mumbai",
-   "src": "Techsnap",
-   "url": "https://techsnap.in/events/city/mumbai",
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/ai-agents-build-circle-mumbai/4700031150854432",
    "access": "open",
-   "why": "Only aggregators state 20 Dec; no organiser page found.",
+   "why": "Page says the meetup is only proposed until a host and venue are confirmed.",
    "conf": {
     "date": 55,
     "place": 20,
     "category": 95
    },
-   "hint": "2026-12-20"
+   "hint": "2026-12-27"
   }
  ],
  "RUNS": [
   {
    "src": "AllEvents",
-   "what": "Category and area pages (AI, data-science, technology, startups, investors and others)",
-   "found": 16,
-   "pub": 2,
-   "review": 0,
-   "dup": 8,
-   "skip": 6,
-   "note": "Pages loaded; only the startups page had December listings, most others were October copies. Added Zoho Mumbai Connect and Global Startups Club (26 Dec, merged with WFC Entrepreneurs Meet)."
+   "what": "AI, technology, data-science, entrepreneurship and business pages",
+   "found": 25,
+   "pub": 3,
+   "review": 1,
+   "dup": 7,
+   "skip": 14,
+   "note": "Pages loaded; data-science, entrepreneurship and business were October copies. Added MongoDB meetup (20 Dec), Founders & Investors Mixer (20 Dec), IE University event (23 Jan)."
   },
   {
    "src": "dev.events",
-   "what": "Mumbai, tech and meetups listing pages",
+   "what": "Mumbai, meetups and VR listing pages",
    "found": 5,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 5,
-   "note": "Pages loaded. Everything listed is in late January 2027 or later (beyond 45 days), or online."
+   "note": "Pages loaded. Listed events were online or after the 45-day window."
   },
   {
    "src": "Luma",
-   "what": "Mumbai listing and event pages surfaced by search",
-   "found": 3,
+   "what": "Mumbai listing and one event page",
+   "found": 1,
    "pub": 0,
    "review": 0,
-   "dup": 1,
-   "skip": 2,
-   "note": "Pages loaded (city listing was an October copy). Removed Fetch.ai meetup: its Luma page says registration is closed."
+   "dup": 0,
+   "skip": 1,
+   "note": "Pages loaded but were old copies with nothing new."
   },
   {
    "src": "hiddenevents",
@@ -1443,17 +1355,17 @@
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search returned no hiddenevents.online pages, so it could not be fetched this run."
+   "note": "Not fetched this run; search did not surface a useful listing."
   },
   {
    "src": "web search",
-   "what": "Searches plus CNCF, Techsnap, Oazis, AllAI and organiser pages",
-   "found": 7,
-   "pub": 1,
-   "review": 2,
-   "dup": 0,
-   "skip": 4,
-   "note": "Added Cloud Native Thane (19 Dec). Unstop pages loaded without event details. Ended events removed: Clean Architecture Masterclass, MV Day Healthcare."
+   "what": "Techsnap, AI Lounge, AllAI, Unstop, college and organiser pages",
+   "found": 12,
+   "pub": 0,
+   "review": 4,
+   "dup": 6,
+   "skip": 2,
+   "note": "Most pages loaded; Unstop showed no details and some organiser links were refused. Removed 8 ended events."
   }
  ],
  "COMMUNITIES": [
@@ -1702,6 +1614,41 @@
    ],
    "area": "Thane",
    "url": "https://ocgroups.dev/cncf/group/cncfthane"
+  },
+  {
+   "id": "mongodb-user-group-mumbai",
+   "name": "MongoDB User Group Mumbai",
+   "org": "MongoDB User Group Mumbai",
+   "focus": "Developer user group running meetups on building apps with MongoDB.",
+   "cats": [
+    "AI",
+    "Tech"
+   ],
+   "area": "Mumbai",
+   "url": "https://allevents.in/mumbai/mug-mumbai-building-agentic-ai-apps-with-mongodb/4700031244209358"
+  },
+  {
+   "id": "pathsdata",
+   "name": "PATHSDATA",
+   "org": "PATHSDATA",
+   "focus": "AWS consulting partner hosting a networking evening for AI founders and investors.",
+   "cats": [
+    "Startup",
+    "AI"
+   ],
+   "area": "Bandra West",
+   "url": "https://allevents.in/mumbai/founders-and-investors-mixer-mumbai/4700031282048433"
+  },
+  {
+   "id": "ie-india",
+   "name": "IE India",
+   "org": "IE India",
+   "focus": "Organiser of IE University's education and careers event in Mumbai.",
+   "cats": [
+    "Education"
+   ],
+   "area": "Bandra West",
+   "url": "https://allevents.in/mumbai/ie-university-shaping-the-future-education-careers-and-the-next-generation/100002005972348293"
   }
  ]
 }
