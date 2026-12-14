@@ -1,6 +1,26 @@
 {
- "REFRESHED": "2026-12-13T21:56:47+05:30",
+ "REFRESHED": "2026-12-14T21:52:25+05:30",
  "SIGNALS": [
+  {
+   "id": "2132452693746864478",
+   "handle": "deepseek_ai",
+   "name": "DeepSeek",
+   "url": "https://x.com/deepseek_ai/status/2132452693746864478",
+   "posted": "2026-12-14T17:58:35+05:30",
+   "topic": "Open models",
+   "kind": "Official",
+   "summary": "DeepSeek released V4.1-Flash-1214 across web, app and API, saying it has stronger agent abilities and completes tasks faster, with no change to API calls."
+  },
+  {
+   "id": "2132430535959933248",
+   "handle": "mati",
+   "name": "Mati Staniszewski",
+   "url": "https://x.com/mati/status/2132430535959933248",
+   "posted": "2026-12-14T16:30:33+05:30",
+   "topic": "India",
+   "kind": "Official",
+   "summary": "ElevenLabs co-founder Mati Staniszewski says the voice AI company has opened its first office in India, in Bengaluru, and is hiring."
+  },
   {
    "id": "2131805215082828086",
    "handle": "kimmonismus",
@@ -52,44 +72,14 @@
    "summary": "Cloudflare's Clef 2 decision models are out, described as smarter and twice as fast, with higher scores than rival decision models on most public benchmarks."
   },
   {
-   "id": "2131332510487388328",
-   "handle": "OfficialINDIAai",
-   "name": "IndiaAI",
-   "url": "https://x.com/OfficialINDIAai/status/2131332510487388328",
-   "posted": "2026-12-11T15:47:23+05:30",
-   "topic": "India",
+   "id": "2131443078518972906",
+   "handle": "Cloudflare",
+   "name": "Cloudflare",
+   "url": "https://x.com/Cloudflare/status/2131443078518972906",
+   "posted": "2026-12-11T23:06:44+05:30",
+   "topic": "Tech",
    "kind": "Official",
-   "summary": "IndiaAI introduced nine startups in the second cohort of its global acceleration programme, run with Station F and HEC Paris, spanning deep tech, healthcare, fintech, climate and enterprise."
-  },
-  {
-   "id": "2131134938934124764",
-   "handle": "Google",
-   "name": "Google",
-   "url": "https://x.com/Google/status/2131134938934124764",
-   "posted": "2026-12-11T02:42:18+05:30",
-   "topic": "AI",
-   "kind": "Official",
-   "summary": "Google's Search Live now shows visual responses on screen during voice conversations, such as step-by-step guides, comparisons and web links, using Gemini 4 Live."
-  },
-  {
-   "id": "2131077830750732795",
-   "handle": "AnthropicAI",
-   "name": "Anthropic",
-   "url": "https://x.com/AnthropicAI/status/2131077830750732795",
-   "posted": "2026-12-10T22:55:23+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "Anthropic published what nearly 500,000 people in 180 countries said about how AI is changing their lives, along with 187,098 transcripts shared with permission."
-  },
-  {
-   "id": "2131074195765227562",
-   "handle": "GoogleDeepMind",
-   "name": "Google DeepMind",
-   "url": "https://x.com/GoogleDeepMind/status/2131074195765227562",
-   "posted": "2026-12-10T22:40:56+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Google DeepMind released Gemini Transcribe 1 and Transcribe Live 1, speech-to-text models for voice agents and long recordings such as calls and meetings."
+   "summary": "Cloudflare says newly disclosed cryptographic weaknesses make the move to post-quantum encryption urgent, and browsers will start rejecting P-256 CA keys from March 2027."
   }
  ]
 }

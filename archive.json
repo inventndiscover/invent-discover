@@ -723,6 +723,37 @@
   "desc": "A developer-ecosystem event in Mumbai focused on coding agents, agentic AI and generative-AI productivity tools.",
   "firstSeen": "2026-11-08"
  },
+ "drupalasia-connect-jan28": {
+  "id": "drupalasia-connect-jan28",
+  "title": "DrupalAsia Connect India 2027",
+  "cat": "Tech",
+  "tags": [
+   "Open source",
+   "Drupal",
+   "AI",
+   "Conference"
+  ],
+  "area": "Powai",
+  "venue": "IIT Bombay",
+  "start": "2027-01-28",
+  "end": null,
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Paid; rates on the official ticket page",
+  "aud": [
+   "Developer",
+   "Professional",
+   "Student"
+  ],
+  "src": "Official event site",
+  "url": "https://drupalasia.org/",
+  "org": "DrupalAsia Steering Committee",
+  "access": "open",
+  "desc": "A three-day open-source conference with an AI summit, a Drupal conference day and a contribution day.",
+  "endDate": "2027-01-30",
+  "timeNote": "Daily timings not stated",
+  "firstSeen": "2026-12-15"
+ },
  "e-summit-iitb-2026": {
   "tags": [
    "Pitch",
@@ -1225,6 +1256,33 @@
   "desc": "A two-hour hands-on session where attendees learn the basics of agentic AI and build their own business AI agent on the Fetch platform. No coding needed; bring a laptop.",
   "firstSeen": "2026-12-10"
  },
+ "founder-networking-borivali-dec19": {
+  "id": "founder-networking-borivali-dec19",
+  "title": "Founder Networking Event: Mumbai Offline Chapter Connect",
+  "cat": "Startup",
+  "tags": [
+   "Networking",
+   "Founders",
+   "Mentorship"
+  ],
+  "area": "Borivali West",
+  "venue": "Nuvola Cafe, Shimpoli Road",
+  "start": "2026-12-19T17:00",
+  "end": "19:00",
+  "fmt": "Offline",
+  "price": 600,
+  "priceNote": "₹600 plus fees",
+  "aud": [
+   "Founder",
+   "Professional"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/founder-networking-event-mumbai-offline-chapter-connect-tickets/80002235424448",
+  "org": "Primewise Founders Club",
+  "access": "open",
+  "desc": "A networking evening for founders, business leaders and investors, with room for collaborations, referrals and mentorship.",
+  "firstSeen": "2026-12-15"
+ },
  "founders-investors-d2c-dec6": {
   "id": "founders-investors-d2c-dec6",
   "title": "The Founders X Investors Pitch: D2C Edition",
@@ -1304,6 +1362,34 @@
   "access": "open",
   "desc": "A small, curated networking morning where Mumbai startup founders meet investors, accelerators and mentors face to face. It is part of a two-city October series with Pune.",
   "firstSeen": "2026-10-20"
+ },
+ "founders-mixer-devx-dec19": {
+  "id": "founders-mixer-devx-dec19",
+  "title": "Founders Mixer (Mumbai)",
+  "cat": "Startup",
+  "tags": [
+   "Networking",
+   "Founders",
+   "Investors"
+  ],
+  "area": "Andheri East",
+  "venue": "DevX, Andheri-Kurla Road, J B Nagar",
+  "start": "2026-12-19T17:00",
+  "end": "20:00",
+  "fmt": "Offline",
+  "price": 800,
+  "priceNote": "₹800, paid only if approved; another listing shows ₹700",
+  "aud": [
+   "Founder",
+   "Professional"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/founders-mixer-mumbai-tickets/80008769289297",
+  "org": "Entrepreneurs Arch",
+  "access": "approval",
+  "desc": "A small, application-based evening where founders, CXOs and investors meet through guided introductions and open networking.",
+  "also": "Listed a second time as Entrepreneur's Mixer (Mumbai)",
+  "firstSeen": "2026-12-15"
  },
  "founders-running-club-dec12": {
   "id": "founders-running-club-dec12",
@@ -2137,6 +2223,35 @@
   "desc": "A two-day Web3 conference for builders, founders and investors held just before Devcon in Mumbai. Student passes include workshop access and hackathon eligibility.",
   "firstSeen": "2026-09-30"
  },
+ "jai-hind-esummit-jan15": {
+  "id": "jai-hind-esummit-jan15",
+  "title": "Jai Hind College E-Summit",
+  "cat": "Startup",
+  "tags": [
+   "Students",
+   "Entrepreneurship",
+   "Competitions"
+  ],
+  "area": "Churchgate",
+  "venue": "Jai Hind College",
+  "start": "2027-01-15",
+  "end": null,
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Fee not shown on the site",
+  "aud": [
+   "Student",
+   "Founder"
+  ],
+  "src": "Official event site",
+  "url": "https://www.jaihindesummit.com/2026-27",
+  "org": "Jai Hind College E-Cell",
+  "access": "open",
+  "desc": "A two-day student entrepreneurship summit run by the college's E-Cell and Skill Hub.",
+  "endDate": "2027-01-16",
+  "timeNote": "Daily timings not shown",
+  "firstSeen": "2026-12-15"
+ },
  "klaudepod-12-cybersecurity-dec20": {
   "id": "klaudepod-12-cybersecurity-dec20",
   "title": "Neuralarc KlaudePod 12: Cybersecurity",
@@ -2414,6 +2529,35 @@
   "access": "open",
   "desc": "A year-end in-person gathering of Mumbai's tech and builder communities.",
   "firstSeen": "2026-11-21"
+ },
+ "mumbai-gallery-weekend-2027": {
+  "id": "mumbai-gallery-weekend-2027",
+  "title": "Mumbai Gallery Weekend 2027",
+  "cat": "Art",
+  "tags": [
+   "Galleries",
+   "Exhibitions",
+   "Art walk"
+  ],
+  "area": "South Mumbai",
+  "venue": "Participating galleries across Mumbai",
+  "start": "2027-01-14T12:00",
+  "end": "20:00",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Entry fee not stated on the site",
+  "aud": [
+   "Student",
+   "Designer",
+   "Creator"
+  ],
+  "src": "Official event site",
+  "url": "https://www.mumbaigalleryweekend.com/",
+  "org": "Mumbai Gallery Association",
+  "access": "open",
+  "desc": "Four days when participating galleries across the city open their exhibitions to visitors, 12 to 8 pm.",
+  "endDate": "2027-01-17",
+  "firstSeen": "2026-12-15"
  },
  "mumbai-meets-ai-06": {
   "id": "mumbai-meets-ai-06",
@@ -2748,6 +2892,35 @@
   "access": "approval",
   "desc": "A ProductTank Mumbai edition on building AI products people trust, with a panel, live Q&A and networking for PMs, designers, founders and developers.",
   "firstSeen": "2026-12-10"
+ },
+ "quasar-5-hackathon-jan23": {
+  "id": "quasar-5-hackathon-jan23",
+  "title": "QUASAR 5.0: 36-Hour Hackathon",
+  "cat": "Tech",
+  "tags": [
+   "Hackathon",
+   "Students",
+   "Prizes"
+  ],
+  "area": "Sion East",
+  "venue": "VPPCOE & VA Campus, Sion",
+  "start": "2027-01-23",
+  "end": null,
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free; register on Unstop by 21 Dec",
+  "aud": [
+   "Student",
+   "Developer"
+  ],
+  "src": "Official event site",
+  "url": "https://quasar-vppcoe.vercel.app/",
+  "org": "Vasantdada Patil College of Engineering",
+  "access": "approval",
+  "desc": "A 36-hour hackathon for teams of two to four, open to eligible students and working professionals.",
+  "endDate": "2027-01-24",
+  "timeNote": "Start time not shown",
+  "firstSeen": "2026-12-15"
  },
  "rca-meet-mumbai-dec12": {
   "id": "rca-meet-mumbai-dec12",

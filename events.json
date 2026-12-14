@@ -1,61 +1,6 @@
 {
- "REFRESHED": "2026-12-13T22:28:38+05:30",
+ "REFRESHED": "2026-12-14T22:28:43+05:30",
  "EVENTS_RAW": [
-  {
-   "tags": [
-    "Pitch",
-    "Hackathon",
-    "Investors"
-   ],
-   "fmt": "Offline",
-   "aud": [
-    "Founder",
-    "Student"
-   ],
-   "access": "open",
-   "id": "e-summit-iitb-2026",
-   "title": "E-Summit 2026 at IIT Bombay",
-   "cat": "Startup",
-   "area": "Powai",
-   "venue": "IIT Bombay",
-   "start": "2026-12-12",
-   "end": null,
-   "endDate": "2026-12-13",
-   "timeNote": "Time not shown",
-   "price": null,
-   "priceNote": "Pricing not shown on listing",
-   "src": "foundercal (listing)",
-   "url": "https://foundercal.com/events/e-summit-2026-iit-bombay",
-   "org": "E-Cell IIT Bombay",
-   "desc": "The 22nd edition of IIT Bombay's student-run entrepreneurship conference, with a pitch competition, a startup expo, the I-Hack hackathon and workshops."
-  },
-  {
-   "id": "voice-ai-60db-mumbai",
-   "title": "Let's Discuss Voice AI by 60db.ai",
-   "cat": "AI",
-   "tags": [
-    "Voice AI",
-    "Developers",
-    "Workshop"
-   ],
-   "area": "Mumbai",
-   "venue": "Mumbai (venue shared on approval)",
-   "start": "2026-12-13T11:00",
-   "end": "14:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Appears free; not stated explicitly",
-   "aud": [
-    "Developer",
-    "Founder",
-    "Professional"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/lets-discuss-voice-ai-by-60dbai/4700031093433619",
-   "org": "60db.ai",
-   "access": "approval",
-   "desc": "A three-hour interactive session on building low-latency voice AI, taking it from prototype to production, and selling it. Includes live demos and open Q&A."
-  },
   {
    "id": "ai-for-performing-arts-ncpa",
    "title": "AI for the Performing Arts",
@@ -292,6 +237,59 @@
    "org": "OpenSearch Project Mumbai",
    "access": "open",
    "desc": "A community meetup on using OpenSearch for search, analytics, observability and AI applications."
+  },
+  {
+   "id": "founders-mixer-devx-dec19",
+   "title": "Founders Mixer (Mumbai)",
+   "cat": "Startup",
+   "tags": [
+    "Networking",
+    "Founders",
+    "Investors"
+   ],
+   "area": "Andheri East",
+   "venue": "DevX, Andheri-Kurla Road, J B Nagar",
+   "start": "2026-12-19T17:00",
+   "end": "20:00",
+   "fmt": "Offline",
+   "price": 800,
+   "priceNote": "₹800, paid only if approved; another listing shows ₹700",
+   "aud": [
+    "Founder",
+    "Professional"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/founders-mixer-mumbai-tickets/80008769289297",
+   "org": "Entrepreneurs Arch",
+   "access": "approval",
+   "desc": "A small, application-based evening where founders, CXOs and investors meet through guided introductions and open networking.",
+   "also": "Listed a second time as Entrepreneur's Mixer (Mumbai)"
+  },
+  {
+   "id": "founder-networking-borivali-dec19",
+   "title": "Founder Networking Event: Mumbai Offline Chapter Connect",
+   "cat": "Startup",
+   "tags": [
+    "Networking",
+    "Founders",
+    "Mentorship"
+   ],
+   "area": "Borivali West",
+   "venue": "Nuvola Cafe, Shimpoli Road",
+   "start": "2026-12-19T17:00",
+   "end": "19:00",
+   "fmt": "Offline",
+   "price": 600,
+   "priceNote": "₹600 plus fees",
+   "aud": [
+    "Founder",
+    "Professional"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/founder-networking-event-mumbai-offline-chapter-connect-tickets/80002235424448",
+   "org": "Primewise Founders Club",
+   "access": "open",
+   "desc": "A networking evening for founders, business leaders and investors, with room for collaborations, referrals and mentorship."
   },
   {
    "id": "bharat-2-conclave-ai-edition",
@@ -718,6 +716,62 @@
    "timeNote": "Daily timings not stated"
   },
   {
+   "id": "mumbai-gallery-weekend-2027",
+   "title": "Mumbai Gallery Weekend 2027",
+   "cat": "Art",
+   "tags": [
+    "Galleries",
+    "Exhibitions",
+    "Art walk"
+   ],
+   "area": "South Mumbai",
+   "venue": "Participating galleries across Mumbai",
+   "start": "2027-01-14T12:00",
+   "end": "20:00",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Entry fee not stated on the site",
+   "aud": [
+    "Student",
+    "Designer",
+    "Creator"
+   ],
+   "src": "Official event site",
+   "url": "https://www.mumbaigalleryweekend.com/",
+   "org": "Mumbai Gallery Association",
+   "access": "open",
+   "desc": "Four days when participating galleries across the city open their exhibitions to visitors, 12 to 8 pm.",
+   "endDate": "2027-01-17"
+  },
+  {
+   "id": "jai-hind-esummit-jan15",
+   "title": "Jai Hind College E-Summit",
+   "cat": "Startup",
+   "tags": [
+    "Students",
+    "Entrepreneurship",
+    "Competitions"
+   ],
+   "area": "Churchgate",
+   "venue": "Jai Hind College",
+   "start": "2027-01-15",
+   "end": null,
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Fee not shown on the site",
+   "aud": [
+    "Student",
+    "Founder"
+   ],
+   "src": "Official event site",
+   "url": "https://www.jaihindesummit.com/2026-27",
+   "org": "Jai Hind College E-Cell",
+   "access": "open",
+   "desc": "A two-day student entrepreneurship summit run by the college's E-Cell and Skill Hub.",
+   "endDate": "2027-01-16",
+   "timeNote": "Daily timings not shown"
+  },
+  {
    "id": "grand-ecom-ai-summit-jan16",
    "title": "Grand E-com AI Summit 2027",
    "cat": "Startup",
@@ -742,6 +796,34 @@
    "org": "PROSYNC INFOTECH PRIVATE LIMITED",
    "access": "open",
    "desc": "A paid one-day summit on using AI in e-commerce businesses."
+  },
+  {
+   "id": "quasar-5-hackathon-jan23",
+   "title": "QUASAR 5.0: 36-Hour Hackathon",
+   "cat": "Tech",
+   "tags": [
+    "Hackathon",
+    "Students",
+    "Prizes"
+   ],
+   "area": "Sion East",
+   "venue": "VPPCOE & VA Campus, Sion",
+   "start": "2027-01-23",
+   "end": null,
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free; register on Unstop by 21 Dec",
+   "aud": [
+    "Student",
+    "Developer"
+   ],
+   "src": "Official event site",
+   "url": "https://quasar-vppcoe.vercel.app/",
+   "org": "Vasantdada Patil College of Engineering",
+   "access": "approval",
+   "desc": "A 36-hour hackathon for teams of two to four, open to eligible students and working professionals.",
+   "endDate": "2027-01-24",
+   "timeNote": "Start time not shown"
   },
   {
    "id": "ie-university-shaping-future-jan23",
@@ -769,6 +851,36 @@
    "org": "IE India",
    "access": "open",
    "desc": "A morning of talks, panels and lunch on how AI and changing work are reshaping education, careers and entrepreneurship for young people."
+  },
+  {
+   "id": "drupalasia-connect-jan28",
+   "title": "DrupalAsia Connect India 2027",
+   "cat": "Tech",
+   "tags": [
+    "Open source",
+    "Drupal",
+    "AI",
+    "Conference"
+   ],
+   "area": "Powai",
+   "venue": "IIT Bombay",
+   "start": "2027-01-28",
+   "end": null,
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Paid; rates on the official ticket page",
+   "aud": [
+    "Developer",
+    "Professional",
+    "Student"
+   ],
+   "src": "Official event site",
+   "url": "https://drupalasia.org/",
+   "org": "DrupalAsia Steering Committee",
+   "access": "open",
+   "desc": "A three-day open-source conference with an AI summit, a Drupal conference day and a contribution day.",
+   "endDate": "2027-01-30",
+   "timeNote": "Daily timings not stated"
   }
  ],
  "QUEUE_RAW": [
@@ -1061,22 +1173,6 @@
    }
   },
   {
-   "qid": "q-entrepreneur-mixer-dec19",
-   "title": "Entrepreneur's Mixer (Mumbai)",
-   "cat": "Startup",
-   "area": "Mumbai",
-   "src": "StartupGrantsIndia",
-   "url": "https://www.startupgrantsindia.com/events/entrepreneurs-mixer-mumbai-12",
-   "access": "open",
-   "why": "Aggregator says 19 Dec, ₹800; ticket page not confirmed.",
-   "hint": "2026-12-19",
-   "conf": {
-    "date": 60,
-    "place": 50,
-    "category": 85
-   }
-  },
-  {
    "qid": "q-startup-mixer-dec19",
    "title": "Startup Mixer (Mumbai)",
    "cat": "Startup",
@@ -1100,12 +1196,13 @@
    "src": "Techsnap",
    "url": "https://techsnap.in/hackathons/realms-2-0-national-xr-hackathon-cc81d4a8",
    "access": "open",
-   "why": "Event dates not published; the listing gives only an apply-by date of 21 Dec.",
+   "why": "Aggregator gives rounds 7–15 Jan and finale 17–18 Jan 2027 (apply by 21 Dec); organiser page would not load.",
    "conf": {
-    "date": 0,
+    "date": 60,
     "place": 90,
     "category": 98
-   }
+   },
+   "hint": "2027-01-17"
   },
   {
    "qid": "q-tatva-design-dec17",
@@ -1145,15 +1242,15 @@
    "cat": "Climate",
    "area": "Mumbai",
    "src": "Web search",
-   "url": "https://www.freepressjournal.in/mumbai/mumbai-climate-week-2027-to-be-held-from-feb-2226-promises-expanded-climate-action-platform",
+   "url": "https://www.mumbaiclimateweek.com/",
    "access": "open",
-   "why": "News report gives 22-26 Feb 2027, beyond the 45-day window; no event page or venue yet.",
+   "why": "Official site gives 23–26 Feb 2027 at Jio World Convention Centre; beyond the 45-day window.",
    "conf": {
-    "date": 80,
-    "place": 40,
+    "date": 95,
+    "place": 95,
     "category": 98
    },
-   "hint": "2027-02-22"
+   "hint": "2027-02-23"
   },
   {
    "qid": "q-techfest-iitb-2026",
@@ -1163,9 +1260,9 @@
    "src": "Web search",
    "url": "https://community.oneshopai.com/events/techfest-2026-iit-bombay-2f63c954-41bf-4bc2-b594-8109138d06a9",
    "access": "open",
-   "why": "Third-party pages give 16-18 Dec; the official Techfest site could not be read.",
+   "why": "Starts 16 Dec: Techfest's own X post says 16–18 Dec, but it and the official site could not be opened. Please check and approve.",
    "conf": {
-    "date": 65,
+    "date": 85,
     "place": 95,
     "category": 95
    },
@@ -1224,13 +1321,13 @@
    "title": "AI Build & Connect with Elastic (Mumbai)",
    "cat": "Tech",
    "area": "Mumbai",
-   "src": "Techsnap",
-   "url": "https://techsnap.in/events/mumbai-ai-build-connect-with-elastic-search-observability-and-security-b25dc557",
+   "src": "Luma",
+   "url": "https://luma.com/you-s2i9",
    "access": "open",
-   "why": "Three aggregators state 16 Jan, 10 am; the organiser's Luma page could not be opened.",
+   "why": "Organiser's Luma page opened but shows no date; aggregators say 16 Jan, 10 am.",
    "conf": {
-    "date": 50,
-    "place": 20,
+    "date": 60,
+    "place": 30,
     "category": 90
    },
    "hint": "2027-01-16"
@@ -1314,38 +1411,134 @@
     "category": 95
    },
    "hint": "2026-12-27"
+  },
+  {
+   "qid": "q-voice-compliance-dec18",
+   "title": "Enabling CompliantGrowth for Voice AI in India",
+   "cat": "AI",
+   "area": "Mumbai",
+   "src": "AI Lounge",
+   "url": "https://ai.lounge.ai/masterminds/meetups/mumbai",
+   "access": "open",
+   "why": "Only an aggregator states 18 Dec; the event page could not be opened.",
+   "conf": {
+    "date": 50,
+    "place": 30,
+    "category": 85
+   },
+   "hint": "2026-12-18"
+  },
+  {
+   "qid": "q-aws-agents-jan18",
+   "title": "From AI Agents to AI Teams: Agentic AI on AWS",
+   "cat": "AI",
+   "area": "Navi Mumbai",
+   "src": "Meetup (search result)",
+   "url": "https://ai.lounge.ai/masterminds/meetups/mumbai",
+   "access": "open",
+   "why": "Only an aggregator states 18 Jan 2027; student group meetup at New Horizon Institute.",
+   "conf": {
+    "date": 55,
+    "place": 50,
+    "category": 90
+   },
+   "hint": "2027-01-18"
+  },
+  {
+   "qid": "q-aigrcs-jan21",
+   "title": "AI GRCS Summit India 2027",
+   "cat": "AI",
+   "area": "Andheri East",
+   "src": "Organiser site",
+   "url": "https://www.aigrcssummit.com/",
+   "access": "open",
+   "why": "Organiser page shows two different dates (21 Jan and 26 Nov 2027).",
+   "conf": {
+    "date": 65,
+    "place": 85,
+    "category": 70
+   },
+   "hint": "2027-01-21"
+  },
+  {
+   "qid": "q-techai-summit-jan23",
+   "title": "TechAI India Summit",
+   "cat": "AI",
+   "area": "Andheri East",
+   "src": "AllAI",
+   "url": "https://allai.events/event/techai-india-summit",
+   "access": "open",
+   "why": "Only aggregators state 23 Jan; organiser page could not be found.",
+   "conf": {
+    "date": 60,
+    "place": 70,
+    "category": 85
+   },
+   "hint": "2027-01-23"
+  },
+  {
+   "qid": "q-hacknova-jan16",
+   "title": "Hacknova'27 2.0",
+   "cat": "Tech",
+   "area": "Navi Mumbai",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/hackathons/hacknova-27-2-0-15164151",
+   "access": "open",
+   "why": "Only an aggregator states 16 Jan (Bharati Vidyapeeth, Kharghar).",
+   "conf": {
+    "date": 55,
+    "place": 70,
+    "category": 90
+   },
+   "hint": "2027-01-16"
+  },
+  {
+   "qid": "q-we4tech-dec26",
+   "title": "We4Tech 6.5",
+   "cat": "Tech",
+   "area": "Matunga",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/events/we4tech-6-5-3bc3e066",
+   "access": "open",
+   "why": "Only an aggregator states 26 Dec; organiser page would not load.",
+   "conf": {
+    "date": 45,
+    "place": 40,
+    "category": 80
+   },
+   "hint": "2026-12-26"
   }
  ],
  "RUNS": [
   {
    "src": "AllEvents",
-   "what": "AI, technology, data-science, entrepreneurship and business pages",
-   "found": 25,
-   "pub": 3,
-   "review": 1,
-   "dup": 7,
-   "skip": 14,
-   "note": "Pages loaded; data-science, entrepreneurship and business were October copies. Added MongoDB meetup (20 Dec), Founders & Investors Mixer (20 Dec), IE University event (23 Jan)."
+   "what": "AI, data, tech, business, startup, investor and education pages",
+   "found": 15,
+   "pub": 2,
+   "review": 0,
+   "dup": 6,
+   "skip": 7,
+   "note": "Listing pages loaded; most were October copies, investors and education were current. Added two founder events (19 Dec). Some existing event pages were refused, so those entries are unchanged."
   },
   {
    "src": "dev.events",
-   "what": "Mumbai, meetups and VR listing pages",
+   "what": "Mumbai, tech and meetups listing pages",
    "found": 5,
-   "pub": 0,
+   "pub": 1,
    "review": 0,
    "dup": 0,
-   "skip": 5,
-   "note": "Pages loaded. Listed events were online or after the 45-day window."
+   "skip": 4,
+   "note": "Pages loaded. Added DrupalAsia Connect (date checked on the official site). Others fall outside the 45-day window."
   },
   {
    "src": "Luma",
-   "what": "Mumbai listing and one event page",
-   "found": 1,
+   "what": "Mumbai listing and event pages",
+   "found": 4,
    "pub": 0,
-   "review": 0,
+   "review": 1,
    "dup": 0,
-   "skip": 1,
-   "note": "Pages loaded but were old copies with nothing new."
+   "skip": 3,
+   "note": "Pages loaded but showed no dates or were old copies; one direct link was refused."
   },
   {
    "src": "hiddenevents",
@@ -1355,17 +1548,17 @@
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Not fetched this run; search did not surface a useful listing."
+   "note": "Not fetched this run; search did not surface the site."
   },
   {
    "src": "web search",
-   "what": "Techsnap, AI Lounge, AllAI, Unstop, college and organiser pages",
-   "found": 12,
-   "pub": 0,
-   "review": 4,
+   "what": "Official sites, Techsnap, AI Lounge, AllAI and organiser pages",
+   "found": 17,
+   "pub": 3,
+   "review": 6,
    "dup": 6,
    "skip": 2,
-   "note": "Most pages loaded; Unstop showed no details and some organiser links were refused. Removed 8 ended events."
+   "note": "Added Gallery Weekend, Jai Hind E-Summit and QUASAR 5.0 from their own sites. Unstop, KonfHub and Techfest pages showed no details. Removed 2 ended events."
   }
  ],
  "COMMUNITIES": [
@@ -1649,6 +1842,39 @@
    ],
    "area": "Bandra West",
    "url": "https://allevents.in/mumbai/ie-university-shaping-the-future-education-careers-and-the-next-generation/100002005972348293"
+  },
+  {
+   "id": "entrepreneurs-arch",
+   "name": "Entrepreneurs Arch",
+   "org": "Entrepreneurs Arch",
+   "focus": "Runs application-based networking mixers for founders and investors.",
+   "cats": [
+    "Startup"
+   ],
+   "area": "Andheri East",
+   "url": "https://allevents.in/mumbai/founders-mixer-mumbai-tickets/80008769289297"
+  },
+  {
+   "id": "primewise-founders-club",
+   "name": "Primewise Founders Club",
+   "org": "Primewise Founders Club",
+   "focus": "Hosts networking meetups for founders and business leaders.",
+   "cats": [
+    "Startup"
+   ],
+   "area": "Borivali West",
+   "url": "https://allevents.in/mumbai/founder-networking-event-mumbai-offline-chapter-connect-tickets/80002235424448"
+  },
+  {
+   "id": "mumbai-gallery-association",
+   "name": "Mumbai Gallery Association",
+   "org": "Mumbai Gallery Association",
+   "focus": "Association of city galleries linked with Mumbai Gallery Weekend.",
+   "cats": [
+    "Art"
+   ],
+   "area": "South Mumbai",
+   "url": "https://www.mumbaigalleryweekend.com/"
   }
  ]
 }
