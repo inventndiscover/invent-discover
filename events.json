@@ -1,58 +1,6 @@
 {
- "REFRESHED": "2026-12-14T22:28:43+05:30",
+ "REFRESHED": "2026-12-16T22:28:44+05:30",
  "EVENTS_RAW": [
-  {
-   "id": "ai-for-performing-arts-ncpa",
-   "title": "AI for the Performing Arts",
-   "cat": "Art",
-   "tags": [
-    "AI",
-    "Performing arts",
-    "Workshop"
-   ],
-   "area": "Nariman Point",
-   "venue": "Little Theatre Foyer, NCPA",
-   "start": "2026-12-14T18:00",
-   "end": "19:30",
-   "fmt": "Offline",
-   "price": 200,
-   "priceNote": "₹200 registration (members and non-members)",
-   "aud": [
-    "Creator",
-    "Professional"
-   ],
-   "src": "Official event site",
-   "url": "https://www.ncpamumbai.com/event/ai-for-the-performing-arts",
-   "org": "WZCC",
-   "access": "open",
-   "desc": "A workshop led by a tech trainer on using simple AI tools for writing, research and creative work, with live demos aimed at musicians and performers.",
-   "also": "AllEvents"
-  },
-  {
-   "id": "bharatnext-founder-circle-dec15",
-   "title": "BharatNext 4 Chapters Founder Circle Pre-Launch Meet",
-   "cat": "Startup",
-   "tags": [
-    "Founders",
-    "Breakfast",
-    "Networking"
-   ],
-   "area": "Andheri East",
-   "venue": "The Mirador Hotel",
-   "start": "2026-12-15T07:12",
-   "end": "09:30",
-   "fmt": "Offline",
-   "price": 999,
-   "priceNote": "INR 999",
-   "aud": [
-    "Founder"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/bharatnext-4-chapters-founder-circle-meet-pre-launch-meet-tickets/80002738497920",
-   "org": "BharatNext",
-   "access": "open",
-   "desc": "A morning pre-launch meet for a new founder circle, aimed at business owners who want a small peer group."
-  },
   {
    "id": "techfest-iot-workshop-2026",
    "title": "Techfest IoT using Arduino or Raspberry Pi Workshop",
@@ -558,31 +506,6 @@
    "endDate": "2026-12-23"
   },
   {
-   "id": "iitb-claude-tech-dec23",
-   "title": "Claude AI for Tech: 1-Day Workshop at IIT Bombay",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "Coding"
-   ],
-   "area": "Powai",
-   "venue": "IIT Bombay",
-   "start": "2026-12-23T10:00",
-   "end": "18:00",
-   "fmt": "Offline",
-   "price": 1500,
-   "priceNote": "From ₹1,500; ages 15+",
-   "aud": [
-    "Student",
-    "Developer"
-   ],
-   "src": "District",
-   "url": "https://www.district.in/events/claude-ai-for-tech-1-day-workshop-at-iit-bombay-dec23-2026-buy-tickets",
-   "org": "District workshop listing",
-   "access": "open",
-   "desc": "Coding, debugging and automation with Claude; basic Python or JavaScript needed."
-  },
-  {
    "id": "iitb-agentic-workflow-dec23",
    "title": "Agentic AI and Workflow Automation: 1-Day Workshop at IIT Bombay",
    "cat": "AI",
@@ -881,6 +804,60 @@
    "desc": "A three-day open-source conference with an AI summit, a Drupal conference day and a contribution day.",
    "endDate": "2027-01-30",
    "timeNote": "Daily timings not stated"
+  },
+  {
+   "id": "echai-mumbai-startup-meetup-dec19",
+   "title": "Mumbai Startup Meetup (eChai)",
+   "cat": "Startup",
+   "tags": [
+    "Founders",
+    "Networking"
+   ],
+   "area": "Andheri East",
+   "venue": "DevX, Dynasty Business Park, J B Nagar",
+   "start": "2026-12-19T11:00",
+   "end": "13:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free; sign in to book a slot",
+   "aud": [
+    "Founder",
+    "Professional"
+   ],
+   "src": "Organiser site",
+   "url": "https://echai.ventures/events/mumbai-startup-meetup-dec-19-2026",
+   "org": "eChai Ventures",
+   "access": "open",
+   "desc": "A late-morning meetup for founders and startup people to get to know each other in Andheri East."
+  },
+  {
+   "id": "second-nature-nmacc",
+   "title": "Second Nature: immersive art and technology exhibition",
+   "cat": "Art",
+   "tags": [
+    "Immersive",
+    "Digital art",
+    "Exhibition"
+   ],
+   "area": "BKC",
+   "venue": "Nita Mukesh Ambani Cultural Centre (NMACC)",
+   "start": "2026-07-03",
+   "end": null,
+   "endDate": "2027-01-10",
+   "timeNote": "Tue–Thu and Sun 11 am–8 pm; Fri–Sat 11 am–10 pm; closed Mondays",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Paid tickets via NMACC; amount not shown",
+   "aud": [
+    "Student",
+    "Designer",
+    "Creator"
+   ],
+   "src": "Official event site",
+   "url": "https://www.teamlab.art/de/e/nmacc/",
+   "org": "Nita Mukesh Ambani Cultural Centre",
+   "access": "open",
+   "desc": "A group exhibition of immersive works where technology and nature meet, with teamLab among the participating artists."
   }
  ],
  "QUEUE_RAW": [
@@ -1269,22 +1246,6 @@
    "hint": "2026-12-16"
   },
   {
-   "qid": "q-second-nature-nmacc",
-   "title": "Second Nature by Superblue (immersive art and tech exhibition)",
-   "cat": "Art",
-   "area": "BKC",
-   "src": "Web search",
-   "url": "https://www.timeout.com/mumbai/news/at-this-exhibition-at-nmacc-mumbai-you-become-part-of-art-070626",
-   "access": "open",
-   "why": "Running now; Time Out says it ends 10 Jan 2027, but the NMACC page shows no dates.",
-   "conf": {
-    "date": 75,
-    "place": 98,
-    "category": 90
-   },
-   "hint": "2027-01-10"
-  },
-  {
    "qid": "q-stripe-navimumbai-dec20",
    "title": "Stripe Community Navi Mumbai launch: Building software in the age of AI",
    "cat": "Tech",
@@ -1507,38 +1468,118 @@
     "category": 80
    },
    "hint": "2026-12-26"
+  },
+  {
+   "qid": "q-kgaf-2027",
+   "title": "Kala Ghoda Arts Festival 2027",
+   "cat": "Art",
+   "area": "Kala Ghoda",
+   "src": "Time Out",
+   "url": "https://www.timeout.com/mumbai/news/kala-ghoda-arts-festivals-2027-dates-and-theme-are-out-what-to-know-072126",
+   "access": "open",
+   "why": "Time Out reports 30 Jan–7 Feb from the festival's Instagram; the official site still shows 2026. Worth approving.",
+   "conf": {
+    "date": 85,
+    "place": 95,
+    "category": 95
+   },
+   "hint": "2027-01-30"
+  },
+  {
+   "qid": "q-claude-gamehouse-dec20",
+   "title": "Mumbai Claude Game House: Build Day",
+   "cat": "AI",
+   "area": "Mumbai",
+   "src": "AllAI",
+   "url": "https://allai.events/event/mumbai--claude-game-house-build-day",
+   "access": "open",
+   "why": "Aggregators agree on 20 Dec, 1–5 pm, free; the Luma page could not be opened.",
+   "conf": {
+    "date": 70,
+    "place": 30,
+    "category": 95
+   },
+   "hint": "2026-12-20"
+  },
+  {
+   "qid": "q-global-startup-summit-jan23",
+   "title": "Global Startup Summit Mumbai 2027",
+   "cat": "Startup",
+   "area": "Andheri East",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/events/global-startup-summit-mumbai-2027-d721f04b",
+   "access": "open",
+   "why": "Three listings give 23 Jan at Fairfield by Marriott, from ₹1,750; organiser page not opened.",
+   "conf": {
+    "date": 75,
+    "place": 85,
+    "category": 85
+   },
+   "hint": "2027-01-23"
+  },
+  {
+   "qid": "q-tcet-esummit-jan21",
+   "title": "TCET E-Summit 2027",
+   "cat": "Startup",
+   "area": "Kandivali East",
+   "src": "StartupFeed",
+   "url": "https://startupfeed.in/startup-events-in-india-january-2027-full-list/",
+   "access": "open",
+   "why": "Only an aggregator states 21–22 Jan; the college's event site was not found.",
+   "conf": {
+    "date": 55,
+    "place": 80,
+    "category": 85
+   },
+   "hint": "2027-01-21"
+  },
+  {
+   "qid": "q-next-alliance-jan30",
+   "title": "The NEXT Strategic Alliance Playbook (Mumbai)",
+   "cat": "Startup",
+   "area": "Andheri East",
+   "src": "FoundersWing",
+   "url": "https://www.founderswing.com/events/month/january-2027",
+   "access": "open",
+   "why": "Only an aggregator states 30 Jan at Radisson Andheri MIDC; event page not opened.",
+   "conf": {
+    "date": 55,
+    "place": 80,
+    "category": 65
+   },
+   "hint": "2027-01-30"
   }
  ],
  "RUNS": [
   {
    "src": "AllEvents",
-   "what": "AI, data, tech, business, startup, investor and education pages",
-   "found": 15,
-   "pub": 2,
+   "what": "AI, data, startup, tech, conference and entrepreneurship pages",
+   "found": 30,
+   "pub": 0,
    "review": 0,
-   "dup": 6,
-   "skip": 7,
-   "note": "Listing pages loaded; most were October copies, investors and education were current. Added two founder events (19 Dec). Some existing event pages were refused, so those entries are unchanged."
+   "dup": 3,
+   "skip": 27,
+   "note": "Listing pages loaded but were old October copies, so nothing new could be taken. Event pages were mostly refused; existing entries unchanged."
   },
   {
    "src": "dev.events",
-   "what": "Mumbai, tech and meetups listing pages",
+   "what": "Mumbai and meetups listing pages",
    "found": 5,
-   "pub": 1,
+   "pub": 0,
    "review": 0,
-   "dup": 0,
+   "dup": 1,
    "skip": 4,
-   "note": "Pages loaded. Added DrupalAsia Connect (date checked on the official site). Others fall outside the 45-day window."
+   "note": "Pages loaded; in-person listings are outside the 45-day window."
   },
   {
    "src": "Luma",
    "what": "Mumbai listing and event pages",
-   "found": 4,
+   "found": 6,
    "pub": 0,
-   "review": 1,
+   "review": 0,
    "dup": 0,
-   "skip": 3,
-   "note": "Pages loaded but showed no dates or were old copies; one direct link was refused."
+   "skip": 6,
+   "note": "Listing pages were October copies without dates; opened event pages were past. Several direct links were refused."
   },
   {
    "src": "hiddenevents",
@@ -1548,17 +1589,17 @@
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Not fetched this run; search did not surface the site."
+   "note": "Not fetched; search did not surface the site."
   },
   {
    "src": "web search",
-   "what": "Official sites, Techsnap, AI Lounge, AllAI and organiser pages",
-   "found": 17,
-   "pub": 3,
-   "review": 6,
-   "dup": 6,
-   "skip": 2,
-   "note": "Added Gallery Weekend, Jai Hind E-Summit and QUASAR 5.0 from their own sites. Unstop, KonfHub and Techfest pages showed no details. Removed 2 ended events."
+   "what": "Organiser sites, District, AI Lounge, Techsnap, AllAI and news pages",
+   "found": 24,
+   "pub": 2,
+   "review": 5,
+   "dup": 13,
+   "skip": 4,
+   "note": "Added eChai Mumbai Startup Meetup and Second Nature. Removed 2 ended events and 1 sold-out workshop."
   }
  ],
  "COMMUNITIES": [

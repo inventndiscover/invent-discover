@@ -1,6 +1,76 @@
 {
- "REFRESHED": "2026-12-14T21:52:25+05:30",
+ "REFRESHED": "2026-12-16T21:51:51+05:30",
  "SIGNALS": [
+  {
+   "id": "2133128956073120079",
+   "handle": "Kling_ai",
+   "name": "Kling AI",
+   "url": "https://x.com/Kling_ai/status/2133128956073120079",
+   "posted": "2026-12-16T14:45:49+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Kling AI says Kling 4.5 Preview is now available to creators worldwide on web and desktop, with MCP, command line and plugin access. A mobile app version is coming."
+  },
+  {
+   "id": "2132954170550554648",
+   "handle": "AnthropicAI",
+   "name": "Anthropic",
+   "url": "https://x.com/AnthropicAI/status/2132954170550554648",
+   "posted": "2026-12-16T03:11:17+05:30",
+   "topic": "Policy",
+   "kind": "Official",
+   "summary": "Anthropic shared seven principles for laws that would require embedded evaluators at frontier AI labs, to bring transparency on model safety and capabilities."
+  },
+  {
+   "id": "2132869189526512018",
+   "handle": "NVIDIAAI",
+   "name": "NVIDIA AI",
+   "url": "https://x.com/NVIDIAAI/status/2132869189526512018",
+   "posted": "2026-12-15T21:33:36+05:30",
+   "topic": "Open models",
+   "kind": "Official",
+   "summary": "NVIDIA introduced Nemotron 3.5 Decision, an open 8B model for choices inside AI agents, such as routing requests, checking actions and prioritising tickets."
+  },
+  {
+   "id": "2132592826097807736",
+   "handle": "AIatMeta",
+   "name": "AI at Meta",
+   "url": "https://x.com/AIatMeta/status/2132592826097807736",
+   "posted": "2026-12-15T03:15:26+05:30",
+   "topic": "Research",
+   "kind": "Official",
+   "summary": "Meta describes work on AI agents that write proofs showing a safety property holds for every input to a piece of code, helping to guard against attacks."
+  },
+  {
+   "id": "2132557293476823050",
+   "handle": "OpenAI",
+   "name": "OpenAI",
+   "url": "https://x.com/OpenAI/status/2132557293476823050",
+   "posted": "2026-12-15T00:54:14+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "OpenAI introduced Skydive in ChatGPT, which operates your computer from spoken or typed requests. It starts on macOS for Pro users, with some regions excluded."
+  },
+  {
+   "id": "2132534213522149429",
+   "handle": "claudeai",
+   "name": "Claude",
+   "url": "https://x.com/claudeai/status/2132534213522149429",
+   "posted": "2026-12-14T23:22:31+05:30",
+   "topic": "Design",
+   "kind": "Official",
+   "summary": "Claude can now build Home Screen widgets from a description, including ones that pull from a connected app. The feature is in beta on iOS and Android."
+  },
+  {
+   "id": "2132523506436903388",
+   "handle": "Google",
+   "name": "Google",
+   "url": "https://x.com/Google/status/2132523506436903388",
+   "posted": "2026-12-14T22:39:58+05:30",
+   "topic": "AI",
+   "kind": "Official",
+   "summary": "Google introduced a new Gemini app agent that keeps questions, plans and background tasks in one continuous conversation, by typing or by voice."
+  },
   {
    "id": "2132452693746864478",
    "handle": "deepseek_ai",
@@ -20,66 +90,6 @@
    "topic": "India",
    "kind": "Official",
    "summary": "ElevenLabs co-founder Mati Staniszewski says the voice AI company has opened its first office in India, in Bengaluru, and is hiring."
-  },
-  {
-   "id": "2131805215082828086",
-   "handle": "kimmonismus",
-   "name": "Chubby",
-   "url": "https://x.com/kimmonismus/status/2131805215082828086",
-   "posted": "2026-12-12T23:05:44+05:30",
-   "topic": "Research",
-   "kind": "Report",
-   "summary": "OpenAI released 12 new mathematics papers claiming solutions to major open problems, including the extended Riemann hypothesis and the abc conjecture."
-  },
-  {
-   "id": "2131524202494824745",
-   "handle": "RashiShrivast18",
-   "name": "Rashi Shrivastava",
-   "url": "https://x.com/RashiShrivast18/status/2131524202494824745",
-   "posted": "2026-12-12T04:29:06+05:30",
-   "topic": "AI",
-   "kind": "Report",
-   "summary": "Sources say Google has suspended work with AI data firm Mercor, days after a public fight over whether Mercor supplied training data to Chinese labs."
-  },
-  {
-   "id": "2131511935833387159",
-   "handle": "AndrewCurran_",
-   "name": "Andrew Curran",
-   "url": "https://x.com/AndrewCurran_/status/2131511935833387159",
-   "posted": "2026-12-12T03:40:21+05:30",
-   "topic": "Policy",
-   "kind": "Report",
-   "summary": "The White House issued NSPM-19, ordering federal civilian agencies to scan and harden internet-facing systems and prepare for simultaneous cross-agency incidents."
-  },
-  {
-   "id": "2131466959531442389",
-   "handle": "OpenAI",
-   "name": "OpenAI",
-   "url": "https://x.com/OpenAI/status/2131466959531442389",
-   "posted": "2026-12-12T00:41:38+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "OpenAI is rolling out GPT-6.3 Astra, which it says sets the frontier in coding, visual design and professional work, with more usage for Plus, Pro and Business users."
-  },
-  {
-   "id": "2131458910078873619",
-   "handle": "michellechen",
-   "name": "michelle",
-   "url": "https://x.com/michellechen/status/2131458910078873619",
-   "posted": "2026-12-12T00:09:39+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Cloudflare's Clef 2 decision models are out, described as smarter and twice as fast, with higher scores than rival decision models on most public benchmarks."
-  },
-  {
-   "id": "2131443078518972906",
-   "handle": "Cloudflare",
-   "name": "Cloudflare",
-   "url": "https://x.com/Cloudflare/status/2131443078518972906",
-   "posted": "2026-12-11T23:06:44+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "Cloudflare says newly disclosed cryptographic weaknesses make the move to post-quantum encryption urgent, and browsers will start rejecting P-256 CA keys from March 2027."
   }
  ]
 }

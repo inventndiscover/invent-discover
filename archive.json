@@ -840,6 +840,32 @@
   "desc": "Founders and operators compare the AI tools they use for coding, product, marketing, sales and operations, including what they have dropped.",
   "firstSeen": "2026-12-09"
  },
+ "echai-mumbai-startup-meetup-dec19": {
+  "id": "echai-mumbai-startup-meetup-dec19",
+  "title": "Mumbai Startup Meetup (eChai)",
+  "cat": "Startup",
+  "tags": [
+   "Founders",
+   "Networking"
+  ],
+  "area": "Andheri East",
+  "venue": "DevX, Dynasty Business Park, J B Nagar",
+  "start": "2026-12-19T11:00",
+  "end": "13:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free; sign in to book a slot",
+  "aud": [
+   "Founder",
+   "Professional"
+  ],
+  "src": "Organiser site",
+  "url": "https://echai.ventures/events/mumbai-startup-meetup-dec-19-2026",
+  "org": "eChai Ventures",
+  "access": "open",
+  "desc": "A late-morning meetup for founders and startup people to get to know each other in Andheri East.",
+  "firstSeen": "2026-12-16"
+ },
  "echai-startup-meetup-oct": {
   "id": "echai-startup-meetup-oct",
   "title": "Mumbai Startup Meetup (eChai)",
@@ -2977,6 +3003,36 @@
   "endDate": "2027-01-09",
   "timeNote": "Daily timings not stated",
   "firstSeen": "2026-12-06"
+ },
+ "second-nature-nmacc": {
+  "id": "second-nature-nmacc",
+  "title": "Second Nature: immersive art and technology exhibition",
+  "cat": "Art",
+  "tags": [
+   "Immersive",
+   "Digital art",
+   "Exhibition"
+  ],
+  "area": "BKC",
+  "venue": "Nita Mukesh Ambani Cultural Centre (NMACC)",
+  "start": "2026-07-03",
+  "end": null,
+  "endDate": "2027-01-10",
+  "timeNote": "Tue–Thu and Sun 11 am–8 pm; Fri–Sat 11 am–10 pm; closed Mondays",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Paid tickets via NMACC; amount not shown",
+  "aud": [
+   "Student",
+   "Designer",
+   "Creator"
+  ],
+  "src": "Official event site",
+  "url": "https://www.teamlab.art/de/e/nmacc/",
+  "org": "Nita Mukesh Ambani Cultural Centre",
+  "access": "open",
+  "desc": "A group exhibition of immersive works where technology and nature meet, with teamLab among the participating artists.",
+  "firstSeen": "2026-12-16"
  },
  "servicenow-world-forum-mumbai": {
   "id": "servicenow-world-forum-mumbai",
