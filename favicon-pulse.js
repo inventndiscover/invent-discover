@@ -1,84 +1,81 @@
-/* favicon-pulse.js — softly animates the violet "+" tab icon.
-   Runs for ~6 s after the page loads, and again whenever the tab is hidden,
-   so it catches the eye in the tab strip. Otherwise the normal still icon shows.
-   No animation for people who ask their device for reduced motion,
-   and none in the Quest browser (keeps VR frame rates safe). */
+/* favicon-pulse.js: the tab icon morphs "&" -> "+" -> "&", non-stop.
+   Same file name as before, so no page needs to change.
+   Off for people who ask their device for reduced motion, in the Quest browser,
+   and on phones (they show no tab icon, so it would only use battery). */
 (function () {
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (/OculusBrowser|Quest/i.test(navigator.userAgent)) return;
+  if (/OculusBrowser|Quest|Android|iPhone|iPod/i.test(navigator.userAgent)) return;
 
-  var canvas = document.createElement("canvas");          // invisible drawing board
-  canvas.width = canvas.height = 64;
-  var ctx = canvas.getContext("2d");                      // the "pen"
-  if (!ctx) return;
+  var EVERY = 125;                        // ms between pictures
+  var VIOLET = "#9B6BFF", PINK = "#FF4FB8", TILE = "#0B0D18";
 
-  // The page's own icon tags stay as the fallback; we remember them to put them back.
-  var links = [].slice.call(document.querySelectorAll('link[rel~="icon"]'));
-  if (!links.length) {                                    // page has none: browsers use /favicon.ico anyway
-    var l = document.createElement("link"); l.rel = "icon"; l.href = "/favicon.ico";
-    document.head.appendChild(l); links = [l];
-  }
-  var original = links.map(function (l) { return { href: l.getAttribute("href"), type: l.getAttribute("type") }; });
-
-  var COLOURS = [[124, 77, 255], [61, 123, 255], [255, 79, 184]];   // violet → blue → pink
-  function mix(a, b, k) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * k); }); }
-  function rgb(c) { return "rgb(" + c.join(",") + ")"; }
-  function colourAt(p) {                                  // smooth blend around the three colours
-    p = p % 3; var i = Math.floor(p), k = p - i; k = k * k * (3 - 2 * k);
-    return mix(COLOURS[i], COLOURS[(i + 1) % 3], k);
-  }
-  function roundRect(x, y, w, h, r) {
-    ctx.beginPath(); ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-  }
-
-  var t = 0, frame = 0;
-  // The spin: 16 frames (~2 s) turning half a circle, slow → fast → slow → stop,
-  // then 8 frames (~1 s) resting upright. A "+" looks the same after half a turn,
-  // so every spin ends looking exactly like the still icon.
-  function spinAngle() {
-    var f = frame % 24;
-    if (f >= 16) return 0;                                // resting
-    var p = f / 16;                                       // 0 → 1 through the spin
-    return Math.PI * (1 - Math.cos(Math.PI * p)) / 2;     // ease: slow start, fast middle, soft stop
-  }
-  function draw() {
-    t += 0.15; frame++;
-    var c = colourAt(t * 0.5);                            // full colour loop every ~6 s
-    var glow = 6 + Math.sin(t * 2) * 4;                   // glow breathes between 2 and 10
-    ctx.clearRect(0, 0, 64, 64);
-    // the tile, same shape as favicon.svg, tinted with the current colour
-    var g = ctx.createLinearGradient(0, 0, 64, 64);
-    g.addColorStop(0, rgb(mix(c, [255, 255, 255], 0.45)));
-    g.addColorStop(0.5, rgb(c));
-    g.addColorStop(1, rgb(mix(c, [0, 0, 0], 0.3)));
-    ctx.shadowBlur = 0; ctx.fillStyle = g; roundRect(0, 0, 64, 64, 15); ctx.fill();
-    // the white "+", with a soft glow
-    ctx.shadowColor = "rgba(255,255,255,0.95)"; ctx.shadowBlur = glow; ctx.fillStyle = "#fff";
-    ctx.save();
-    ctx.translate(32, 32); ctx.rotate(spinAngle()); ctx.translate(-32, -32);  // turn around the centre
-    roundRect(26.88, 14.08, 10.24, 35.84, 5.12); ctx.fill();   // vertical bar
-    roundRect(14.08, 26.88, 35.84, 10.24, 5.12); ctx.fill();   // horizontal bar
-    ctx.restore();
-    var url = canvas.toDataURL("image/png");
-    links.forEach(function (l) { l.type = "image/png"; l.href = url; });   // into the tab icon
-  }
-
-  var timer = null, introEnds = Date.now() + 6000;
-  function start() { if (!timer) { frame = 0; timer = setInterval(draw, 125); } }   // 8 frames a second
-  function stop() {
-    if (!timer) return;
-    clearInterval(timer); timer = null;
-    links.forEach(function (l, i) {                       // back to the still icon
-      if (original[i].type) l.setAttribute("type", original[i].type); else l.removeAttribute("type");
-      l.setAttribute("href", original[i].href);
+  // Both signs are ONE line, cut into the same 5 pieces, on a 64 x 64 board.
+  // "&": leg, up the loop, down the loop, into the bowl, out to the arm.
+  var AND = [
+    [[50,53],[43,45],[36,37],[29,28.5]],
+    [[29,28.5],[24.6,23.2],[22.6,17.6],[24.8,12.2],[30.2,10]],
+    [[30.2,10],[35.6,12.2],[37.6,17.4],[35,23],[29,28.5]],
+    [[29,28.5],[21.5,33.2],[16.6,39.4],[17,46.4]],
+    [[17,46.4],[21.8,52],[29,54],[36.6,51.6],[43.4,45],[49,35]]
+  ];
+  // "+": bottom to centre, up to top, back down, out to left, across to right.
+  var PLUS = [
+    [[32,54],[32,32]], [[32,32],[32,10]], [[32,10],[32,32]],
+    [[32,32],[10,32]], [[10,32],[54,32]]
+  ];
+  function along(sign, p, k) {               // the point a fraction k along a piece, on a smooth curve
+    var pts = sign[p], before = sign[p - 1], after = sign[p + 1], curvy = sign === AND;
+    var n = pts.length - 1, s = Math.min(Math.floor(k * n), n - 1), u = k * n - s;
+    var b = pts[s], c = pts[s + 1];
+    // peek at the neighbouring piece, so the joins of the "&" stay smooth
+    var a = pts[s - 1] || (curvy && before ? before[before.length - 2] : b);
+    var d = pts[s + 2] || (curvy && after ? after[1] : c);
+    return [0, 1].map(function (i) {
+      return .5 * (2*b[i] + (c[i]-a[i])*u + (2*a[i]-5*b[i]+4*c[i]-d[i])*u*u + (3*b[i]-a[i]-3*c[i]+d[i])*u*u*u);
     });
   }
-  function update() {
-    if (document.visibilityState === "hidden" || Date.now() < introEnds) start(); else stop();
+  function picture(m, angle) {            // m = 0 is "&", m = 1 is "+"
+    var cv = document.createElement("canvas"); cv.width = cv.height = 64;
+    var c = cv.getContext("2d");
+    c.fillStyle = TILE; c.beginPath(); c.arc(32, 32, 32, 0, 7); c.fill();
+    c.translate(32, 32); c.rotate(angle); c.scale(.86, .86); c.translate(-32, -32);
+    c.lineCap = c.lineJoin = "round"; c.lineWidth = 9 + 4 * m;
+    [[3, 4, PINK], [0, 1, 2, VIOLET]].forEach(function (group) {
+      c.strokeStyle = group[group.length - 1]; c.beginPath();
+      group.slice(0, -1).forEach(function (p, gi) {
+        for (var j = 0; j <= 16; j++) {
+          var a = along(AND, p, j / 16), b = along(PLUS, p, j / 16);
+          var x = a[0] + (b[0] - a[0]) * m, y = a[1] + (b[1] - a[1]) * m;   // slide from a towards b
+          if (!gi && !j) c.moveTo(x, y); else c.lineTo(x, y);
+        }
+      });
+      c.stroke();
+    });
+    return cv.toDataURL("image/png");
   }
-  document.addEventListener("visibilitychange", update);
-  setTimeout(update, 6050);                               // end of the 6-second intro
-  update();
+  function ease(k) { return k * k * (3 - 2 * k); }       // soft start, soft stop
+
+  // The flipbook: 40 pictures x 125 ms = 5 seconds, then it repeats.
+  var frames = [], i, T = 2 * Math.PI;
+  for (i = 0; i < 10; i++) frames.push(picture(0, 0));                                  // "&" rests
+  for (i = 1; i <= 8; i++) frames.push(picture(ease(i / 8), 0));                        // "&" to "+"
+  for (i = 1; i <= 14; i++) frames.push(picture(1, T * ease(i / 14)));       // "+" spins once
+  for (i = 1; i <= 8; i++) frames.push(picture(1 - ease(i / 8), 0));                    // "+" to "&"
+
+  var links = [].slice.call(document.querySelectorAll('link[rel~="icon"]'));
+  if (!links.length) {
+    var l = document.createElement("link"); l.rel = "icon";
+    document.head.appendChild(l); links = [l];
+  }
+  var n = 0;
+  function next() {
+    n = (n + 1) % frames.length;
+    links.forEach(function (l) { l.type = "image/png"; l.removeAttribute("sizes"); l.href = frames[n]; });
+  }
+  // A tiny worker keeps the normal beat when the tab is in the background.
+  try {
+    var code = "setInterval(function(){postMessage(0)}," + EVERY + ")";
+    var w = new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" })));
+    w.onmessage = next;
+  } catch (e) { setInterval(next, EVERY); }
 })();
