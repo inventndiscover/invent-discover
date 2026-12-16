@@ -55,6 +55,10 @@ async function sendForm(data){
 
 // Demos in Invent; kind:"tutorial" cards show in Learn instead. inst:"Example" marks sample cards that only show the format; real demos have a gif (card) and video (sheet).
 const DEMOS = [
+ {id:"resonant-kansa",added:"2026-12-17",name:"Resonant Kansa",board:"RESONANT KANSA",line:"A singing bowl you can play: tap to strike, circle the rim to make it sing, tilt to slosh the water, and hear kansa against brass",cat:"Sound",status:"Prototype",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Three.js","GLSL","Web Audio"],
+  gif:"media/resonant-kansa.gif",img:"media/resonant-kansa-cover.jpg",sheetImg:"media/resonant-kansa-brass.jpg",url:"demos/resonant-kansa/",cta:"Play the bowl",
+  needs:"Turn your sound on (on an iPhone, turn the silent switch off). Press Begin Experience, tap the bowl to strike it, then circle your finger or mouse around the rim at a steady pace to make it sing. Tilt your phone, or use the sliders under Craft & Controls, to slosh the water. Breath ripples need the microphone and are optional. Works on a phone or laptop in a recent Chrome, Edge or Safari.",
+  desc:"A hand-hammered bowl of water on a jute mat, played with a wooden striker. Tap once for a bell tone, or circle the rim and the note builds until the water shivers into rings. Switch between kansa (bell metal, copper and tin) and brass (copper and zinc), and choose a large, medium or small bowl to change the pitch. Tilt it and the water stays level, sloshes and gently bends the note. The bowl, water and sound are all made live in code, so this is an illustration of how the two metals can differ, not a recording of real bowls. Microphone and motion data never leave your device."},
  {id:"moon-astronaut-walk",added:"2026-12-16",name:"Moon Astronaut Walk",board:"MOON WALK",line:"Start in your own room: a window of light opens onto the Moon, then the Moon takes over around you. Entering 2027, the Year of the Moon",cat:"XR",also:["Sound"],status:"Concept",makers:["Mohit Bhardwaj"],inst:"Real",tools:["WebGL 2","WebXR","Web Audio","NASA 3D Resources"],
   gif:"media/moon-astronaut-walk.gif",img:"media/moon-astronaut-walk-cover.jpg",sheetImg:"media/moon-astronaut-walk-moon.jpg",url:"demos/moon-astronaut-walk/",cta:"Open the window",
   vr:"inventndiscover.com/demos/moon-astronaut-walk",
@@ -476,7 +480,7 @@ const INTERVIEWS=[
  {id:"iv-patrick",name:"Patrick Henz",board:"PATRICK HENZ",added:"2026-10-07",url:"https://journal.inventndiscover.com/2026/02/05/ai-agents-in-design-part-2-patrick-henz-on-ethics-governance-and-keeping-humans-in-charge/"},
  {id:"iv-kumar",name:"Kumar Gaurav",board:"KUMAR GAURAV",added:"2026-10-07",url:"https://journal.inventndiscover.com/2026/01/31/ai-agents-in-design-part-1-kumar-gaurav-on-designing-for-intent/"}
 ];
-const ARR_TYPES=[["ar","AR","#2EE6C8"],["tool","TOOL","#A58BFF"],["origami","ORIGAMI","#46D69A"],["vr","VR","#3D9BFF"],["story","DISCOVER","#FF7BB8"],["interview","INTERVIEW","#FFB547"]];
+const ARR_TYPES=[["ar","AR","#2EE6C8"],["tool","TOOL","#A58BFF"],["origami","ORIGAMI","#46D69A"],["vr","VR","#3D9BFF"],["sound","SOUND","#FF9F5A"],["story","DISCOVER","#FF7BB8"],["interview","INTERVIEW","#FFB547"]];
 function arrivals(){
   const now=Date.now(), fresh=x=>x.added&&(now-liveAt(x.added))/864e5<=NEW_DAYS;
   const pool=[
@@ -485,6 +489,8 @@ function arrivals(){
     // AR (phone camera) and VR (headset) get separate rows; a demo filed under AR never shows as VR
     ...DEMOS.filter(d=>d.kind!=="tutorial"&&(d.cat==="AR"||(d.also||[]).includes("AR"))&&fresh(d)).map(d=>({type:"ar",title:d.board||d.name,added:d.added,open:d.id})),
     ...DEMOS.filter(d=>d.kind!=="tutorial"&&!(d.cat==="AR"||(d.also||[]).includes("AR"))&&(d.cat==="XR"||(d.also||[]).includes("XR"))&&fresh(d)).map(d=>({type:"vr",title:d.board||d.name,added:d.added,open:d.id})),   // board: short name (15 chars max) for long demo titles
+    // Sound demos that are neither AR nor VR get their own row (17 Dec 2026)
+    ...DEMOS.filter(d=>d.kind!=="tutorial"&&d.cat==="Sound"&&!(d.also||[]).some(c=>c==="AR"||c==="XR")&&fresh(d)).map(d=>({type:"sound",title:d.board||d.name,added:d.added,open:d.id})),
     // Discover stories took the fourth row (26 Oct 2026). Only stories already live (go-live time passed).
     ...STORIES.filter(x=>Date.parse(x.added)<=now&&fresh(x)).map(x=>({type:"story",title:x.board||x.title,added:x.added,href:x.url})),
     // Interviews are back (7 Nov 2026) as their own row next to Discover; they show for 30 days like everything else
