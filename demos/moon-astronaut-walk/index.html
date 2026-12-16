@@ -104,11 +104,11 @@ button.x{border:0;padding:0 2px;font-size:13px;line-height:1;letter-spacing:0}
     <p><b>1. Digital creation.</b> This experience is a digital creation. The surface of the Moon shown here is an imagined landing site, not a real location. The lunar module is NASA's public 3D model of the Apollo Lunar Module; the star map (ESA Hipparcos survey) and the photograph of the Earth are from NASA's public 3D resources. Nothing here should be treated as an accurate record of a real mission.</p>
     <p><b>2. Safety and motion sickness.</b> In a Meta Quest headset this starts in your own room using passthrough, then the Moon replaces your view of the room. Clear the space around you first: once the Moon takes over you will not see your furniture or walls, so stand still or move slowly, and keep your headset's boundary on. Virtual reality can cause dizziness, nausea or other discomfort; use it seated or in a clear space, take breaks, and stop immediately if you feel unwell. Not recommended for children without adult supervision, or for anyone who is pregnant or has a condition affected by motion or visual stimulation. The portal glows as it opens.</p>
     <p><b>3. Educational use.</b> This demo is shared for learning and exploration only and is not for commercial use.</p>
-    <p><b>4. Your camera.</b> To start in your real surroundings, the page asks to use your camera (on a laptop or phone) or your headset's passthrough view. The picture is used only on your device to draw the scene; it is never recorded, stored or sent anywhere. If you say no, a plain stand-in room is shown instead.</p>
+    <p><b>4. Your camera.</b> To start in your real surroundings, the page asks to use your camera (on a laptop or phone) or your headset's passthrough view. The picture is used only on your device to draw the scene; it is never recorded, stored or sent anywhere. If you say no, the Moon opens out of darkness instead.</p>
     <p><b>Credits.</b> "space gloves" (<a href="https://skfb.ly/oLIoM" target="_blank" rel="noopener" style="color:inherit">https://skfb.ly/oLIoM</a>) by ostrich is licensed under Creative Commons Attribution (<a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">http://creativecommons.org/licenses/by/4.0/</a>). Apollo Lunar Module model, Hipparcos star map and Earth photograph: NASA 3D Resources.</p>
     <p>Sound is made live by the experience and may be turned off with the Sound control.</p>
     <button id="noticeOk" class="ok" aria-pressed="false">Begin</button>
-    <p style="margin:10px 0 0;font-size:11px"><a href="#" id="noticeNoCam" style="color:var(--dim)">No camera? Use a stand-in room</a></p>
+    <p style="margin:10px 0 0;font-size:11px"><a href="#" id="noticeNoCam" style="color:var(--dim)">No camera? Begin without it</a></p>
     <p style="margin:12px 0 0;font-size:10px;letter-spacing:.08em;opacity:.6" id="buildLine">Build</p>
   </div>
 </div>
@@ -740,18 +740,18 @@ function ensureShadow(){
 }
 
 // ---------------------------------------------------------------- the journey
-//   0-5 s    your room                           5-9 s    a window of light opens in front of you, onto the Moon
-//   9-13 s   it hangs there: look through it       13-19 s  it grows and sweeps out past you: the Moon takes over
-//   19 s on  the Moon (it stays)                  40-46 s  going home: the Moon shrinks back into a point, and your room returns
-const JT = {open0:5, open1:9, hold1:13, wipe1:19, moon:24, ret0:40, ret1:46, end:46};
+//   0-6 s    your own surroundings (camera or passthrough)   6-11 s  a steel porthole opens in front of you, onto the Moon
+//   11-16 s  it hangs there: look through it                 16-23 s it grows and sweeps slowly out past you: the Moon takes over
+//   23 s on  the Moon (it stays)                  40-46 s  going home: the Moon shrinks back into a point, and your room returns
+const JT = {open0:6, open1:11, hold1:16, wipe1:23, moon:28, ret0:40, ret1:46, end:46};
 const STAGES = [
   {t:0,  name:'Your room',              vr:'This is your space · look straight ahead'},
-  {t:5,  name:'A window opens',         vr:'Look through it: the Moon'},
-  {t:13, name:'The Moon takes over',    vr:'Stand still · it passes around you'},
-  {t:19, name:'The Moon',               vr:'Look up at the Earth · walk toward the lander · B or Y: go home'},
+  {t:6,  name:'A window opens',         vr:'Look through it: the Moon'},
+  {t:16, name:'The Moon takes over',    vr:'Stand still · it passes around you'},
+  {t:23, name:'The Moon',               vr:'Look up at the Earth · walk toward the lander · B or Y: go home'},
   {t:40, name:'Going home',             vr:'The Moon folds back into a point'},
   {t:46, name:'Your room',              vr:'B or Y: back to the Moon · A: replay'}];
-const J = { t:0, hold:JT.moon, C:null, Cph:0 };
+const J = { t:0, hold:0, C:null, Cph:0 };   // the clock waits on the start screen
 function stageAt(t){ let s=0; for (let i=0;i<STAGES.length;i++) if (t>=STAGES[i].t) s=i; return s; }
 function onMoon(){ return J.t>=JT.open0 && J.t<JT.ret1; }
 function worldNow(head){
@@ -825,7 +825,7 @@ function renderView(v){
   gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
   P_comp.use().tex('uHdr',hdrTex||ASSETS.stars).tex('uDepth',depthTex||ASSETS.stars).tex('uBloom',bA||ASSETS.stars).f('uUvS',...uvs)
     .m('uInvP',M.inv(v.proj)).m('uRot',M.inv(v.view)).f('uEye',...pos)
-    .i('uMode',W.mode).f('uAR',xr.ar?1:0).f('uPC',...(J.C||[0,0,0])).f('uPR',W.R).f('uGlow',W.glow).f('uGlowCol',...W.glowCol)
+    .i('uMode',W.mode).f('uAR',(xr.ar || !CAM.on || xr.session)?1:0).f('uPC',...(J.C||[0,0,0])).f('uPR',W.R).f('uGlow',W.glow).f('uGlowCol',...W.glowCol)
     .f('uExpM',LIGHT.exp).f('uExpR',LIGHT.roomExp).f('uWin',...LIGHT.room).f('uBloomK',.6).f('uFadeK',1-v.fade)
     .f('uVig',v.vig||0).f('uLens',...(v.lens||[.5,.5])).f('uTime',simT)
     .tex('uCamTex',CAM.tex).f('uCamOn',CAM.on&&!xr.session?1:0).f('uMirror',CAM.mirror?1:0).f('uCamFit',...camFit(v.vp[2]/v.vp[3])).f('uPCuv',...portalUV(v));
@@ -915,7 +915,7 @@ function updateAudio(dt, W){
 // ================================================================ STATE
 // headset quality ladder: render scale and multisampling
 const XRL=[ {s:1.00, ms:4}, {s:.92, ms:4}, {s:.84, ms:4}, {s:.76, ms:2}, {s:.68, ms:2}, {s:.6, ms:2} ];
-const BUILD='15 Dec 2026 (e)';
+const BUILD='16 Dec 2026 (a)';
 const HEADSET = (()=>{ const u=navigator.userAgent||''; const m=u.match(/Quest\s?(3S|3|2|Pro)/i); return m ? 'Quest '+m[1] : /OculusBrowser/i.test(u) ? 'Quest' : 'Headset'; })();
 const XR_START = HEADSET==='Quest 2' || HEADSET==='Quest' ? 2 : 1;
 let simT=0, frame=0, renderScale=1, lastNow=performance.now(), fpsAcc=0, fpsN=0, dynAcc=0, dynN=0;
@@ -1032,7 +1032,7 @@ window.addEventListener('pointerdown',firstGesture); window.addEventListener('ke
 const uiEl=$('ui'), showB=$('show');
 function toggleUI(){ const h=!uiEl.classList.contains('hidden'); uiEl.classList.toggle('hidden',h); showB.style.display=h?'block':'none'; }
 $('bHide').onclick=toggleUI; showB.onclick=toggleUI;
-if (matchMedia('(pointer:coarse)').matches) $('hint').innerHTML='<span>Drag to look · two-finger drag to walk</span><span>Room and Moon switch between them</span>';
+if (matchMedia('(pointer:coarse)').matches) $('hint').innerHTML='<span>Drag to look · two-finger drag to walk</span><span>Your room and The Moon switch between them</span>';
 function say(t){ msgEl.textContent=t; msgEl.hidden=!t; }
 function updateStageUI(){
   const s=stageAt(J.t), a=STAGES[s].t;
@@ -1152,7 +1152,7 @@ async function startXR(session){
   xr.rigInit=false;
   bVR.setAttribute('aria-pressed','true'); bVR.textContent='Exit headset or AR'; say('');
   cutTo(0, JT.moon);
-  vrLabel(xr.ar ? 'Your own room' : 'A stand-in room (no passthrough here)', 'Stand in a clear space · the Moon will open in front of you · B or Y: go home · A: replay');
+  vrLabel(xr.ar ? 'Your own room' : 'No passthrough here', 'Stand in a clear space · the Moon will open in front of you · B or Y: go home · A: replay');
   audioStart();
   session.addEventListener('end', ()=>{ xr.session=null; xr.ar=false; bVR.setAttribute('aria-pressed','false'); bVR.textContent='Open in headset or AR'; requestAnimationFrame(loop); });
   session.requestAnimationFrame(onXRFrame);
@@ -1263,8 +1263,11 @@ const noticeEl=$('notice');
 $('buildLine').textContent='Build '+BUILD+' · in the headset: B or Y go to the Moon or home, A replays, X shows a performance readout';
 function openNotice(){ noticeOpen=true; noticeEl.hidden=false; $('noticeOk').focus(); }
 function closeNotice(){ noticeOpen=false; noticeEl.hidden=true; canvas.focus(); }
-$('noticeOk').onclick=async()=>{ closeNotice(); startOrientation(); if (await startCamera()){ cam.fov=(matchMedia('(pointer:coarse)').matches?60:50)*Math.PI/180; say(''); } else say('Camera not available, so a plain stand-in room is shown. In a Quest headset, press Open in headset or AR to start in your real room.'); };
-$('noticeNoCam').onclick=e=>{ e.preventDefault(); closeNotice(); }; $('bNotice').onclick=openNotice;
+$('noticeOk').onclick=async()=>{ closeNotice(); startOrientation(); J.t=0; J.hold=0;
+  if (await startCamera()){ cam.fov=(matchMedia('(pointer:coarse)').matches?60:50)*Math.PI/180; say(''); }
+  else say('Camera not available, so the Moon opens out of darkness. In a Quest headset, press Open in headset or AR to start in your real room.');
+  J.t=0; J.hold=JT.moon; };
+$('noticeNoCam').onclick=e=>{ e.preventDefault(); closeNotice(); J.t=0; J.hold=JT.moon; }; $('bNotice').onclick=openNotice;
 document.addEventListener('keydown', e=>{ if (noticeOpen && (e.code==='Enter'||e.code==='Escape')) closeNotice(); });
 refreshButtons(); onStage(0);
 window.rtw = {
