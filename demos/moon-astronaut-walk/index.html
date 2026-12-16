@@ -67,6 +67,10 @@ button.x{border:0;padding:0 2px;font-size:13px;line-height:1;letter-spacing:0}
 #notice p{margin:0 0 10px;color:var(--dim)}
 #notice b{color:var(--ink);font-weight:500}
 #notice .ok{margin-top:6px}
+#notice .acts{position:sticky;bottom:-20px;margin:8px -22px -20px;padding:14px 22px 14px;background:#0b0d0e;border-top:1px solid var(--hair);display:grid;gap:9px;justify-items:center}
+#noticeOk{width:100%;margin:0;padding:13px 10px;font-size:12.5px;font-weight:500;letter-spacing:.22em;color:#050607;background:var(--ink);border:1px solid var(--ink);border-radius:4px}
+#noticeOk:hover{background:#fff;color:#050607}
+#noticeOk:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (max-width:560px){#cap{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}}
 #fact{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(300px,calc(100vw - 28px));box-sizing:border-box;
   padding:11px 13px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--hair);border-radius:6px;
@@ -107,9 +111,11 @@ button.x{border:0;padding:0 2px;font-size:13px;line-height:1;letter-spacing:0}
     <p><b>4. Your camera.</b> To start in your real surroundings, the page asks to use your camera (on a laptop or phone) or your headset's passthrough view. The picture is used only on your device to draw the scene; it is never recorded, stored or sent anywhere. If you say no, the Moon opens out of darkness instead.</p>
     <p><b>Credits.</b> "space gloves" (<a href="https://skfb.ly/oLIoM" target="_blank" rel="noopener" style="color:inherit">https://skfb.ly/oLIoM</a>) by ostrich is licensed under Creative Commons Attribution (<a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">http://creativecommons.org/licenses/by/4.0/</a>). Apollo Lunar Module model, Hipparcos star map and Earth photograph: NASA 3D Resources.</p>
     <p>Sound is made live by the experience and may be turned off with the Sound control.</p>
-    <button id="noticeOk" class="ok" aria-pressed="false">Begin</button>
-    <p style="margin:10px 0 0;font-size:11px"><a href="#" id="noticeNoCam" style="color:var(--dim)">No camera? Begin without it</a></p>
     <p style="margin:12px 0 0;font-size:10px;letter-spacing:.08em;opacity:.6" id="buildLine">Build</p>
+    <div class="acts">
+      <button id="noticeOk" aria-pressed="false">Begin</button>
+      <a href="#" id="noticeNoCam" style="color:var(--dim);font-size:11px">No camera? Begin without it</a>
+    </div>
   </div>
 </div>
 <div id="err"></div>
@@ -915,7 +921,7 @@ function updateAudio(dt, W){
 // ================================================================ STATE
 // headset quality ladder: render scale and multisampling
 const XRL=[ {s:1.00, ms:4}, {s:.92, ms:4}, {s:.84, ms:4}, {s:.76, ms:2}, {s:.68, ms:2}, {s:.6, ms:2} ];
-const BUILD='16 Dec 2026 (a)';
+const BUILD='16 Dec 2026 (b)';
 const HEADSET = (()=>{ const u=navigator.userAgent||''; const m=u.match(/Quest\s?(3S|3|2|Pro)/i); return m ? 'Quest '+m[1] : /OculusBrowser/i.test(u) ? 'Quest' : 'Headset'; })();
 const XR_START = HEADSET==='Quest 2' || HEADSET==='Quest' ? 2 : 1;
 let simT=0, frame=0, renderScale=1, lastNow=performance.now(), fpsAcc=0, fpsN=0, dynAcc=0, dynN=0;
