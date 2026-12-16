@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Resonant Kansa · Invent + Discover</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="A singing bowl you can play in your browser: tap to strike it, circle the rim to make it sing, and tilt it to slosh the water. Compare kansa (bell metal) with brass.">
+  <link rel="canonical" href="https://inventndiscover.com/demos/resonant-kansa/">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Invent + Discover">
+  <meta property="og:title" content="Resonant Kansa: play a singing bowl in your browser">
+  <meta property="og:description" content="Tap to strike, circle the rim to make it sing, tilt to slosh the water. Compare kansa with brass.">
+  <meta property="og:url" content="https://inventndiscover.com/demos/resonant-kansa/">
+  <meta property="og:image" content="https://inventndiscover.com/media/resonant-kansa-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#efe6d5">
+  <!-- Editorial Serif & Clean Sans Typography matching the Craft Archive aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Tailwind Preflight Reset (buttons, headings, paragraphs, borders) */
+    *, ::before, ::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: #e5e7eb;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      line-height: inherit;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    strong {
+      font-weight: bolder;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: 100%;
+      font-weight: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+    }
+
+    button {
+      text-transform: none;
+      background-color: transparent;
+      background-image: none;
+      cursor: pointer;
+    }
+
+    svg, canvas {
+      display: block;
+    }
+
+    :root {
+      --bg-parchment: #efe6d5;
+      --ink-primary: #2a1f14;
+      --ink-secondary: #5c4934;
+      --accent-ochre: #8c6230;
+      --pill-sand: #dfd1b8;
+      --glass-cream: rgba(248, 243, 233, 0.86);
+      --glass-border: rgba(140, 98, 48, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-parchment);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-primary);
+      touch-action: none;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    /* Fullscreen WebGL Viewport */
+    #gl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      cursor: grab;
+    }
+
+    #gl-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Warm Sunlit Paper Vignette */
+    .paper-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(
+        circle at 50% 52%,
+        rgba(255, 252, 245, 0.0) 0%,
+        rgba(232, 220, 198, 0.22) 68%,
+        rgba(205, 189, 162, 0.55) 100%
+      );
+    }
+
+    /* Warm Parchment Glassmorphic Cards */
+    .parchment-glass {
+      background: var(--glass-cream);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 42px rgba(62, 43, 20, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].kansa-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(140, 98, 48, 0.22);
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"].kansa-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #8c6230;
+      border: 2px solid #fbf7ef;
+      box-shadow: 0 2px 6px rgba(42, 31, 20, 0.3);
+      cursor: pointer;
+    }
+
+    input[type="range"].kansa-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #8c6230;
+      border: 2px solid #fbf7ef;
+      box-shadow: 0 2px 6px rgba(42, 31, 20, 0.3);
+      cursor: pointer;
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    .animate-pulse-gentle {
+      animation: pulseGentle 3.2s ease-in-out infinite;
+    }
+
+    /* Plain CSS Utility Classes (replacing Tailwind CDN) */
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .top-20 { top: 5rem; }
+    .right-0 { right: 0; }
+    .bottom-0 { bottom: 0; }
+    .bottom-20 { bottom: 5rem; }
+    .left-0 { left: 0; }
+    .left-4 { left: 1rem; }
+    .left-1\/2 { left: 50%; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .overflow-y-auto { overflow-y: auto; }
+
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .justify-end { justify-content: flex-end; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .shrink-0 { flex-shrink: 0; }
+
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+
+    .w-1\.5 { width: 0.375rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-8 { width: 2rem; }
+    .w-11 { width: 2.75rem; }
+    .w-72 { width: 18rem; }
+    .w-80 { width: 20rem; }
+    .w-\[92\%\] { width: 92%; }
+    .w-full { width: 100%; }
+    .max-w-md { max-width: 28rem; }
+
+    .h-1\.5 { height: 0.375rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-10 { height: 2.5rem; }
+    .h-11 { height: 2.75rem; }
+
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pr-2 { padding-right: 0.5rem; }
+    .pr-2\.5 { padding-right: 0.625rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pl-0\.5 { padding-left: 0.125rem; }
+
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-\[0\.08em\] { letter-spacing: 0.08em; }
+    .tracking-\[0\.14em\] { letter-spacing: 0.14em; }
+    .tracking-\[0\.16em\] { letter-spacing: 0.16em; }
+    .tracking-\[0\.18em\] { letter-spacing: 0.18em; }
+    .tracking-\[0\.2em\] { letter-spacing: 0.2em; }
+    .tracking-\[0\.24em\] { letter-spacing: 0.24em; }
+
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    .text-\[\#2a1f14\] { color: #2a1f14; }
+    .text-\[\#3d2e1e\] { color: #3d2e1e; }
+    .text-\[\#4f3d29\] { color: #4f3d29; }
+    .text-\[\#5c4934\] { color: #5c4934; }
+    .text-\[\#6e4c23\] { color: #6e4c23; }
+    .text-\[\#6e563a\] { color: #6e563a; }
+    .text-\[\#7a5427\] { color: #7a5427; }
+    .text-\[\#7a6348\] { color: #7a6348; }
+    .text-\[\#8c6230\] { color: #8c6230; }
+    .text-\[\#fbf7ef\] { color: #fbf7ef; }
+
+    .bg-\[\#2a1f14\] { background-color: #2a1f14; }
+    .bg-\[\#8c6230\] { background-color: #8c6230; }
+    .bg-\[\#dfd1b8\] { background-color: #dfd1b8; }
+    .bg-\[\#dfd1b8\]\/45 { background-color: rgb(223 209 184 / 0.45); }
+    .bg-\[\#dfd1b8\]\/75 { background-color: rgb(223 209 184 / 0.75); }
+    .bg-\[\#fbf7ef\] { background-color: #fbf7ef; }
+    .bg-\[\#fbf7ef\]\/65 { background-color: rgb(251 247 239 / 0.65); }
+    .bg-\[\#fbf7ef\]\/70 { background-color: rgb(251 247 239 / 0.70); }
+    .bg-\[\#fbf7ef\]\/75 { background-color: rgb(251 247 239 / 0.75); }
+    .bg-\[\#fbf7ef\]\/85 { background-color: rgb(251 247 239 / 0.85); }
+    .bg-amber-600\/70 { background-color: rgb(217 119 6 / 0.70); }
+    .bg-emerald-600 { background-color: #059669; }
+
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-r { border-right-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+
+    .border-\[\#8c6230\] { border-color: #8c6230; }
+    .border-\[\#8c6230\]\/15 { border-color: rgb(140 98 48 / 0.15); }
+    .border-\[\#8c6230\]\/20 { border-color: rgb(140 98 48 / 0.20); }
+    .border-\[\#8c6230\]\/25 { border-color: rgb(140 98 48 / 0.25); }
+    .border-\[\#8c6230\]\/35 { border-color: rgb(140 98 48 / 0.35); }
+    .border-\[\#8c6230\]\/40 { border-color: rgb(140 98 48 / 0.40); }
+    .border-black\/15 { border-color: rgb(0 0 0 / 0.15); }
+    .border-black\/20 { border-color: rgb(0 0 0 / 0.20); }
+
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .opacity-80 { opacity: 0.8; }
+    .opacity-90 { opacity: 0.9; }
+
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .shadow-inner { box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05); }
+    .shadow-\[0_10px_25px_rgba\(42\,31\,20\,0\.22\)\] { box-shadow: 0 10px 25px rgba(42, 31, 20, 0.22); }
+
+    .backdrop-blur-md {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+
+    .transition {
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+    .transition-all {
+      transition-property: all;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+    .transition-opacity {
+      transition-property: opacity;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+    .duration-500 { transition-duration: 500ms; }
+    .duration-700 { transition-duration: 700ms; }
+
+    .accent-\[\#8c6230\] { accent-color: #8c6230; }
+    .cursor-pointer { cursor: pointer; }
+    .pointer-events-none { pointer-events: none; }
+
+    .hover\:border-\[\#8c6230\]:hover { border-color: #8c6230; }
+    .hover\:border-\[\#8c6230\]\/55:hover { border-color: rgb(140 98 48 / 0.55); }
+    .hover\:bg-\[\#3d2e1e\]:hover { background-color: #3d2e1e; }
+    .hover\:text-\[\#2a1f14\]:hover { color: #2a1f14; }
+    .active\:scale-95:active { transform: scale(0.95); }
+    .active\:scale-\[0\.98\]:active { transform: scale(0.98); }
+
+    @media (min-width: 640px) {
+      .sm\:block { display: block; }
+      .sm\:hidden { display: none; }
+      .sm\:top-24 { top: 6rem; }
+      .sm\:bottom-24 { bottom: 6rem; }
+      .sm\:left-7 { left: 1.75rem; }
+      .sm\:w-9 { width: 2.25rem; }
+      .sm\:w-80 { width: 20rem; }
+      .sm\:w-96 { width: 24rem; }
+      .sm\:h-9 { height: 2.25rem; }
+      .sm\:h-11 { height: 2.75rem; }
+      .sm\:gap-3 { gap: 0.75rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+      .sm\:py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+      .sm\:pb-6 { padding-bottom: 1.5rem; }
+      .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-\[34px\] { font-size: 34px; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:flex { display: flex; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:text-\[28px\] { font-size: 28px; }
+    }
+
+    /* Notice, credits and small phones */
+    #awaken-overlay { touch-action: pan-y; }
+    .demo-notice { font-size: 11px; line-height: 1.45; text-align: left; color: #4f3d29; background: rgba(223, 209, 184, 0.45); border-radius: 0.75rem; padding: 0.6rem 0.75rem; margin-bottom: 1rem; }
+    .about-demo { border-top: 1px solid rgba(140, 98, 48, 0.2); padding-top: 0.75rem; font-size: 11px; line-height: 1.5; color: #3d2e1e; }
+    .about-demo summary { cursor: pointer; font-weight: 600; color: #6e4c23; }
+    .about-demo p { margin-top: 0.5rem; }
+    .about-demo table { width: 100%; margin-top: 0.5rem; border-collapse: collapse; }
+    .about-demo th, .about-demo td { text-align: left; vertical-align: top; padding: 0.25rem 0.35rem 0.25rem 0; border-bottom: 1px solid rgba(140, 98, 48, 0.18); }
+    .about-demo a { color: #7a5427; text-decoration: underline; }
+
+    /* Header: title stays centred, readout stays on the right */
+    .header-readout { margin-left: auto; }
+    @media (min-width: 768px) {
+      .header-spacer, .header-readout { flex: 1 1 0; }
+    }
+
+    /* Short windows: keep the side panels on screen and let them scroll */
+    #studio-controls {
+      max-height: calc(100vh - 6rem);
+      max-height: calc(100dvh - 6rem);
+    }
+    #studio-controls > :first-child { flex-shrink: 0; }
+    #controls-panel, #guide-panel {
+      min-height: 0;
+      max-width: calc(100vw - 2rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(140, 98, 48, 0.45) transparent;
+    }
+    @media (min-width: 640px) {
+      #studio-controls {
+        max-height: calc(100vh - 7rem);
+        max-height: calc(100dvh - 7rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- WebGL Viewport -->
+  <canvas id="gl-canvas"></canvas>
+  <div class="paper-vignette"></div>
+
+  <!-- Top Editorial Craft Header -->
+  <header class="fixed top-0 left-0 right-0 z-10 flex items-start justify-between px-4 py-3.5 sm:px-7 sm:py-5 pointer-events-none">
+    <!-- Empty spacer keeps the centre title centred on desktop -->
+    <div class="header-spacer" aria-hidden="true"></div>
+
+    <!-- Center Editorial Title (Desktop) -->
+    <div class="hidden md:flex flex-col items-center text-center max-w-md">
+      <h1 class="font-editorial text-2xl lg:text-[28px] font-semibold text-[#2a1f14] tracking-tight leading-none">
+        Sound &amp; Craftsmanship
+      </h1>
+      <p class="text-[11px] text-[#5c4934] mt-1">
+        The sound of either metal depends on its thickness, size and craftsmanship.
+      </p>
+    </div>
+
+    <!-- Right Acoustic Readout -->
+    <div class="header-readout text-right">
+      <div id="alloy-title-readout" class="font-editorial text-base sm:text-xl font-semibold text-[#2a1f14] leading-tight">
+        Hand-Forged Kansa
+      </div>
+      <div id="freq-readout" class="text-[11px] sm:text-xs text-[#7a5427] tracking-wide font-medium">
+        118.0 Hz · 78% Cu · 22% Sn
+      </div>
+      <div class="flex items-center justify-end gap-1.5 mt-0.5">
+        <span id="status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-600/70"></span>
+        <span id="sensor-status" class="text-[10px] tracking-wider uppercase text-[#6e563a]">
+          Standby · Touch to Awaken
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Left Action Pills: Studio Controls & First-Timer Craft Guide -->
+  <aside id="studio-controls" class="fixed top-20 left-4 sm:top-24 sm:left-7 z-20 pointer-events-auto flex flex-col items-start gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <button
+        id="toggle-controls-btn"
+        type="button"
+        class="parchment-glass px-3.5 py-2 rounded-full flex items-center gap-2 text-xs font-medium tracking-wide text-[#2a1f14] hover:border-[#8c6230]/55 transition-all cursor-pointer"
+        aria-expanded="false"
+      >
+        <svg class="w-3.5 h-3.5 text-[#8c6230]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <circle cx="9" cy="7" r="2.2" fill="#f8f3e9" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+          <circle cx="15" cy="17" r="2.2" fill="#f8f3e9" />
+        </svg>
+        <span>Craft &amp; Controls</span>
+      </button>
+
+      <button
+        id="toggle-guide-btn"
+        type="button"
+        class="parchment-glass px-3.5 py-2 rounded-full flex items-center gap-1.5 text-xs font-medium tracking-wide text-[#6e4c23] hover:border-[#8c6230]/55 transition-all cursor-pointer"
+        aria-expanded="false"
+      >
+        <span class="w-4 h-4 rounded-full bg-[#8c6230] text-[#fbf7ef] text-[10px] font-bold flex items-center justify-center">?</span>
+        <span>First-Time Guide</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Craft & Studio Controls Drawer -->
+    <div
+      id="controls-panel"
+      class="hidden w-72 sm:w-80 parchment-glass rounded-2xl p-4 text-xs text-[#2a1f14] space-y-3.5"
+    >
+      <!-- Vessel Alloy Comparison (Kansa vs Brass) -->
+      <div>
+        <div class="flex justify-between items-center mb-1.5">
+          <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#6e563a]">Vessel Metal</span>
+          <span id="alloy-ratio-label" class="text-[10px] font-medium text-[#8c6230]">78% Cu · 22% Sn</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            data-alloy="kansa"
+            class="alloy-btn px-3 py-2 rounded-xl border border-[#8c6230] bg-[#dfd1b8] text-[#2a1f14] font-semibold text-xs transition text-left cursor-pointer flex items-center gap-2"
+          >
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/20 shadow-inner" style="background: radial-gradient(circle at 35% 35%, #c78344, #6b3d18);"></span>
+            <div>
+              <div>Kansa</div>
+              <div class="text-[10px] font-normal text-[#4f3d29] leading-tight">Copper-bronze</div>
+            </div>
+          </button>
+          <button
+            type="button"
+            data-alloy="brass"
+            class="alloy-btn px-3 py-2 rounded-xl border border-[#8c6230]/25 bg-[#fbf7ef]/65 text-[#5c4934] hover:border-[#8c6230]/55 font-semibold text-xs transition text-left cursor-pointer flex items-center gap-2"
+          >
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/15 shadow-inner" style="background: radial-gradient(circle at 35% 35%, #fff099, #cfa434);"></span>
+            <div>
+              <div>Brass</div>
+              <div class="text-[10px] font-normal text-[#6e563a] leading-tight">Bright yellow gold</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bowl Size / Fundamental Pitch -->
+      <div>
+        <div class="flex justify-between items-center mb-1.5">
+          <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#6e563a]">Vessel Size &amp; Pitch</span>
+          <span class="text-[10px] text-[#6e563a]">Thickness &amp; diameter</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-freq="118" class="tuning-btn px-2 py-2 rounded-xl border border-[#8c6230] bg-[#dfd1b8] text-[#2a1f14] font-semibold text-[11px] transition cursor-pointer">
+            118 Hz<br /><span class="text-[9px] font-normal opacity-80">Large Bowl</span>
+          </button>
+          <button type="button" data-freq="174" class="tuning-btn px-2 py-2 rounded-xl border border-[#8c6230]/25 bg-[#fbf7ef]/65 text-[#5c4934] hover:border-[#8c6230]/55 font-medium text-[11px] transition cursor-pointer">
+            174 Hz<br /><span class="text-[9px] font-normal opacity-80">Medium</span>
+          </button>
+          <button type="button" data-freq="256" class="tuning-btn px-2 py-2 rounded-xl border border-[#8c6230]/25 bg-[#fbf7ef]/65 text-[#5c4934] hover:border-[#8c6230]/55 font-medium text-[11px] transition cursor-pointer">
+            256 Hz<br /><span class="text-[9px] font-normal opacity-80">Small</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Camera Perspective Toggle -->
+      <div>
+        <span class="block text-[10px] uppercase tracking-[0.14em] font-semibold text-[#6e563a] mb-1.5">Viewing Angle</span>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" id="cam-angle-btn" class="px-2.5 py-2 rounded-xl border border-[#8c6230] bg-[#dfd1b8] text-[#2a1f14] font-semibold text-[11px] transition cursor-pointer">
+            32° Craft View
+          </button>
+          <button type="button" id="cam-top-btn" class="px-2.5 py-2 rounded-xl border border-[#8c6230]/25 bg-[#fbf7ef]/65 text-[#5c4934] hover:border-[#8c6230]/55 font-medium text-[11px] transition cursor-pointer">
+            Top-Down Water
+          </button>
+        </div>
+      </div>
+
+      <!-- Virtual Tilt Controls (Desktop / Calibration) -->
+      <div class="space-y-2 pt-2 border-t border-[#8c6230]/15">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#6e563a]">Tilt Water (Slosh)</span>
+          <label class="flex items-center gap-1.5 cursor-pointer text-[10px] text-[#5c4934]">
+            <input type="checkbox" id="auto-return-chk" checked class="accent-[#8c6230] rounded" />
+            <span>Auto-level</span>
+          </label>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-[10px] text-[#5c4934]">
+            <span>Tilt Left / Right</span>
+            <span id="tilt-x-val" class="font-medium">0.0°</span>
+          </div>
+          <input type="range" id="tilt-x-slider" min="-10" max="10" step="0.5" value="0" class="kansa-slider" />
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-[10px] text-[#5c4934]">
+            <span>Tilt Forward / Back</span>
+            <span id="tilt-y-val" class="font-medium">0.0°</span>
+          </div>
+          <input type="range" id="tilt-y-slider" min="-10" max="10" step="0.5" value="0" class="kansa-slider" />
+        </div>
+      </div>
+
+      <!-- Direct Tactile & Breath Actions -->
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#8c6230]/15">
+        <button
+          type="button"
+          id="blow-breath-btn"
+          class="px-3 py-2.5 rounded-xl border border-[#8c6230]/35 bg-[#dfd1b8]/75 text-[#2a1f14] font-medium text-[11px] hover:border-[#8c6230] active:scale-95 transition flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <span>🌬️</span>
+          <span>Blow Breath</span>
+        </button>
+        <button
+          type="button"
+          id="mallet-strike-btn"
+          class="px-3 py-2.5 rounded-xl border border-[#8c6230]/35 bg-[#dfd1b8]/75 text-[#2a1f14] font-medium text-[11px] hover:border-[#8c6230] active:scale-95 transition flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <span>🪵</span>
+          <span>Tap Striker</span>
+        </button>
+      </div>
+
+      <!-- Acoustic Courtyard Echo Toggle -->
+      <div class="flex items-center justify-between pt-2 border-t border-[#8c6230]/15">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#6e563a] block">Courtyard Echo</span>
+          <span class="text-[10px] text-[#5c4934]">Stereo tail on finger lift</span>
+        </div>
+        <button
+          type="button"
+          id="echo-toggle-btn"
+          aria-pressed="true"
+          class="px-3 py-1.5 rounded-full border border-[#8c6230] bg-[#dfd1b8] text-[#2a1f14] font-semibold text-[11px] transition cursor-pointer"
+        >
+          Echo: On
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible First-Timer Craftsmanship & Technique Card -->
+    <div
+      id="guide-panel"
+      class="hidden w-80 sm:w-96 parchment-glass rounded-2xl p-4 sm:p-5 text-xs text-[#2a1f14] space-y-3"
+    >
+      <div class="flex items-start justify-between border-b border-[#8c6230]/15 pb-2.5">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.18em] text-[#8c6230] font-semibold">
+            First-Time Technique &amp; Heritage
+          </div>
+          <h3 class="font-editorial text-xl font-semibold text-[#2a1f14] mt-0.5">
+            Sound &amp; Craftsmanship
+          </h3>
+        </div>
+        <button id="close-guide-btn" type="button" class="text-[#6e563a] hover:text-[#2a1f14] px-1.5 py-0.5 text-sm cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Kansa vs Brass Side-by-Side Comparison -->
+      <div class="grid grid-cols-2 gap-3 pt-0.5">
+        <div class="pr-2 border-r border-[#8c6230]/20">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#dfd1b8] text-[#2a1f14] font-editorial font-semibold text-sm mb-1.5">
+            Kansa
+          </span>
+          <p class="text-[11px] leading-relaxed text-[#3d2e1e]">
+            Traditionally known for its distinctive, resonant metallic sound and warm overtones.
+          </p>
+        </div>
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#dfd1b8] text-[#2a1f14] font-editorial font-semibold text-sm mb-1.5">
+            Brass
+          </span>
+          <p class="text-[11px] leading-relaxed text-[#3d2e1e]">
+            Also produces a clear metallic sound, which varies with its composition and shape.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-[11px] italic text-center text-[#5c4934] bg-[#fbf7ef]/70 rounded-xl px-3 py-2 border border-[#8c6230]/15">
+        “The sound of either metal depends on its thickness, size and craftsmanship.”
+      </p>
+
+      <!-- 3-Step First-Timer Instructions -->
+      <div class="space-y-2 pt-1">
+        <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8c6230]">
+          How to Play for the First Time
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-[#8c6230] text-[#fbf7ef] text-[10px] font-semibold flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <p class="text-[11px] text-[#3d2e1e] leading-snug">
+            <strong>Tap to Awaken:</strong> Tap the outer wall or wooden striker once to start a gentle warm bell tone.
+          </p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-[#8c6230] text-[#fbf7ef] text-[10px] font-semibold flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <p class="text-[11px] text-[#3d2e1e] leading-snug">
+            <strong>Circle the Rim:</strong> Glide your finger or cursor smoothly around the upper rim at a steady pace so the wooden striker sings continuously.
+          </p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-[#8c6230] text-[#fbf7ef] text-[10px] font-semibold flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <p class="text-[11px] text-[#3d2e1e] leading-snug">
+            <strong>Tilt &amp; Breathe:</strong> Tilt your phone (or use sliders) to bend the pitch with water movement, or blow softly to shimmer the surface.
+          </p>
+        </div>
+      </div>
+
+      <details class="about-demo">
+        <summary>About this demo, rights and credits</summary>
+        <p>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</p>
+        <table>
+          <tr><th>Asset</th><th>Licence</th><th>Checked</th><th>Action</th></tr>
+          <tr><td><a href="https://threejs.org" target="_blank" rel="noopener">Three.js r187</a></td><td>MIT</td><td>16 Dec 2026</td><td>None</td></tr>
+          <tr><td><a href="https://fonts.google.com" target="_blank" rel="noopener">Cinzel, Cormorant Garamond, Inter</a></td><td>SIL Open Font License</td><td>16 Dec 2026</td><td>None</td></tr>
+          <tr><td>Bowl, striker, textures and sound</td><td>Made in code for this demo</td><td>16 Dec 2026</td><td>None</td></tr>
+        </table>
+        <p>Build 16 Dec 2026</p>
+      </details>
+    </div>
+  </aside>
+
+  <!-- Interactive First-Timer Step Coach Pill -->
+  <div id="coach-banner" class="fixed bottom-20 sm:bottom-24 left-1/2 -translate-x-1/2 z-10 w-[92%] max-w-md pointer-events-auto transition-all duration-500">
+    <div class="parchment-glass rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span id="coach-step-badge" class="px-2 py-0.5 rounded-full bg-[#8c6230] text-[#fbf7ef] text-[10px] font-semibold tracking-wider uppercase shrink-0">
+          Step 1 of 3
+        </span>
+        <p id="coach-step-text" class="text-[11px] sm:text-xs text-[#2a1f14] leading-snug">
+          <strong>Tap the bowl or striker</strong> once to awaken the bell-metal resonance.
+        </p>
+      </div>
+      <button id="dismiss-coach-btn" type="button" class="text-[11px] text-[#6e563a] hover:text-[#2a1f14] px-1 shrink-0 cursor-pointer" title="Hide guide">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Live Bronze Waveform & Interaction Summary -->
+  <footer class="fixed bottom-0 left-0 right-0 z-10 flex flex-col items-center pb-4 sm:pb-6 px-4 pointer-events-none">
+    <div class="w-full max-w-md flex flex-col items-center">
+      <canvas id="waveform-canvas" class="w-full h-10 sm:h-11 opacity-90"></canvas>
+      <p class="text-[11px] sm:text-xs tracking-[0.08em] text-[#5c4934] text-center mt-1 font-medium">
+        Tap to strike · Circle the rim with striker · Tilt to slosh water
+      </p>
+    </div>
+  </footer>
+
+  <!-- Initial "Sound & Craftsmanship" First-Timer Welcome Modal -->
+  <div
+    id="awaken-overlay"
+    class="fixed inset-0 z-30 flex items-center justify-center p-4 sm:p-5 bg-[#efe6d5]/82 backdrop-blur-md transition-opacity duration-700 overflow-y-auto"
+  >
+    <div class="parchment-glass max-w-md w-full rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden my-auto">
+      <div class="flex flex-col items-center mb-3">
+        <div class="w-11 h-11 rounded-full border border-[#8c6230]/40 bg-[#fbf7ef] flex items-center justify-center mb-2 animate-pulse-gentle shadow-sm">
+          <svg class="w-6 h-6 text-[#8c6230]" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35">
+            <circle cx="16" cy="16" r="11" stroke-opacity="0.45" />
+            <polygon points="16,5 25.5,21.5 6.5,21.5" />
+            <polygon points="16,27 25.5,10.5 6.5,10.5" />
+            <circle cx="16" cy="16" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="text-[10px] uppercase tracking-[0.24em] text-[#7a5427] font-semibold">
+          Invent + Discover · Indian Acoustic Craft
+        </div>
+      </div>
+
+      <h2 class="font-editorial text-3xl sm:text-[34px] text-[#2a1f14] font-semibold tracking-tight leading-tight mb-3">
+        Sound &amp; Craftsmanship
+      </h2>
+
+      <!-- Kansa vs Brass Visual Card -->
+      <div class="grid grid-cols-2 gap-3 text-left bg-[#fbf7ef]/75 rounded-2xl p-3.5 border border-[#8c6230]/20 mb-3">
+        <div class="pr-2.5 border-r border-[#8c6230]/20">
+          <span class="inline-block px-3.5 py-0.5 rounded-full bg-[#dfd1b8] text-[#2a1f14] font-editorial font-semibold text-base mb-1.5">
+            Kansa
+          </span>
+          <p class="text-[11px] sm:text-xs leading-relaxed text-[#3d2e1e]">
+            Traditionally known for its distinctive, resonant metallic sound.
+          </p>
+        </div>
+        <div class="pl-0.5">
+          <span class="inline-block px-3.5 py-0.5 rounded-full bg-[#dfd1b8] text-[#2a1f14] font-editorial font-semibold text-base mb-1.5">
+            Brass
+          </span>
+          <p class="text-[11px] sm:text-xs leading-relaxed text-[#3d2e1e]">
+            Also produces a clear metallic sound, which varies with its composition and shape.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-xs text-[#4f3d29] mb-4 font-medium">
+        The sound of either metal depends on its thickness, size and craftsmanship.
+      </p>
+
+      <!-- First-Timer 3-Action Primer -->
+      <div class="flex items-center justify-center gap-2 sm:gap-3 text-[11px] text-[#5c4934] mb-4 bg-[#dfd1b8]/45 rounded-xl py-2 px-3">
+        <span><strong>1.</strong> Tap to strike</span>
+        <span>·</span>
+        <span><strong>2.</strong> Circle rim to sing</span>
+        <span>·</span>
+        <span><strong>3.</strong> Tilt water</span>
+      </div>
+
+      <label class="flex items-center justify-center gap-2 text-[11px] text-[#5c4934] mb-4 cursor-pointer">
+        <input type="checkbox" id="enable-mic-chk" class="accent-[#8c6230] rounded" />
+        <span>Enable microphone breath ripples (optional)</span>
+      </label>
+
+      <div class="demo-notice"><strong>Notice before you begin.</strong> This demo makes sound, so start with the volume low. On a phone, hold it firmly and tilt it gently. Microphone and motion data stay on your device and are never stored or sent. The sound is made by code, not recorded from a real bowl. Educational demo. Made for learning and research, not for commercial use.</div>
+
+      <button
+        id="awaken-btn"
+        type="button"
+        class="w-full py-3.5 px-6 rounded-2xl bg-[#2a1f14] text-[#fbf7ef] font-semibold text-xs sm:text-sm tracking-[0.16em] uppercase shadow-[0_10px_25px_rgba(42,31,20,0.22)] hover:bg-[#3d2e1e] active:scale-[0.98] transition-all cursor-pointer"
+      >
+        Begin Experience
+      </button>
+
+      <p class="text-[10px] text-[#7a6348] mt-3">
+        Ensure device silent mode is off to hear the live bell harmonics
+      </p>
+    </div>
+  </div>
+
+  <!-- Three.js r187 ES Module Implementation -->
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
+
+    // =========================================================================
+    // 1. APPLICATION STATE, CONSTANTS & WARM SUNLIT SCENE SETUP
+    // =========================================================================
+    const BOWL_OUTER_RADIUS = 1.62;
+    const WATER_RADIUS = 1.435;
+    const WATER_Y = 0.34;
+    const MAT_TOP_Y = -0.532;
+    const MAX_TILT_DEG = 10;        // Largest bowl tilt before the water would reach the rim
+    const MAX_WATER_SLOPE = 0.205;  // Safety limit so sloshing water never spills over
+
+    const state = {
+      isAwakened: false,
+      alloy: 'kansa', // 'kansa' (78% Cu, 22% Sn) or 'brass' (70% Cu, 30% Zn)
+      alloyBlend: 0.0, // 0 = Kansa, 1 = Brass
+      baseFreq: 118.0,
+      currentFreq: 118.0,
+      resonanceEnergy: 0.0,
+      strikeEnergy: 0.0,
+      echoTailEnergy: 0.0,
+      echoEnabled: true,
+      breathEnergy: 0.0,
+      rimTouchActive: false,
+      rimGestureLocked: false,
+      rimAngle: 0.48,
+      rimHaloStrength: 0.0,
+      angularSpeed: 0.0,
+      lastRimMoveTime: 0.0,
+      // Rigid-body striker physics state (guarantees zero vessel interpenetration)
+      strikerMode: 'resting', // 'resting' | 'striking' | 'rubbing'
+      strikerGap: 0.0,        // Radial clearance outside exact vessel wall contact (>= 0.0)
+      strikerVel: 0.0,        // Radial velocity for elastic impact & rebound
+      strikerIdleTimer: 0.0,
+      tiltX: 0.0,
+      tiltY: 0.0,
+      smoothTiltX: 0.0,
+      smoothTiltY: 0.0,
+      cameraMode: 'angle', // 'angle' | 'top'
+      camLerp: 1.0,
+      coachStep: 1,
+      micActive: false,
+      hapticSupported: typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function',
+      lastHapticTime: 0,
+      time: 0.0
+    };
+
+    const canvas = document.getElementById('gl-canvas');
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xefe6d5);
+    scene.fog = new THREE.FogExp2(0xefe6d5, 0.032);
+
+    const topCamPos = new THREE.Vector3(0.0, 6.25, 0.01);
+    const angleCamPos = new THREE.Vector3(0.0, 3.65, 4.95);
+    const camLookTarget = new THREE.Vector3(0.0, 0.05, 0.0);
+
+    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 60);
+    camera.position.copy(angleCamPos);
+    camera.lookAt(camLookTarget);
+
+    // Build Procedural Sunlit Studio Environment Map (PMREM) for authentic metallic highlights
+    function buildStudioEnvironment(webglRenderer) {
+      const pmrem = new THREE.PMREMGenerator(webglRenderer);
+      pmrem.compileEquirectangularShader();
+
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0xf6eedf);
+
+      const softboxMat1 = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.6, 3.35, 2.95) });
+      const softbox1 = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), softboxMat1);
+      softbox1.position.set(5, 9, 6);
+      softbox1.lookAt(0, 0, 0);
+      envScene.add(softbox1);
+
+      const softboxMat2 = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.05, 1.8) });
+      const softbox2 = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), softboxMat2);
+      softbox2.position.set(-7, 6, -4);
+      softbox2.lookAt(0, 0, 0);
+      envScene.add(softbox2);
+
+      const warmBounceMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.25, 1.08, 0.85) });
+      const floorBounce = new THREE.Mesh(new THREE.CircleGeometry(20, 32), warmBounceMat);
+      floorBounce.rotation.x = -Math.PI * 0.5;
+      floorBounce.position.y = -5;
+      envScene.add(floorBounce);
+
+      const envRT = pmrem.fromScene(envScene, 0.035);
+      pmrem.dispose();
+      return envRT.texture;
+    }
+
+    scene.environment = buildStudioEnvironment(renderer);
+
+    // Sunlit Daylight Rig
+    const hemiLight = new THREE.HemisphereLight(0xfffaf0, 0xd8c3a0, 0.85);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff3de, 2.15);
+    keyLight.position.set(4.5, 8.2, 5.2);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 20;
+    const d = 4.2;
+    keyLight.shadow.camera.left = -d;
+    keyLight.shadow.camera.right = d;
+    keyLight.shadow.camera.top = d;
+    keyLight.shadow.camera.bottom = -d;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffe7c0, 0.95);
+    rimLight.position.set(-5.0, 4.5, -4.5);
+    scene.add(rimLight);
+
+    // =========================================================================
+    // 2. PROCEDURAL TEXTURES: PARCHMENT TABLE, BRAIDED JUTE MAT & HAMMERED METAL
+    // =========================================================================
+    function createParchmentTableTexture() {
+      const size = 512;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#efe6d5';
+      ctx.fillRect(0, 0, size, size);
+
+      // Subtle handmade cotton-rag paper fibers
+      let seed = 1093;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      for (let i = 0; i < 4500; i++) {
+        const x = rand() * size;
+        const y = rand() * size;
+        const len = 3 + rand() * 9;
+        const ang = rand() * Math.PI * 2;
+        ctx.strokeStyle = rand() > 0.5 ? 'rgba(255,252,245,0.28)' : 'rgba(185,164,132,0.12)';
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+        ctx.stroke();
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(6, 6);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const tableGeo = new THREE.PlaneGeometry(28, 28);
+    const tableMat = new THREE.MeshStandardMaterial({
+      map: createParchmentTableTexture(),
+      roughness: 0.94,
+      metalness: 0.0
+    });
+    const tableMesh = new THREE.Mesh(tableGeo, tableMat);
+    tableMesh.rotation.x = -Math.PI * 0.5;
+    tableMesh.position.y = -0.562;
+    tableMesh.receiveShadow = true;
+    scene.add(tableMesh);
+
+    // Braided Circular Jute Coaster Mat
+    function createJuteMatTextures() {
+      const size = 1024;
+      const albedoCanvas = document.createElement('canvas');
+      albedoCanvas.width = size;
+      albedoCanvas.height = size;
+      const aCtx = albedoCanvas.getContext('2d');
+
+      const bumpCanvas = document.createElement('canvas');
+      bumpCanvas.width = size;
+      bumpCanvas.height = size;
+      const bCtx = bumpCanvas.getContext('2d');
+
+      const cx = size * 0.5;
+      const cy = size * 0.5;
+      const maxR = size * 0.49;
+
+      aCtx.fillStyle = '#c4a87e';
+      aCtx.fillRect(0, 0, size, size);
+      bCtx.fillStyle = 'rgb(110,110,110)';
+      bCtx.fillRect(0, 0, size, size);
+
+      const rings = 26;
+      const ringStep = maxR / rings;
+
+      for (let ring = 1; ring <= rings; ring++) {
+        const r = ring * ringStep;
+        const circumference = 2 * Math.PI * r;
+        const stitches = Math.max(18, Math.round(circumference / 13));
+
+        for (let s = 0; s < stitches; s++) {
+          const theta = (s / stitches) * Math.PI * 2 + (ring % 2) * 0.04;
+          const x = cx + Math.cos(theta) * r;
+          const y = cy + Math.sin(theta) * r;
+
+          aCtx.save();
+          aCtx.translate(x, y);
+          aCtx.rotate(theta + Math.PI * 0.5 + ((s % 2 === 0) ? 0.24 : -0.24));
+
+          const shade = 178 + ((ring * 7 + s * 13) % 28);
+          aCtx.fillStyle = `rgb(${shade}, ${Math.round(shade * 0.84)}, ${Math.round(shade * 0.61)})`;
+          aCtx.strokeStyle = 'rgba(92, 68, 38, 0.45)';
+          aCtx.lineWidth = 1.4;
+          aCtx.beginPath();
+          aCtx.ellipse(0, 0, ringStep * 0.56, ringStep * 0.34, 0, 0, Math.PI * 2);
+          aCtx.fill();
+          aCtx.stroke();
+          aCtx.restore();
+
+          bCtx.save();
+          bCtx.translate(x, y);
+          bCtx.rotate(theta + Math.PI * 0.5);
+          const gradB = bCtx.createRadialGradient(0, 0, 1, 0, 0, ringStep * 0.55);
+          gradB.addColorStop(0.0, 'rgb(225,225,225)');
+          gradB.addColorStop(0.75, 'rgb(145,145,145)');
+          gradB.addColorStop(1.0, 'rgb(65,65,65)');
+          bCtx.fillStyle = gradB;
+          bCtx.beginPath();
+          bCtx.ellipse(0, 0, ringStep * 0.56, ringStep * 0.34, 0, 0, Math.PI * 2);
+          bCtx.fill();
+          bCtx.restore();
+        }
+      }
+
+      const albedoMap = new THREE.CanvasTexture(albedoCanvas);
+      albedoMap.colorSpace = THREE.SRGBColorSpace;
+      albedoMap.anisotropy = 8;
+
+      const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+      bumpMap.anisotropy = 8;
+
+      return { albedoMap, bumpMap };
+    }
+
+    const juteTextures = createJuteMatTextures();
+    const juteGeo = new THREE.CylinderGeometry(2.38, 2.44, 0.056, 120);
+    const juteMat = new THREE.MeshStandardMaterial({
+      map: juteTextures.albedoMap,
+      bumpMap: juteTextures.bumpMap,
+      bumpScale: 0.025,
+      roughness: 0.88,
+      metalness: 0.02
+    });
+    const juteMesh = new THREE.Mesh(juteGeo, juteMat);
+    juteMesh.position.set(0.0, -0.56, 0.0);
+    juteMesh.receiveShadow = true;
+    juteMesh.castShadow = true;
+    scene.add(juteMesh);
+
+    // Subtle Sage-Olive Botanical Leaves Framing the Tabletop (matching reference card)
+    const botanicalGroup = new THREE.Group();
+    scene.add(botanicalGroup);
+
+    function createLeafMesh(length, width, colorHex) {
+      const shape = new THREE.Shape();
+      shape.moveTo(0, 0);
+      shape.quadraticCurveTo(width, length * 0.35, 0, length);
+      shape.quadraticCurveTo(-width, length * 0.35, 0, 0);
+      const geo = new THREE.ShapeGeometry(shape, 18);
+      const mat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.68,
+        metalness: 0.02,
+        side: THREE.DoubleSide
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.rotation.x = -Math.PI * 0.48;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    const leafSpecs = [
+      { x: 2.35, z: -1.15, rotY: -0.55, len: 1.05, wid: 0.24, col: 0x6f7c54 },
+      { x: 2.55, z: -0.78, rotY: -0.92, len: 0.92, wid: 0.21, col: 0x7d8a60 },
+      { x: 2.15, z: -1.42, rotY: -0.25, len: 0.82, wid: 0.19, col: 0x5f6b47 },
+      { x: -2.45, z: -1.05, rotY: 0.65, len: 0.96, wid: 0.22, col: 0x78855c },
+      { x: -2.25, z: -1.35, rotY: 0.35, len: 0.78, wid: 0.18, col: 0x66734d }
+    ];
+    leafSpecs.forEach((spec) => {
+      const leaf = createLeafMesh(spec.len, spec.wid, spec.col);
+      leaf.position.set(spec.x, -0.545, spec.z);
+      leaf.rotation.y = spec.rotY;
+      botanicalGroup.add(leaf);
+    });
+
+    // Periodic Hand-Forged Hammered Metal PBR Textures (100% seamless in U)
+    function createHammeredMetalTextures() {
+      const width = 1024;
+      const height = 512;
+
+      const albedoCanvas = document.createElement('canvas');
+      albedoCanvas.width = width;
+      albedoCanvas.height = height;
+      const aCtx = albedoCanvas.getContext('2d');
+
+      const bumpCanvas = document.createElement('canvas');
+      bumpCanvas.width = width;
+      bumpCanvas.height = height;
+      const bCtx = bumpCanvas.getContext('2d');
+
+      const roughCanvas = document.createElement('canvas');
+      roughCanvas.width = width;
+      roughCanvas.height = height;
+      const rCtx = roughCanvas.getContext('2d');
+
+      // Neutral warm metallic luminance base so Kansa (deep copper-bronze) vs Brass (bright yellow gold)
+      // show high, unmistakable metallurgical contrast via material tint & PBR response
+      aCtx.fillStyle = '#c8c0b4';
+      aCtx.fillRect(0, 0, width, height);
+
+      bCtx.fillStyle = 'rgb(146,146,146)';
+      bCtx.fillRect(0, 0, width, height);
+
+      rCtx.fillStyle = 'rgb(88,88,88)';
+      rCtx.fillRect(0, 0, width, height);
+
+      const rows = 30;
+      const cols = 64;
+      const cellW = width / cols;
+      const cellH = height / rows;
+
+      let seed = 4219;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      for (let row = 0; row < rows; row++) {
+        const yCenter = (row + 0.5) * cellH;
+        const rowOffset = (row % 2) * (cellW * 0.5);
+        const vNorm = row / rows;
+        const wallStrength = Math.sin(vNorm * Math.PI);
+
+        for (let col = 0; col < cols; col++) {
+          const jitterX = (rand() - 0.5) * cellW * 0.34;
+          const jitterY = (rand() - 0.5) * cellH * 0.28;
+          const cx = (col * cellW + rowOffset + jitterX + width) % width;
+          const cy = yCenter + jitterY;
+          const rx = cellW * (0.52 + rand() * 0.14);
+          const ry = cellH * (0.48 + rand() * 0.14);
+          const toneShift = (rand() - 0.5) * 26;
+
+          [-width, 0, width].forEach((offsetX) => {
+            const drawX = cx + offsetX;
+            if (drawX + rx < -12 || drawX - rx > width + 12) return;
+
+            const gradA = aCtx.createRadialGradient(drawX, cy, rx * 0.1, drawX, cy, Math.max(rx, ry));
+            const hi = Math.min(255, Math.max(150, 224 + toneShift)) | 0;
+            const mid = Math.min(230, Math.max(120, 186 + toneShift * 0.7)) | 0;
+            const edge = Math.min(175, Math.max(85, 134 + toneShift * 0.5)) | 0;
+            gradA.addColorStop(0.0, `rgba(${hi}, ${hi - 4}, ${hi - 10}, ${0.58 * wallStrength})`);
+            gradA.addColorStop(0.72, `rgba(${mid}, ${mid - 4}, ${mid - 9}, ${0.34 * wallStrength})`);
+            gradA.addColorStop(1.0, `rgba(${edge}, ${edge - 5}, ${edge - 10}, ${0.44 * wallStrength})`);
+
+            aCtx.fillStyle = gradA;
+            aCtx.beginPath();
+            aCtx.ellipse(drawX, cy, rx, ry, 0, 0, Math.PI * 2);
+            aCtx.fill();
+
+            const gradB = bCtx.createRadialGradient(drawX, cy, 0, drawX, cy, Math.max(rx, ry));
+            const depthVal = Math.round(92 - 36 * wallStrength);
+            gradB.addColorStop(0.0, `rgb(${depthVal}, ${depthVal}, ${depthVal})`);
+            gradB.addColorStop(0.80, `rgb(142, 142, 142)`);
+            gradB.addColorStop(1.0, `rgb(184, 184, 184)`);
+
+            bCtx.fillStyle = gradB;
+            bCtx.beginPath();
+            bCtx.ellipse(drawX, cy, rx, ry, 0, 0, Math.PI * 2);
+            bCtx.fill();
+
+            const gradR = rCtx.createRadialGradient(drawX, cy, 0, drawX, cy, Math.max(rx, ry));
+            gradR.addColorStop(0.0, 'rgb(56, 56, 56)');
+            gradR.addColorStop(0.78, 'rgb(84, 84, 84)');
+            gradR.addColorStop(1.0, 'rgb(134, 134, 134)');
+
+            rCtx.fillStyle = gradR;
+            rCtx.beginPath();
+            rCtx.ellipse(drawX, cy, rx, ry, 0, 0, Math.PI * 2);
+            rCtx.fill();
+          });
+        }
+      }
+
+      const albedoMap = new THREE.CanvasTexture(albedoCanvas);
+      albedoMap.wrapS = THREE.RepeatWrapping;
+      albedoMap.wrapT = THREE.ClampToEdgeWrapping;
+      albedoMap.colorSpace = THREE.SRGBColorSpace;
+      albedoMap.anisotropy = 8;
+
+      const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+      bumpMap.wrapS = THREE.RepeatWrapping;
+      bumpMap.wrapT = THREE.ClampToEdgeWrapping;
+      bumpMap.anisotropy = 8;
+
+      const roughnessMap = new THREE.CanvasTexture(roughCanvas);
+      roughnessMap.wrapS = THREE.RepeatWrapping;
+      roughnessMap.wrapT = THREE.ClampToEdgeWrapping;
+      roughnessMap.anisotropy = 8;
+
+      return { albedoMap, bumpMap, roughnessMap };
+    }
+
+    // Hand-Turned Rosewood Striker Grain Texture
+    function createRosewoodTextures() {
+      const size = 256;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#734427';
+      ctx.fillRect(0, 0, size, size);
+
+      for (let x = 0; x < size; x++) {
+        const wave = Math.sin(x * 0.19) * 14 + Math.cos(x * 0.47) * 7;
+        const r = Math.min(255, Math.max(40, 118 + wave)) | 0;
+        const g = Math.min(255, Math.max(20, 68 + wave * 0.6)) | 0;
+        const b = Math.min(255, Math.max(10, 38 + wave * 0.35)) | 0;
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fillRect(x, 0, 1, size);
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // =========================================================================
+    // 3. SEAMLESS HAND-HAMMERED KANSA / BRASS VESSEL & RIGID-BODY STRIKER
+    // =========================================================================
+    const bowlGroup = new THREE.Group();
+    scene.add(bowlGroup);
+
+    const metalTextures = createHammeredMetalTextures();
+    // High metallurgical color contrast:
+    // Kansa (78% Cu, 22% Sn): Rich, deep antique copper-bronze with warm burnished copper-amber sheen
+    // Brass (70% Cu, 30% Zn): Bright, luminous pale-gold / champagne-yellow peetal sheen
+    const kansaColor = new THREE.Color(0xa6632b);
+    const kansaEmissive = new THREE.Color(0x261104);
+    const brassColor = new THREE.Color(0xf7dc6f);
+    const brassEmissive = new THREE.Color(0x2b2104);
+
+    const vesselMaterial = new THREE.MeshStandardMaterial({
+      color: kansaColor.clone(),
+      emissive: kansaEmissive.clone(),
+      emissiveIntensity: 0.35,
+      map: metalTextures.albedoMap,
+      bumpMap: metalTextures.bumpMap,
+      bumpScale: 0.02,
+      roughnessMap: metalTextures.roughnessMap,
+      roughness: 0.36,
+      metalness: 0.90,
+      envMapIntensity: 1.3
+    });
+
+    // Outer vessel radius lookup table for exact rigid-body collision detection
+    const outerWallSamples = [
+      { y: -0.53, r: 0.76 },
+      { y: -0.46, r: 0.96 },
+      { y: -0.30, r: 1.24 },
+      { y: -0.06, r: 1.45 },
+      { y: 0.22, r: 1.57 },
+      { y: 0.48, r: 1.615 },
+      { y: 0.62, r: 1.622 },
+      { y: 0.656, r: 1.59 }
+    ];
+
+    function getBowlOuterRadiusAtY(y) {
+      if (y < -0.53 || y > 0.665) return 0.0;
+      for (let i = 0; i < outerWallSamples.length - 1; i++) {
+        const a = outerWallSamples[i];
+        const b = outerWallSamples[i + 1];
+        if (y >= a.y && y <= b.y) {
+          const t = (y - a.y) / (b.y - a.y);
+          return THREE.MathUtils.lerp(a.r, b.r, t);
+        }
+      }
+      return 1.62;
+    }
+
+    // Spline-smoothed lathe mesh with analytical normals (zero circumference seam)
+    function createSeamlessKansaBowlGeometry(radialSegments = 220) {
+      const controlPoints = [
+        new THREE.Vector2(0.0, -0.52),
+        new THREE.Vector2(0.62, -0.52),
+        new THREE.Vector2(0.76, -0.53),
+        new THREE.Vector2(0.96, -0.46),
+        new THREE.Vector2(1.24, -0.30),
+        new THREE.Vector2(1.45, -0.06),
+        new THREE.Vector2(1.57, 0.22),
+        new THREE.Vector2(1.615, 0.48),
+        new THREE.Vector2(1.62, 0.62),
+        new THREE.Vector2(1.585, 0.655),
+        new THREE.Vector2(1.525, 0.655),
+        new THREE.Vector2(1.495, 0.615),
+        new THREE.Vector2(1.48, 0.46),
+        new THREE.Vector2(1.41, 0.18),
+        new THREE.Vector2(1.26, -0.08),
+        new THREE.Vector2(1.02, -0.28),
+        new THREE.Vector2(0.70, -0.41),
+        new THREE.Vector2(0.35, -0.45),
+        new THREE.Vector2(0.0, -0.46)
+      ];
+
+      const spline = new THREE.SplineCurve(controlPoints);
+      const profile = spline.getPoints(160);
+      profile[0].x = 0.0;
+      profile[profile.length - 1].x = 0.0;
+
+      const arcLengths = [0];
+      let totalArc = 0;
+      for (let j = 1; j < profile.length; j++) {
+        totalArc += profile[j].distanceTo(profile[j - 1]);
+        arcLengths.push(totalArc);
+      }
+
+      const profileNormals = [];
+      for (let j = 0; j < profile.length; j++) {
+        if (j === 0) {
+          profileNormals.push(new THREE.Vector2(0, -1));
+        } else if (j === profile.length - 1) {
+          profileNormals.push(new THREE.Vector2(0, 1));
+        } else {
+          const prev = profile[j - 1];
+          const next = profile[j + 1];
+          const dr = next.x - prev.x;
+          const dy = next.y - prev.y;
+          const n = new THREE.Vector2(dy, -dr).normalize();
+          profileNormals.push(n);
+        }
+      }
+
+      const positions = [];
+      const normals = [];
+      const uvs = [];
+      const indices = [];
+      const stride = profile.length;
+
+      for (let i = 0; i <= radialSegments; i++) {
+        const u = i / radialSegments;
+        const phi = u * Math.PI * 2.0;
+        const sinPhi = Math.sin(phi);
+        const cosPhi = Math.cos(phi);
+
+        for (let j = 0; j < profile.length; j++) {
+          const r = profile[j].x;
+          const y = profile[j].y;
+          const pn = profileNormals[j];
+
+          positions.push(r * sinPhi, y, r * cosPhi);
+          normals.push(pn.x * sinPhi, pn.y, pn.x * cosPhi);
+          uvs.push(u, arcLengths[j] / totalArc);
+        }
+      }
+
+      for (let i = 0; i < radialSegments; i++) {
+        const rowA = i * stride;
+        const rowB = (i + 1) * stride;
+        for (let j = 0; j < profile.length - 1; j++) {
+          const a = rowA + j;
+          const b = rowB + j;
+          const c = rowB + j + 1;
+          const d = rowA + j + 1;
+
+          indices.push(a, b, d);
+          indices.push(b, c, d);
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      return geo;
+    }
+
+    const bowlGeo = createSeamlessKansaBowlGeometry(220);
+    const bowlMesh = new THREE.Mesh(bowlGeo, vesselMaterial);
+    bowlMesh.castShadow = true;
+    bowlMesh.receiveShadow = true;
+    bowlGroup.add(bowlMesh);
+
+    // Hand-Turned Rosewood Striker with Rigid-Body Exterior Contact Constraint
+    const strikerPivot = new THREE.Group();
+    const strikerRig = new THREE.Group(); // Follows the bowl while playing, stays flat on the mat while resting
+    scene.add(strikerRig);
+    strikerRig.add(strikerPivot);
+
+    const rosewoodMap = createRosewoodTextures();
+    const rosewoodMat = new THREE.MeshStandardMaterial({
+      map: rosewoodMap,
+      roughness: 0.54,
+      metalness: 0.04
+    });
+
+    const STRIKER_HALF_LEN = 0.96;
+    const STRIKER_RADIUS = 0.115;
+    const strikerPoints = [
+      new THREE.Vector2(0.0, -STRIKER_HALF_LEN),
+      new THREE.Vector2(0.095, -STRIKER_HALF_LEN + 0.025),
+      new THREE.Vector2(STRIKER_RADIUS, -STRIKER_HALF_LEN + 0.11),
+      new THREE.Vector2(STRIKER_RADIUS + 0.008, 0.0),
+      new THREE.Vector2(STRIKER_RADIUS + 0.016, STRIKER_HALF_LEN - 0.11),
+      new THREE.Vector2(0.105, STRIKER_HALF_LEN - 0.025),
+      new THREE.Vector2(0.0, STRIKER_HALF_LEN)
+    ];
+    const strikerGeo = new THREE.LatheGeometry(strikerPoints, 36);
+    const strikerMesh = new THREE.Mesh(strikerGeo, rosewoodMat);
+    strikerMesh.castShadow = true;
+    strikerMesh.receiveShadow = true;
+    strikerPivot.add(strikerMesh);
+
+    // Computes exact minimum X center so no sample point along the striker shaft ever penetrates the vessel
+    function solveNonPenetratingStrikerX(centerY, tiltZ, radialGap = 0.0) {
+      const sinA = Math.sin(tiltZ);
+      const cosA = Math.cos(tiltZ);
+      let requiredCenterX = 1.62 + STRIKER_RADIUS;
+
+      const samples = 16;
+      for (let i = 0; i <= samples; i++) {
+        const s = -STRIKER_HALF_LEN + (i / samples) * (STRIKER_HALF_LEN * 2.0);
+        const ptY = centerY + s * cosA;
+        const bowlR = getBowlOuterRadiusAtY(ptY);
+        if (bowlR > 0.0) {
+          const minXForSample = bowlR + STRIKER_RADIUS + 0.006 + s * sinA;
+          if (minXForSample > requiredCenterX) {
+            requiredCenterX = minXForSample;
+          }
+        }
+      }
+      return requiredCenterX + Math.max(0.0, radialGap);
+    }
+
+    // Initialize striker resting cleanly on the braided jute mat outside the bowl
+    strikerMesh.position.set(1.94, MAT_TOP_Y + STRIKER_RADIUS + 0.004, 0.38);
+    strikerMesh.rotation.set(0.0, 0.42, -Math.PI * 0.5);
+    strikerPivot.rotation.y = state.rimAngle;
+
+    // Subtle Golden Contact Halo on the Upper Rim
+    const rimHaloMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uAngle: { value: 0.48 },
+        uStrength: { value: 0.0 },
+        uTime: { value: 0.0 }
+      },
+      vertexShader: `
+        varying vec2 vPos;
+        void main() {
+          vPos = position.xy;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uAngle;
+        uniform float uStrength;
+        uniform float uTime;
+        varying vec2 vPos;
+        void main() {
+          float ang = atan(vPos.y, vPos.x);
+          float diff = atan(sin(ang - uAngle), cos(ang - uAngle));
+          float arc = exp(-diff * diff * 7.5);
+          float shimmer = 0.88 + 0.12 * sin(uTime * 14.0);
+          float alpha = arc * uStrength * 0.45 * shimmer;
+          gl_FragColor = vec4(1.0, 0.84, 0.46, alpha);
+        }
+      `
+    });
+    const rimHaloMesh = new THREE.Mesh(new THREE.RingGeometry(1.50, 1.63, 128), rimHaloMat);
+    rimHaloMesh.rotation.x = -Math.PI * 0.5;
+    rimHaloMesh.position.y = 0.658;
+    bowlGroup.add(rimHaloMesh);
+
+    // =========================================================================
+    // 4. CUSTOM GLSL FARADAY STANDING-WAVE WATER & CAUSTICS SHADER
+    // =========================================================================
+    let rippleIndex = 0;
+    const rippleSlots = Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -100, 0));
+
+    function spawnWaterRipple(normX, normY, strength = 1.0) {
+      const clampedR = Math.hypot(normX, normY);
+      let nx = normX;
+      let ny = normY;
+      if (clampedR > 0.92) {
+        nx = (normX / clampedR) * 0.92;
+        ny = (normY / clampedR) * 0.92;
+      }
+      rippleSlots[rippleIndex].set(nx, ny, state.time, strength);
+      rippleIndex = (rippleIndex + 1) % 8;
+    }
+
+    const waterUniforms = {
+      uTime: { value: 0.0 },
+      uResonance: { value: 0.0 },
+      uStrike: { value: 0.0 },
+      uBreath: { value: 0.0 },
+      uFreq: { value: 118.0 },
+      uAlloyBlend: { value: 0.0 },
+      uTilt: { value: new THREE.Vector2(0.0, 0.0) },  // Water slope measured inside the bowl
+      uSlosh: { value: new THREE.Vector2(0.0, 0.0) }, // How far the water is from level right now
+      uRipples: { value: rippleSlots },
+      uBronzeMap: { value: metalTextures.albedoMap }
+    };
+
+    const waterMaterial = new THREE.ShaderMaterial({
+      transparent: true,
+      uniforms: waterUniforms,
+      vertexShader: `
+        uniform float uTime;
+        uniform float uResonance;
+        uniform float uStrike;
+        uniform float uFreq;
+        uniform vec2 uTilt;
+        uniform vec4 uRipples[8];
+
+        varying vec2 vLocalPos;
+        varying vec3 vWorldPos;
+
+        void main() {
+          vec3 pos = position;
+          vec2 p = pos.xy / ${WATER_RADIUS.toFixed(4)};
+          float r = length(p);
+          float theta = atan(p.y, p.x);
+
+          // Water plane: slopes inside the tilted bowl and stretches to meet the curved inner wall
+          float edgeH = dot(pos.xy, uTilt);
+          float wallFit = 1.0 + (0.2773 * edgeH - 0.387 * edgeH * edgeH) / ${WATER_RADIUS.toFixed(4)};
+          pos.xy *= mix(1.0, wallFit, r);
+          float slosh = dot(pos.xy, uTilt);
+
+          // Faraday standing-wave surface displacement
+          float k = mix(15.0, 27.0, (uFreq - 118.0) / 138.0);
+          float petalMode = floor(mix(5.0, 9.0, (uFreq - 118.0) / 138.0));
+          float standing = sin(r * k - uTime * 5.2) * cos(theta * petalMode + uTime * 1.4);
+          float disp = standing * (uResonance * 0.011 + uStrike * 0.009) * smoothstep(1.0, 0.15, r);
+
+          // Transient touch & mallet ripples
+          for (int i = 0; i < 8; i++) {
+            float age = uTime - uRipples[i].z;
+            if (age > 0.0 && age < 3.6) {
+              float d = distance(p, uRipples[i].xy);
+              float wave = sin(d * 28.0 - age * 11.0);
+              float env = exp(-age * 1.45) * exp(-d * 2.4) * uRipples[i].w;
+              disp += wave * env * 0.014;
+            }
+          }
+
+          pos.z += slosh + disp;
+          vLocalPos = p;
+          vec4 worldPos = modelMatrix * vec4(pos, 1.0);
+          vWorldPos = worldPos.xyz;
+          gl_Position = projectionMatrix * viewMatrix * worldPos;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uResonance;
+        uniform float uStrike;
+        uniform float uBreath;
+        uniform float uFreq;
+        uniform float uAlloyBlend;
+        uniform vec2 uTilt;
+        uniform vec2 uSlosh;
+        uniform vec4 uRipples[8];
+        uniform sampler2D uBronzeMap;
+
+        varying vec2 vLocalPos;
+        varying vec3 vWorldPos;
+
+        float waveHeight(vec2 p) {
+          float r = length(p);
+          float theta = atan(p.y, p.x);
+
+          float k = mix(18.0, 32.0, (uFreq - 118.0) / 138.0);
+          float petalMode = floor(mix(5.0, 9.0, (uFreq - 118.0) / 138.0));
+
+          // Concentric capillary Faraday rings + subtle azimuthal cymatic petals
+          float radialRings = sin(r * k - uTime * 5.8);
+          float cymaticPetals = cos(theta * petalMode + uTime * 1.3) * sin(r * k * 0.65);
+          float h = (radialRings * 0.72 + cymaticPetals * 0.28) * (uResonance * 0.022 + uStrike * 0.018) * smoothstep(1.0, 0.1, r);
+
+          // Breath airflow capillary micro-shimmer
+          if (uBreath > 0.01) {
+            float breathWave = sin(p.x * 36.0 + uTime * 9.0) * cos(p.y * 34.0 - uTime * 7.5);
+            h += breathWave * uBreath * 0.008 * smoothstep(1.0, 0.0, r);
+          }
+
+          // Expanding touch & mallet ripples
+          for (int i = 0; i < 8; i++) {
+            float age = uTime - uRipples[i].z;
+            if (age > 0.0 && age < 3.8) {
+              float d = distance(p, uRipples[i].xy);
+              float front = age * 0.55;
+              float ring = sin((d - front) * 34.0) * exp(-abs(d - front) * 6.5);
+              float env = exp(-age * 1.35) * uRipples[i].w;
+              h += ring * env * 0.026;
+            }
+          }
+
+          // Light catches the surface only while it is sloshing away from level
+          h += dot(p, uSlosh) * 0.5;
+          return h;
+        }
+
+        void main() {
+          vec2 p = vLocalPos;
+          float r = length(p);
+          if (r > 1.0) discard;
+
+          // Finite-difference surface normal for crisp water specular glints
+          float eps = 0.007;
+          float hC = waveHeight(p);
+          float hX = waveHeight(p + vec2(eps, 0.0));
+          float hY = waveHeight(p + vec2(0.0, eps));
+          vec3 N = normalize(vec3(-(hX - hC) / eps, 1.0, -(hY - hC) / eps));
+
+          vec3 V = normalize(cameraPosition - vWorldPos);
+          vec3 L = normalize(vec3(0.55, 0.85, 0.62));
+
+          // Refracted hammered metal interior tinted distinctly by Kansa vs Brass alloy
+          vec2 refractUv = vec2(atan(p.y, p.x) / 6.2831853 + 0.5, 0.16 + (1.0 - r) * 0.44);
+          refractUv += N.xz * 0.055;
+          vec3 baseMetal = texture2D(uBronzeMap, refractUv).rgb;
+          vec3 alloyTint = mix(vec3(0.76, 0.45, 0.20), vec3(1.06, 0.94, 0.46), uAlloyBlend);
+          float concaveShade = 0.64 + 0.36 * (1.0 - r * r * 0.5);
+          vec3 refractedCol = baseMetal * alloyTint * concaveShade;
+          refractedCol *= 1.0 - dot(p, uTilt) * 1.3; // Deeper side darker, shallow side lighter
+
+          // Golden caustic light web projected onto submerged metal
+          float caustic = clamp(length(N.xz) * 2.2, 0.0, 1.0);
+          vec3 causticCol = mix(vec3(0.95, 0.72, 0.38), vec3(1.0, 0.92, 0.58), uAlloyBlend);
+          refractedCol += causticCol * pow(caustic, 1.8) * (0.18 + uResonance * 0.32 + uStrike * 0.28);
+
+          // Fresnel sunlit parchment sky reflection & crisp specular glints
+          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
+          vec3 skyReflect = vec3(0.96, 0.92, 0.84);
+          vec3 H = normalize(L + V);
+          float spec = pow(max(dot(N, H), 0.0), 96.0);
+
+          vec3 finalCol = mix(refractedCol, skyReflect, clamp(0.14 + fresnel * 0.58, 0.0, 0.75));
+          finalCol += vec3(1.0, 0.96, 0.86) * spec * 0.85;
+
+          // Subtle wet meniscus darkening right at inner wall edge
+          float edgeMeniscus = smoothstep(0.94, 1.0, r);
+          finalCol = mix(finalCol, refractedCol * 0.75, edgeMeniscus * 0.45);
+
+          float edgeAlpha = smoothstep(1.0, 0.985, r) * 0.92;
+          gl_FragColor = vec4(finalCol, edgeAlpha);
+        }
+      `
+    });
+
+    const waterMesh = new THREE.Mesh(new THREE.CircleGeometry(WATER_RADIUS, 160), waterMaterial);
+    waterMesh.rotation.x = -Math.PI * 0.5;
+    waterMesh.position.y = WATER_Y;
+    bowlGroup.add(waterMesh);
+
+    // =========================================================================
+    // 5. WEB AUDIO MODAL BELL SYNTHESIS & STEREO COURTYARD ECHO (ZERO IDLE NOISE)
+    // =========================================================================
+    class KansaModalSynth {
+      constructor() {
+        this.ctx = null;
+        this.dryBus = null;
+        this.masterGain = null;
+        this.singGain = null;
+        this.echoSend = null;
+        this.echoFilter = null;
+        this.delayL = null;
+        this.delayR = null;
+        this.feedbackL = null;
+        this.feedbackR = null;
+        this.echoWetGain = null;
+        this.analyser = null;
+        this.partials = [];
+        this.strikeAudioTimer = 0.0;
+        this.isReady = false;
+      }
+
+      init() {
+        if (this.isReady) {
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          return;
+        }
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        this.ctx = new AudioCtx();
+        this.dryBus = this.ctx.createGain();
+        this.dryBus.gain.value = 1.0;
+
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = 0.0;
+
+        this.singGain = this.ctx.createGain();
+        this.singGain.gain.value = 0.0;
+
+        // Stereo Ping-Pong Acoustic Echo Bus (Temple / Stone Courtyard Reflection Tail)
+        this.echoSend = this.ctx.createGain();
+        this.echoSend.gain.value = 0.42;
+
+        this.echoFilter = this.ctx.createBiquadFilter();
+        this.echoFilter.type = 'lowpass';
+        this.echoFilter.frequency.value = 2350;
+        this.echoFilter.Q.value = 0.7;
+
+        this.delayL = this.ctx.createDelay(1.5);
+        this.delayL.delayTime.value = 0.24;
+        this.delayR = this.ctx.createDelay(1.5);
+        this.delayR.delayTime.value = 0.33;
+
+        this.feedbackL = this.ctx.createGain();
+        this.feedbackL.gain.value = 0.36;
+        this.feedbackR = this.ctx.createGain();
+        this.feedbackR.gain.value = 0.36;
+
+        const stereoMerger = this.ctx.createChannelMerger(2);
+        this.echoWetGain = this.ctx.createGain();
+        this.echoWetGain.gain.value = 0.0;
+
+        this.analyser = this.ctx.createAnalyser();
+        this.analyser.fftSize = 256;
+        this.analyser.smoothingTimeConstant = 0.82;
+
+        // Dry signal path
+        this.singGain.connect(this.dryBus);
+        this.dryBus.connect(this.masterGain);
+        this.masterGain.connect(this.analyser);
+
+        // Stereo cross-feedback acoustic echo path
+        this.dryBus.connect(this.echoSend);
+        this.echoSend.connect(this.echoFilter);
+        this.echoFilter.connect(this.delayL);
+        this.echoFilter.connect(this.delayR);
+
+        this.delayL.connect(this.feedbackL);
+        this.feedbackL.connect(this.delayR);
+        this.delayR.connect(this.feedbackR);
+        this.feedbackR.connect(this.delayL);
+
+        this.delayL.connect(stereoMerger, 0, 0);
+        this.delayR.connect(stereoMerger, 0, 1);
+        stereoMerger.connect(this.echoWetGain);
+        this.echoWetGain.connect(this.analyser);
+
+        this.analyser.connect(this.ctx.destination);
+
+        // Paired detuned harmonic ratios for authentic bell-metal acoustic beating
+        const modalSpecs = [
+          { ratio: 1.0, detuneHz: 0.0, weight: 0.44 },
+          { ratio: 1.0, detuneHz: 4.6, weight: 0.36 },
+          { ratio: 2.756, detuneHz: 0.0, weight: 0.22 },
+          { ratio: 2.756, detuneHz: 5.2, weight: 0.16 },
+          { ratio: 5.404, detuneHz: 0.0, weight: 0.08 }
+        ];
+
+        modalSpecs.forEach((spec) => {
+          const osc = this.ctx.createOscillator();
+          const pGain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = state.baseFreq * spec.ratio + spec.detuneHz;
+          pGain.gain.value = spec.weight;
+          osc.connect(pGain);
+          pGain.connect(this.singGain);
+          osc.start();
+          this.partials.push({ osc, pGain, ratio: spec.ratio, detuneHz: spec.detuneHz, weight: spec.weight });
+        });
+
+        this.isReady = true;
+      }
+
+      strike(velocity = 0.9) {
+        if (!this.isReady || !this.ctx) return;
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+
+        const now = this.ctx.currentTime;
+        const isBrass = state.alloy === 'brass';
+        const decayTime = isBrass ? 3.8 : 5.4;
+        this.strikeAudioTimer = Math.max(this.strikeAudioTimer, decayTime);
+
+        const strikeRatios = isBrass ? [1.0, 2.76, 5.42, 8.95] : [1.0, 2.756, 5.404, 8.85];
+        strikeRatios.forEach((r, idx) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(state.currentFreq * r, now);
+
+          const peak = (velocity * 0.24) / (idx * 1.55 + 1.0);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(peak, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + decayTime / (idx * 0.65 + 1.0));
+
+          osc.connect(g);
+          g.connect(this.dryBus);
+          osc.start(now);
+          osc.stop(now + decayTime + 0.1);
+        });
+      }
+
+      update(dt, baseFreq, pitchBendHz, rimExcitation) {
+        if (!this.isReady || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const isBrass = state.alloy === 'brass';
+
+        if (this.strikeAudioTimer > 0.0) {
+          this.strikeAudioTimer = Math.max(0.0, this.strikeAudioTimer - dt);
+        }
+
+        this.partials.forEach((p, idx) => {
+          const targetFreq = (baseFreq + pitchBendHz) * p.ratio + p.detuneHz;
+          p.osc.frequency.setTargetAtTime(targetFreq, now, 0.04);
+
+          const harmonicBright = idx >= 2 ? (isBrass ? 1.35 : 0.85) : 1.0;
+          p.pGain.gain.setTargetAtTime(p.weight * harmonicBright, now, 0.06);
+        });
+
+        // Tune stereo echo character to alloy warmth
+        const targetFeedback = state.echoEnabled ? (isBrass ? 0.31 : 0.39) : 0.0;
+        const targetCutoff = isBrass ? 3100 : 2250;
+        this.feedbackL.gain.setTargetAtTime(targetFeedback, now, 0.08);
+        this.feedbackR.gain.setTargetAtTime(targetFeedback, now, 0.08);
+        this.echoFilter.frequency.setTargetAtTime(targetCutoff, now, 0.08);
+
+        if (rimExcitation > 0.02) {
+          state.resonanceEnergy = Math.min(1.0, state.resonanceEnergy + rimExcitation * dt * 0.92);
+        } else {
+          const decayRate = isBrass ? 0.48 : 0.31;
+          state.resonanceEnergy *= Math.exp(-decayRate * dt);
+          if (state.resonanceEnergy < 0.001) state.resonanceEnergy = 0.0;
+        }
+
+        const strikeAudioActive = this.strikeAudioTimer > 0.0;
+        const dryAudioActive = state.resonanceEnergy > 0.001 || strikeAudioActive;
+        const echoDrive = Math.max(state.resonanceEnergy, state.strikeEnergy * 0.65, strikeAudioActive ? 0.5 : 0.0);
+
+        if (echoDrive > 0.01) {
+          state.echoTailEnergy = Math.max(state.echoTailEnergy, echoDrive);
+        } else {
+          state.echoTailEnergy *= Math.exp(-0.42 * dt);
+          if (state.echoTailEnergy < 0.001) state.echoTailEnergy = 0.0;
+        }
+
+        // Strict silence gate when both dry resonance and echo tail have finished (zero idle noise)
+        if (!dryAudioActive && state.echoTailEnergy <= 0.001) {
+          this.singGain.gain.setTargetAtTime(0.0, now, 0.05);
+          this.masterGain.gain.setTargetAtTime(0.0, now, 0.08);
+          this.echoWetGain.gain.setTargetAtTime(0.0, now, 0.08);
+        } else {
+          this.singGain.gain.setTargetAtTime(state.resonanceEnergy * 0.34, now, 0.06);
+          this.masterGain.gain.setTargetAtTime(dryAudioActive ? 0.85 : 0.0, now, 0.05);
+          const wetTarget = state.echoEnabled ? Math.min(0.46, state.echoTailEnergy * 0.48) : 0.0;
+          this.echoWetGain.gain.setTargetAtTime(wetTarget, now, 0.08);
+        }
+      }
+    }
+
+    const synth = new KansaModalSynth();
+
+    // =========================================================================
+    // 6. POINTER RAYCASTING, MOBILE TILT SENSORS & MICROPHONE AIRFLOW
+    // =========================================================================
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+    const hitPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.52);
+    const tiltedHitPlane = new THREE.Plane();
+    const hitPointWorld = new THREE.Vector3();
+
+    let isPointerDown = false;
+    let pointerDownTime = 0;
+    let pointerDownPos = { x: 0, y: 0 };
+    let prevAngle = null;
+    let prevMoveTime = null;
+    let lastRippleSpawn = 0;
+    let manualBreathHold = false;
+
+    function getBowlHitPoint(clientX, clientY) {
+      pointerNDC.x = (clientX / window.innerWidth) * 2 - 1;
+      pointerNDC.y = -(clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointerNDC, camera);
+      bowlGroup.updateMatrixWorld();
+      tiltedHitPlane.copy(hitPlane).applyMatrix4(bowlGroup.matrixWorld);
+      if (raycaster.ray.intersectPlane(tiltedHitPlane, hitPointWorld)) {
+        return bowlGroup.worldToLocal(hitPointWorld.clone());
+      }
+      return null;
+    }
+
+    function onPointerDown(e) {
+      if (!state.isAwakened) return;
+      if (e.target.closest('aside, header, #coach-banner, #awaken-overlay')) return;
+
+      isPointerDown = true;
+      pointerDownTime = performance.now();
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+
+      const localPt = getBowlHitPoint(e.clientX, e.clientY);
+      if (!localPt) return;
+
+      const r = Math.hypot(localPt.x, localPt.z);
+      const angle = Math.atan2(-localPt.z, localPt.x);
+      prevAngle = angle;
+      prevMoveTime = pointerDownTime;
+
+      // Wide thumb-friendly rim acquisition zone (r = 1.12 to 2.55) for mobile screens
+      if (r >= 1.12 && r <= 2.55) {
+        state.rimTouchActive = true;
+        state.rimGestureLocked = true;
+        state.strikerMode = 'rubbing';
+        state.strikerIdleTimer = 0.0;
+        state.strikerGap = 0.0;
+        state.strikerVel = 0.0;
+        state.rimAngle = angle;
+        state.lastRimMoveTime = state.time;
+      } else if (r < 1.12) {
+        state.rimGestureLocked = false;
+        spawnWaterRipple(localPt.x / WATER_RADIUS, -localPt.z / WATER_RADIUS, 0.95);
+        lastRippleSpawn = state.time;
+      }
+    }
+
+    function onPointerMove(e) {
+      if (!isPointerDown || !state.isAwakened) return;
+
+      const nowMs = performance.now();
+      const localPt = getBowlHitPoint(e.clientX, e.clientY);
+      if (!localPt) return;
+
+      const r = Math.hypot(localPt.x, localPt.z);
+      const angle = Math.atan2(-localPt.z, localPt.x);
+
+      // Once locked onto the rim, forgive elliptical thumb sweeps (r = 0.85 to 2.85)
+      const inForgivingRimZone = state.rimGestureLocked
+        ? (r >= 0.85 && r <= 2.85)
+        : (r >= 1.12 && r <= 2.55);
+
+      if (inForgivingRimZone) {
+        state.rimTouchActive = true;
+        state.rimGestureLocked = true;
+        state.strikerMode = 'rubbing';
+        state.strikerIdleTimer = 0.0;
+        state.strikerGap = 0.0;
+        state.rimAngle = angle;
+
+        if (prevAngle !== null && prevMoveTime !== null) {
+          const dAng = Math.atan2(Math.sin(angle - prevAngle), Math.cos(angle - prevAngle));
+          const dtSec = Math.max(0.001, (nowMs - prevMoveTime) * 0.001);
+          if (Math.abs(dAng) > 0.003) {
+            const instSpeed = Math.abs(dAng) / dtSec;
+            // Smooth flywheel blend so natural thumb jitter never breaks the singing tone
+            state.angularSpeed = THREE.MathUtils.lerp(state.angularSpeed, Math.min(6.0, instSpeed), 0.28);
+            state.lastRimMoveTime = state.time;
+            if (state.angularSpeed > 0.55) {
+              advanceCoachStep(2);
+            }
+          }
+        }
+      } else if (!state.rimGestureLocked && r < 1.12) {
+        state.rimTouchActive = false;
+        if (state.time - lastRippleSpawn > 0.14) {
+          spawnWaterRipple(localPt.x / WATER_RADIUS, -localPt.z / WATER_RADIUS, 0.65);
+          lastRippleSpawn = state.time;
+        }
+      }
+
+      prevAngle = angle;
+      prevMoveTime = nowMs;
+    }
+
+    function onPointerUp(e) {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      state.rimTouchActive = false;
+      state.rimGestureLocked = false;
+      prevAngle = null;
+      prevMoveTime = null;
+
+      const elapsed = performance.now() - pointerDownTime;
+      const moveDist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+
+      if (elapsed < 260 && moveDist < 14) {
+        const localPt = getBowlHitPoint(e.clientX, e.clientY);
+        triggerMalletStrike(localPt);
+      }
+    }
+
+    canvas.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+
+    function triggerMalletStrike(localPt = null, countForCoach = true) {
+      synth.strike(0.9);
+      state.strikeEnergy = Math.min(1.0, state.strikeEnergy + 0.95);
+      state.strikerMode = 'striking';
+      state.strikerIdleTimer = 0.0;
+      state.strikerGap = 0.36;
+      state.strikerVel = -3.8;
+      if (countForCoach) advanceCoachStep(1);
+
+      if (localPt) {
+        const r = Math.hypot(localPt.x, localPt.z);
+        if (r < 1.35) {
+          spawnWaterRipple(localPt.x / WATER_RADIUS, -localPt.z / WATER_RADIUS, 1.25);
+        } else {
+          const ang = Math.atan2(-localPt.z, localPt.x);
+          state.rimAngle = ang;
+          spawnWaterRipple(Math.cos(ang) * 0.88, Math.sin(ang) * 0.88, 1.15);
+        }
+      } else {
+        spawnWaterRipple(Math.cos(state.rimAngle) * 0.88, Math.sin(state.rimAngle) * 0.88, 1.15);
+      }
+
+      if (state.hapticSupported) {
+        try { navigator.vibrate([35, 30, 20]); } catch (_) {}
+      }
+    }
+
+    // DeviceOrientation Gyroscope / Accelerometer Slosh
+    let hasHardwareTilt = false;
+    let baseGamma = null;
+    let baseBeta = null;
+    function handleDeviceOrientation(e) {
+      if (e.gamma === null || e.beta === null) return;
+      if (baseGamma === null || baseBeta === null) {
+        baseGamma = e.gamma;
+        baseBeta = e.beta;
+      }
+      hasHardwareTilt = true;
+      const clampedGamma = THREE.MathUtils.clamp(e.gamma - baseGamma, -28, 28) / 28;
+      const clampedBeta = THREE.MathUtils.clamp(e.beta - baseBeta, -28, 28) / 28;
+      state.tiltX = THREE.MathUtils.lerp(state.tiltX, clampedGamma * 0.85, 0.25);
+      state.tiltY = THREE.MathUtils.lerp(state.tiltY, -clampedBeta * 0.85, 0.25);
+      if (Math.hypot(state.tiltX, state.tiltY) > 0.22) {
+        advanceCoachStep(3);
+      }
+    }
+
+    // Optional Microphone Airflow Analysis (isolated AnalyserNode, zero output routing)
+    let micAnalyser = null;
+    let micDataArray = null;
+
+    async function enableMicrophoneAirflow() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false
+          }
+        });
+        if (!synth.ctx) synth.init();
+        const micSource = synth.ctx.createMediaStreamSource(stream);
+        micAnalyser = synth.ctx.createAnalyser();
+        micAnalyser.fftSize = 256;
+        micDataArray = new Uint8Array(micAnalyser.fftSize);
+        micSource.connect(micAnalyser);
+        state.micActive = true;
+        updateSensorBadge();
+      } catch (_) {
+        state.micActive = false;
+      }
+    }
+
+    function sampleMicrophoneAirflow() {
+      if (!state.micActive || !micAnalyser || !micDataArray) return 0.0;
+      micAnalyser.getByteTimeDomainData(micDataArray);
+      let sumSq = 0;
+      for (let i = 0; i < micDataArray.length; i++) {
+        const v = (micDataArray[i] - 128) / 128;
+        sumSq += v * v;
+      }
+      const rms = Math.sqrt(sumSq / micDataArray.length);
+      return THREE.MathUtils.clamp((rms - 0.035) * 6.5, 0.0, 1.0);
+    }
+
+    // =========================================================================
+    // 7. UI CONTROLS, FIRST-TIMER COACH & BOTTOM WAVEFORM VISUALIZER
+    // =========================================================================
+    const awakenOverlay = document.getElementById('awaken-overlay');
+    const awakenBtn = document.getElementById('awaken-btn');
+    const enableMicChk = document.getElementById('enable-mic-chk');
+    const sensorStatusEl = document.getElementById('sensor-status');
+    const statusDotEl = document.getElementById('status-dot');
+    const freqReadoutEl = document.getElementById('freq-readout');
+    const alloyTitleReadoutEl = document.getElementById('alloy-title-readout');
+    const alloyRatioLabelEl = document.getElementById('alloy-ratio-label');
+
+    function updateSensorBadge() {
+      const parts = [];
+      if (state.micActive) parts.push('MIC BREATH');
+      if (state.hapticSupported) parts.push('HAPTIC');
+      parts.push('LIVE RESONANCE');
+      sensorStatusEl.textContent = parts.join(' · ');
+      statusDotEl.className = 'w-1.5 h-1.5 rounded-full bg-emerald-600';
+    }
+
+    awakenBtn.addEventListener('click', async () => {
+      synth.init();
+
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try {
+          const perm = await DeviceOrientationEvent.requestPermission();
+          if (perm === 'granted') {
+            window.addEventListener('deviceorientation', handleDeviceOrientation);
+          }
+        } catch (_) {}
+      } else {
+        window.addEventListener('deviceorientation', handleDeviceOrientation);
+      }
+
+      if (enableMicChk.checked) {
+        await enableMicrophoneAirflow();
+      }
+
+      state.isAwakened = true;
+      updateSensorBadge();
+
+      setTimeout(() => {
+        triggerMalletStrike(null, false);
+      }, 220);
+
+      awakenOverlay.style.opacity = '0';
+      setTimeout(() => {
+        awakenOverlay.style.display = 'none';
+      }, 650);
+    });
+
+    // Collapsible Drawers
+    const toggleControlsBtn = document.getElementById('toggle-controls-btn');
+    const controlsPanel = document.getElementById('controls-panel');
+    const toggleGuideBtn = document.getElementById('toggle-guide-btn');
+    const guidePanel = document.getElementById('guide-panel');
+    const closeGuideBtn = document.getElementById('close-guide-btn');
+
+    toggleControlsBtn.addEventListener('click', () => {
+      const opening = controlsPanel.classList.contains('hidden');
+      controlsPanel.classList.toggle('hidden', !opening);
+      guidePanel.classList.add('hidden');
+      toggleControlsBtn.setAttribute('aria-expanded', String(opening));
+      toggleGuideBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    toggleGuideBtn.addEventListener('click', () => {
+      const opening = guidePanel.classList.contains('hidden');
+      guidePanel.classList.toggle('hidden', !opening);
+      controlsPanel.classList.add('hidden');
+      toggleGuideBtn.setAttribute('aria-expanded', String(opening));
+      toggleControlsBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    closeGuideBtn.addEventListener('click', () => {
+      guidePanel.classList.add('hidden');
+      toggleGuideBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // Alloy Selection (Kansa vs Brass)
+    document.querySelectorAll('.alloy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.alloy = btn.dataset.alloy;
+        document.querySelectorAll('.alloy-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'alloy-btn px-3 py-2 rounded-xl border border-[#8c6230] bg-[#dfd1b8] text-[#2a1f14] font-semibold text-xs transition text-left cursor-pointer flex items-center gap-2'
+            : 'alloy-btn px-3 py-2 rounded-xl border border-[#8c6230]/25 bg-[#fbf7ef]/65 text-[#5c4934] hover:border-[#8c6230]/55 font-semibold text-xs transition text-left cursor-pointer flex items-center gap-2';
+        });
+
+        if (state.alloy === 'kansa') {
+          alloyTitleReadoutEl.textContent = 'Hand-Forged Kansa';
+          alloyRatioLabelEl.textContent = '78% Cu · 22% Sn';
+        } else {
+          alloyTitleReadoutEl.textContent = 'Artisan Bell Brass';
+          alloyRatioLabelEl.textContent = '70% Cu · 30% Zn';
+        }
+        triggerMalletStrike();
+      });
+    });
+
+    // Fundamental Pitch / Vessel Size Buttons
+    document.querySelectorAll('.tuning-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.baseFreq = parseFloat(btn.dataset.freq);
+        document.querySelectorAll('.tuning-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'tuning-btn px-2 py-2 rounded-xl border border-[#8c6230] bg-[#dfd1b8] text-[#2a1f14] font-semibold text-[11px] transition cursor-pointer'
+            : 'tuning-btn px-2 py-2 rounded-xl border border-[#8c6230]/25 bg-[#fbf7ef]/65 text-[#5c4934] hover:border-[#8c6230]/55 font-medium text-[11px] transition cursor-pointer';
+        });
+        triggerMalletStrike();
+      });
+    });
+
+    // Camera Viewing Angle Toggle
+    const camAngleBtn = document.getElementById('cam-angle-btn');
+    const camTopBtn = document.getElementById('cam-top-btn');
+
+    camAngleBtn.addEventListener('click', () => {
+      state.cameraMode = 'angle';
+      camAngleBtn.className = 'px-2.5 py-2 rounded-xl border border-[#8c6230] bg-[#dfd1b8] text-[#2a1f14] font-semibold text-[11px] transition cursor-pointer';
+      camTopBtn.className = 'px-2.5 py-2 rounded-xl border border-[#8c6230]/25 bg-[#fbf7ef]/65 text-[#5c4934] hover:border-[#8c6230]/55 font-medium text-[11px] transition cursor-pointer';
+    });
+
+    camTopBtn.addEventListener('click', () => {
+      state.cameraMode = 'top';
+      camTopBtn.className = 'px-2.5 py-2 rounded-xl border border-[#8c6230] bg-[#dfd1b8] text-[#2a1f14] font-semibold text-[11px] transition cursor-pointer';
+      camAngleBtn.className = 'px-2.5 py-2 rounded-xl border border-[#8c6230]/25 bg-[#fbf7ef]/65 text-[#5c4934] hover:border-[#8c6230]/55 font-medium text-[11px] transition cursor-pointer';
+    });
+
+    // Virtual Tilt Sliders
+    const tiltXSlider = document.getElementById('tilt-x-slider');
+    const tiltYSlider = document.getElementById('tilt-y-slider');
+    const tiltXValEl = document.getElementById('tilt-x-val');
+    const tiltYValEl = document.getElementById('tilt-y-val');
+    const autoReturnChk = document.getElementById('auto-return-chk');
+
+    let isDraggingSliders = false;
+    [tiltXSlider, tiltYSlider].forEach((slider) => {
+      slider.addEventListener('pointerdown', () => { isDraggingSliders = true; });
+      slider.addEventListener('pointerup', () => { isDraggingSliders = false; });
+      slider.addEventListener('pointercancel', () => { isDraggingSliders = false; });
+      slider.addEventListener('input', () => {
+        const degX = parseFloat(tiltXSlider.value);
+        const degY = parseFloat(tiltYSlider.value);
+        state.tiltX = (degX / MAX_TILT_DEG) * 0.85;
+        state.tiltY = (degY / MAX_TILT_DEG) * 0.85;
+        tiltXValEl.textContent = `${degX.toFixed(1)}°`;
+        tiltYValEl.textContent = `${degY.toFixed(1)}°`;
+        if (Math.hypot(degX, degY) > 2) advanceCoachStep(3);
+      });
+    });
+
+    // Direct Breath & Striker Buttons
+    const blowBreathBtn = document.getElementById('blow-breath-btn');
+    const malletStrikeBtn = document.getElementById('mallet-strike-btn');
+
+    blowBreathBtn.addEventListener('pointerdown', () => { manualBreathHold = true; });
+    blowBreathBtn.addEventListener('pointerup', () => { manualBreathHold = false; });
+    blowBreathBtn.addEventListener('pointerleave', () => { manualBreathHold = false; });
+    blowBreathBtn.addEventListener('click', () => {
+      spawnWaterRipple(0.0, 0.0, 0.8);
+    });
+
+    malletStrikeBtn.addEventListener('click', () => {
+      triggerMalletStrike();
+    });
+
+    // Courtyard Acoustic Echo Toggle
+    const echoToggleBtn = document.getElementById('echo-toggle-btn');
+    echoToggleBtn.addEventListener('click', () => {
+      state.echoEnabled = !state.echoEnabled;
+      echoToggleBtn.setAttribute('aria-pressed', String(state.echoEnabled));
+      echoToggleBtn.textContent = state.echoEnabled ? 'Echo: On' : 'Echo: Off';
+      echoToggleBtn.className = state.echoEnabled
+        ? 'px-3 py-1.5 rounded-full border border-[#8c6230] bg-[#dfd1b8] text-[#2a1f14] font-semibold text-[11px] transition cursor-pointer'
+        : 'px-3 py-1.5 rounded-full border border-[#8c6230]/25 bg-[#fbf7ef]/65 text-[#5c4934] hover:border-[#8c6230]/55 font-medium text-[11px] transition cursor-pointer';
+    });
+
+    // First-Timer Interactive Step Coach Banner
+    const coachBanner = document.getElementById('coach-banner');
+    const coachStepBadge = document.getElementById('coach-step-badge');
+    const coachStepText = document.getElementById('coach-step-text');
+    const dismissCoachBtn = document.getElementById('dismiss-coach-btn');
+
+    function advanceCoachStep(completedStep) {
+      if (state.coachStep !== completedStep) return;
+      state.coachStep = completedStep + 1;
+
+      if (state.coachStep === 2) {
+        coachStepBadge.textContent = 'Step 2 of 3';
+        coachStepText.innerHTML = '<strong>Circle your finger or cursor</strong> smoothly around the upper rim to make the striker sing.';
+      } else if (state.coachStep === 3) {
+        coachStepBadge.textContent = 'Step 3 of 3';
+        coachStepText.innerHTML = '<strong>Tilt your phone (or sliders)</strong> to slosh the water and bend the bell pitch.';
+      } else if (state.coachStep > 3) {
+        coachStepBadge.textContent = 'Mastered';
+        coachStepText.innerHTML = 'Explore <strong>Kansa vs. Brass</strong> or different bowl sizes inside <em>Craft &amp; Controls</em>.';
+      }
+    }
+
+    dismissCoachBtn.addEventListener('click', () => {
+      coachBanner.style.opacity = '0';
+      coachBanner.style.pointerEvents = 'none';
+    });
+
+    // Bottom Live Bronze Acoustic Waveform Canvas
+    const waveCanvas = document.getElementById('waveform-canvas');
+    const wCtx = waveCanvas.getContext('2d');
+    let waveBuffer = new Uint8Array(128);
+
+    function drawBronzeWaveform() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = waveCanvas.getBoundingClientRect();
+      if (waveCanvas.width !== Math.round(rect.width * dpr) || waveCanvas.height !== Math.round(rect.height * dpr)) {
+        waveCanvas.width = Math.round(rect.width * dpr);
+        waveCanvas.height = Math.round(rect.height * dpr);
+      }
+
+      const w = waveCanvas.width;
+      const h = waveCanvas.height;
+      wCtx.clearRect(0, 0, w, h);
+
+      if (synth.analyser) {
+        if (waveBuffer.length !== synth.analyser.frequencyBinCount) {
+          waveBuffer = new Uint8Array(synth.analyser.frequencyBinCount);
+        }
+        synth.analyser.getByteTimeDomainData(waveBuffer);
+      }
+
+      const bars = 44;
+      const barW = Math.max(2 * dpr, (w / bars) * 0.45);
+      const gap = w / bars;
+
+      for (let i = 0; i < bars; i++) {
+        const normX = i / (bars - 1);
+        const taper = Math.sin(normX * Math.PI);
+        let amp = 0.08;
+
+        if (synth.analyser && (state.resonanceEnergy > 0.01 || state.strikeEnergy > 0.01 || synth.strikeAudioTimer > 0)) {
+          const sampleIdx = Math.floor(normX * (waveBuffer.length - 1));
+          const dev = Math.abs((waveBuffer[sampleIdx] - 128) / 128);
+          amp = 0.08 + dev * 3.4 * taper;
+        }
+
+        const barH = Math.min(h * 0.88, Math.max(3 * dpr, amp * h * taper));
+        const x = i * gap + (gap - barW) * 0.5;
+        const y = (h - barH) * 0.5;
+
+        wCtx.fillStyle = state.alloy === 'brass'
+          ? `rgba(176, 134, 34, ${0.35 + taper * 0.55})`
+          : `rgba(140, 98, 48, ${0.35 + taper * 0.55})`;
+        wCtx.beginPath();
+        wCtx.roundRect(x, y, barW, barH, barW * 0.5);
+        wCtx.fill();
+      }
+    }
+
+    // =========================================================================
+    // 8. RESPONSIVE RESIZE & MAIN 60FPS ANIMATION LOOP
+    // =========================================================================
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Tilts the bowl on the mat and lets the water swing back to level like a damped spring
+    const tiltAxis = new THREE.Vector3();
+    const flatQuat = new THREE.Quaternion();
+    const waterSlope = { x: 0, y: 0, vx: 0, vy: 0 };
+    let strikerFollow = 0.0; // 0 = resting on the mat, 1 = moving with the bowl
+
+    function updateBowlTilt(dt) {
+      const tx = state.smoothTiltX / 0.85;
+      const ty = state.smoothTiltY / 0.85;
+      const amount = Math.hypot(tx, ty);
+      const angle = THREE.MathUtils.degToRad(MAX_TILT_DEG) * Math.min(1.0, amount);
+      const dirX = amount > 0.0001 ? tx / amount : 0.0;
+      const dirY = amount > 0.0001 ? ty / amount : 0.0;
+
+      tiltAxis.set(-dirY, 0.0, -dirX);
+      if (amount > 0.0001) bowlGroup.quaternion.setFromAxisAngle(tiltAxis.normalize(), angle);
+      else bowlGroup.quaternion.identity();
+
+      // Lift the bowl so its lowest point always touches the mat instead of sinking into it
+      let lowest = Infinity;
+      outerWallSamples.forEach((p) => {
+        lowest = Math.min(lowest, p.y * Math.cos(angle) - p.r * Math.sin(angle));
+      });
+      const flatLowest = -0.53;
+      bowlGroup.position.y = angle > 0.0001 ? flatLowest - lowest : 0.0;
+
+      // Level water has this slope when measured inside the tilted bowl
+      const levelX = dirX * Math.tan(angle);
+      const levelY = dirY * Math.tan(angle);
+      const stiffness = 62.0;
+      const damping = 2.6;
+      const step = dt / 4;
+      for (let i = 0; i < 4; i++) {
+        waterSlope.vx += ((levelX - waterSlope.x) * stiffness - waterSlope.vx * damping) * step;
+        waterSlope.vy += ((levelY - waterSlope.y) * stiffness - waterSlope.vy * damping) * step;
+        waterSlope.x += waterSlope.vx * step;
+        waterSlope.y += waterSlope.vy * step;
+      }
+      const slope = Math.hypot(waterSlope.x, waterSlope.y);
+      if (slope > MAX_WATER_SLOPE) {
+        const k = MAX_WATER_SLOPE / slope;
+        waterSlope.x *= k;
+        waterSlope.y *= k;
+        waterSlope.vx *= 0.5;
+        waterSlope.vy *= 0.5;
+      }
+      waterUniforms.uTilt.value.set(waterSlope.x, waterSlope.y);
+      waterUniforms.uSlosh.value.set(waterSlope.x - levelX, waterSlope.y - levelY);
+
+      const followTarget = state.strikerMode === 'resting' ? 0.0 : 1.0;
+      strikerFollow += (followTarget - strikerFollow) * Math.min(1.0, dt * (followTarget ? 18.0 : 5.5));
+      strikerRig.quaternion.slerpQuaternions(flatQuat, bowlGroup.quaternion, strikerFollow);
+      strikerRig.position.y = bowlGroup.position.y * strikerFollow;
+    }
+
+    let lastFrameTime = performance.now();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      const dt = Math.min(0.05, (now - lastFrameTime) * 0.001);
+      lastFrameTime = now;
+      state.time += dt;
+
+      // 1) Smoothly interpolate alloy material between deep copper-bronze Kansa and bright yellow-gold Brass
+      const targetAlloyBlend = state.alloy === 'brass' ? 1.0 : 0.0;
+      state.alloyBlend += (targetAlloyBlend - state.alloyBlend) * Math.min(1.0, dt * 6.0);
+      vesselMaterial.color.lerpColors(kansaColor, brassColor, state.alloyBlend);
+      vesselMaterial.emissive.lerpColors(kansaEmissive, brassEmissive, state.alloyBlend);
+      vesselMaterial.roughness = THREE.MathUtils.lerp(0.36, 0.22, state.alloyBlend);
+      vesselMaterial.metalness = THREE.MathUtils.lerp(0.89, 0.96, state.alloyBlend);
+      vesselMaterial.envMapIntensity = THREE.MathUtils.lerp(1.22, 1.55, state.alloyBlend);
+      waterUniforms.uAlloyBlend.value = state.alloyBlend;
+
+      // 2) Auto-level virtual sliders when released on desktop
+      if (!hasHardwareTilt && !isDraggingSliders && autoReturnChk.checked) {
+        state.tiltX *= Math.exp(-3.2 * dt);
+        state.tiltY *= Math.exp(-3.2 * dt);
+        if (Math.abs(state.tiltX) < 0.002) state.tiltX = 0.0;
+        if (Math.abs(state.tiltY) < 0.002) state.tiltY = 0.0;
+        const degX = (state.tiltX / 0.85) * MAX_TILT_DEG;
+        const degY = (state.tiltY / 0.85) * MAX_TILT_DEG;
+        tiltXSlider.value = degX.toFixed(1);
+        tiltYSlider.value = degY.toFixed(1);
+        tiltXValEl.textContent = `${degX.toFixed(1)}°`;
+        tiltYValEl.textContent = `${degY.toFixed(1)}°`;
+      }
+
+      // 3) Smooth hydrostatic water slosh response
+      state.smoothTiltX += (state.tiltX - state.smoothTiltX) * Math.min(1.0, dt * 7.5);
+      state.smoothTiltY += (state.tiltY - state.smoothTiltY) * Math.min(1.0, dt * 7.5);
+      updateBowlTilt(dt);
+
+      // 4) Rigid-Body Exterior Contact Physics & Rotational Momentum for Rosewood Striker
+      const timeSinceRimMove = state.time - state.lastRimMoveTime;
+      if (state.rimTouchActive && timeSinceRimMove < 0.24) {
+        state.angularSpeed *= Math.exp(-1.5 * dt);
+      } else if (state.rimTouchActive) {
+        state.angularSpeed *= Math.exp(-3.4 * dt);
+      } else {
+        state.angularSpeed *= Math.exp(-2.3 * dt);
+      }
+
+      // Stribeck stick-slip friction curve: optimal steady rim speed (~2.6 rad/s) sings richest
+      let rimExcitation = 0.0;
+      const activeCircling = (state.rimTouchActive || state.angularSpeed > 0.35) && state.angularSpeed > 0.12;
+      if (activeCircling) {
+        const optimalSpeed = 2.6;
+        const speedRatio = state.angularSpeed / optimalSpeed;
+        const stribeckGain = Math.min(1.15, speedRatio * Math.exp(0.35 * (1.0 - speedRatio)));
+        rimExcitation = Math.min(1.0, stribeckGain * (state.rimTouchActive ? 0.88 : 0.45));
+      }
+
+      // Subtle sympathetic water ripples while rim is singing
+      if (state.rimTouchActive && state.resonanceEnergy > 0.28 && state.time - lastRippleSpawn > 0.32) {
+        spawnWaterRipple(Math.cos(state.rimAngle) * 0.86, Math.sin(state.rimAngle) * 0.86, 0.32 * state.resonanceEnergy);
+        lastRippleSpawn = state.time;
+      }
+
+      // Smoothly orbit the striker pivot around the outer rim angle
+      const currentYaw = strikerPivot.rotation.y;
+      const targetYaw = state.rimAngle;
+      const deltaYaw = Math.atan2(Math.sin(targetYaw - currentYaw), Math.cos(targetYaw - currentYaw));
+      strikerPivot.rotation.y += deltaYaw * Math.min(1.0, dt * 15.0);
+
+      // Update striker radial impact/rebound spring-mass physics against rigid vessel exterior
+      if (state.strikerMode === 'striking') {
+        const springK = 38.0;
+        const springDamp = 6.5;
+        const targetRestGap = 0.14;
+        const accel = (targetRestGap - state.strikerGap) * springK - state.strikerVel * springDamp;
+        state.strikerVel += accel * dt;
+        state.strikerGap += state.strikerVel * dt;
+
+        // Hard unilateral contact wall at strikerGap == 0.0 (exact outer vessel surface)
+        if (state.strikerGap <= 0.0) {
+          state.strikerGap = 0.0;
+          if (state.strikerVel < -0.25) {
+            state.strikerVel = -state.strikerVel * 0.46;
+          } else {
+            state.strikerVel = 0.0;
+          }
+        }
+
+        state.strikerIdleTimer += dt;
+        if (state.strikerIdleTimer > 1.8 && !state.rimTouchActive) {
+          state.strikerMode = 'resting';
+        }
+      } else if (state.strikerMode === 'rubbing') {
+        state.strikerGap = 0.0;
+        state.strikerVel = 0.0;
+        if (!state.rimTouchActive) {
+          state.strikerIdleTimer += dt;
+          if (state.strikerIdleTimer > 1.6) {
+            state.strikerMode = 'resting';
+          }
+        } else {
+          state.strikerIdleTimer = 0.0;
+        }
+      }
+
+      // Solve exact non-penetrating coordinates for striker mesh
+      if (state.strikerMode === 'resting') {
+        const restX = 1.94 + 0.4 * Math.min(1.0, Math.hypot(state.smoothTiltX, state.smoothTiltY) / 0.85); // Make room for the leaning bowl
+        const restPos = new THREE.Vector3(restX, MAT_TOP_Y + STRIKER_RADIUS + 0.004, 0.38);
+        strikerMesh.position.lerp(restPos, Math.min(1.0, dt * 5.5));
+        strikerMesh.rotation.x = THREE.MathUtils.lerp(strikerMesh.rotation.x, 0.0, Math.min(1.0, dt * 5.5));
+        strikerMesh.rotation.y = THREE.MathUtils.lerp(strikerMesh.rotation.y, 0.42, Math.min(1.0, dt * 5.5));
+        strikerMesh.rotation.z = THREE.MathUtils.lerp(strikerMesh.rotation.z, -Math.PI * 0.5, Math.min(1.0, dt * 5.5));
+      } else {
+        const playTiltZ = state.strikerMode === 'rubbing' ? -0.34 : -0.44;
+        const playCenterY = 0.72;
+        const safeX = solveNonPenetratingStrikerX(playCenterY, playTiltZ, state.strikerGap);
+
+        strikerMesh.position.x = THREE.MathUtils.lerp(strikerMesh.position.x, safeX, Math.min(1.0, dt * 18.0));
+        strikerMesh.position.y = THREE.MathUtils.lerp(strikerMesh.position.y, playCenterY, Math.min(1.0, dt * 14.0));
+        strikerMesh.position.z = THREE.MathUtils.lerp(strikerMesh.position.z, 0.0, Math.min(1.0, dt * 14.0));
+        strikerMesh.rotation.x = THREE.MathUtils.lerp(strikerMesh.rotation.x, 0.0, Math.min(1.0, dt * 14.0));
+        strikerMesh.rotation.y = THREE.MathUtils.lerp(strikerMesh.rotation.y, 0.0, Math.min(1.0, dt * 14.0));
+        strikerMesh.rotation.z = THREE.MathUtils.lerp(strikerMesh.rotation.z, playTiltZ, Math.min(1.0, dt * 14.0));
+
+        // Final hard clamp guaranteeing zero interpenetration during transition frames
+        const hardMinX = solveNonPenetratingStrikerX(strikerMesh.position.y, strikerMesh.rotation.z, 0.0);
+        if (strikerMesh.position.x < hardMinX) {
+          strikerMesh.position.x = hardMinX;
+        }
+      }
+
+      const targetHalo = state.rimTouchActive ? Math.min(1.0, 0.45 + state.angularSpeed * 0.25) : 0.0;
+      state.rimHaloStrength += (targetHalo - state.rimHaloStrength) * Math.min(1.0, dt * 12.0);
+      rimHaloMat.uniforms.uAngle.value = state.rimAngle;
+      rimHaloMat.uniforms.uStrength.value = state.rimHaloStrength;
+      rimHaloMat.uniforms.uTime.value = state.time;
+
+      // 5) Breath / Microphone airflow energy & subtle botanical leaf sway
+      const micLevel = sampleMicrophoneAirflow();
+      const targetBreath = manualBreathHold ? 1.0 : micLevel;
+      state.breathEnergy += (targetBreath - state.breathEnergy) * Math.min(1.0, dt * 9.0);
+      botanicalGroup.rotation.y = Math.sin(state.time * 0.8) * 0.012 + state.breathEnergy * 0.035;
+
+      // 6) Strike envelope decay & pitch bend from shifting water mass
+      state.strikeEnergy *= Math.exp(-2.8 * dt);
+      const tiltMagnitude = Math.hypot(state.smoothTiltX, state.smoothTiltY);
+      const pitchBendHz = tiltMagnitude * 2.8 * Math.sign(state.smoothTiltX + state.smoothTiltY + 0.001);
+      state.currentFreq = state.baseFreq + pitchBendHz;
+
+      synth.update(dt, state.baseFreq, pitchBendHz, rimExcitation);
+
+      const alloyMixText = state.alloy === 'kansa' ? '78% Cu · 22% Sn' : '70% Cu · 30% Zn';
+      freqReadoutEl.textContent = `${state.currentFreq.toFixed(1)} Hz · ${alloyMixText}`;
+
+      // 7) Synchronized Android haptic beat pulses
+      if (state.hapticSupported && state.resonanceEnergy > 0.24) {
+        const beatIntervalMs = 1000 / 4.6;
+        if (now - state.lastHapticTime > beatIntervalMs) {
+          const pulseMs = Math.round(10 + state.resonanceEnergy * 18);
+          try { navigator.vibrate(pulseMs); } catch (_) {}
+          state.lastHapticTime = now;
+        }
+      }
+
+      // 8) Update Water GLSL Uniforms
+      waterUniforms.uTime.value = state.time;
+      waterUniforms.uResonance.value = state.resonanceEnergy;
+      waterUniforms.uStrike.value = state.strikeEnergy;
+      waterUniforms.uBreath.value = state.breathEnergy;
+      waterUniforms.uFreq.value = state.baseFreq;
+
+      // 9) Smooth Camera Angle Interpolation
+      const targetCamLerp = state.cameraMode === 'angle' ? 1.0 : 0.0;
+      state.camLerp += (targetCamLerp - state.camLerp) * Math.min(1.0, dt * 5.0);
+      camera.position.lerpVectors(topCamPos, angleCamPos, state.camLerp);
+      camera.lookAt(camLookTarget);
+
+      // 10) Render 3D Scene & Bottom Audio Waveform
+      renderer.render(scene, camera);
+      drawBronzeWaveform();
+    }
+
+    window.onload = function () {
+      requestAnimationFrame(animate);
+    };
+  </script>
+<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
