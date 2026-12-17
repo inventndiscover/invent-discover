@@ -479,6 +479,54 @@
         max-height: calc(100dvh - 7rem);
       }
     }
+
+    /* Phones: the controls are a low sheet, so the bowl stays in view above them */
+    .sheet-head { display: none; }
+    @media (min-width: 640px) { .sheet-head + .ctl-row { margin-top: 0 !important; } }
+    @media (max-width: 639px) {
+      #controls-panel, #guide-panel {
+        position: fixed;
+        left: 0.5rem;
+        right: 0.5rem;
+        bottom: calc(0.5rem + env(safe-area-inset-bottom));
+        width: auto;
+        max-width: none;
+        padding: 0.5rem 0.75rem 0.75rem;
+        background: rgba(248, 243, 233, 0.95);
+      }
+      #controls-panel { max-height: 52dvh; }
+      #guide-panel { max-height: 50dvh; padding: 0.875rem; }
+      .sheet-head { display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 13px; }
+      .sheet-head button { min-height: 40px; padding: 0 0.25rem 0 1.5rem; color: #7a5427; font-weight: 600; }
+      #controls-panel > * { margin-top: 0 !important; }
+      #controls-panel > * + * { margin-top: 0.375rem !important; }
+      /* label on the left, choices on the right */
+      #controls-panel > .ctl-row { display: grid; grid-template-columns: 3.6rem 1fr; gap: 0.5rem; align-items: center; }
+      .ctl-row > :first-child { margin: 0; letter-spacing: 0.05em; line-height: 1.25; }
+      .ctl-row > :first-child > span { letter-spacing: 0.05em; line-height: 1.25; }
+      .ctl-row > :first-child > span + span, .alloy-btn > div > div + div { display: none; }
+      .ctl-row button { min-height: 40px; padding-top: 0.2rem; padding-bottom: 0.2rem; line-height: 1.2; }
+      .alloy-btn { justify-content: center; }
+      /* the two tilt sliders sit side by side */
+      #controls-panel > .ctl-tilt { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; padding-top: 0.5rem; }
+      .ctl-tilt > * { margin-top: 0 !important; }
+      .ctl-tilt > :first-child { grid-column: 1 / -1; }
+      .ctl-tilt input[type="range"].kansa-slider { height: 28px; background: linear-gradient(rgba(140, 98, 48, 0.25), rgba(140, 98, 48, 0.25)) center / 100% 4px no-repeat; }
+      .ctl-tilt input[type="range"].kansa-slider::-webkit-slider-thumb { width: 22px; height: 22px; }
+      .ctl-tilt input[type="range"].kansa-slider::-moz-range-thumb { width: 22px; height: 22px; }
+      /* one row of actions */
+      #controls-panel > .ctl-acts { display: inline-grid; width: calc(100% - 6.1rem); vertical-align: middle; border-top: 0; padding-top: 0; }
+      #controls-panel > .ctl-echo { display: inline-block; width: 5.6rem; margin-left: 0.25rem; vertical-align: middle; border-top: 0; padding-top: 0; }
+      .ctl-echo > div { display: none; }
+      .ctl-echo button { width: 100%; }
+      .ctl-acts button, .ctl-echo button { min-height: 42px; padding: 0.25rem; }
+      body.sheet-open #coach-banner, body.sheet-open footer { visibility: hidden; }
+      footer p { text-wrap: balance; }
+    }
+    @media (max-width: 345px) {
+      #studio-controls > :first-child { flex-wrap: nowrap; }
+      #studio-controls > :first-child button { padding-left: 0.6rem; padding-right: 0.6rem; font-size: 11px; white-space: nowrap; }
+    }
   </style>
 </head>
 <body>
@@ -552,8 +600,9 @@
       id="controls-panel"
       class="hidden w-72 sm:w-80 parchment-glass rounded-2xl p-4 text-xs text-[#2a1f14] space-y-3.5"
     >
+      <div class="sheet-head"><span>Craft &amp; Controls</span><button type="button" id="close-controls-btn">Done</button></div>
       <!-- Vessel Alloy Comparison (Kansa vs Brass) -->
-      <div>
+      <div class="ctl-row">
         <div class="flex justify-between items-center mb-1.5">
           <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#6e563a]">Vessel Metal</span>
           <span id="alloy-ratio-label" class="text-[10px] font-medium text-[#8c6230]">78% Cu · 22% Sn</span>
@@ -585,7 +634,7 @@
       </div>
 
       <!-- Bowl Size / Fundamental Pitch -->
-      <div>
+      <div class="ctl-row">
         <div class="flex justify-between items-center mb-1.5">
           <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#6e563a]">Vessel Size &amp; Pitch</span>
           <span class="text-[10px] text-[#6e563a]">Thickness &amp; diameter</span>
@@ -604,7 +653,7 @@
       </div>
 
       <!-- Camera Perspective Toggle -->
-      <div>
+      <div class="ctl-row">
         <span class="block text-[10px] uppercase tracking-[0.14em] font-semibold text-[#6e563a] mb-1.5">Viewing Angle</span>
         <div class="grid grid-cols-2 gap-1.5">
           <button type="button" id="cam-angle-btn" class="px-2.5 py-2 rounded-xl border border-[#8c6230] bg-[#dfd1b8] text-[#2a1f14] font-semibold text-[11px] transition cursor-pointer">
@@ -617,7 +666,7 @@
       </div>
 
       <!-- Virtual Tilt Controls (Desktop / Calibration) -->
-      <div class="space-y-2 pt-2 border-t border-[#8c6230]/15">
+      <div class="ctl-tilt space-y-2 pt-2 border-t border-[#8c6230]/15">
         <div class="flex items-center justify-between">
           <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#6e563a]">Tilt Water (Slosh)</span>
           <label class="flex items-center gap-1.5 cursor-pointer text-[10px] text-[#5c4934]">
@@ -644,7 +693,7 @@
       </div>
 
       <!-- Direct Tactile & Breath Actions -->
-      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#8c6230]/15">
+      <div class="ctl-acts grid grid-cols-2 gap-2 pt-2 border-t border-[#8c6230]/15">
         <button
           type="button"
           id="blow-breath-btn"
@@ -664,7 +713,7 @@
       </div>
 
       <!-- Acoustic Courtyard Echo Toggle -->
-      <div class="flex items-center justify-between pt-2 border-t border-[#8c6230]/15">
+      <div class="ctl-echo flex items-center justify-between pt-2 border-t border-[#8c6230]/15">
         <div>
           <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#6e563a] block">Courtyard Echo</span>
           <span class="text-[10px] text-[#5c4934]">Stereo tail on finger lift</span>
@@ -757,7 +806,7 @@
           <tr><td><a href="https://fonts.google.com" target="_blank" rel="noopener">Cinzel, Cormorant Garamond, Inter</a></td><td>SIL Open Font License</td><td>16 Dec 2026</td><td>None</td></tr>
           <tr><td>Bowl, striker, textures and sound</td><td>Made in code for this demo</td><td>16 Dec 2026</td><td>None</td></tr>
         </table>
-        <p>Build 16 Dec 2026</p>
+        <p>Build 17 Dec 2026</p>
       </details>
     </div>
   </aside>
@@ -1718,7 +1767,12 @@
           // Refracted hammered metal interior tinted distinctly by Kansa vs Brass alloy
           vec2 refractUv = vec2(atan(p.y, p.x) / 6.2831853 + 0.5, 0.16 + (1.0 - r) * 0.44);
           refractUv += N.xz * 0.055;
-          vec3 baseMetal = texture2D(uBronzeMap, refractUv).rgb;
+          // The angle jumps from 1 back to 0 on the left side; measure its slope both ways and use the calm one, so no line shows
+          vec2 gx = dFdx(refractUv), gy = dFdy(refractUv);
+          float altU = fract(refractUv.x + 0.5);
+          if (abs(dFdx(altU)) < abs(gx.x)) gx.x = dFdx(altU);
+          if (abs(dFdy(altU)) < abs(gy.x)) gy.x = dFdy(altU);
+          vec3 baseMetal = textureGrad(uBronzeMap, refractUv, gx, gy).rgb;
           vec3 alloyTint = mix(vec3(0.76, 0.45, 0.20), vec3(1.06, 0.94, 0.46), uAlloyBlend);
           float concaveShade = 0.64 + 0.36 * (1.0 - r * r * 0.5);
           vec3 refractedCol = baseMetal * alloyTint * concaveShade;
@@ -2250,6 +2304,8 @@
       toggleControlsBtn.setAttribute('aria-expanded', 'false');
     });
 
+    document.getElementById('close-controls-btn').addEventListener('click', () => toggleControlsBtn.click());
+
     closeGuideBtn.addEventListener('click', () => {
       guidePanel.classList.add('hidden');
       toggleGuideBtn.setAttribute('aria-expanded', 'false');
@@ -2443,6 +2499,64 @@
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
+
+    // Upright screens: step the camera back until the whole rim fits, and centre the bowl
+    // in the space left between the top buttons and whatever is open below.
+    // Example: opening the controls makes that space shorter, so the bowl glides up and shrinks a little.
+    const pillsRow = document.querySelector('#studio-controls > div');
+    const bottomCard = document.querySelector('#coach-banner');
+    const pageFooter = document.querySelector('footer');
+    const fitCam = new THREE.PerspectiveCamera();
+    const fitPt = new THREE.Vector3();
+    const fit = { back: 0, shift: 0 };
+
+    function boxOnScreen(points, back) {
+      fitCam.position.copy(camera.position).sub(camLookTarget).multiplyScalar(back).add(camLookTarget);
+      fitCam.quaternion.copy(camera.quaternion);
+      fitCam.updateMatrixWorld();
+      let w = 0, top = -1e9, bottom = 1e9;
+      for (const [x, y, z] of points) {
+        fitPt.set(x, y, z).project(fitCam);
+        w = Math.max(w, Math.abs(fitPt.x)); top = Math.max(top, fitPt.y); bottom = Math.min(bottom, fitPt.y);
+      }
+      return { w, top, bottom };
+    }
+    const bowlOutline = [];
+    for (let i = 0; i < 32; i++) {
+      const a = (i / 32) * Math.PI * 2;
+      bowlOutline.push([Math.cos(a) * BOWL_OUTER_RADIUS, 0.66, Math.sin(a) * BOWL_OUTER_RADIUS], [Math.cos(a) * 0.9, -0.5, Math.sin(a) * 0.9]); // rim and foot
+    }
+
+    function fitBowl(dt) {
+      const W = window.innerWidth, H = window.innerHeight;
+      const sheet = [controlsPanel, guidePanel].find((p) => !p.classList.contains('hidden'));
+      document.body.classList.toggle('sheet-open', !!sheet);
+      if (W / H > 1.05) { // laptops and sideways phones keep the original view
+        if (camera.view) { camera.clearViewOffset(); scene.fog.density = 0.032; fit.back = 0; }
+        return;
+      }
+      const lowSheet = sheet && W < 640;
+      const coachShown = bottomCard.style.opacity !== '0';
+      const spaceTop = pillsRow.getBoundingClientRect().bottom + 8;
+      const spaceBottom = (lowSheet ? sheet : coachShown ? bottomCard : pageFooter).getBoundingClientRect().top - 8;
+      const space = Math.max(120, spaceBottom - spaceTop);
+      fitCam.fov = camera.fov; fitCam.aspect = W / H; fitCam.updateProjectionMatrix();
+      let lo = 0.9, hi = 6, b;
+      for (let i = 0; i < 14; i++) {
+        const mid = (lo + hi) / 2;
+        b = boxOnScreen(bowlOutline, mid);
+        if (b.w < 0.9 && (b.top - b.bottom) * 0.5 * H < space) hi = mid; else lo = mid;
+      }
+      b = boxOnScreen(bowlOutline, hi);
+      const bowlMiddle = (1 - (b.top + b.bottom) * 0.5) * 0.5 * H;
+      const shift = bowlMiddle - (spaceTop + spaceBottom) / 2;
+      const ease = fit.back ? 1 - Math.exp(-dt * 7) : 1;
+      fit.back += (hi - fit.back) * ease;
+      fit.shift += (shift - fit.shift) * ease;
+      camera.position.sub(camLookTarget).multiplyScalar(fit.back).add(camLookTarget);
+      camera.setViewOffset(W, H, 0, fit.shift, W, H);
+      scene.fog.density = 0.032 / fit.back; // same soft haze as before, even from further away
+    }
 
     // Tilts the bowl on the mat and lets the water swing back to level like a damped spring
     const tiltAxis = new THREE.Vector3();
@@ -2677,6 +2791,7 @@
       state.camLerp += (targetCamLerp - state.camLerp) * Math.min(1.0, dt * 5.0);
       camera.position.lerpVectors(topCamPos, angleCamPos, state.camLerp);
       camera.lookAt(camLookTarget);
+      fitBowl(dt);
 
       // 10) Render 3D Scene & Bottom Audio Waveform
       renderer.render(scene, camera);
