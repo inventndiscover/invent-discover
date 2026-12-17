@@ -1,32 +1,34 @@
 {
- "REFRESHED": "2026-12-16T22:28:44+05:30",
+ "REFRESHED": "2026-12-17T22:28:32+05:30",
  "EVENTS_RAW": [
   {
-   "id": "techfest-iot-workshop-2026",
-   "title": "Techfest IoT using Arduino or Raspberry Pi Workshop",
-   "cat": "Education",
+   "id": "second-nature-nmacc",
+   "title": "Second Nature: immersive art and technology exhibition",
+   "cat": "Art",
    "tags": [
-    "IoT",
-    "Workshop",
-    "Students"
+    "Immersive",
+    "Digital art",
+    "Exhibition"
    ],
-   "area": "Powai",
-   "venue": "Indian Institute of Technology Bombay",
-   "start": "2026-12-15T09:00",
-   "end": "17:00",
-   "endDate": "2026-12-16",
+   "area": "BKC",
+   "venue": "Nita Mukesh Ambani Cultural Centre (NMACC)",
+   "start": "2026-07-03",
+   "end": null,
+   "endDate": "2027-01-10",
+   "timeNote": "Tue–Thu and Sun 11 am–8 pm; Fri–Sat 11 am–10 pm; closed Mondays",
    "fmt": "Offline",
    "price": null,
-   "priceNote": "Price not shown on the listing",
+   "priceNote": "Paid tickets via NMACC; amount not shown",
    "aud": [
     "Student",
-    "Developer"
+    "Designer",
+    "Creator"
    ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/techfest-iot-using-arduino-or-raspberry-pi-workshop/80005819955772",
-   "org": "Techfest, IIT Bombay",
+   "src": "Official event site",
+   "url": "https://www.teamlab.art/de/e/nmacc/",
+   "org": "Nita Mukesh Ambani Cultural Centre",
    "access": "open",
-   "desc": "A two-day hands-on workshop on building internet-of-things projects with Arduino or Raspberry Pi at IIT Bombay."
+   "desc": "A group exhibition of immersive works where technology and nature meet, with teamLab among the participating artists."
   },
   {
    "id": "zoho-mumbai-connect-dec17",
@@ -162,6 +164,31 @@
    "desc": "A ProductTank Mumbai edition on building AI products people trust, with a panel, live Q&A and networking for PMs, designers, founders and developers."
   },
   {
+   "id": "echai-mumbai-startup-meetup-dec19",
+   "title": "Mumbai Startup Meetup (eChai)",
+   "cat": "Startup",
+   "tags": [
+    "Founders",
+    "Networking"
+   ],
+   "area": "Andheri East",
+   "venue": "DevX, Dynasty Business Park, J B Nagar",
+   "start": "2026-12-19T11:00",
+   "end": "13:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free; sign in to book a slot",
+   "aud": [
+    "Founder",
+    "Professional"
+   ],
+   "src": "Organiser site",
+   "url": "https://echai.ventures/events/mumbai-startup-meetup-dec-19-2026",
+   "org": "eChai Ventures",
+   "access": "open",
+   "desc": "A late-morning meetup for founders and startup people to get to know each other in Andheri East."
+  },
+  {
    "id": "opensearch-mumbai-dec19",
    "title": "OpenSearch Mumbai User Group: December Meetup",
    "cat": "Tech",
@@ -264,33 +291,6 @@
    "org": "Business Viewpoint Magazine",
    "access": "open",
    "desc": "A one-day conclave on AI's role in Indian business, with transformation sessions, an innovation showcase, networking and an awards segment."
-  },
-  {
-   "id": "mug-mongodb-agentic-dec20",
-   "title": "MUG Mumbai: Building Agentic AI Apps with MongoDB",
-   "cat": "AI",
-   "tags": [
-    "MongoDB",
-    "Agentic AI",
-    "RAG"
-   ],
-   "area": "Mumbai",
-   "venue": "ITM Institute of Design and Media",
-   "start": "2026-12-20T10:00",
-   "end": "14:00",
-   "fmt": "In person",
-   "price": 0,
-   "priceNote": "Free; confirmed registration needed",
-   "aud": [
-    "Developer",
-    "Student"
-   ],
-   "src": "AllEvents",
-   "also": "Techsnap",
-   "url": "https://allevents.in/mumbai/mug-mumbai-building-agentic-ai-apps-with-mongodb/4700031244209358",
-   "org": "MongoDB User Group Mumbai",
-   "access": "approval",
-   "desc": "A developer meetup on building modern and agentic AI apps with MongoDB, including a talk on apps that can answer questions about videos, followed by lunch."
   },
   {
    "id": "klaudepod-12-cybersecurity-dec20",
@@ -776,6 +776,36 @@
    "desc": "A morning of talks, panels and lunch on how AI and changing work are reshaping education, careers and entrepreneurship for young people."
   },
   {
+   "id": "foaid-mumbai-jan27-2027",
+   "title": "FOAID Mumbai 2027: Festival of Architecture and Interior Designing",
+   "cat": "Design",
+   "tags": [
+    "Architecture",
+    "Interior design",
+    "Exhibition"
+   ],
+   "area": "BKC",
+   "venue": "Jio World Convention Centre",
+   "start": "2027-01-27",
+   "end": null,
+   "endDate": "2027-01-28",
+   "timeNote": "Daily timings not stated",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Entry fee not stated; conference passes are booked separately",
+   "aud": [
+    "Designer",
+    "Student",
+    "Professional"
+   ],
+   "src": "Official event site",
+   "also": "AllEvents",
+   "url": "https://blogs.foaidindia.in/design-exhibition-in-mumbai-2027/",
+   "org": "Coalesce Eventz India",
+   "access": "open",
+   "desc": "A two-day architecture and interior design festival with an exhibition and a separate conference, open to designers, architects, brands and design students."
+  },
+  {
    "id": "drupalasia-connect-jan28",
    "title": "DrupalAsia Connect India 2027",
    "cat": "Tech",
@@ -804,60 +834,6 @@
    "desc": "A three-day open-source conference with an AI summit, a Drupal conference day and a contribution day.",
    "endDate": "2027-01-30",
    "timeNote": "Daily timings not stated"
-  },
-  {
-   "id": "echai-mumbai-startup-meetup-dec19",
-   "title": "Mumbai Startup Meetup (eChai)",
-   "cat": "Startup",
-   "tags": [
-    "Founders",
-    "Networking"
-   ],
-   "area": "Andheri East",
-   "venue": "DevX, Dynasty Business Park, J B Nagar",
-   "start": "2026-12-19T11:00",
-   "end": "13:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; sign in to book a slot",
-   "aud": [
-    "Founder",
-    "Professional"
-   ],
-   "src": "Organiser site",
-   "url": "https://echai.ventures/events/mumbai-startup-meetup-dec-19-2026",
-   "org": "eChai Ventures",
-   "access": "open",
-   "desc": "A late-morning meetup for founders and startup people to get to know each other in Andheri East."
-  },
-  {
-   "id": "second-nature-nmacc",
-   "title": "Second Nature: immersive art and technology exhibition",
-   "cat": "Art",
-   "tags": [
-    "Immersive",
-    "Digital art",
-    "Exhibition"
-   ],
-   "area": "BKC",
-   "venue": "Nita Mukesh Ambani Cultural Centre (NMACC)",
-   "start": "2026-07-03",
-   "end": null,
-   "endDate": "2027-01-10",
-   "timeNote": "Tue–Thu and Sun 11 am–8 pm; Fri–Sat 11 am–10 pm; closed Mondays",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Paid tickets via NMACC; amount not shown",
-   "aud": [
-    "Student",
-    "Designer",
-    "Creator"
-   ],
-   "src": "Official event site",
-   "url": "https://www.teamlab.art/de/e/nmacc/",
-   "org": "Nita Mukesh Ambani Cultural Centre",
-   "access": "open",
-   "desc": "A group exhibition of immersive works where technology and nature meet, with teamLab among the participating artists."
   }
  ],
  "QUEUE_RAW": [
@@ -1118,22 +1094,6 @@
    }
   },
   {
-   "qid": "q-arch-scale",
-   "title": "Architecting Systems at Scale: Lessons from the Real World",
-   "cat": "Tech",
-   "area": "Andheri East",
-   "src": "Luma",
-   "url": "https://luma.com/bu6guzuw",
-   "access": "approval",
-   "why": "Luma page shows no date; only aggregators say 16 Dec.",
-   "conf": {
-    "date": 60,
-    "place": 95,
-    "category": 90
-   },
-   "hint": "2026-12-16"
-  },
-  {
    "qid": "q-build-codex-dec13",
    "title": "Build with Codex – Mumbai",
    "cat": "AI",
@@ -1196,22 +1156,6 @@
     "category": 80
    },
    "hint": "2026-12-17"
-  },
-  {
-   "qid": "q-aws-hackathon-dec16",
-   "title": "AWS Hackathon: Code. Build. Win.",
-   "cat": "Tech",
-   "area": "Mumbai",
-   "src": "Web search",
-   "url": "https://moments.community/event/117c3db1-fbc8-4d6a-a1d9-d9964b3758ac",
-   "access": "open",
-   "why": "Only an aggregator states 16 Dec at Vidyalankar Polytechnic.",
-   "conf": {
-    "date": 50,
-    "place": 75,
-    "category": 90
-   },
-   "hint": "2026-12-16"
   },
   {
    "qid": "q-mumbai-climate-week-2027",
@@ -1378,13 +1322,13 @@
    "title": "Enabling CompliantGrowth for Voice AI in India",
    "cat": "AI",
    "area": "Mumbai",
-   "src": "AI Lounge",
-   "url": "https://ai.lounge.ai/masterminds/meetups/mumbai",
+   "src": "AllAI",
+   "url": "https://allai.events/event/enabling-compliantgrowth-for-voice-ai-in-india-4",
    "access": "open",
-   "why": "Only an aggregator states 18 Dec; the event page could not be opened.",
+   "why": "Two aggregators state 18 Dec, 10 am at Radisson Andheri MIDC; the Luma page could not be opened.",
    "conf": {
-    "date": 50,
-    "place": 30,
+    "date": 70,
+    "place": 75,
     "category": 85
    },
    "hint": "2026-12-18"
@@ -1548,18 +1492,66 @@
     "category": 65
    },
    "hint": "2027-01-30"
+  },
+  {
+   "qid": "q-swift-ssc-jan9",
+   "title": "Swift Student Challenge 2027: Swift Mumbai Workshop",
+   "cat": "Education",
+   "area": "BKC",
+   "src": "Luma",
+   "url": "https://luma.com/eotlat6r",
+   "access": "approval",
+   "why": "Luma page shows the ATLAS BKC venue but no date; an aggregator says 9 Jan, 10:15 am.",
+   "conf": {
+    "date": 70,
+    "place": 95,
+    "category": 95
+   },
+   "hint": "2027-01-09"
+  },
+  {
+   "qid": "q-claude-gamehouse-meetup-dec20",
+   "title": "Mumbai Claude Game House: Meetup",
+   "cat": "AI",
+   "area": "Mumbai",
+   "src": "AllAI",
+   "url": "https://allai.events/event/mumbai--claude-game-house-meetup",
+   "access": "approval",
+   "why": "Aggregators say 20 Dec, 9 am–12 noon, free; the Luma page could not be opened.",
+   "conf": {
+    "date": 70,
+    "place": 30,
+    "category": 95
+   },
+   "hint": "2026-12-20"
+  },
+  {
+   "qid": "q-paytm-ai-hackathon-dec20",
+   "title": "Paytm Build for India AI Hackathon, Mumbai",
+   "cat": "AI",
+   "area": "Mumbai",
+   "src": "Techsnap",
+   "url": "https://techsnap.in/hackathons/paytm-build-for-india-ai-hackathon-mumbai-1ba7c5fe",
+   "access": "approval",
+   "why": "Only an aggregator states 20 Dec; venue not given.",
+   "conf": {
+    "date": 50,
+    "place": 20,
+    "category": 95
+   },
+   "hint": "2026-12-20"
   }
  ],
  "RUNS": [
   {
    "src": "AllEvents",
-   "what": "AI, data, startup, tech, conference and entrepreneurship pages",
-   "found": 30,
+   "what": "AI, data, tech, entrepreneurship, design and recently added pages",
+   "found": 17,
    "pub": 0,
    "review": 0,
-   "dup": 3,
-   "skip": 27,
-   "note": "Listing pages loaded but were old October copies, so nothing new could be taken. Event pages were mostly refused; existing entries unchanged."
+   "dup": 2,
+   "skip": 15,
+   "note": "Listing pages loaded but most were old copies (September or October); the design page had current items, mostly hobby workshops."
   },
   {
    "src": "dev.events",
@@ -1569,17 +1561,17 @@
    "review": 0,
    "dup": 1,
    "skip": 4,
-   "note": "Pages loaded; in-person listings are outside the 45-day window."
+   "note": "Pages loaded; the other in-person listings are outside the 45-day window."
   },
   {
    "src": "Luma",
    "what": "Mumbai listing and event pages",
-   "found": 6,
+   "found": 7,
    "pub": 0,
-   "review": 0,
-   "dup": 0,
-   "skip": 6,
-   "note": "Listing pages were October copies without dates; opened event pages were past. Several direct links were refused."
+   "review": 1,
+   "dup": 2,
+   "skip": 4,
+   "note": "Some pages loaded, without dates; several direct links were refused. MongoDB meetup shows registration closed, so it was removed."
   },
   {
    "src": "hiddenevents",
@@ -1593,13 +1585,13 @@
   },
   {
    "src": "web search",
-   "what": "Organiser sites, District, AI Lounge, Techsnap, AllAI and news pages",
-   "found": 24,
-   "pub": 2,
-   "review": 5,
-   "dup": 13,
+   "what": "Organiser sites, District, AllAI, AI Lounge, Techsnap and news pages",
+   "found": 13,
+   "pub": 1,
+   "review": 2,
+   "dup": 6,
    "skip": 4,
-   "note": "Added eChai Mumbai Startup Meetup and Second Nature. Removed 2 ended events and 1 sold-out workshop."
+   "note": "Pages mostly loaded. Added FOAID Mumbai from the organiser's site. Existing entries not re-opened were kept unchanged."
   }
  ],
  "COMMUNITIES": [
@@ -1916,6 +1908,17 @@
    ],
    "area": "South Mumbai",
    "url": "https://www.mumbaigalleryweekend.com/"
+  },
+  {
+   "id": "foaid",
+   "name": "FOAID",
+   "org": "Coalesce Eventz India",
+   "focus": "Organises FOAID, a festival for the architecture and interior design community.",
+   "cats": [
+    "Design"
+   ],
+   "area": "BKC",
+   "url": "https://blogs.foaidindia.in/design-exhibition-in-mumbai-2027/"
   }
  ]
 }

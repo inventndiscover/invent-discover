@@ -1282,6 +1282,37 @@
   "desc": "A two-hour hands-on session where attendees learn the basics of agentic AI and build their own business AI agent on the Fetch platform. No coding needed; bring a laptop.",
   "firstSeen": "2026-12-10"
  },
+ "foaid-mumbai-jan27-2027": {
+  "id": "foaid-mumbai-jan27-2027",
+  "title": "FOAID Mumbai 2027: Festival of Architecture and Interior Designing",
+  "cat": "Design",
+  "tags": [
+   "Architecture",
+   "Interior design",
+   "Exhibition"
+  ],
+  "area": "BKC",
+  "venue": "Jio World Convention Centre",
+  "start": "2027-01-27",
+  "end": null,
+  "endDate": "2027-01-28",
+  "timeNote": "Daily timings not stated",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Entry fee not stated; conference passes are booked separately",
+  "aud": [
+   "Designer",
+   "Student",
+   "Professional"
+  ],
+  "src": "Official event site",
+  "also": "AllEvents",
+  "url": "https://blogs.foaidindia.in/design-exhibition-in-mumbai-2027/",
+  "org": "Coalesce Eventz India",
+  "access": "open",
+  "desc": "A two-day architecture and interior design festival with an exhibition and a separate conference, open to designers, architects, brands and design students.",
+  "firstSeen": "2026-12-17"
+ },
  "founder-networking-borivali-dec19": {
   "id": "founder-networking-borivali-dec19",
   "title": "Founder Networking Event: Mumbai Offline Chapter Connect",

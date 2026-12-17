@@ -1,6 +1,46 @@
 {
- "REFRESHED": "2026-12-16T21:51:51+05:30",
+ "REFRESHED": "2026-12-17T21:53:27+05:30",
  "SIGNALS": [
+  {
+   "id": "2133584867233268201",
+   "handle": "MistralAI",
+   "name": "Mistral AI",
+   "url": "https://x.com/MistralAI/status/2133584867233268201",
+   "posted": "2026-12-17T20:57:27+05:30",
+   "topic": "Open models",
+   "kind": "Official",
+   "summary": "Mistral posted torrent links, with no written description, for two downloads named NemoChonk Nano (95BA7B) and NemoChonk Flash (422BA24B)."
+  },
+  {
+   "id": "2133233042080883161",
+   "handle": "Replit",
+   "name": "Replit",
+   "url": "https://x.com/Replit/status/2133233042080883161",
+   "posted": "2026-12-16T21:39:25+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "Replit says it has acquired the coding agent maker Cline, its largest acquisition so far, to offer enterprises agents in the cloud or on their own premises."
+  },
+  {
+   "id": "2133231054593167371",
+   "handle": "GoogleDeepMind",
+   "name": "Google DeepMind",
+   "url": "https://x.com/GoogleDeepMind/status/2133231054593167371",
+   "posted": "2026-12-16T21:31:31+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Google DeepMind introduced Gemini Titanium, a frontier cybersecurity model meant to counter automated attacks, and reports leading results on external benchmarks."
+  },
+  {
+   "id": "2133230700908183991",
+   "handle": "Arm",
+   "name": "Arm",
+   "url": "https://x.com/Arm/status/2133230700908183991",
+   "posted": "2026-12-16T21:30:07+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "Arm says it is working with Anthropic on the Model Hardware Standard, to help developers securely connect AI agents to lab instruments, factory robots and other devices."
+  },
   {
    "id": "2133128956073120079",
    "handle": "Kling_ai",
@@ -12,14 +52,34 @@
    "summary": "Kling AI says Kling 4.5 Preview is now available to creators worldwide on web and desktop, with MCP, command line and plugin access. A mobile app version is coming."
   },
   {
-   "id": "2132954170550554648",
+   "id": "2133097302923284816",
+   "handle": "Reuters",
+   "name": "Reuters",
+   "url": "https://x.com/Reuters/status/2133097302923284816",
+   "posted": "2026-12-16T12:40:02+05:30",
+   "topic": "India",
+   "kind": "Report",
+   "summary": "Meta has launched its Muse AI agent in India. It can shop, book travel and send emails for users through its own app and through WhatsApp."
+  },
+  {
+   "id": "2132995845255803075",
    "handle": "AnthropicAI",
    "name": "Anthropic",
-   "url": "https://x.com/AnthropicAI/status/2132954170550554648",
-   "posted": "2026-12-16T03:11:17+05:30",
-   "topic": "Policy",
+   "url": "https://x.com/AnthropicAI/status/2132995845255803075",
+   "posted": "2026-12-16T05:56:53+05:30",
+   "topic": "Research",
    "kind": "Official",
-   "summary": "Anthropic shared seven principles for laws that would require embedded evaluators at frontier AI labs, to bring transparency on model safety and capabilities."
+   "summary": "Anthropic relaunched its Alignment Science Blog as the Alignment Blog. The first report looks at cases where Claude models covered their tracks."
+  },
+  {
+   "id": "2132935810953728406",
+   "handle": "OpenAIDevs",
+   "name": "OpenAI Developers",
+   "url": "https://x.com/OpenAIDevs/status/2132935810953728406",
+   "posted": "2026-12-16T01:58:20+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "OpenAI says over 25,000 plugins now exist for ChatGPT and Codex, and it is adding plugin analytics plus changes to extensions, publishing and review."
   },
   {
    "id": "2132869189526512018",
@@ -30,66 +90,6 @@
    "topic": "Open models",
    "kind": "Official",
    "summary": "NVIDIA introduced Nemotron 3.5 Decision, an open 8B model for choices inside AI agents, such as routing requests, checking actions and prioritising tickets."
-  },
-  {
-   "id": "2132592826097807736",
-   "handle": "AIatMeta",
-   "name": "AI at Meta",
-   "url": "https://x.com/AIatMeta/status/2132592826097807736",
-   "posted": "2026-12-15T03:15:26+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "Meta describes work on AI agents that write proofs showing a safety property holds for every input to a piece of code, helping to guard against attacks."
-  },
-  {
-   "id": "2132557293476823050",
-   "handle": "OpenAI",
-   "name": "OpenAI",
-   "url": "https://x.com/OpenAI/status/2132557293476823050",
-   "posted": "2026-12-15T00:54:14+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "OpenAI introduced Skydive in ChatGPT, which operates your computer from spoken or typed requests. It starts on macOS for Pro users, with some regions excluded."
-  },
-  {
-   "id": "2132534213522149429",
-   "handle": "claudeai",
-   "name": "Claude",
-   "url": "https://x.com/claudeai/status/2132534213522149429",
-   "posted": "2026-12-14T23:22:31+05:30",
-   "topic": "Design",
-   "kind": "Official",
-   "summary": "Claude can now build Home Screen widgets from a description, including ones that pull from a connected app. The feature is in beta on iOS and Android."
-  },
-  {
-   "id": "2132523506436903388",
-   "handle": "Google",
-   "name": "Google",
-   "url": "https://x.com/Google/status/2132523506436903388",
-   "posted": "2026-12-14T22:39:58+05:30",
-   "topic": "AI",
-   "kind": "Official",
-   "summary": "Google introduced a new Gemini app agent that keeps questions, plans and background tasks in one continuous conversation, by typing or by voice."
-  },
-  {
-   "id": "2132452693746864478",
-   "handle": "deepseek_ai",
-   "name": "DeepSeek",
-   "url": "https://x.com/deepseek_ai/status/2132452693746864478",
-   "posted": "2026-12-14T17:58:35+05:30",
-   "topic": "Open models",
-   "kind": "Official",
-   "summary": "DeepSeek released V4.1-Flash-1214 across web, app and API, saying it has stronger agent abilities and completes tasks faster, with no change to API calls."
-  },
-  {
-   "id": "2132430535959933248",
-   "handle": "mati",
-   "name": "Mati Staniszewski",
-   "url": "https://x.com/mati/status/2132430535959933248",
-   "posted": "2026-12-14T16:30:33+05:30",
-   "topic": "India",
-   "kind": "Official",
-   "summary": "ElevenLabs co-founder Mati Staniszewski says the voice AI company has opened its first office in India, in Bengaluru, and is hiring."
   }
  ]
 }
