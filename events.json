@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-17T22:28:32+05:30",
+ "REFRESHED": "2026-12-18T22:28:44+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -29,57 +29,6 @@
    "org": "Nita Mukesh Ambani Cultural Centre",
    "access": "open",
    "desc": "A group exhibition of immersive works where technology and nature meet, with teamLab among the participating artists."
-  },
-  {
-   "id": "zoho-mumbai-connect-dec17",
-   "title": "Zoho Mumbai Connect by Sarvo",
-   "cat": "Tech",
-   "tags": [
-    "Zoho",
-    "Founders",
-    "IT"
-   ],
-   "area": "Bandra West",
-   "venue": "Bandra West (exact venue not listed)",
-   "start": "2026-12-17T16:00",
-   "end": "18:30",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Listing starts at free; confirm before going",
-   "aud": [
-    "Founder",
-    "Developer",
-    "Professional"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/zoho-mumbai-connect-by-sarvo/4700031093435139",
-   "org": "Sarvo",
-   "access": "open",
-   "desc": "An in-person meetup around Zoho for founders, business owners, tech leads and implementation partners."
-  },
-  {
-   "id": "eminence-founders-dec17",
-   "title": "Eminence: Where Founders Come Together",
-   "cat": "Startup",
-   "tags": [
-    "Founders",
-    "Networking"
-   ],
-   "area": "Andheri West",
-   "venue": "Andheri West (venue shared with selected guests)",
-   "start": "2026-12-17T17:00",
-   "end": "20:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free entry",
-   "aud": [
-    "Founder"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/eminence-where-founders-come-together-tickets/80003205350554",
-   "org": "Eminence Founders Club",
-   "access": "approval",
-   "desc": "A curated evening gathering for Mumbai founders to meet peers without pitching."
   },
   {
    "id": "observability-hackathon-grafana-dec19",
@@ -293,6 +242,60 @@
    "desc": "A one-day conclave on AI's role in Indian business, with transformation sessions, an innovation showcase, networking and an awards segment."
   },
   {
+   "id": "claude-game-house-meetup-dec20",
+   "title": "Mumbai Claude Game House: Meetup",
+   "cat": "Tech",
+   "tags": [
+    "Claude",
+    "Games",
+    "Meetup"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue shown on registration",
+   "start": "2026-12-20T09:00",
+   "end": "12:00",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Price not shown on the listing",
+   "aud": [
+    "Designer",
+    "Developer",
+    "Student"
+   ],
+   "src": "AllEvents",
+   "also": "AllAI",
+   "url": "https://allevents.in/mumbai/mumbai-claude-game-house-meetup/4700031302407142",
+   "org": "Claude Game House Mumbai",
+   "access": "open",
+   "desc": "A morning meetup for people making games with AI tools, with demos and networking."
+  },
+  {
+   "id": "mug-mumbai-mongodb-dec20",
+   "title": "MUG Mumbai: Building Agentic AI Apps with MongoDB",
+   "cat": "AI",
+   "tags": [
+    "MongoDB",
+    "Agentic AI",
+    "Developers"
+   ],
+   "area": "Mumbai",
+   "venue": "ITM Institute of Design and Media",
+   "start": "2026-12-20T10:00",
+   "end": "14:00",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Price not shown on the listing",
+   "aud": [
+    "Developer",
+    "Student"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/mug-mumbai-building-agentic-ai-apps-with-mongodb/4700031244209358",
+   "org": "MongoDB User Group Mumbai",
+   "access": "open",
+   "desc": "A user group session on building agentic AI applications with MongoDB, aimed at developers and students."
+  },
+  {
    "id": "klaudepod-12-cybersecurity-dec20",
    "title": "Neuralarc KlaudePod 12: Cybersecurity",
    "cat": "AI",
@@ -318,6 +321,34 @@
    "org": "KlaudePod",
    "access": "approval",
    "desc": "An in-person session on using AI to find weak spots in your own apps and keeping AI tools and agents safe, with short demos and open building time. Bring a laptop."
+  },
+  {
+   "id": "claude-game-house-build-dec20",
+   "title": "Mumbai Claude Game House: Build Day",
+   "cat": "Tech",
+   "tags": [
+    "Claude",
+    "Games",
+    "Build day"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue shown on registration",
+   "start": "2026-12-20T13:00",
+   "end": "17:00",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Price not shown on the listing",
+   "aud": [
+    "Designer",
+    "Developer",
+    "Student"
+   ],
+   "src": "AllEvents",
+   "also": "AllAI",
+   "url": "https://allevents.in/mumbai/mumbai-claude-game-house-build-day/4700031302409246",
+   "org": "Claude Game House Mumbai",
+   "access": "open",
+   "desc": "An afternoon hands-on session for building small games with AI coding tools."
   },
   {
    "id": "founders-x-investors-pitch-dec20",
@@ -584,6 +615,32 @@
    "desc": "An afternoon networking meetup where founders, small-business owners and consultants introduce their work and look for collaborations."
   },
   {
+   "id": "ai-agents-build-circle-dec27",
+   "title": "AI Agents Build Circle (Mumbai)",
+   "cat": "AI",
+   "tags": [
+    "AI agents",
+    "Build circle"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue shown on registration",
+   "start": "2026-12-27T18:30",
+   "end": "20:30",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Price not shown on the listing",
+   "aud": [
+    "Developer",
+    "Founder",
+    "Student"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/ai-agents-build-circle-mumbai/4700031150854432",
+   "org": "AI Agents Build Circle",
+   "access": "open",
+   "desc": "An evening hands-on circle where builders work on AI agent projects together."
+  },
+  {
    "id": "webathon-3-mhsscoe-2027",
    "title": "Webathon 3.0 Hackathon (M.H. Saboo Siddik College)",
    "cat": "Tech",
@@ -637,6 +694,31 @@
    "desc": "A two-day AICTE-linked conference for faculty, researchers, postgraduate students and industry professionals.",
    "endDate": "2027-01-09",
    "timeNote": "Daily timings not stated"
+  },
+  {
+   "id": "enterprise-ai-roundtable-jan8",
+   "title": "The Enterprise AI Roundtable: Mumbai",
+   "cat": "AI",
+   "tags": [
+    "Enterprise AI",
+    "Roundtable"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue shown on registration",
+   "start": "2027-01-08T18:00",
+   "end": "19:00",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Price not shown on the listing",
+   "aud": [
+    "Founder",
+    "Developer"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/the-enterprise-ai-roundtable-mumbai/4700031317282418",
+   "org": "Enterprise AI Roundtable",
+   "access": "open",
+   "desc": "A one-hour roundtable on how companies are putting AI to work."
   },
   {
    "id": "mumbai-gallery-weekend-2027",
@@ -719,6 +801,58 @@
    "org": "PROSYNC INFOTECH PRIVATE LIMITED",
    "access": "open",
    "desc": "A paid one-day summit on using AI in e-commerce businesses."
+  },
+  {
+   "id": "india-2047-hackathon-jan16",
+   "title": "India 2047 Hackathon",
+   "cat": "Tech",
+   "tags": [
+    "Hackathon",
+    "Students"
+   ],
+   "area": "Mumbai",
+   "venue": "Mumbai (venue on listing page)",
+   "start": "2027-01-16T10:00",
+   "end": "15:00",
+   "endDate": "2027-01-17",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Price not shown on the listing",
+   "aud": [
+    "Developer",
+    "Student"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/india-2047-hackathon/4700031317438352",
+   "org": "India 2047 Hackathon",
+   "access": "open",
+   "desc": "A weekend hackathon in Mumbai, from Saturday morning to Sunday afternoon."
+  },
+  {
+   "id": "aigrcs-summit-jan21",
+   "title": "AI GRCS Summit India 2027",
+   "cat": "AI",
+   "tags": [
+    "AI governance",
+    "Summit"
+   ],
+   "area": "Andheri East",
+   "venue": "Radisson Blu Mumbai International Airport",
+   "start": "2027-01-21T08:00",
+   "end": "18:00",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Price not shown on the listing",
+   "aud": [
+    "Founder",
+    "Developer"
+   ],
+   "src": "AllEvents",
+   "also": "Official site",
+   "url": "https://allevents.in/mumbai/ai-grcs-summit-india-·-2027-tickets/80004220970499",
+   "org": "AI GRCS Summit",
+   "access": "open",
+   "desc": "A one-day summit on governance, risk and compliance for AI."
   },
   {
    "id": "quasar-5-hackathon-jan23",
@@ -834,6 +968,32 @@
    "desc": "A three-day open-source conference with an AI summit, a Drupal conference day and a contribution day.",
    "endDate": "2027-01-30",
    "timeNote": "Daily timings not stated"
+  },
+  {
+   "id": "wordcamp-mumbai-2027",
+   "title": "WordCamp Mumbai 2027",
+   "cat": "Tech",
+   "tags": [
+    "WordPress",
+    "Conference"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue not listed",
+   "start": "2027-02-13",
+   "end": null,
+   "timeNote": "Time not listed",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Price not shown on the listing",
+   "aud": [
+    "Designer",
+    "Developer"
+   ],
+   "src": "dev.events",
+   "url": "https://dev.events/conferences/word-camp-mumbai-2027-n4icatdr",
+   "org": "WordPress Mumbai",
+   "access": "open",
+   "desc": "A community conference for WordPress developers, designers and site owners."
   }
  ],
  "QUEUE_RAW": [
@@ -1142,22 +1302,6 @@
    "hint": "2027-01-17"
   },
   {
-   "qid": "q-tatva-design-dec17",
-   "title": "TATVA 2026: Heist in the Lost (design challenge)",
-   "cat": "Design",
-   "area": "Mumbai",
-   "src": "Web search",
-   "url": "https://moments.community/event/f6a1683a-eb4a-4caf-988d-055e77d9a935",
-   "access": "open",
-   "why": "Only aggregators state 17 Dec; no organiser page found.",
-   "conf": {
-    "date": 55,
-    "place": 70,
-    "category": 80
-   },
-   "hint": "2026-12-17"
-  },
-  {
    "qid": "q-mumbai-climate-week-2027",
    "title": "Mumbai Climate Week 2027",
    "cat": "Climate",
@@ -1172,22 +1316,6 @@
     "category": 98
    },
    "hint": "2027-02-23"
-  },
-  {
-   "qid": "q-techfest-iitb-2026",
-   "title": "Techfest 2026, IIT Bombay",
-   "cat": "Tech",
-   "area": "Powai",
-   "src": "Web search",
-   "url": "https://community.oneshopai.com/events/techfest-2026-iit-bombay-2f63c954-41bf-4bc2-b594-8109138d06a9",
-   "access": "open",
-   "why": "Starts 16 Dec: Techfest's own X post says 16–18 Dec, but it and the official site could not be opened. Please check and approve.",
-   "conf": {
-    "date": 85,
-    "place": 95,
-    "category": 95
-   },
-   "hint": "2026-12-16"
   },
   {
    "qid": "q-stripe-navimumbai-dec20",
@@ -1302,22 +1430,6 @@
    "hint": "2026-12-18"
   },
   {
-   "qid": "q-ai-agents-build-circle-dec27",
-   "title": "AI Agents Build Circle | Mumbai",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/ai-agents-build-circle-mumbai/4700031150854432",
-   "access": "open",
-   "why": "Page says the meetup is only proposed until a host and venue are confirmed.",
-   "conf": {
-    "date": 55,
-    "place": 20,
-    "category": 95
-   },
-   "hint": "2026-12-27"
-  },
-  {
    "qid": "q-voice-compliance-dec18",
    "title": "Enabling CompliantGrowth for Voice AI in India",
    "cat": "AI",
@@ -1348,22 +1460,6 @@
     "category": 90
    },
    "hint": "2027-01-18"
-  },
-  {
-   "qid": "q-aigrcs-jan21",
-   "title": "AI GRCS Summit India 2027",
-   "cat": "AI",
-   "area": "Andheri East",
-   "src": "Organiser site",
-   "url": "https://www.aigrcssummit.com/",
-   "access": "open",
-   "why": "Organiser page shows two different dates (21 Jan and 26 Nov 2027).",
-   "conf": {
-    "date": 65,
-    "place": 85,
-    "category": 70
-   },
-   "hint": "2027-01-21"
   },
   {
    "qid": "q-techai-summit-jan23",
@@ -1430,22 +1526,6 @@
    "hint": "2027-01-30"
   },
   {
-   "qid": "q-claude-gamehouse-dec20",
-   "title": "Mumbai Claude Game House: Build Day",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "AllAI",
-   "url": "https://allai.events/event/mumbai--claude-game-house-build-day",
-   "access": "open",
-   "why": "Aggregators agree on 20 Dec, 1–5 pm, free; the Luma page could not be opened.",
-   "conf": {
-    "date": 70,
-    "place": 30,
-    "category": 95
-   },
-   "hint": "2026-12-20"
-  },
-  {
    "qid": "q-global-startup-summit-jan23",
    "title": "Global Startup Summit Mumbai 2027",
    "cat": "Startup",
@@ -1510,22 +1590,6 @@
    "hint": "2027-01-09"
   },
   {
-   "qid": "q-claude-gamehouse-meetup-dec20",
-   "title": "Mumbai Claude Game House: Meetup",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "AllAI",
-   "url": "https://allai.events/event/mumbai--claude-game-house-meetup",
-   "access": "approval",
-   "why": "Aggregators say 20 Dec, 9 am–12 noon, free; the Luma page could not be opened.",
-   "conf": {
-    "date": 70,
-    "place": 30,
-    "category": 95
-   },
-   "hint": "2026-12-20"
-  },
-  {
    "qid": "q-paytm-ai-hackathon-dec20",
    "title": "Paytm Build for India AI Hackathon, Mumbai",
    "cat": "AI",
@@ -1545,33 +1609,33 @@
  "RUNS": [
   {
    "src": "AllEvents",
-   "what": "AI, data, tech, entrepreneurship, design and recently added pages",
+   "what": "Artificial intelligence and data science category pages",
    "found": 17,
-   "pub": 0,
+   "pub": 7,
    "review": 0,
-   "dup": 2,
-   "skip": 15,
-   "note": "Listing pages loaded but most were old copies (September or October); the design page had current items, mostly hobby workshops."
+   "dup": 3,
+   "skip": 4,
+   "note": "Pages loaded. The AI page was current; the data science page was an old copy. Skipped insurance, fintech, theatre and STEM-expo items."
   },
   {
    "src": "dev.events",
    "what": "Mumbai and meetups listing pages",
    "found": 5,
-   "pub": 0,
+   "pub": 1,
    "review": 0,
    "dup": 1,
-   "skip": 4,
-   "note": "Pages loaded; the other in-person listings are outside the 45-day window."
+   "skip": 3,
+   "note": "Pages loaded. Added WordCamp Mumbai 2027; the meetups list was mostly online events, so skipped."
   },
   {
    "src": "Luma",
-   "what": "Mumbai listing and event pages",
-   "found": 7,
+   "what": "Search for Mumbai AI meetups",
+   "found": 0,
    "pub": 0,
-   "review": 1,
-   "dup": 2,
-   "skip": 4,
-   "note": "Some pages loaded, without dates; several direct links were refused. MongoDB meetup shows registration closed, so it was removed."
+   "review": 0,
+   "dup": 0,
+   "skip": 0,
+   "note": "Search surfaced pages but none were opened this run; the queue is unchanged."
   },
   {
    "src": "hiddenevents",
@@ -1581,17 +1645,17 @@
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Not fetched; search did not surface the site."
+   "note": "Not surfaced by search, so not fetched."
   },
   {
    "src": "web search",
-   "what": "Organiser sites, District, AllAI, AI Lounge, Techsnap and news pages",
-   "found": 13,
-   "pub": 1,
-   "review": 2,
-   "dup": 6,
-   "skip": 4,
-   "note": "Pages mostly loaded. Added FOAID Mumbai from the organiser's site. Existing entries not re-opened were kept unchanged."
+   "what": "Mumbai AI meetup December 2026",
+   "found": 0,
+   "pub": 0,
+   "review": 0,
+   "dup": 0,
+   "skip": 0,
+   "note": "Search returned listings only; no new pages were opened."
   }
  ],
  "COMMUNITIES": [
@@ -1919,6 +1983,72 @@
    ],
    "area": "BKC",
    "url": "https://blogs.foaidindia.in/design-exhibition-in-mumbai-2027/"
+  },
+  {
+   "id": "claude-game-house-mumbai",
+   "name": "Claude Game House Mumbai",
+   "org": "Claude Game House Mumbai",
+   "focus": "Meetups and build days for making games with AI tools.",
+   "cats": [
+    "Tech"
+   ],
+   "area": "Mumbai",
+   "url": "https://allevents.in/mumbai/mumbai-claude-game-house-meetup/4700031302407142"
+  },
+  {
+   "id": "ai-agents-build-circle",
+   "name": "AI Agents Build Circle",
+   "org": "AI Agents Build Circle",
+   "focus": "A build circle for people working on AI agent projects.",
+   "cats": [
+    "AI"
+   ],
+   "area": "Mumbai",
+   "url": "https://allevents.in/mumbai/ai-agents-build-circle-mumbai/4700031150854432"
+  },
+  {
+   "id": "enterprise-ai-roundtable",
+   "name": "Enterprise AI Roundtable",
+   "org": "Enterprise AI Roundtable",
+   "focus": "Roundtable discussions about enterprise AI adoption.",
+   "cats": [
+    "AI"
+   ],
+   "area": "Mumbai",
+   "url": "https://allevents.in/mumbai/the-enterprise-ai-roundtable-mumbai/4700031317282418"
+  },
+  {
+   "id": "india-2047-hackathon",
+   "name": "India 2047 Hackathon",
+   "org": "India 2047 Hackathon",
+   "focus": "Organises a weekend hackathon in Mumbai.",
+   "cats": [
+    "Tech"
+   ],
+   "area": "Mumbai",
+   "url": "https://allevents.in/mumbai/india-2047-hackathon/4700031317438352"
+  },
+  {
+   "id": "ai-grcs-summit",
+   "name": "AI GRCS Summit",
+   "org": "AI GRCS Summit",
+   "focus": "Hosts a summit on governance, risk and compliance for AI.",
+   "cats": [
+    "AI"
+   ],
+   "area": "Mumbai",
+   "url": "https://allevents.in/mumbai/ai-grcs-summit-india-·-2027-tickets/80004220970499"
+  },
+  {
+   "id": "wordpress-mumbai",
+   "name": "WordPress Mumbai",
+   "org": "WordPress Mumbai",
+   "focus": "Community behind WordCamp Mumbai for WordPress builders.",
+   "cats": [
+    "Tech"
+   ],
+   "area": "Mumbai",
+   "url": "https://dev.events/conferences/word-camp-mumbai-2027-n4icatdr"
   }
  ]
 }

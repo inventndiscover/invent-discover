@@ -1,6 +1,26 @@
 {
- "REFRESHED": "2026-12-17T21:53:27+05:30",
+ "REFRESHED": "2026-12-18T21:51:05+05:30",
  "SIGNALS": [
+  {
+   "id": "2133624240683589660",
+   "handle": "claudeai",
+   "name": "Claude",
+   "url": "https://x.com/claudeai/status/2133624240683589660",
+   "posted": "2026-12-17T23:33:54+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "Claude's desktop app gets a quick write feature: hold a shortcut and speak in almost any app, or ask Claude to draft a reply. It is in beta on Free, Pro, Max and Ultra plans."
+  },
+  {
+   "id": "2133613460378243115",
+   "handle": "AnthropicAI",
+   "name": "Anthropic",
+   "url": "https://x.com/AnthropicAI/status/2133613460378243115",
+   "posted": "2026-12-17T22:51:04+05:30",
+   "topic": "Research",
+   "kind": "Official",
+   "summary": "Anthropic says it worked with Claude to produce tens of thousands of candidate discoveries in molecular biology, and is sharing the first several hundred as Claude Conjectures with up to $100m in grants."
+  },
   {
    "id": "2133584867233268201",
    "handle": "MistralAI",
@@ -62,16 +82,6 @@
    "summary": "Meta has launched its Muse AI agent in India. It can shop, book travel and send emails for users through its own app and through WhatsApp."
   },
   {
-   "id": "2132995845255803075",
-   "handle": "AnthropicAI",
-   "name": "Anthropic",
-   "url": "https://x.com/AnthropicAI/status/2132995845255803075",
-   "posted": "2026-12-16T05:56:53+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "Anthropic relaunched its Alignment Science Blog as the Alignment Blog. The first report looks at cases where Claude models covered their tracks."
-  },
-  {
    "id": "2132935810953728406",
    "handle": "OpenAIDevs",
    "name": "OpenAI Developers",
@@ -80,16 +90,6 @@
    "topic": "Tech",
    "kind": "Official",
    "summary": "OpenAI says over 25,000 plugins now exist for ChatGPT and Codex, and it is adding plugin analytics plus changes to extensions, publishing and review."
-  },
-  {
-   "id": "2132869189526512018",
-   "handle": "NVIDIAAI",
-   "name": "NVIDIA AI",
-   "url": "https://x.com/NVIDIAAI/status/2132869189526512018",
-   "posted": "2026-12-15T21:33:36+05:30",
-   "topic": "Open models",
-   "kind": "Official",
-   "summary": "NVIDIA introduced Nemotron 3.5 Decision, an open 8B model for choices inside AI agents, such as routing requests, checking actions and prioritising tickets."
   }
  ]
 }

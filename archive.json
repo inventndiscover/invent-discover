@@ -27,6 +27,33 @@
   "desc": "A design show in Mumbai bringing together architecture, interiors and product design work; the listing states the date and venue.",
   "firstSeen": "2026-11-09"
  },
+ "ai-agents-build-circle-dec27": {
+  "id": "ai-agents-build-circle-dec27",
+  "title": "AI Agents Build Circle (Mumbai)",
+  "cat": "AI",
+  "tags": [
+   "AI agents",
+   "Build circle"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue shown on registration",
+  "start": "2026-12-27T18:30",
+  "end": "20:30",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Price not shown on the listing",
+  "aud": [
+   "Developer",
+   "Founder",
+   "Student"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/ai-agents-build-circle-mumbai/4700031150854432",
+  "org": "AI Agents Build Circle",
+  "access": "open",
+  "desc": "An evening hands-on circle where builders work on AI agent projects together.",
+  "firstSeen": "2026-12-19"
+ },
  "ai-and-beyond-layer-beneath-ai": {
   "id": "ai-and-beyond-layer-beneath-ai",
   "title": "AI & Beyond | The Layer Beneath AI",
@@ -190,6 +217,33 @@
   "access": "open",
   "desc": "A free full-day community event with talks, workshops and panels on AI, Microsoft 365, Power Platform and Azure, held at Microsoft's Mumbai office.",
   "firstSeen": "2026-11-08"
+ },
+ "aigrcs-summit-jan21": {
+  "id": "aigrcs-summit-jan21",
+  "title": "AI GRCS Summit India 2027",
+  "cat": "AI",
+  "tags": [
+   "AI governance",
+   "Summit"
+  ],
+  "area": "Andheri East",
+  "venue": "Radisson Blu Mumbai International Airport",
+  "start": "2027-01-21T08:00",
+  "end": "18:00",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Price not shown on the listing",
+  "aud": [
+   "Founder",
+   "Developer"
+  ],
+  "src": "AllEvents",
+  "also": "Official site",
+  "url": "https://allevents.in/mumbai/ai-grcs-summit-india-·-2027-tickets/80004220970499",
+  "org": "AI GRCS Summit",
+  "access": "open",
+  "desc": "A one-day summit on governance, risk and compliance for AI.",
+  "firstSeen": "2026-12-19"
  },
  "bharat-2-conclave-ai-edition": {
   "id": "bharat-2-conclave-ai-edition",
@@ -412,6 +466,64 @@
   "access": "approval",
   "desc": "A two-hour laptop-free Saturday meetup for the Claude community, with intros, workflow sharing and a live Q&A on Claude and Claude Code. Seats are very limited and need approval.",
   "firstSeen": "2026-11-25"
+ },
+ "claude-game-house-build-dec20": {
+  "id": "claude-game-house-build-dec20",
+  "title": "Mumbai Claude Game House: Build Day",
+  "cat": "Tech",
+  "tags": [
+   "Claude",
+   "Games",
+   "Build day"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue shown on registration",
+  "start": "2026-12-20T13:00",
+  "end": "17:00",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Price not shown on the listing",
+  "aud": [
+   "Designer",
+   "Developer",
+   "Student"
+  ],
+  "src": "AllEvents",
+  "also": "AllAI",
+  "url": "https://allevents.in/mumbai/mumbai-claude-game-house-build-day/4700031302409246",
+  "org": "Claude Game House Mumbai",
+  "access": "open",
+  "desc": "An afternoon hands-on session for building small games with AI coding tools.",
+  "firstSeen": "2026-12-19"
+ },
+ "claude-game-house-meetup-dec20": {
+  "id": "claude-game-house-meetup-dec20",
+  "title": "Mumbai Claude Game House: Meetup",
+  "cat": "Tech",
+  "tags": [
+   "Claude",
+   "Games",
+   "Meetup"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue shown on registration",
+  "start": "2026-12-20T09:00",
+  "end": "12:00",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Price not shown on the listing",
+  "aud": [
+   "Designer",
+   "Developer",
+   "Student"
+  ],
+  "src": "AllEvents",
+  "also": "AllAI",
+  "url": "https://allevents.in/mumbai/mumbai-claude-game-house-meetup/4700031302407142",
+  "org": "Claude Game House Mumbai",
+  "access": "open",
+  "desc": "A morning meetup for people making games with AI tools, with demos and networking.",
+  "firstSeen": "2026-12-19"
  },
  "claude-in-action-mumbai": {
   "id": "claude-in-action-mumbai",
@@ -1055,6 +1167,32 @@
   "access": "open",
   "desc": "A talk on how emojis, stickers, GIFs and AI are moving communication from words to images and reactions. Ages 16+, photo ID needed.",
   "firstSeen": "2026-11-25"
+ },
+ "enterprise-ai-roundtable-jan8": {
+  "id": "enterprise-ai-roundtable-jan8",
+  "title": "The Enterprise AI Roundtable: Mumbai",
+  "cat": "AI",
+  "tags": [
+   "Enterprise AI",
+   "Roundtable"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue shown on registration",
+  "start": "2027-01-08T18:00",
+  "end": "19:00",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Price not shown on the listing",
+  "aud": [
+   "Founder",
+   "Developer"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/the-enterprise-ai-roundtable-mumbai/4700031317282418",
+  "org": "Enterprise AI Roundtable",
+  "access": "open",
+  "desc": "A one-hour roundtable on how companies are putting AI to work.",
+  "firstSeen": "2026-12-19"
  },
  "enterprise-ai-summit": {
   "id": "enterprise-ai-summit",
@@ -2250,6 +2388,33 @@
   "desc": "A paid one-day workshop on writing prompts for Claude and ChatGPT.",
   "firstSeen": "2026-12-04"
  },
+ "india-2047-hackathon-jan16": {
+  "id": "india-2047-hackathon-jan16",
+  "title": "India 2047 Hackathon",
+  "cat": "Tech",
+  "tags": [
+   "Hackathon",
+   "Students"
+  ],
+  "area": "Mumbai",
+  "venue": "Mumbai (venue on listing page)",
+  "start": "2027-01-16T10:00",
+  "end": "15:00",
+  "endDate": "2027-01-17",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Price not shown on the listing",
+  "aud": [
+   "Developer",
+   "Student"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/india-2047-hackathon/4700031317438352",
+  "org": "India 2047 Hackathon",
+  "access": "open",
+  "desc": "A weekend hackathon in Mumbai, from Saturday morning to Sunday afternoon.",
+  "firstSeen": "2026-12-19"
+ },
  "india-blockchain-week": {
   "id": "india-blockchain-week",
   "title": "India Blockchain Week 2026",
@@ -2528,6 +2693,33 @@
   "access": "approval",
   "desc": "A developer meetup on building modern and agentic AI apps with MongoDB, including a talk on apps that can answer questions about videos, followed by lunch.",
   "firstSeen": "2026-12-14"
+ },
+ "mug-mumbai-mongodb-dec20": {
+  "id": "mug-mumbai-mongodb-dec20",
+  "title": "MUG Mumbai: Building Agentic AI Apps with MongoDB",
+  "cat": "AI",
+  "tags": [
+   "MongoDB",
+   "Agentic AI",
+   "Developers"
+  ],
+  "area": "Mumbai",
+  "venue": "ITM Institute of Design and Media",
+  "start": "2026-12-20T10:00",
+  "end": "14:00",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Price not shown on the listing",
+  "aud": [
+   "Developer",
+   "Student"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/mug-mumbai-building-agentic-ai-apps-with-mongodb/4700031244209358",
+  "org": "MongoDB User Group Mumbai",
+  "access": "open",
+  "desc": "A user group session on building agentic AI applications with MongoDB, aimed at developers and students.",
+  "firstSeen": "2026-12-19"
  },
  "mumbai-ai-saturdays": {
   "tags": [
@@ -3609,6 +3801,33 @@
   "access": "open",
   "desc": "A two-round web development hackathon: teams submit an idea online, and shortlisted teams build at the Byculla campus.",
   "firstSeen": "2026-12-08"
+ },
+ "wordcamp-mumbai-2027": {
+  "id": "wordcamp-mumbai-2027",
+  "title": "WordCamp Mumbai 2027",
+  "cat": "Tech",
+  "tags": [
+   "WordPress",
+   "Conference"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue not listed",
+  "start": "2027-02-13",
+  "end": null,
+  "timeNote": "Time not listed",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Price not shown on the listing",
+  "aud": [
+   "Designer",
+   "Developer"
+  ],
+  "src": "dev.events",
+  "url": "https://dev.events/conferences/word-camp-mumbai-2027-n4icatdr",
+  "org": "WordPress Mumbai",
+  "access": "open",
+  "desc": "A community conference for WordPress developers, designers and site owners.",
+  "firstSeen": "2026-12-19"
  },
  "zoho-mumbai-connect-dec17": {
   "id": "zoho-mumbai-connect-dec17",
