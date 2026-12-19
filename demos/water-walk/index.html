@@ -1,0 +1,3073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Water Walk · Happy New Year 2027 | Invent + Discover</title>
+  <meta name="description" content="Walk across a glowing AR pool of water with real-time GPU ripples and watch a 2027 New Year's Eve fireworks sky show reflected beneath your feet.">
+  <link rel="canonical" href="https://inventndiscover.com/demos/water-walk/">
+
+  <!-- Open Graph metadata for rich link previews -->
+  <meta property="og:title" content="Water Walk · Happy New Year 2027 | Invent + Discover">
+  <meta property="og:description" content="Interactive phone AR & 3D web demo: real-time GPU water ripples, caustics, planar reflections, and a 2027 New Year's Eve fireworks finale.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://inventndiscover.com/demos/water-walk/">
+  <meta property="og:site_name" content="Invent + Discover">
+  <meta property="og:image" content="https://inventndiscover.com/media/water-walk-cover.jpg">
+
+  <!-- Twitter Card metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Water Walk · Happy New Year 2027 | Invent + Discover">
+  <meta name="twitter:image" content="https://inventndiscover.com/media/water-walk-cover.jpg">
+  <meta name="twitter:description" content="Walk across a glowing AR pool of water with real-time GPU ripples and a 2027 New Year's Eve fireworks sky show.">
+
+  <!-- Google Fonts: Great Vibes (OFL) for the 2027 sky finale, Inter for clean UI chrome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Import map for Three.js r164 and its official addons -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.164.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.164.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. NEON DARK THEME TOKENS & BASE LAYOUT
+       Near-black #05060A panels, subtle grid, violet/blue/pink accents.
+       Gold is strictly reserved for the 2027 sky text & sparks, never UI chrome.
+       ========================================================================= */
+    :root {
+      --bg-panel: rgba(5, 6, 10, 0.84);
+      --bg-panel-solid: #05060A;
+      --neon-violet: #9B5CFF;
+      --neon-blue: #3B82F6;
+      --neon-pink: #EC4899;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-glow: rgba(155, 92, 255, 0.42);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #05060A;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Rear camera feed for iPhone Safari Camera AR mode */
+    #camera-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      display: none;
+      background: #000;
+    }
+
+    /* Main Three.js WebGL canvas container */
+    #webgl-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    /* Subtle neon grid backdrop applied to UI cards and overlays */
+    .neon-panel {
+      background-color: var(--bg-panel);
+      background-image:
+        linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 1px solid var(--border-glow);
+      box-shadow:
+        0 0 24px rgba(139, 92, 246, 0.16),
+        inset 0 0 18px rgba(56, 189, 248, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius-lg);
+    }
+
+    /* =========================================================================
+       2. HUD OVERLAY, TILT HINT & BUILD STAMP
+       ========================================================================= */
+    #ui-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: env(safe-area-inset-top, 12px) 12px env(safe-area-inset-bottom, 12px) 12px;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .brand-badge {
+      pointer-events: auto;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-violet), var(--neon-blue), var(--neon-pink));
+      box-shadow: 0 0 10px var(--neon-blue);
+    }
+
+    #build-stamp {
+      pointer-events: auto;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    /* Tilt hint pill: "Look up for the sky show ↑" */
+    #tilt-hint {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      animation: floatHint 2.2s ease-in-out infinite;
+    }
+
+    #tilt-hint.hidden {
+      opacity: 0;
+      transform: translate(-50%, -14px);
+    }
+
+    @keyframes floatHint {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -6px); }
+    }
+
+    /* Status toast message box (replaces alert()) */
+    #status-toast {
+      position: fixed;
+      top: 112px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      color: var(--text-main);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    #status-toast.visible {
+      opacity: 1;
+    }
+
+    /* =========================================================================
+       3. MOBILE-FIRST VERTICAL BOTTOM CONTROLS
+       Stacked touch-friendly buttons at the bottom; never squeezed.
+       ========================================================================= */
+    .hud-bottom {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    .neon-btn {
+      appearance: none;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      background: rgba(5, 6, 10, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 11px 15px;
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      flex: 1 1 auto;
+    }
+
+    .neon-btn:hover {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.32);
+    }
+
+    .neon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .neon-btn.primary {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.36), rgba(56, 189, 248, 0.28), rgba(236, 72, 153, 0.32));
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.38);
+    }
+
+    .neon-btn.active {
+      border-color: var(--neon-pink);
+      background: rgba(236, 72, 153, 0.22);
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.35);
+    }
+
+    .neon-btn.small {
+      font-size: 0.78rem;
+      padding: 9px 12px;
+      min-height: 40px;
+    }
+
+    /* =========================================================================
+       4. DESKTOP QR CODE PANEL ("Scan with your phone for AR")
+       ========================================================================= */
+    #qr-panel {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 12;
+      padding: 12px;
+      width: 174px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    #qr-panel.visible {
+      display: flex;
+    }
+
+    #qr-canvas {
+      width: 140px;
+      height: 140px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 6px;
+      image-rendering: pixelated;
+    }
+
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--neon-blue);
+      line-height: 1.3;
+    }
+
+    /* Hide QR panel on small mobile screens */
+    @media (max-width: 768px) {
+      #qr-panel {
+        display: none !important;
+      }
+    }
+
+    /* =========================================================================
+       5. MODALS: "NOTICE BEFORE YOU BEGIN" & "ABOUT / CREDITS" SHEET
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(3, 4, 8, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-card h1, .modal-card h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-violet), var(--neon-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .notice-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      font-size: 0.86rem;
+    }
+
+    /* Accessible custom switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      border-radius: 26px;
+      transition: 0.25s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #f8fafc;
+      border-radius: 50%;
+      transition: 0.25s;
+    }
+
+    .switch input:checked + .slider {
+      background: linear-gradient(90deg, var(--neon-violet), var(--neon-pink));
+      border-color: var(--neon-pink);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .notice-footer-line {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 10px;
+      margin: 0;
+    }
+
+    /* Rights & Credits Table */
+    .credits-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+    table.credits-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+      text-align: left;
+    }
+
+    table.credits-table th,
+    table.credits-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      vertical-align: top;
+    }
+
+    table.credits-table th {
+      background: rgba(139, 92, 246, 0.16);
+      color: var(--neon-blue);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    table.credits-table a {
+      color: var(--neon-pink);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    table.credits-table a:hover {
+      text-decoration: underline;
+    }
+
+    .semantic-footer {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* =========================================================================
+       6. v7 HUD: title badge, neon dock, floor target, finale countdown
+       ========================================================================= */
+    @property --ww-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    #tilt-hint.hidden, .hidden { display: none !important; }
+    .ww-title { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 12px; z-index: 20; pointer-events: none;
+      padding: 6px 14px; border-radius: 999px; background: rgba(7,8,14,.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 18px rgba(155,92,255,.35), inset 0 0 0 1px rgba(155,92,255,.45);
+      font: 700 .78rem Inter, sans-serif; letter-spacing: .32em; color: #efeaff; text-shadow: 0 0 12px rgba(155,92,255,.9);
+      display: flex; align-items: baseline; gap: 10px; }
+    .ww-title b { font: 400 1.35rem 'Great Vibes', 'Brush Script MT', cursive; letter-spacing: 0;
+      background: linear-gradient(180deg,#fff3c4,#ffd76a 55%,#c8902e); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 6px rgba(255,215,106,.7)); }
+    #build-stamp { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 18px); right: 14px; z-index: 20; pointer-events: none;
+      font-size: .55rem; color: #cbd5e1; opacity: .55; padding: 4px 8px; border-radius: 999px; background: rgba(7,8,14,.45); }
+    #status-toast { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 104px); left: 50%; transform: translateX(-50%); z-index: 25;
+      padding: 9px 16px; border-radius: 14px; max-width: 86vw; text-align: center; font: 500 .78rem Inter, sans-serif; color: #f3efff;
+      background: rgba(7,8,14,.62); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 18px rgba(56,189,248,.3), inset 0 0 0 1px rgba(56,189,248,.4); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+    #status-toast.visible { opacity: 1; }
+
+    .ww-dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); z-index: 20;
+      display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 30px; pointer-events: auto;
+      background: rgba(7,8,14,.62); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      box-shadow: 0 10px 40px rgba(0,0,0,.45), 0 0 30px rgba(155,92,255,.35); }
+    .ww-dock::before { content: ""; position: absolute; inset: 0; border-radius: 30px; padding: 1.5px; pointer-events: none;
+      background: conic-gradient(from var(--ww-a), #9B5CFF, #3B82F6, #22d3ee, #EC4899, #9B5CFF);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: ww-spin 8s linear infinite; }
+    .ww-dock::after { content: ""; position: absolute; inset: 0; border-radius: 30px; pointer-events: none;
+      background-image: linear-gradient(rgba(139,92,246,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,.07) 1px, transparent 1px);
+      background-size: 12px 12px; }
+    @keyframes ww-spin { to { --ww-a: 360deg; } }
+    .ww-b { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; width: 62px; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; position: relative; z-index: 1; -webkit-tap-highlight-color: transparent; }
+    .ww-b .c { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; transition: background .25s, box-shadow .25s, transform .15s; }
+    .ww-b:active .c { transform: scale(.92); }
+    .ww-b.on .c { background: radial-gradient(circle, rgba(236,72,153,.55), rgba(155,92,255,.25) 60%, transparent 72%); box-shadow: 0 0 18px rgba(236,72,153,.6); }
+    .ww-b svg { width: 22px; height: 22px; stroke: #f3efff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+      filter: drop-shadow(0 0 5px rgba(155,92,255,.95)); }
+    .ww-b span { font: 600 .52rem Inter, sans-serif; letter-spacing: .18em; color: rgba(226,224,255,.75); }
+    .ww-sep { width: 1px; height: 34px; background: linear-gradient(transparent, rgba(155,92,255,.6), transparent); }
+
+    .ww-target { position: fixed; left: 50%; top: 55%; transform: translate(-50%,-50%); z-index: 15; text-align: center; pointer-events: none; }
+    .ww-rings { width: 210px; height: 84px; position: relative; margin: 0 auto 14px; }
+    .ww-target.no-rings .ww-rings { display: none; }
+    .ww-rings i { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%,-50%); border: 2px solid rgba(125,211,252,.9);
+      box-shadow: 0 0 14px rgba(56,189,248,.8), inset 0 0 10px rgba(56,189,248,.5); animation: ww-pulse 2.4s ease-out infinite; }
+    .ww-rings i:nth-child(1) { width: 70px; height: 28px; }
+    .ww-rings i:nth-child(2) { width: 140px; height: 56px; border-color: rgba(155,92,255,.75); box-shadow: 0 0 14px rgba(155,92,255,.7); animation-delay: .4s; }
+    .ww-rings i:nth-child(3) { width: 210px; height: 84px; border-color: rgba(236,72,153,.45); box-shadow: 0 0 14px rgba(236,72,153,.5); animation-delay: .8s; }
+    @keyframes ww-pulse { 0% { transform: translate(-50%,-50%) scale(.85); opacity: .35; } 40% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1.08); opacity: .35; } }
+    .ww-tx { display: inline-block; padding: 10px 18px; border-radius: 16px; background: rgba(7,8,14,.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .ww-t1 { font: 700 .82rem Inter, sans-serif; letter-spacing: .34em; color: #fff; text-shadow: 0 0 14px rgba(56,189,248,.95); }
+    .ww-t2 { margin-top: 6px; font: 500 .74rem Inter, sans-serif; color: rgba(236,236,255,.85); }
+
+    .ww-chip { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 52px); left: 50%; transform: translateX(-50%); z-index: 20; pointer-events: none;
+      display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 999px;
+      background: rgba(7,8,14,.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 22px rgba(255,215,106,.35), inset 0 0 0 1px rgba(255,215,106,.45); }
+    .ww-ring { --p: 0%; width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(#ffd76a 0 var(--p), rgba(255,215,106,.15) var(--p) 100%);
+      -webkit-mask: radial-gradient(circle, transparent 9px, #000 10px); mask: radial-gradient(circle, transparent 9px, #000 10px); filter: drop-shadow(0 0 4px #ffd76a); }
+    .ww-chip span { font: 600 .62rem Inter, sans-serif; letter-spacing: .24em; color: #fdf3d0; }
+    .ww-chip b { font: 700 .8rem Inter, sans-serif; color: #ffd76a; letter-spacing: .05em; min-width: 26px; }
+    @media (min-width: 769px) { .ww-chip { top: auto; bottom: 104px; } }  /* laptop: keep the chip clear of the 2027 text */
+    .ww-notice { font-size: .8rem; line-height: 1.5; color: #cbd5e1; margin: 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <!-- Rear camera feed element used in iPhone Safari Camera AR mode -->
+  <video id="camera-video" autoplay playsinline muted></video>
+
+  <!-- Main WebGL canvas mount point -->
+  <div id="webgl-container"></div>
+
+  <!-- Main HUD Overlay (also used as WebXR dom-overlay) -->
+  <div id="ui-overlay">
+    <div id="tilt-hint" class="hidden">Look up for the sky show ↑</div>
+    <div id="status-toast"></div>
+
+    <!-- Title badge: "WATER WALK" + gold script 2027 -->
+    <div class="ww-title">WATER WALK <b>2027</b></div>
+    <div id="build-stamp">Build 2026-12-19 v12</div>
+
+    <!-- Floor target: neon ripple rings + instruction (shown while placing) -->
+    <div id="ww-target" class="ww-target hidden">
+      <div class="ww-rings"><i></i><i></i><i></i></div>
+      <div class="ww-tx"><div class="ww-t1" id="ww-t1">TAP THE FLOOR</div><div class="ww-t2" id="ww-t2">to place your puddle here</div></div>
+    </div>
+
+    <!-- Finale countdown chip -->
+    <div id="ww-chip" class="ww-chip hidden"><div class="ww-ring" id="ww-ring"></div><span>NEXT FINALE</span><b id="ww-secs">20s</b></div>
+
+    <!-- The dock: Sound · Calm · Move · Info -->
+    <div class="ww-dock" id="ww-dock">
+      <button class="ww-b" id="dock-sound" aria-label="Sound"><div class="c"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></div><span>SOUND</span></button>
+      <div class="ww-sep"></div>
+      <button class="ww-b" id="dock-calm" aria-label="Calm, fewer flashes"><div class="c"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 17.5c1 .9 2 .9 3 0M3 19.5c1 .9 2 .9 3 0"/></svg></div><span>CALM</span></button>
+      <div class="ww-sep" id="sep-move"></div>
+      <button class="ww-b" id="dock-move" aria-label="Move the puddle"><div class="c"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="8" ry="3.2"/><path d="M12 3v9M9 5.5L12 3l3 2.5"/></svg></div><span>MOVE</span></button>
+      <div class="ww-sep"></div>
+      <button class="ww-b" id="dock-info" aria-label="Info and credits"><div class="c"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".7" fill="#f3efff"/></svg></div><span>INFO</span></button>
+    </div>
+
+    <!-- Older controls, kept hidden: the code still uses them behind the scenes -->
+    <div style="display:none">
+      <span id="mode-label"></span>
+      <button id="btn-ar-start"></button><button id="btn-place-floor"></button><button id="btn-move-pool"></button>
+      <button id="btn-ios-motion"></button><button id="btn-pool-size"></button><button id="btn-finale"></button>
+      <button id="btn-sound"></button><button id="btn-fewer-flashes"></button><button id="btn-open-notice"></button><button id="btn-open-credits"></button>
+    </div>
+  </div>
+
+  <!-- Desktop-only QR Code Panel -->
+  <aside id="qr-panel" class="neon-panel" aria-label="Phone AR QR Code">
+    <canvas id="qr-canvas" width="140" height="140"></canvas>
+    <div class="qr-title">Scan with your phone for AR</div>
+  </aside>
+
+  <!-- "Notice before you begin" Modal -->
+  <div id="notice-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+    <div class="modal-card neon-panel">
+      <h1 id="notice-title">Notice before you begin</h1>
+      <ul class="notice-list">
+        <li><strong>Watch your surroundings:</strong> Walk slowly and watch for furniture, stairs, and people around you.</li>
+        <li><strong>Photosensitivity warning:</strong> This demo contains bright flashing lights and fireworks bursts. You can soften flashes and glow below.</li>
+        <li><strong>Privacy on-device:</strong> Camera and motion sensor data stay strictly on your device and are never stored or sent anywhere.</li>
+      </ul>
+
+      <div class="toggle-row">
+        <label for="notice-fewer-flashes"><strong>Fewer flashes</strong> (softens bursts &amp; bloom)</label>
+        <label class="switch">
+          <input type="checkbox" id="notice-fewer-flashes">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <p class="notice-footer-line">Educational demo. Made for learning and research, not for commercial use.</p>
+
+      <button id="btn-enter-demo" class="neon-btn primary" style="width:100%;">Start Water Walk</button>
+    </div>
+  </div>
+
+  <!-- "About & Credits" Modal containing the semantic <footer> and Rights & Credits table -->
+  <div id="credits-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+    <div class="modal-card neon-panel" style="max-width: 680px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="credits-title">About, Rights &amp; Credits</h2>
+        <button id="btn-close-credits" class="neon-btn small" style="flex:0 0 auto;">Close</button>
+      </div>
+
+      <ul class="ww-notice">
+        <li>Walk slowly and watch for furniture, stairs and people.</li>
+        <li>Bright flashing lights: tap CALM in the dock for fewer flashes.</li>
+        <li>Camera and motion data stay on your device; nothing is stored or sent.</li>
+        <li>Educational demo. Made for learning and research, not for commercial use.</li>
+      </ul>
+
+      <div class="credits-table-wrap">
+        <table class="credits-table">
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Licence</th>
+              <th>Link</th>
+              <th>Date Checked</th>
+              <th>Action Needed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Three.js (r164)</td>
+              <td>MIT</td>
+              <td><a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">https://threejs.org/</a></td>
+              <td>2026-12-19</td>
+              <td>Retain MIT licence attribution</td>
+            </tr>
+            <tr>
+              <td>Great Vibes (script font)</td>
+              <td>SIL Open Font License 1.1 (OFL)</td>
+              <td><a href="https://fonts.google.com/specimen/Great+Vibes" target="_blank" rel="noopener noreferrer">https://fonts.google.com/specimen/Great+Vibes</a></td>
+              <td>2026-12-19</td>
+              <td>Credit OFL font; no standalone resale</td>
+            </tr>
+            <tr>
+              <td>All Shaders, GPU Water/Fireworks Engines, Procedural Audio &amp; QR Code</td>
+              <td>Made in code / Educational demo</td>
+              <td><a href="https://inventndiscover.com/demos/water-walk/" target="_blank" rel="noopener noreferrer">https://inventndiscover.com/demos/water-walk/</a></td>
+              <td>2026-12-19</td>
+              <td>None</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="semantic-footer">
+        Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN APPLICATION MODULE (Three.js r164, GPU Shaders, Web Audio, XR, QR)
+       ========================================================================= -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    /* =========================================================================
+       SECTION 1: APPLICATION STATE & DEVICE DETECTION
+       What: Tracks UI toggles, AR mode, pool sizing, and adaptive FPS budget.
+       Why: Keeping all shared state in one object makes the demo easy to follow.
+       ========================================================================= */
+    const state = {
+      mode: 'desktop', // 'desktop' | 'webxr' | 'ios-ar'
+      fewerFlashes: false,
+      soundEnabled: false,
+      poolSizes: [2.5, 4.0, 5.0],
+      poolSizeIndex: 1, // starts at 4.0 m
+      poolPlaced: true,
+      isMovingPool: false,
+      tiltDismissed: false,
+      sparkBudgetScale: 1.0,
+      lastStepPos: new THREE.Vector2(0, 0),
+      lastRippleTime: 0,
+      nextFinaleTime: 6.0, // first 2027 finale at 6s, then every 20s
+      fpsFrames: 0,
+      placing: false,  // true while waiting for the visitor to tap the floor
+      fpsTimer: 0,
+      currentFps: 60,
+      arShow: false,                      // true once the puddle is placed in AR / camera mode
+      showDir: new THREE.Vector3(0, 0, -1), // direction the viewer faces the puddle (show goes that way)
+      viewerPos: new THREE.Vector3(),
+      xrCamPos: new THREE.Vector3(),     // phone position in the floor-scan's own map (AR only)
+      xrCamFwd: new THREE.Vector3(0, 0, -1),
+      stepCount: 0, shellCount: 0, shellRate: 0,    // where the visitor stood when placing the puddle
+      floorY: Infinity                    // lowest surface seen by AR = the real floor
+    };
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+    /* =========================================================================
+       SECTION 2: UI ELEMENT REFERENCES & HELPER TOAST
+       What: Connects buttons and modals to JS event listeners.
+       Why: Provides instant feedback without ever using blocking alert() calls.
+       ========================================================================= */
+    const ui = {
+      container: document.getElementById('webgl-container'),
+      video: document.getElementById('camera-video'),
+      tiltHint: document.getElementById('tilt-hint'),
+      toast: document.getElementById('status-toast'),
+      modeLabel: document.getElementById('mode-label'),
+      qrPanel: document.getElementById('qr-panel'),
+      qrCanvas: document.getElementById('qr-canvas'),
+      noticeModal: document.getElementById('notice-modal'),
+      creditsModal: document.getElementById('credits-modal'),
+      noticeFewerFlashes: document.getElementById('notice-fewer-flashes'),
+      btnEnterDemo: document.getElementById('btn-enter-demo'),
+      btnArStart: document.getElementById('btn-ar-start'),
+      btnPlaceFloor: document.getElementById('btn-place-floor'),
+      btnMovePool: document.getElementById('btn-move-pool'),
+      btnIosMotion: document.getElementById('btn-ios-motion'),
+      btnPoolSize: document.getElementById('btn-pool-size'),
+      btnFinale: document.getElementById('btn-finale'),
+      btnSound: document.getElementById('btn-sound'),
+      btnFewerFlashes: document.getElementById('btn-fewer-flashes'),
+      btnOpenNotice: document.getElementById('btn-open-notice'),
+      btnOpenCredits: document.getElementById('btn-open-credits'),
+      btnCloseCredits: document.getElementById('btn-close-credits')
+    };
+
+    let toastTimeout = null;
+    function showToast(msg, duration = 2600) {
+      ui.toast.textContent = msg;
+      ui.toast.classList.add('visible');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => ui.toast.classList.remove('visible'), duration);
+    }
+
+    /* =========================================================================
+       SECTION 3: PROCEDURAL QR CODE GENERATOR (PURE JS, NO EXTERNAL LIBRARIES)
+       What: Encodes a URL into a real, scannable QR code (Version 4, ECC L)
+             and draws it onto the desktop QR canvas.
+       Why: Lets laptop visitors immediately scan and open the AR demo on a phone.
+       ========================================================================= */
+    function drawQRCode(canvas, text) {
+      try {
+        // Compact Reed-Solomon + QR Matrix encoder (Byte mode, ECC Level L)
+        const GF_EXP = new Uint8Array(512);
+        const GF_LOG = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          GF_EXP[i] = x;
+          GF_LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+
+        const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+
+        function rsGenPoly(deg) {
+          let poly = [1];
+          for (let i = 0; i < deg; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], GF_EXP[i]);
+            }
+            poly = next;
+          }
+          return poly;
+        }
+
+        function rsEncode(data, ecLen) {
+          const gen = rsGenPoly(ecLen);
+          const msg = data.concat(new Array(ecLen).fill(0));
+          for (let i = 0; i < data.length; i++) {
+            const coef = msg[i];
+            if (coef !== 0) {
+              for (let j = 0; j < gen.length; j++) {
+                msg[i + j] ^= gfMul(gen[j], coef);
+              }
+            }
+          }
+          return msg.slice(data.length);
+        }
+
+        // Use Version 4-L (33x33 modules, capacity 78 bytes, 20 EC codewords)
+        const bytes = Array.from(new TextEncoder().encode(text)).slice(0, 76);
+        const dataCap = 80;
+        const ecLen = 20;
+        const size = 33;
+
+        // Pack bit stream: Mode 0100 (Byte), 8-bit length, payload, terminator, pad
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        for (const b of bytes) pushBits(b, 8);
+        pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          codewords.push(byte);
+        }
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (codewords.length < dataCap) {
+          codewords.push(pads[pIdx % 2]);
+          pIdx++;
+        }
+        const finalBytes = codewords.concat(rsEncode(codewords, ecLen));
+
+        // Build 33x33 matrix (-1 = empty, 0 = light, 1 = dark)
+        const m = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+        const setFunc = (r, c, v) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            m[r][c] = v ? 1 : 0;
+            isFunc[r][c] = 1;
+          }
+        };
+
+        // Finder patterns + separators
+        const drawFinder = (r0, c0) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const dark = inOuter && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+              setFunc(r0 + r, c0 + c, dark);
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Alignment pattern at (26, 26) for Version 4
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const dark = Math.max(Math.abs(r), Math.abs(c)) !== 1;
+            setFunc(26 + r, 26 + c, dark);
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+        setFunc(size - 8, 8, 1); // Dark module
+
+        // Reserve format info areas
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) {
+            isFunc[8][i] = 1;
+            isFunc[i][8] = 1;
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          isFunc[8][size - 1 - i] = 1;
+          isFunc[size - 1 - i][8] = 1;
+        }
+
+        // Place data bits in zigzag columns with Mask 0 ((r + c) % 2 === 0)
+        const allBits = [];
+        for (const b of finalBytes) {
+          for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1);
+        }
+        let bitIdx = 0;
+        let up = true;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let i = 0; i < size; i++) {
+            const row = up ? size - 1 - i : i;
+            for (let dc = 0; dc < 2; dc++) {
+              const c = col - dc;
+              if (!isFunc[row][c]) {
+                let bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                if ((row + c) % 2 === 0) bit ^= 1; // Mask 0
+                m[row][c] = bit;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        // Format bits for ECC Level L (01) + Mask 0 (000) -> 0x77c4 (precomputed BCH + XOR 0x5412)
+        const fmt = 0x77c4;
+        for (let i = 0; i < 15; i++) {
+          const bit = (fmt >> i) & 1;
+          if (i < 6) m[i][8] = bit;
+          else if (i < 8) m[i + 1][8] = bit;
+          else m[size - 15 + i][8] = bit;
+
+          if (i < 8) m[8][size - 1 - i] = bit;
+          else if (i < 9) m[8][15 - i] = bit;
+          else m[8][14 - i] = bit;
+        }
+
+        // Render onto canvas with quiet zone
+        const ctx = canvas.getContext('2d');
+        const quiet = 2;
+        const total = size + quiet * 2;
+        const scale = Math.floor(canvas.width / total);
+        const offset = Math.floor((canvas.width - total * scale) / 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#05060A';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (m[r][c] === 1) {
+              ctx.fillRect(offset + (c + quiet) * scale, offset + (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('QR generation fallback:', err);
+      }
+    }
+
+    const qrUrl = window.location.protocol.startsWith('http')
+      ? window.location.href
+      : 'https://inventndiscover.com/demos/water-walk/';
+    drawQRCode(ui.qrCanvas, qrUrl);
+
+    /* =========================================================================
+       SECTION 4: SYNTHESIZED WEB AUDIO ENGINE (ZERO AUDIO FILES)
+       What: Creates firework whistles, distant booms, crackles, and soft water
+             splashes using oscillators and filtered noise buffers.
+       Why: Keeps the demo 100% self-contained and respects browser autoplay rules.
+       ========================================================================= */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.noiseBuffer = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+          // Pre-generate 2 seconds of white noise for booms, crackles, and splashes
+          const len = this.ctx.sampleRate * 2;
+          this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const data = this.noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playWhistle() {
+        if (!state.soundEnabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        const baseFreq = 900 + Math.random() * 600;
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.9, now + 0.45);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.025, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.5);
+      }
+
+      playBurst(distance = 6.0, isCrackle = false, isFinale = false) {
+        if (!state.soundEnabled || !this.ctx) return;
+        // Realistic speed-of-sound delay (~343 m/s)
+        const delay = Math.min(0.45, Math.max(0.01, distance / 343.0));
+        const t = this.ctx.currentTime + delay;
+
+        // 1. Sub-bass thump
+        const osc = this.ctx.createOscillator();
+        const oscGain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(isFinale ? 115 : 95 + Math.random() * 35, t);
+        osc.frequency.exponentialRampToValueAtTime(28, t + (isFinale ? 0.55 : 0.32));
+        const vol = (isFinale ? 0.24 : 0.12) / (1 + distance * 0.08);
+        oscGain.gain.setValueAtTime(vol, t);
+        oscGain.gain.exponentialRampToValueAtTime(0.0001, t + (isFinale ? 0.6 : 0.35));
+        osc.connect(oscGain);
+        oscGain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.65);
+
+        // 2. Lowpass-filtered distant boom noise
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(isFinale ? 750 : 520, t);
+        filter.frequency.exponentialRampToValueAtTime(90, t + 0.7);
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(vol * 1.1, t);
+        nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+        src.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(this.ctx.destination);
+        src.start(t);
+        src.stop(t + 0.8);
+
+        // 3. Optional crackle micro-bursts
+        if (isCrackle && !state.fewerFlashes) {
+          for (let i = 0; i < 6; i++) {
+            const ct = t + 0.28 + Math.random() * 0.45;
+            const cSrc = this.ctx.createBufferSource();
+            cSrc.buffer = this.noiseBuffer;
+            const hp = this.ctx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.value = 2800 + Math.random() * 2000;
+            const cGain = this.ctx.createGain();
+            cGain.gain.setValueAtTime(0.035, ct);
+            cGain.gain.exponentialRampToValueAtTime(0.0001, ct + 0.045);
+            cSrc.connect(hp);
+            hp.connect(cGain);
+            cGain.connect(this.ctx.destination);
+            cSrc.start(ct, Math.random() * 1.0, 0.05);
+          }
+        }
+      }
+
+      playWaterSplash(intensity = 1.0) {
+        if (!state.soundEnabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Soft filtered water splash noise
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(650 + Math.random() * 300, now);
+        bp.frequency.exponentialRampToValueAtTime(1400, now + 0.14);
+        bp.Q.value = 1.8;
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.026 * intensity, now + 0.02); // very subtle
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        src.connect(bp);
+        bp.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start(now, Math.random() * 0.8, 0.24);
+
+        // Gentle water droplet/bubble pitch glide
+        const osc = this.ctx.createOscillator();
+        const oGain = this.ctx.createGain();
+        osc.type = 'sine';
+        const f0 = 320 + Math.random() * 180;
+        osc.frequency.setValueAtTime(f0, now + 0.02);
+        osc.frequency.exponentialRampToValueAtTime(f0 * 2.1, now + 0.11);
+        oGain.gain.setValueAtTime(0.012 * intensity, now + 0.02); // very subtle
+        oGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+        osc.connect(oGain);
+        oGain.connect(this.ctx.destination);
+        osc.start(now + 0.02);
+        osc.stop(now + 0.14);
+      }
+
+      playFinaleChord() {
+        if (!state.soundEnabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Warm golden shimmer major-9th chord (C5, E5, G5, B5, D6)
+        const freqs = [523.25, 659.25, 783.99, 987.77, 1174.66];
+        freqs.forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.06);
+          gain.gain.linearRampToValueAtTime(0.026, now + idx * 0.06 + 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + 3.3);
+        });
+      }
+    }
+    const sound = new SoundEngine();
+
+    /* =========================================================================
+       SECTION 5: THREE.JS RENDERER, SCENE, CAMERA, BLOOM & NIGHT BACKDROP
+       What: Creates the WebGL renderer (AR-ready alpha), camera, OrbitControls,
+             cinematic UnrealBloomPass post-processing, dark desktop plaza floor,
+             and realistic night-sky starfield.
+       Why: Provides the core 3D stage and glowing bloom for both desktop and AR.
+       ========================================================================= */
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x000000, 0);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.xr.enabled = true;
+    ui.container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x04050a);
+
+    const camera = new THREE.PerspectiveCamera(
+      58,
+      window.innerWidth / window.innerHeight,
+      0.05,
+      160
+    );
+    // Start at eye level looking up slightly so both the pool and sky show are in view
+    camera.position.set(0, 2.4, 9);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 2.4, 0);
+    controls.minDistance = 1.0;
+    controls.maxDistance = 16.0;
+    // Prevent camera from dropping below the floor (floor-aware polar limit)
+    controls.maxPolarAngle = Math.PI / 2 - 0.05;
+    function syncOrbitFloorLimit() {
+      const dist = Math.max(camera.position.distanceTo(controls.target), 0.5);
+      const minCamY = 0.25;
+      // When target is above the floor (e.g. y = 3.5), allow looking up while keeping y >= minCamY
+      const floorPolar = Math.acos(THREE.MathUtils.clamp((minCamY - controls.target.y) / dist, -0.98, 0.98));
+      controls.maxPolarAngle = Math.min(Math.PI - 0.05, Math.max(Math.PI / 2 - 0.05, floorPolar));
+    }
+    syncOrbitFloorLimit();
+    controls.update();
+
+    // Bloom post-processing pipeline for crisp glowing sparks, gold text & neon rim
+    const composer = new EffectComposer(renderer);
+    const renderPass = new RenderPass(scene, camera);
+    renderPass.clearAlpha = 0;
+    composer.addPass(renderPass);
+
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      0.55, // strength (reduced to 0.25 when "Fewer flashes" is toggled on)
+      0.52, // radius
+      0.6   // threshold (keeps dark water and subtle tiles clean without washing out)
+    );
+    composer.addPass(bloomPass);
+
+    const outputPass = new OutputPass();
+    composer.addPass(outputPass);
+
+    // Subtle dark architectural plaza ground around the pool (desktop 3D mode only)
+    const desktopGroundMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        precision mediump float;
+        varying vec3 vWorldPos;
+        void main() {
+          float dist = length(vWorldPos.xz);
+          float fade = smoothstep(24.0, 2.5, dist);
+          vec2 grid = abs(fract(vWorldPos.xz * 0.5 - 0.5) - 0.5) / fwidth(vWorldPos.xz * 0.5);
+          float line = 1.0 - min(min(grid.x, grid.y), 1.0);
+          vec3 base = vec3(0.014, 0.017, 0.028);
+          vec3 glow = mix(vec3(0.55, 0.36, 0.96), vec3(0.22, 0.74, 0.97), clamp(dist * 0.08, 0.0, 1.0));
+          vec3 col = base + glow * line * 0.14;
+          gl_FragColor = vec4(col, fade * 0.92);
+        }
+      `
+    });
+    const desktopGround = new THREE.Mesh(new THREE.PlaneGeometry(52, 52), desktopGroundMat);
+    desktopGround.rotation.x = -Math.PI / 2;
+    desktopGround.position.y = -0.012;
+    scene.add(desktopGround);
+
+    // Realistic night-sky starfield dome (hidden automatically in AR camera modes)
+    const STAR_COUNT = 1600;
+    const starGeo = new THREE.BufferGeometry();
+    const starPositions = new Float32Array(STAR_COUNT * 3);
+    const starColors = new Float32Array(STAR_COUNT * 3);
+    const starSizes = new Float32Array(STAR_COUNT);
+    const starTints = [
+      new THREE.Color(0xcbdcff),
+      new THREE.Color(0xffffff),
+      new THREE.Color(0xfff1d6),
+      new THREE.Color(0xd8c8ff)
+    ];
+
+    for (let i = 0; i < STAR_COUNT; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(0.06 + Math.random() * 0.94); // Upper hemisphere
+      const r = 48 + Math.random() * 44;
+      starPositions[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
+      starPositions[i * 3 + 1] = r * Math.cos(phi);
+      starPositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+
+      const tint = starTints[i % starTints.length];
+      const bright = 0.4 + Math.random() * 0.6;
+      starColors[i * 3]     = tint.r * bright;
+      starColors[i * 3 + 1] = tint.g * bright;
+      starColors[i * 3 + 2] = tint.b * bright;
+      starSizes[i] = 1.1 + Math.pow(Math.random(), 3.0) * 2.4;
+    }
+
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+    starGeo.setAttribute('aColor', new THREE.BufferAttribute(starColors, 3));
+    starGeo.setAttribute('aSize', new THREE.BufferAttribute(starSizes, 1));
+
+    const starMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) } },
+      vertexShader: `
+        attribute vec3 aColor;
+        attribute float aSize;
+        uniform float uPixelRatio;
+        varying vec3 vColor;
+        void main() {
+          vColor = aColor;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = aSize * uPixelRatio;
+        }
+      `,
+      fragmentShader: `
+        precision mediump float;
+        varying vec3 vColor;
+        void main() {
+          vec2 c = gl_PointCoord - 0.5;
+          float r2 = dot(c, c);
+          if (r2 > 0.25) discard;
+          float a = exp(-r2 * 22.0);
+          gl_FragColor = vec4(vColor, a * 0.85);
+        }
+      `
+    });
+    const starField = new THREE.Points(starGeo, starMat);
+    starField.frustumCulled = false;
+    scene.add(starField);
+
+    /* =========================================================================
+       SECTION 6: GPU HEIGHT-FIELD RIPPLE SIMULATION (256x256 PING-PONG BUFFERS)
+       What: Solves the 2D wave equation on the GPU using two ping-pong textures
+             (waveRT_A and waveRT_B). Automatically falls back to byte-encoded
+             storage if a mobile GPU lacks float/half-float render targets.
+       Why: Produces genuine traveling ripples that reflect off the pool edges
+            and feed real surface normals and caustics to the water shader.
+       ========================================================================= */
+    /* PUDDLE SHAPE (shared GLSL): an irregular oval instead of a square.
+       puddleSDF(uv) is negative inside the puddle and positive outside, so
+       both the water look and the ripple simulation use the same outline. */
+    const PUDDLE_GLSL = `
+      float puddleHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float puddleNoise(vec2 p) {
+        vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(puddleHash(i), puddleHash(i + vec2(1.0, 0.0)), f.x),
+                   mix(puddleHash(i + vec2(0.0, 1.0)), puddleHash(i + vec2(1.0, 1.0)), f.x), f.y);
+      }
+      float puddleSDF(vec2 uv) {
+        vec2 p = (uv - 0.5) * 2.0;
+        p.y /= 0.78;                               // oval: wider than it is deep
+        float a = atan(p.y, p.x);
+        vec2 dir = p / max(length(p), 1e-4);
+        float R = 0.80 + 0.07 * sin(3.0 * a + 1.3) + 0.05 * sin(5.0 * a + 0.4) + 0.025 * sin(9.0 * a + 2.1);
+        R += (puddleNoise(dir * 3.0 + 5.0) - 0.5) * 0.05;   // ragged natural edge
+        return length(p) - R;
+      }
+    `;
+
+    const WAVE_RES = 256;
+    const canRenderHalfFloat = renderer.capabilities.isWebGL2
+      ? (!!renderer.extensions.get('EXT_color_buffer_float') || !!renderer.extensions.get('EXT_color_buffer_half_float'))
+      : (!!renderer.extensions.get('OES_texture_half_float') && !!renderer.extensions.get('OES_texture_half_float_linear'));
+    const isByteEncoded = !canRenderHalfFloat;
+
+    const waveRTParams = {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      wrapS: THREE.ClampToEdgeWrapping,
+      wrapT: THREE.ClampToEdgeWrapping,
+      type: isByteEncoded ? THREE.UnsignedByteType : THREE.HalfFloatType,
+      depthBuffer: false,
+      stencilBuffer: false
+    };
+    let waveRT_A = new THREE.WebGLRenderTarget(WAVE_RES, WAVE_RES, waveRTParams);
+    let waveRT_B = new THREE.WebGLRenderTarget(WAVE_RES, WAVE_RES, waveRTParams);
+
+    const waveSimScene = new THREE.Scene();
+    const waveSimCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+    const waveSimMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uPrevTex: { value: null },
+        uTexel: { value: new THREE.Vector2(1 / WAVE_RES, 1 / WAVE_RES) },
+        uDropPos: { value: new THREE.Vector2(0.5, 0.5) },
+        uDropStrength: { value: 0.0 },
+        uDropRadius: { value: 0.03 },
+        uEncoded: { value: isByteEncoded ? 1.0 : 0.0 },
+        uDamping: { value: 0.986 },
+        uWaveSpeed: { value: 1.32 }
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = vec4(position.xy, 0.0, 1.0);
+        }
+      `,
+      fragmentShader: `
+        precision highp float;
+        varying vec2 vUv;
+
+        uniform sampler2D uPrevTex;
+        uniform vec2 uTexel;
+        uniform vec2 uDropPos;
+        uniform float uDropStrength;
+        uniform float uDropRadius;
+        uniform float uEncoded;
+        uniform float uDamping;
+        uniform float uWaveSpeed;
+        ${PUDDLE_GLSL}
+
+        vec2 decodeState(vec2 uv) {
+          // Clamping at [0, 1] creates natural reflective boundaries at the pool walls
+          vec2 rg = texture2D(uPrevTex, clamp(uv, vec2(0.0), vec2(1.0))).rg;
+          return mix(rg, (rg - 0.5) * 2.0, uEncoded);
+        }
+
+        void main() {
+          vec2 curr = decodeState(vUv);
+          float hCurr = curr.r;
+          float hPrev = curr.g;
+
+          float hL = decodeState(vUv - vec2(uTexel.x, 0.0)).r;
+          float hR = decodeState(vUv + vec2(uTexel.x, 0.0)).r;
+          float hD = decodeState(vUv - vec2(0.0, uTexel.y)).r;
+          float hU = decodeState(vUv + vec2(0.0, uTexel.y)).r;
+
+          float avg = (hL + hR + hD + hU) * 0.25;
+          float vel = (hCurr - hPrev) * uDamping;
+          float hNext = (hCurr + vel + (avg - hCurr) * uWaveSpeed) * 0.994;
+
+          if (abs(uDropStrength) > 0.0001) {
+            float dist = distance(vUv, uDropPos);
+            float drop = max(0.0, 1.0 - dist / max(uDropRadius, 0.001));
+            drop = 0.5 - cos(drop * 3.14159265) * 0.5;
+            hNext -= drop * uDropStrength * 0.65;
+          }
+
+          hNext = clamp(hNext, -0.95, 0.95);
+          // Outside the puddle the water height is forced to 0, so waves stop at its edge
+          float inPuddle = step(puddleSDF(vUv), -0.01);
+          vec2 nextState = vec2(hNext, hCurr) * inPuddle;
+          vec2 encoded = mix(nextState, clamp(nextState * 0.5 + 0.5, 0.0, 1.0), uEncoded);
+          gl_FragColor = vec4(encoded, 0.0, 1.0);
+        }
+      `
+    });
+    const waveQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), waveSimMat);
+    waveSimScene.add(waveQuad);
+
+    // Initialize both wave render targets to flat water (0 height)
+    const clearWaveMat = new THREE.MeshBasicMaterial({
+      color: isByteEncoded ? new THREE.Color(0.5, 0.5, 0) : new THREE.Color(0, 0, 0)
+    });
+    const clearScene = new THREE.Scene();
+    clearScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), clearWaveMat));
+    renderer.setRenderTarget(waveRT_A);
+    renderer.render(clearScene, waveSimCam);
+    renderer.setRenderTarget(waveRT_B);
+    renderer.render(clearScene, waveSimCam);
+    renderer.setRenderTarget(null);
+
+    const pendingDrops = [];
+    function queueRipple(u, v, strength = 0.55, radius = 0.028, withSound = true) {
+      if (u < 0.01 || u > 0.99 || v < 0.01 || v > 0.99) return;
+      pendingDrops.push({ u, v, strength, radius });
+      state.lastRippleTime = performance.now() * 0.001;
+      if (withSound) sound.playWaterSplash(Math.min(1.2, Math.abs(strength) * 1.4));
+    }
+
+    function stepWaveSimulation() {
+      const drop = pendingDrops.length > 0 ? pendingDrops.shift() : null;
+      waveSimMat.uniforms.uPrevTex.value = waveRT_A.texture;
+      if (drop) {
+        waveSimMat.uniforms.uDropPos.value.set(drop.u, drop.v);
+        waveSimMat.uniforms.uDropStrength.value = drop.strength;
+        waveSimMat.uniforms.uDropRadius.value = drop.radius;
+      } else {
+        waveSimMat.uniforms.uDropStrength.value = 0.0;
+      }
+
+      const prevXR = renderer.xr.enabled;
+      const prevRT = renderer.getRenderTarget(); // in AR this is the headset/phone AR framebuffer
+      renderer.xr.enabled = false;
+      renderer.setRenderTarget(waveRT_B);
+      renderer.render(waveSimScene, waveSimCam);
+      renderer.setRenderTarget(prevRT);          // put it back, otherwise AR draws to an invisible canvas
+      renderer.xr.enabled = prevXR;
+
+      // Swap ping-pong buffers
+      const tmp = waveRT_A;
+      waveRT_A = waveRT_B;
+      waveRT_B = tmp;
+    }
+
+    /* =========================================================================
+       SECTION 7: THE POOL (4m x 4m) WITH REFRACTION, CAUSTICS & PLANAR REFLECTION
+       What: Builds the pool mesh, its glowing violet->blue->pink neon rim, and
+             a 512x512 planar reflection render target for the sky fireworks.
+       Why: Mirroring the sky show into the rippled water with Fresnel blending
+            and caustics on dark neon-grouted tiles makes the pool look real.
+       ========================================================================= */
+    const reflectionRT = new THREE.WebGLRenderTarget(512, 512, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter
+    });
+    const reflectionCam = new THREE.PerspectiveCamera();
+    const reflectionMatrix = new THREE.Matrix4();
+
+    // Up to 8 simultaneous bright firework bursts illuminate the pool tiles
+    const MAX_LIGHTS = 8;
+    const burstLightPos = Array.from({ length: MAX_LIGHTS }, () => new THREE.Vector4(0, 5, 0, 0));
+    const burstLightCol = Array.from({ length: MAX_LIGHTS }, () => new THREE.Vector3(0, 0, 0));
+    let lightCursor = 0;
+
+    const poolGroup = new THREE.Group();
+    scene.add(poolGroup);
+
+    const waterMat = new THREE.ShaderMaterial({
+      transparent: true,
+      uniforms: {
+        uWaveTex: { value: waveRT_A.texture },
+        uReflTex: { value: reflectionRT.texture },
+        uReflMatrix: { value: reflectionMatrix },
+        uTexel: { value: new THREE.Vector2(1 / WAVE_RES, 1 / WAVE_RES) },
+        uEncoded: { value: isByteEncoded ? 1.0 : 0.0 },
+        uTime: { value: 0 },
+        uPoolSize: { value: 4.0 },
+        uFewerFlashes: { value: 0.0 },
+        uAR: { value: 0.0 },
+        uFeet: { value: new THREE.Vector3(0.5, 0.5, 0.0) }, // x,y = feet spot on the water, z = 1 when active
+        uBurstPos: { value: burstLightPos },
+        uBurstCol: { value: burstLightCol }
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vWorldPos;
+        varying vec4 vReflCoord;
+        uniform mat4 uReflMatrix;
+
+        void main() {
+          vUv = uv;
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          vReflCoord = uReflMatrix * wp;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        precision highp float;
+        varying vec2 vUv;
+        varying vec3 vWorldPos;
+        varying vec4 vReflCoord;
+
+        uniform sampler2D uWaveTex;
+        uniform sampler2D uReflTex;
+        uniform vec2 uTexel;
+        uniform float uEncoded;
+        uniform float uTime;
+        uniform float uPoolSize;
+        uniform float uFewerFlashes;
+        uniform float uAR; // 1 = over a real camera view: see-through water
+        uniform vec3 uFeet;
+        uniform vec4 uBurstPos[8];
+        uniform vec3 uBurstCol[8];
+        ${PUDDLE_GLSL}
+
+        float decodeH(vec2 uv) {
+          float v = texture2D(uWaveTex, clamp(uv, 0.0, 1.0)).r;
+          return mix(v, (v - 0.5) * 2.0, uEncoded);
+        }
+
+        // Fast procedural hash for subtle dark basalt tile grain
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        void main() {
+          // 0. Puddle outline: skip pixels well outside it
+          float sdf = puddleSDF(vUv);
+          if (sdf > 0.08) discard;
+          if (sdf > 0.0) {
+            // Thin damp halo on the ground around the puddle (darker wet floor)
+            float damp = 1.0 - sdf / 0.08;
+            gl_FragColor = vec4(0.0, 0.0, 0.0, mix(0.28, 0.06, uAR) * damp * damp);
+            return;
+          }
+
+          // 1. Water surface normal from the ripple height-field
+          float hL = decodeH(vUv - vec2(uTexel.x, 0.0));
+          float hR = decodeH(vUv + vec2(uTexel.x, 0.0));
+          float hD = decodeH(vUv - vec2(0.0, uTexel.y));
+          float hU = decodeH(vUv + vec2(0.0, uTexel.y));
+          vec3 N = normalize(vec3((hL - hR) * 2.6, 1.0, (hD - hU) * 2.6));
+          vec3 V = normalize(cameraPosition - vWorldPos);
+
+          // 2. Dark wet ground seen through the thin water
+          float grain = (hash21(floor(vUv * 260.0)) - 0.5) * 0.02;
+          vec3 baseCol = vec3(0.020, 0.024, 0.033) + vec3(grain);
+
+          // 3. Coloured light and sparkle from firework bursts
+          vec3 burstDiffuse = vec3(0.0);
+          vec3 burstSpec = vec3(0.0);
+          float flashScale = mix(1.0, 0.42, uFewerFlashes);
+          for (int i = 0; i < 8; i++) {
+            float intensity = uBurstPos[i].w * flashScale;
+            if (intensity > 0.01) {
+              vec3 Lvec = uBurstPos[i].xyz - vWorldPos;
+              vec3 L = normalize(Lvec);
+              float atten = intensity / (1.0 + (dot(Lvec, Lvec) + 2.0) * 0.055);
+              burstDiffuse += uBurstCol[i] * max(dot(N, L), 0.0) * atten * 0.25;
+              burstSpec += uBurstCol[i] * pow(max(dot(N, normalize(L + V)), 0.0), 80.0) * atten * 1.1;
+            }
+          }
+          baseCol += burstDiffuse;
+
+          // 4. Mirror reflection of the sky show, bent by the ripples
+          vec2 projUv = (vReflCoord.xy / max(vReflCoord.w, 0.001)) * 0.5 + 0.5;
+          vec2 reflUv = clamp(projUv + N.xz * 0.065, 0.002, 0.998);
+          // Fade out where the mirror view has no picture (outside the reflection camera's frame)
+          vec2 inFrame = smoothstep(vec2(0.0), vec2(0.04), projUv) * smoothstep(vec2(1.0), vec2(0.96), projUv);
+          vec3 reflColor = texture2D(uReflTex, reflUv).rgb * 0.85 * inFrame.x * inFrame.y;
+
+          // 5. Puddles act like mirrors: strong Fresnel reflection
+          float cosTheta = max(dot(N, V), 0.0);
+          float fresnel = 0.55 + 0.4 * pow(1.0 - cosTheta, 3.0);
+          vec3 finalColor = mix(baseCol, reflColor, fresnel) + burstSpec;
+
+          // 6. Pale frothy wet edge (like a real puddle rim) with a faint neon tint
+          float rim = smoothstep(-0.06, -0.004, sdf);
+          float froth = 0.55 + 0.45 * puddleNoise(vUv * 90.0);
+          vec3 neon = mix(vec3(0.55, 0.36, 0.96), vec3(0.93, 0.28, 0.60), vUv.x);
+          vec3 rimCol = vec3(0.42, 0.46, 0.52) * froth + neon * 0.08;
+          finalColor = mix(finalColor, rimCol, rim * 0.55);
+
+          // Soft anti-aliased outer edge
+          // Edge: crisp on laptop; in AR a wide soft fade so the water melts into the real floor
+          float edgeAA = smoothstep(0.0, mix(-0.008, -0.07, uAR), sdf);
+          if (uAR > 0.5) {
+            // AR: a real puddle is see-through. Keep the real floor visible, add only
+            // what water adds: a slight wet darkening, ripple highlights, sky-show reflections.
+            float slope = length(N.xz);
+            vec3 ripple = vec3(0.80, 0.86, 1.0) * slope * 3.2;
+            vec3 arCol = reflColor * 1.25 + burstSpec + ripple;
+            arCol = mix(arCol, rimCol, rim * 0.25);
+            float lum = max(max(arCol.r, arCol.g), arCol.b);
+            // Blue-grey water tint so the puddle is clearly visible on any floor;
+            // reflections and ripple rings are added on top of it.
+            vec3 tint = vec3(0.34, 0.41, 0.50);
+            float tintA = 0.34;
+            float arAlpha = clamp(tintA + lum * 0.6 + rim * 0.12 + slope * 1.8, 0.0, 0.9);
+            // Fade the water out around the feet (about 20 cm) so the feet look like they stand IN it
+            float feetD = distance(vUv, uFeet.xy) * uPoolSize;          // in metres
+            float feetHole = mix(1.0, smoothstep(0.12, 0.30, feetD), uFeet.z);
+            gl_FragColor = vec4((tint * tintA + arCol) / arAlpha, arAlpha * edgeAA * feetHole);
+          } else {
+            gl_FragColor = vec4(finalColor, 0.95 * edgeAA);
+          }
+        }
+      `
+    });
+
+    const poolMesh = new THREE.Mesh(new THREE.PlaneGeometry(4, 4, 1, 1), waterMat);
+    poolMesh.rotation.x = -Math.PI / 2;
+    poolGroup.add(poolMesh);
+
+    // Faint glowing neon rim around the 4 pool edges (violet -> blue -> pink)
+    const rimMat = new THREE.ShaderMaterial({
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      uniforms: { uTime: { value: 0 } },
+      vertexShader: `
+        varying vec3 vLocalPos;
+        void main() {
+          vLocalPos = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        precision mediump float;
+        varying vec3 vLocalPos;
+        uniform float uTime;
+        void main() {
+          float t = fract((vLocalPos.x + vLocalPos.z) * 0.14 + uTime * 0.08);
+          vec3 c1 = vec3(0.545, 0.361, 0.965); // violet
+          vec3 c2 = vec3(0.220, 0.741, 0.973); // blue
+          vec3 c3 = vec3(0.925, 0.282, 0.600); // pink
+          vec3 col = t < 0.5 ? mix(c1, c2, t * 2.0) : mix(c2, c3, (t - 0.5) * 2.0);
+          gl_FragColor = vec4(col * 0.95, 0.85);
+        }
+      `
+    });
+
+    const rimGroup = new THREE.Group();
+    const barThick = 0.032;
+    const barHeight = 0.024;
+    const barGeoX = new THREE.BoxGeometry(4.0 + barThick, barHeight, barThick);
+    const barGeoZ = new THREE.BoxGeometry(barThick, barHeight, 4.0 + barThick);
+    const rimN = new THREE.Mesh(barGeoX, rimMat); rimN.position.set(0, barHeight * 0.5, -2.0);
+    const rimS = new THREE.Mesh(barGeoX, rimMat); rimS.position.set(0, barHeight * 0.5,  2.0);
+    const rimW = new THREE.Mesh(barGeoZ, rimMat); rimW.position.set(-2.0, barHeight * 0.5, 0);
+    const rimE = new THREE.Mesh(barGeoZ, rimMat); rimE.position.set( 2.0, barHeight * 0.5, 0);
+    rimGroup.add(rimN, rimS, rimW, rimE);
+    poolGroup.add(rimGroup);
+    rimGroup.visible = false; // puddle has its own natural wet edge now
+
+    function applyPoolSize(sizeMeters) {
+      const scale = sizeMeters / 4.0;
+      poolGroup.scale.set(scale, 1, scale);
+      waterMat.uniforms.uPoolSize.value = sizeMeters;
+      ui.btnPoolSize.textContent = `Size: ${sizeMeters} m`;
+    }
+
+    /* =========================================================================
+       SECTION 8: 3-LINE ORNATE "HAPPY / NEW YEAR / 2027" CALLIGRAPHY SAMPLER
+       What: Renders "Happy", "New Year", and "2027" stacked on 3 lines in the
+             OFL font "Great Vibes" plus graceful procedural Bezier swash
+             flourishes, a tiny starburst crest above "02", a golden glitter
+             aureole, and 8-point starburst lens-flare glints.
+       Why: Matches the lush, continuous gold ribbon calligraphy of the Sky Show
+            reference image rather than sparse dots.
+       ========================================================================= */
+    let finaleTextPoints = [];
+    async function buildFinaleTextPoints() {
+      try {
+        await document.fonts.ready;
+      } catch (_) { /* proceed with fallback */ }
+
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 680;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      // Draw 3-line stacked calligraphy with a warm stroke + bright white-hot core
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      const drawScript = (fillStyle, strokeStyle, lineWidth) => {
+        ctx.fillStyle = fillStyle;
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+
+        ctx.font = '154px "Great Vibes", "Brush Script MT", cursive';
+        ctx.strokeText('Happy', 512, 162);
+        ctx.fillText('Happy', 512, 162);
+
+        ctx.font = '164px "Great Vibes", "Brush Script MT", cursive';
+        ctx.strokeText('New Year', 512, 355);
+        ctx.fillText('New Year', 512, 355);
+
+        ctx.font = '184px "Great Vibes", "Brush Script MT", cursive';
+        ctx.strokeText('2027', 512, 540);
+        ctx.fillText('2027', 512, 540);
+      };
+
+      // Outer champagne-gold ribbon + inner white-hot sparkler core
+      drawScript('#ffffff', '#ffd76a', 9);
+
+      // Procedural calligraphic Bezier swash flourishes matching the reference image
+      ctx.strokeStyle = '#ffd76a';
+      ctx.lineWidth = 6;
+      const swashes = [
+        // Top cresting flourish arching above "Happy"
+        [455, 86, 560, 12, 740, 26, 765, 118],
+        // Left curling flourish around "New Year"
+        [248, 308, 130, 250, 96, 378, 178, 424],
+        // Right sweeping flourish curling under "Year"
+        [782, 336, 895, 315, 875, 448, 725, 456],
+        // Delicate accent tail under "2027"
+        [345, 616, 485, 646, 600, 642, 680, 612]
+      ];
+      for (const [x0, y0, cx1, cy1, cx2, cy2, x1, y1] of swashes) {
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(cx1, cy1, cx2, cy2, x1, y1);
+        ctx.stroke();
+      }
+
+      const img = ctx.getImageData(0, 0, c.width, c.height).data;
+      const pts = [];
+      const step = 3; // High density for continuous glowing gold ribbons
+
+      for (let y = 0; y < c.height; y += step) {
+        for (let x = 0; x < c.width; x += step) {
+          const i = (y * c.width + x) * 4;
+          const alpha = img[i + 3];
+          if (alpha > 95) {
+            const px = ((x / c.width) - 0.5) * 6.8;
+            const py = (0.5 - (y / c.height)) * 4.5;
+            const pz = (Math.random() - 0.5) * 0.10;
+            const isCore = img[i + 2] > 210; // White-hot inner core
+            pts.push({ x: px, y: py, z: pz, kind: isCore ? 0 : 1 });
+
+            // Add a fine mist/aureole of golden glitter sparks hugging the ribbon
+            if (Math.random() < 0.22) {
+              pts.push({
+                x: px + (Math.random() - 0.5) * 0.24,
+                y: py + (Math.random() - 0.5) * 0.24,
+                z: pz + (Math.random() - 0.5) * 0.16,
+                kind: 2 // glitter mist
+              });
+            }
+          }
+        }
+      }
+
+      // Tiny starburst crest right above the "02" in "2027"
+      const crestX = -0.32, crestY = -0.68;
+      for (let i = 0; i < 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        const r = 0.08 + Math.random() * 0.34;
+        pts.push({ x: crestX + Math.cos(a) * r, y: crestY + Math.sin(a) * r, z: 0.04, kind: 1 });
+      }
+
+      // Crisp 8-point optical starburst lens-flare glints on key loops, swashes, "7" & "2"
+      const glintCoords = [
+        [455, 86], [765, 118], [248, 308], [678, 254],
+        [485, 368], [782, 336], [338, 560], [648, 540], [492, 466]
+      ];
+      for (const [gx, gy] of glintCoords) {
+        pts.push({
+          x: ((gx / c.width) - 0.5) * 6.8,
+          y: (0.5 - (gy / c.height)) * 4.5,
+          z: 0.08,
+          kind: 3 // 8-point starburst lens flare
+        });
+      }
+
+      finaleTextPoints = pts;
+    }
+    buildFinaleTextPoints();
+
+    /* =========================================================================
+       SECTION 9: 20x BIGGER GPU FIREWORKS ENGINE (ONE DRAW CALL, 60,000 SPARKS)
+       What: All firework shells (Multicolor-Tip Chrysanthemum, Neon Peony,
+             Golden Brocade Willow, Tilted Ring, Strobe Crackle, and the 3-line
+             2027 Gold Finale) live in ONE THREE.Points draw call.
+             Includes dual-color tip shading (aColorCore -> aColorTip), filament
+             trail chains, and 8-point diffraction starburst glints.
+       Why: Zero per-spark JS loop keeps 60 fps on mid-range Android phones.
+       ========================================================================= */
+    const MAX_SPARKS = 120000;
+    // The last 24,000 slots are kept only for the gold 2027 text, so crackers can never erase it
+    const FINALE_SLOTS = 24000;
+    const SHELL_SLOTS = MAX_SPARKS - FINALE_SLOTS;
+    const sparkGeo = new THREE.BufferGeometry();
+
+    const arrPos        = new Float32Array(MAX_SPARKS * 3);
+    const arrLaunchPos  = new Float32Array(MAX_SPARKS * 3);
+    const arrBurstPos   = new Float32Array(MAX_SPARKS * 3);
+    const arrVelocity   = new Float32Array(MAX_SPARKS * 3);
+    const arrColorCore  = new Float32Array(MAX_SPARKS * 3);
+    const arrColorTip   = new Float32Array(MAX_SPARKS * 3);
+    const arrTargetPos  = new Float32Array(MAX_SPARKS * 3);
+    const arrStartTime  = new Float32Array(MAX_SPARKS);
+    const arrBurstTime  = new Float32Array(MAX_SPARKS);
+    const arrLife       = new Float32Array(MAX_SPARKS);
+    const arrMeta       = new Float32Array(MAX_SPARKS * 4); // x:type, y:size, z:seed/trail, w:drag
+
+    arrStartTime.fill(-999);
+    arrBurstTime.fill(-998);
+    arrLife.fill(0.01);
+
+    const attrPos       = new THREE.BufferAttribute(arrPos, 3);
+    const attrLaunchPos = new THREE.BufferAttribute(arrLaunchPos, 3);
+    const attrBurstPos  = new THREE.BufferAttribute(arrBurstPos, 3);
+    const attrVelocity  = new THREE.BufferAttribute(arrVelocity, 3);
+    const attrColorCore = new THREE.BufferAttribute(arrColorCore, 3);
+    const attrColorTip  = new THREE.BufferAttribute(arrColorTip, 3);
+    const attrTargetPos = new THREE.BufferAttribute(arrTargetPos, 3);
+    const attrStartTime = new THREE.BufferAttribute(arrStartTime, 1);
+    const attrBurstTime = new THREE.BufferAttribute(arrBurstTime, 1);
+    const attrLife      = new THREE.BufferAttribute(arrLife, 1);
+    const attrMeta      = new THREE.BufferAttribute(arrMeta, 4);
+
+    sparkGeo.setAttribute('position', attrPos);
+    sparkGeo.setAttribute('aLaunchPos', attrLaunchPos);
+    sparkGeo.setAttribute('aBurstPos', attrBurstPos);
+    sparkGeo.setAttribute('aVelocity', attrVelocity);
+    sparkGeo.setAttribute('aColorCore', attrColorCore);
+    sparkGeo.setAttribute('aColorTip', attrColorTip);
+    sparkGeo.setAttribute('aTargetPos', attrTargetPos);
+    sparkGeo.setAttribute('aStartTime', attrStartTime);
+    sparkGeo.setAttribute('aBurstTime', attrBurstTime);
+    sparkGeo.setAttribute('aLife', attrLife);
+    sparkGeo.setAttribute('aMeta', attrMeta);
+
+    const sparkMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) },
+        uFewerFlashes: { value: 0.0 },
+        uXrBoost: { value: 1.0 }
+      },
+      vertexShader: `
+        attribute vec3 aLaunchPos;
+        attribute vec3 aBurstPos;
+        attribute vec3 aVelocity;
+        attribute vec3 aColorCore;
+        attribute vec3 aColorTip;
+        attribute vec3 aTargetPos;
+        attribute float aStartTime;
+        attribute float aBurstTime;
+        attribute float aLife;
+        attribute vec4 aMeta; // x:type, y:size, z:seed, w:drag
+
+        uniform float uTime;
+        uniform float uPixelRatio;
+        uniform float uFewerFlashes;
+        uniform float uXrBoost;
+
+        varying vec3 vColor;
+        varying float vAlpha;
+        varying float vStarMode; // 0 = soft bokeh spark, 1 = 8-point starburst glint
+
+        void main() {
+          float tLaunch = uTime - aStartTime;
+          float tBurst = uTime - aBurstTime;
+
+          if (tLaunch < 0.0 || tBurst > aLife) {
+            gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+            gl_PointSize = 0.0;
+            vAlpha = 0.0;
+            vStarMode = 0.0;
+            return;
+          }
+
+          float shellType = aMeta.x;
+          float baseSize  = aMeta.y;
+          float seed      = aMeta.z;
+          float drag      = aMeta.w;
+
+          vec3 pos;
+          vec3 col = aColorCore;
+          float alpha = 1.0;
+          float size = baseSize;
+          float starMode = 0.0;
+
+          if (tBurst < 0.0) {
+            // ANGLED ASCENDING LAUNCH STREAK (cyan, pink, or champagne gold)
+            float dur = max(aBurstTime - aStartTime, 0.05);
+            float u = clamp(tLaunch / dur, 0.0, 1.0);
+            float trailOffset = fract(seed * 19.7) * 0.22;
+            float uTrail = clamp(u - trailOffset, 0.0, 1.0);
+            float ease = 1.0 - pow(1.0 - uTrail, 1.65);
+            pos = mix(aLaunchPos, aBurstPos, ease);
+            col = mix(vec3(1.0, 0.96, 0.88), aColorTip, 0.55);
+            alpha = (1.0 - trailOffset * 3.8) * 0.82;
+            size = baseSize * 0.72;
+          } else {
+            float lifeFrac = clamp(tBurst / max(aLife, 0.01), 0.0, 1.0);
+
+            if (shellType > 4.5) {
+              // TYPE 5/6: 3-LINE "HAPPY / NEW YEAR / 2027" GOLD CALLIGRAPHY FINALE
+              bool isGlint = shellType > 5.5;
+              if (tBurst < 1.15) {
+                float k = smoothstep(0.0, 1.15, tBurst);
+                vec3 burstExpand = aBurstPos + aVelocity * tBurst * 0.4;
+                pos = mix(burstExpand, aTargetPos, k * k);
+                alpha = smoothstep(0.0, 0.2, tBurst) * 0.85;
+              } else if (tBurst < 7.15 || aLife > 999.0) {   // long life = keep glowing
+                float shimmer = sin(uTime * 5.8 + seed * 40.0) * 0.016;
+                pos = aTargetPos + vec3(0.0, shimmer, 0.0);
+                float sparkle = 0.76 + 0.24 * sin(uTime * 11.5 + seed * 85.0);
+                col = mix(aColorCore, aColorTip, sparkle);
+                alpha = 0.82;
+                size = baseSize * (0.90 + 0.20 * sparkle);
+                if (isGlint) {
+                  starMode = 1.0;
+                  size = baseSize * (1.0 + 0.22 * sparkle);
+                  alpha = 0.92;
+                }
+              } else {
+                // Dissolve gracefully into falling golden willow sparks
+                float tFall = tBurst - 7.15;
+                float fallFrac = clamp(tFall / max(aLife - 7.15, 0.1), 0.0, 1.0);
+                pos = aTargetPos + vec3((seed - 0.5) * 0.75 * tFall, -0.5 * 1.9 * tFall * tFall, (fract(seed * 9.1) - 0.5) * 0.75 * tFall);
+                col = mix(vec3(1.0, 0.84, 0.32), vec3(0.85, 0.36, 0.08), fallFrac) * 0.55;
+                alpha = (1.0 - fallFrac) * (1.0 - fallFrac) * 0.85;
+              }
+            } else {
+              // TYPES 0-4: MULTICOLOR-TIP CHRYSANTHEMUM, PEONY, WILLOW, RING, CRACKLE
+              float gravity = (shellType > 1.5 && shellType < 2.5) ? 1.45 : 2.2;
+              float expDrag = (1.0 - exp(-drag * tBurst)) / max(drag, 0.01);
+              pos = aBurstPos + aVelocity * expDrag + vec3(0.0, -0.5 * gravity * tBurst * tBurst, 0.0);
+
+              // Dual-color tip shading: golden-white inner rays bloom into jewel-toned tips
+              float tipMix = smoothstep(0.18, 0.72, lifeFrac);
+              col = mix(aColorCore, aColorTip, tipMix);
+
+              float hotFlash = exp(-tBurst * 7.5) * mix(1.0, 0.3, uFewerFlashes);
+              col = mix(col, vec3(1.0, 0.99, 0.94), hotFlash * 0.78);
+
+              float twinkle = 0.74 + 0.26 * sin(uTime * (12.0 + seed * 16.0) + seed * 100.0);
+              alpha = pow(1.0 - lifeFrac, 1.25) * twinkle;
+
+              // Strobe Crackle: crisp 8-point starburst micro-flashes
+              if (shellType > 3.5 && shellType < 4.5 && lifeFrac > 0.55) {
+                float strobe = step(0.68, fract(sin(floor(uTime * 20.0) * 12.9898 + seed * 78.233) * 43758.5453));
+                float crackleAmt = mix(1.0, 0.2, uFewerFlashes);
+                col = mix(col, vec3(1.0, 0.96, 0.86), strobe * crackleAmt);
+                size *= (1.0 + strobe * 1.1 * crackleAmt);
+                starMode = strobe * crackleAmt;
+              }
+            }
+          }
+
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_Position = projectionMatrix * mvPosition;
+          gl_PointSize = clamp((size * 270.0 * uPixelRatio) / max(-mvPosition.z, 0.5), 1.5, 28.0);
+          vColor = col * uXrBoost;
+          // Sparks closer than ~1.5 m fade out so they never cover the screen as big dots
+          alpha *= smoothstep(0.6, 1.6, -mvPosition.z);
+          vAlpha = clamp(alpha, 0.0, 1.0);
+          vStarMode = starMode;
+        }
+      `,
+      fragmentShader: `
+        precision mediump float;
+        varying vec3 vColor;
+        varying float vAlpha;
+        varying float vStarMode;
+
+        void main() {
+          if (vAlpha <= 0.005) discard;
+          vec2 c = gl_PointCoord - 0.5;
+          float r2 = dot(c, c);
+          if (r2 > 0.25) discard;
+
+          // Soft glowing bokeh spark
+          float glow = exp(-r2 * 18.0);
+          float core = smoothstep(0.055, 0.0, r2);
+          float shape = glow * 1.15 + core * 0.95;
+
+          // Crisp 8-point optical diffraction starburst glint (for text glints & crackles)
+          if (vStarMode > 0.05) {
+            float ax = abs(c.x);
+            float ay = abs(c.y);
+            float d1 = abs(c.x + c.y) * 0.7071;
+            float d2 = abs(c.x - c.y) * 0.7071;
+            float cross4 = exp(-ax * 46.0) * exp(-ay * 5.0) + exp(-ay * 46.0) * exp(-ax * 5.0);
+            float diag4  = exp(-d1 * 52.0) * exp(-d2 * 6.5) + exp(-d2 * 52.0) * exp(-d1 * 6.5);
+            float star = (cross4 + diag4 * 0.72) * 1.35 + core * 1.4;
+            shape = mix(shape, star, vStarMode);
+          }
+
+          gl_FragColor = vec4(vColor * shape, clamp(shape * 0.75, 0.0, 1.0) * vAlpha);
+        }
+      `
+    });
+
+    const sparkPoints = new THREE.Points(sparkGeo, sparkMat);
+    sparkPoints.frustumCulled = false;
+    scene.add(sparkPoints);
+
+    /* =========================================================================
+       SECTION 10: THIN DRIFTING SMOKE PUFFS (SECONDARY LIGHTWEIGHT GPU BUFFER)
+       What: Spawns soft, translucent smoke puffs at each firework burst point
+             that drift gently and catch faint tinted glow.
+       Why: Adds cinematic atmospheric depth without looking cartoonish.
+       ========================================================================= */
+    const MAX_SMOKE = 900;
+    const smokeGeo = new THREE.BufferGeometry();
+    const sPos   = new Float32Array(MAX_SMOKE * 3);
+    const sVel   = new Float32Array(MAX_SMOKE * 3);
+    const sCol   = new Float32Array(MAX_SMOKE * 3);
+    const sStart = new Float32Array(MAX_SMOKE).fill(-999);
+    const sLife  = new Float32Array(MAX_SMOKE).fill(1.0);
+
+    const sAttrPos   = new THREE.BufferAttribute(sPos, 3);
+    const sAttrVel   = new THREE.BufferAttribute(sVel, 3);
+    const sAttrCol   = new THREE.BufferAttribute(sCol, 3);
+    const sAttrStart = new THREE.BufferAttribute(sStart, 1);
+    const sAttrLife  = new THREE.BufferAttribute(sLife, 1);
+
+    smokeGeo.setAttribute('position', sAttrPos);
+    smokeGeo.setAttribute('aVel', sAttrVel);
+    smokeGeo.setAttribute('aColor', sAttrCol);
+    smokeGeo.setAttribute('aStart', sAttrStart);
+    smokeGeo.setAttribute('aLife', sAttrLife);
+
+    const smokeMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.NormalBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) }
+      },
+      vertexShader: `
+        attribute vec3 aVel;
+        attribute vec3 aColor;
+        attribute float aStart;
+        attribute float aLife;
+        uniform float uTime;
+        uniform float uPixelRatio;
+        varying vec3 vColor;
+        varying float vAlpha;
+        void main() {
+          float age = uTime - aStart;
+          if (age < 0.0 || age > aLife) {
+            gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+            gl_PointSize = 0.0;
+            vAlpha = 0.0;
+            return;
+          }
+          float f = age / aLife;
+          vec3 p = position + aVel * age + vec3(sin(age * 0.7) * 0.2, 0.25 * age, 0.0);
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = clamp(((1.2 + f * 2.4) * 260.0 * uPixelRatio) / max(-mv.z, 0.8), 4.0, 140.0);
+          vColor = mix(aColor * 0.55, vec3(0.18, 0.20, 0.28), f);
+          vAlpha = sin(f * 3.14159) * 0.085;
+        }
+      `,
+      fragmentShader: `
+        precision mediump float;
+        varying vec3 vColor;
+        varying float vAlpha;
+        void main() {
+          if (vAlpha <= 0.002) discard;
+          vec2 c = gl_PointCoord - 0.5;
+          float r2 = dot(c, c);
+          if (r2 > 0.25) discard;
+          float soft = exp(-r2 * 10.0);
+          gl_FragColor = vec4(vColor, soft * vAlpha);
+        }
+      `
+    });
+    const smokePoints = new THREE.Points(smokeGeo, smokeMat);
+    smokePoints.frustumCulled = false;
+    scene.add(smokePoints);
+
+    /* =========================================================================
+       SECTION 11: RING-BUFFER SHELL SPAWNER & 20x SHOW CHOREOGRAPHER
+       What: Writes newly spawned shells into our 60,000-spark GPU ring buffer
+             and uploads only the modified range (addUpdateRange) for speed.
+       Why: Delivers a continuous, dense 20x sky show with zero quiet gaps.
+       ========================================================================= */
+    let sparkCursor = 0;
+    let smokeCursor = 0;
+    // Jewel-toned firework tip palette matching the Sky Show reference image
+    const PALETTE = [
+      new THREE.Color(0xffd76a), // Champagne Gold
+      new THREE.Color(0xff2e93), // Hot Magenta / Pink
+      new THREE.Color(0x9b5cff), // Electric Violet
+      new THREE.Color(0x22d3ee), // Cyan
+      new THREE.Color(0x22e58b), // Emerald Green
+      new THREE.Color(0xff3b5c)  // Ruby
+    ];
+    const WARM_CORE = new THREE.Color(0xfff1c9);
+
+    function commitSparkRange(startIdx, count, cap = SHELL_SLOTS) {
+      const attrs = [
+        attrLaunchPos, attrBurstPos, attrVelocity, attrColorCore, attrColorTip,
+        attrTargetPos, attrStartTime, attrBurstTime, attrLife, attrMeta
+      ];
+      for (const a of attrs) {
+        const itemSize = a.itemSize;
+        if (startIdx + count <= cap) {
+          a.addUpdateRange(startIdx * itemSize, count * itemSize);
+        } else {
+          const first = cap - startIdx;
+          const second = count - first;
+          a.addUpdateRange(startIdx * itemSize, first * itemSize);
+          a.addUpdateRange(0, second * itemSize);
+        }
+        a.needsUpdate = true;
+      }
+    }
+
+    function spawnSmoke(pos, color, burstTime) {
+      const count = 4;
+      for (let i = 0; i < count; i++) {
+        const idx = (smokeCursor++) % MAX_SMOKE;
+        sPos[idx * 3]     = pos.x + (Math.random() - 0.5) * 0.6;
+        sPos[idx * 3 + 1] = pos.y + (Math.random() - 0.5) * 0.6;
+        sPos[idx * 3 + 2] = pos.z + (Math.random() - 0.5) * 0.6;
+        sVel[idx * 3]     = (Math.random() - 0.5) * 0.4;
+        sVel[idx * 3 + 1] = 0.25 + Math.random() * 0.35;
+        sVel[idx * 3 + 2] = (Math.random() - 0.5) * 0.4;
+        sCol[idx * 3]     = color.r;
+        sCol[idx * 3 + 1] = color.g;
+        sCol[idx * 3 + 2] = color.b;
+        sStart[idx]       = burstTime;
+        sLife[idx]        = 3.5 + Math.random() * 2.5;
+      }
+      for (const a of [sAttrPos, sAttrVel, sAttrCol, sAttrStart, sAttrLife]) {
+        a.needsUpdate = true;
+      }
+    }
+
+    function registerBurstLight(pos, color, intensity) {
+      const idx = (lightCursor++) % MAX_LIGHTS;
+      burstLightPos[idx].set(pos.x, pos.y, pos.z, intensity);
+      burstLightCol[idx].set(color.r, color.g, color.b);
+    }
+
+    function spawnFireworkShell(nowSec) {
+      state.shellCount++;
+      // 5 authentic shell types: 0:Multicolor-Tip Chrysanthemum, 1:Neon Peony, 2:Golden Willow, 3:Tilted Ring, 4:Strobe Crackle
+      const shellType = Math.floor(Math.random() * 5);
+      const baseRays = [76, 150, 90, 110, 130];
+      const chainLen = (shellType === 0 || shellType === 2) ? 4 : 2; // Filament chains for fibrous streaked rays
+      const rayCount = Math.max(28, Math.floor(baseRays[shellType] * state.sparkBudgetScale));
+      const count = rayCount * chainLen;
+
+      // Frame the central text zone on all sides (left, right, top, bottom, 3–8 m above & around pool)
+      // In AR the ring of crackers is centred on YOU (where you stood when placing),
+      // so the sky is full whichever way you turn. On a laptop it is centred on the puddle.
+      const center = state.arShow
+        ? new THREE.Vector3(state.viewerPos.x, poolGroup.position.y, state.viewerPos.z)
+        : poolGroup.position;
+      // Crackers burst all around you (360°); only the gold 2027 finale stays in front
+      const angle = Math.random() * Math.PI * 2;
+      const radius = state.arShow ? 4.0 + Math.random() * 5.0 : 2.0 + Math.random() * 5.6;
+      const burstX = center.x + Math.cos(angle) * radius;
+      const burstZ = center.z + Math.sin(angle) * radius;
+      const burstY = center.y + (state.arShow ? 2.4 + Math.random() * 4.0 : 3.1 + Math.random() * 5.0);
+
+      // Angled ascending launch streaks shooting upward from below
+      const launchX = burstX * 0.85 + center.x * 0.15 + (Math.random() - 0.5) * 1.4;
+      const launchZ = burstZ * 0.85 + center.z * 0.15 + (Math.random() - 0.5) * 1.4;
+      const launchY = center.y + 0.1;
+
+      const flightTime = 0.52 + Math.random() * 0.42;
+      const burstTime = nowSec + flightTime;
+
+      const primaryTip = shellType === 2
+        ? PALETTE[0]
+        : PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      const secondaryTip = PALETTE[(Math.floor(Math.random() * PALETTE.length))];
+
+      const ringAxis = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+      const ringU = new THREE.Vector3(1, 0, 0).cross(ringAxis);
+      if (ringU.lengthSq() < 0.01) ringU.set(0, 1, 0).cross(ringAxis);
+      ringU.normalize();
+      const ringV = new THREE.Vector3().crossVectors(ringAxis, ringU).normalize();
+
+      const startIdx = sparkCursor % SHELL_SLOTS;   // keep the start inside the list (bug: it used to grow forever)
+      for (let r = 0; r < rayCount; r++) {
+        // Compute one ray direction, then emit a multi-spark filament chain along it
+        let dx, dy, dz;
+        let speed = 2.8 + Math.random() * 2.1;
+        let drag = 1.25;
+        let life = 1.8 + Math.random() * 0.9;
+        let size = 0.16 + Math.random() * 0.10;
+
+        if (shellType === 3) {
+          const theta = (r / rayCount) * Math.PI * 2;
+          const ringScale = (r % 5 === 0) ? 0.62 : 1.0;
+          speed = 3.7 * ringScale + (Math.random() - 0.5) * 0.2;
+          dx = ringU.x * Math.cos(theta) + ringV.x * Math.sin(theta);
+          dy = ringU.y * Math.cos(theta) + ringV.y * Math.sin(theta);
+          dz = ringU.z * Math.cos(theta) + ringV.z * Math.sin(theta);
+          drag = 1.4;
+        } else {
+          const u = Math.random() * 2 - 1;
+          const phi = Math.random() * Math.PI * 2;
+          const s = Math.sqrt(1 - u * u);
+          dx = s * Math.cos(phi);
+          dy = u;
+          dz = s * Math.sin(phi);
+          if (shellType === 0) { // Multicolor-Tip Chrysanthemum
+            speed = 2.6 + Math.random() * 2.4;
+            drag = 1.08;
+            life = 2.1 + Math.random() * 0.9;
+          } else if (shellType === 2) { // Golden Brocade Willow
+            speed = 1.9 + Math.random() * 2.3;
+            drag = 1.75;
+            life = 2.9 + Math.random() * 1.1;
+            size = 0.19 + Math.random() * 0.08;
+          }
+        }
+
+        // Multicolor chrysanthemum assigns jewel-toned tips per ray
+        const rayTip = (shellType === 0 && r % 2 === 0) ? secondaryTip : primaryTip;
+        const rayCore = (shellType === 0 || shellType === 2) ? WARM_CORE : primaryTip;
+
+        for (let c = 0; c < chainLen; c++) {
+          const idx = (sparkCursor++) % SHELL_SLOTS;
+          const i3 = idx * 3;
+          const i4 = idx * 4;
+          const trailFactor = 1.0 - (c / chainLen) * 0.38;
+
+          arrLaunchPos[i3]     = launchX;
+          arrLaunchPos[i3 + 1] = launchY;
+          arrLaunchPos[i3 + 2] = launchZ;
+
+          arrBurstPos[i3]      = burstX;
+          arrBurstPos[i3 + 1]  = burstY;
+          arrBurstPos[i3 + 2]  = burstZ;
+
+          arrVelocity[i3]      = dx * speed * trailFactor;
+          arrVelocity[i3 + 1]  = dy * speed * trailFactor;
+          arrVelocity[i3 + 2]  = dz * speed * trailFactor;
+
+          arrColorCore[i3]     = rayCore.r;
+          arrColorCore[i3 + 1] = rayCore.g;
+          arrColorCore[i3 + 2] = rayCore.b;
+
+          arrColorTip[i3]      = rayTip.r;
+          arrColorTip[i3 + 1]  = rayTip.g;
+          arrColorTip[i3 + 2]  = rayTip.b;
+
+          arrStartTime[idx] = nowSec;
+          arrBurstTime[idx] = burstTime + c * 0.025;
+          arrLife[idx]      = life * (1.0 - c * 0.10);
+
+          arrMeta[i4]     = shellType;
+          arrMeta[i4 + 1] = size * (1.0 - c * 0.16);
+          arrMeta[i4 + 2] = Math.random();
+          arrMeta[i4 + 3] = drag;
+        }
+      }
+
+      commitSparkRange(startIdx, count);
+      spawnSmoke(new THREE.Vector3(burstX, burstY, burstZ), primaryTip, burstTime);
+
+      if (Math.random() < 0.22) sound.playWhistle();
+      const dist = camera.position.distanceTo(new THREE.Vector3(burstX, burstY, burstZ));
+      setTimeout(() => {
+        // Halved burst-light intensity so tiles stay dark, rich, and clearly visible
+        registerBurstLight(new THREE.Vector3(burstX, burstY, burstZ), primaryTip, 1.15);
+        if (Math.random() < 0.55) sound.playBurst(dist, shellType === 4, false);
+      }, flightTime * 1000);
+    }
+
+    function triggerGoldFinale(nowSec) {
+      if (finaleTextPoints.length === 0) return;
+      const center = poolGroup.position.clone();
+      if (state.arShow) { center.x += state.showDir.x * 4.0; center.z += state.showDir.z * 4.0; }
+      const toCam = new THREE.Vector2(camera.position.x - center.x, camera.position.z - center.z);
+      const yaw = Math.atan2(toCam.x, toCam.y);
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+
+      const bannerY = center.y + (state.arShow ? 2.6 : 5.0);
+      ui.tiltHint.classList.add('hidden'); state.tiltDismissed = true;
+      const flightTime = 0.85;
+      const burstTime = nowSec + flightTime;
+      const stride = state.sparkBudgetScale < 0.65 ? 2 : 1;
+      const count = Math.min(FINALE_SLOTS, Math.floor(finaleTextPoints.length / stride));
+      const startIdx = SHELL_SLOTS;
+      const textColorScale = 0.55; // Keeps overlapping gold script crisp instead of white-out
+
+      for (let i = 0; i < count; i++) {
+        const pt = finaleTextPoints[i * stride];
+        const idx = SHELL_SLOTS + i;
+        const i3 = idx * 3;
+        const i4 = idx * 4;
+
+        // In AR the text is 55% size so it fits a phone screen held upright
+        const k = state.arShow ? 0.55 : 1.0;
+        const tx = center.x + pt.x * k * cosY + pt.z * sinY;
+        const ty = bannerY + pt.y * k;
+        const tz = center.z - pt.x * k * sinY + pt.z * cosY;
+
+        arrLaunchPos[i3]     = center.x + (Math.random() - 0.5) * 1.4;
+        arrLaunchPos[i3 + 1] = center.y + 0.1;
+        arrLaunchPos[i3 + 2] = center.z + (Math.random() - 0.5) * 1.4;
+
+        arrBurstPos[i3]      = center.x + (Math.random() - 0.5) * 2.2;
+        arrBurstPos[i3 + 1]  = bannerY + (Math.random() - 0.5) * 1.2;
+        arrBurstPos[i3 + 2]  = center.z + (Math.random() - 0.5) * 2.2;
+
+        arrTargetPos[i3]     = tx;
+        arrTargetPos[i3 + 1] = ty;
+        arrTargetPos[i3 + 2] = tz;
+
+        arrVelocity[i3]      = (Math.random() - 0.5) * 4.5;
+        arrVelocity[i3 + 1]  = (Math.random() - 0.5) * 3.5;
+        arrVelocity[i3 + 2]  = (Math.random() - 0.5) * 4.5;
+
+        // Crisp champagne-gold ribbon scaled by 0.55 so dark gaps stay clear between strokes
+        if (pt.kind === 0 || pt.kind === 3) {
+          arrColorCore[i3]     = 1.0  * textColorScale;
+          arrColorCore[i3 + 1] = 0.96 * textColorScale;
+          arrColorCore[i3 + 2] = 0.80 * textColorScale;
+          arrColorTip[i3]      = 1.0  * textColorScale;
+          arrColorTip[i3 + 1]  = 0.88 * textColorScale;
+          arrColorTip[i3 + 2]  = 0.45 * textColorScale;
+        } else {
+          arrColorCore[i3]     = 1.0  * textColorScale;
+          arrColorCore[i3 + 1] = 0.84 * textColorScale;
+          arrColorCore[i3 + 2] = 0.42 * textColorScale;
+          arrColorTip[i3]      = 1.0  * textColorScale;
+          arrColorTip[i3 + 1]  = 0.74 * textColorScale;
+          arrColorTip[i3 + 2]  = 0.22 * textColorScale;
+        }
+
+        arrStartTime[idx] = nowSec;
+        arrBurstTime[idx] = burstTime;
+        arrLife[idx]      = 1e6; // the 2027 text stays (no dissolve)
+
+        arrMeta[i4]     = pt.kind === 3 ? 6.0 : 5.0; // 6.0 = 8-point starburst lens flare glint
+        // Smaller sparks: text 0.09, glitter mist 0.05, small starburst glints 0.16
+        arrMeta[i4 + 1] = pt.kind === 3 ? 0.16 : (pt.kind === 2 ? 0.05 : 0.09);
+        arrMeta[i4 + 2] = Math.random();
+        arrMeta[i4 + 3] = 1.0;
+      }
+
+      // hide any leftover slots from an earlier finale
+      for (let i = count; i < FINALE_SLOTS; i++) { arrStartTime[SHELL_SLOTS + i] = -999; arrBurstTime[SHELL_SLOTS + i] = -998; }
+      commitSparkRange(startIdx, FINALE_SLOTS, MAX_SPARKS);
+      sound.playWhistle();
+
+      setTimeout(() => {
+        const gold = new THREE.Color(0xffd76a);
+        // Halved finale burst-light intensity (2.4 instead of 4.8)
+        registerBurstLight(new THREE.Vector3(center.x, bannerY, center.z), gold, 2.4);
+        sound.playBurst(5.5, false, true);
+      }, flightTime * 1000);
+
+      showToast('Happy New Year 2027!', 3200);
+    }
+
+    /* =========================================================================
+       SECTION 12: INTERACTION (TAP/CLICK RIPPLES, STEPS, WASD WALKING)
+       What: Raycasts pointer taps/clicks onto the water pool to drop ripples,
+             tracks camera XZ walking steps (~0.5 m), and supports desktop WASD.
+       Why: Makes walking across or tapping the water immediately tactile.
+       ========================================================================= */
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let isPointerDown = false;
+    let pointerDownPos = { x: 0, y: 0 };
+
+    function dropRippleAtPointer(clientX, clientY, strength = 0.62) {
+      pointerNdc.x = (clientX / window.innerWidth) * 2 - 1;
+      pointerNdc.y = -(clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObject(poolMesh, false);
+      if (hits.length > 0 && hits[0].uv) {
+        queueRipple(hits[0].uv.x, hits[0].uv.y, strength, 0.03, true);
+      }
+    }
+
+    const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0); // the floor: y = 0
+    const floorHit = new THREE.Vector3();
+    let lastDragY = 0;
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      isPointerDown = true;
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+      lastDragY = e.clientY;
+      if (state.cameraAR && state.placing) {
+        // iPhone: shoot a ray from the camera through the tap and see where it meets the floor
+        pointerNdc.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+        raycaster.setFromCamera(pointerNdc, camera);
+        if (raycaster.ray.intersectPlane(floorPlane, floorHit)) {
+          const d = Math.hypot(floorHit.x - camera.position.x, floorHit.z - camera.position.z);
+          if (d > 0.8 && d < 7) {
+            poolGroup.position.set(floorHit.x, 0, floorHit.z);
+            poolGroup.visible = true;
+            state.placing = false;
+            state.nextFinaleTime = clock.getElapsedTime() + 4.0;   // 2027 appears 4 s after placing
+            state.showDir.set(floorHit.x - camera.position.x, 0, floorHit.z - camera.position.z).normalize();
+            state.viewerPos.copy(camera.position);
+            queueRipple(0.5, 0.5, 0.8, 0.04, true);
+            showToast('Drag up or down to sink the puddle onto your floor', 4000);
+            return;
+          }
+        }
+        showToast('Tilt the phone down and tap the floor');
+        return;
+      }
+      dropRippleAtPointer(e.clientX, e.clientY, 0.65);
+    });
+
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      if (!isPointerDown) return;
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (state.cameraAR && !state.placing) {
+        // iPhone fine-tune: dragging down lifts the "phone height", so the puddle sinks lower on screen
+        camera.position.y = THREE.MathUtils.clamp(camera.position.y + (e.clientY - lastDragY) * 0.003, 0.5, 2.2);
+        lastDragY = e.clientY;
+        return;
+      }
+      if (dist > 14 && state.mode !== 'desktop') {
+        dropRippleAtPointer(e.clientX, e.clientY, 0.35);
+      }
+    });
+
+    window.addEventListener('pointerup', () => { isPointerDown = false; });
+
+    // Optional Desktop WASD / Arrow keys to "walk" across the pool
+    const keysDown = new Set();
+    window.addEventListener('keydown', (e) => keysDown.add(e.code));
+    window.addEventListener('keyup', (e) => keysDown.delete(e.code));
+
+    function updateFootstepDetection(dt) {
+      // Desktop keyboard walking
+      if (state.mode === 'desktop' && keysDown.size > 0) {
+        const speed = 2.2 * dt;
+        const forward = new THREE.Vector3();
+        camera.getWorldDirection(forward);
+        forward.y = 0;
+        forward.normalize();
+        const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+        const move = new THREE.Vector3();
+        if (keysDown.has('KeyW') || keysDown.has('ArrowUp')) move.add(forward);
+        if (keysDown.has('KeyS') || keysDown.has('ArrowDown')) move.sub(forward);
+        if (keysDown.has('KeyD') || keysDown.has('ArrowRight')) move.add(right);
+        if (keysDown.has('KeyA') || keysDown.has('ArrowLeft')) move.sub(right);
+        if (move.lengthSq() > 0) {
+          move.normalize().multiplyScalar(speed);
+          camera.position.add(move);
+          controls.target.add(move);
+        }
+      }
+
+      // Every ~0.3 m of walking, drop a footstep ripple where the feet are
+      const camPos = renderer.xr.isPresenting ? state.xrCamPos : camera.position;
+      const dx = camPos.x - state.lastStepPos.x;
+      const dz = camPos.z - state.lastStepPos.y;
+      if (Math.hypot(dx, dz) >= 0.3) {
+        state.lastStepPos.set(camPos.x, camPos.z);
+        footstepRipple();
+      }
+    }
+
+    // Where are the feet? The phone is held ~25 cm in front of the body, so the feet are
+    // a little behind the phone. Left and right feet alternate ~10 cm either side.
+    let footSide = 1;
+    const fwd = new THREE.Vector3();
+    function footstepRipple() {
+      const inXR = renderer.xr.isPresenting;
+      const cp = inXR ? state.xrCamPos : camera.position;
+      if (inXR) fwd.copy(state.xrCamFwd); else camera.getWorldDirection(fwd);
+      fwd.y = 0;
+      if (fwd.lengthSq() < 1e-4) fwd.set(0, 0, -1);
+      fwd.normalize();
+      footSide = -footSide;
+      state.stepCount++;
+      const fx = cp.x - fwd.x * 0.25 + (-fwd.z) * 0.10 * footSide;
+      const fz = cp.z - fwd.z * 0.25 + ( fwd.x) * 0.10 * footSide;
+      const size = state.poolSizes[state.poolSizeIndex];
+      // Turn the floor point into a spot on the water texture.
+      // Note: the water's v-axis runs toward -z in the world, hence "0.5 - ..."
+      const u = (fx - poolGroup.position.x) / size + 0.5;
+      const v = 0.5 - (fz - poolGroup.position.z) / size;
+      if (u >= 0.02 && u <= 0.98 && v >= 0.02 && v <= 0.98) queueRipple(u, v, 0.9, 0.04, true);
+    }
+
+    /* =========================================================================
+       SECTION 13: CROSS-DEVICE AR (ANDROID WEBXR HIT-TEST & IPHONE CAMERA AR)
+       What: Detects Android Chrome WebXR immersive-ar, iPhone Safari camera +
+             gyroscope, or Laptop/Desktop 3D mode.
+       Why: Every visitor gets the best native experience for their hardware.
+       ========================================================================= */
+    let xrSession = null;
+    let xrHitTestSource = null;
+    let xrRefSpace = null;
+
+    // Neon targeting ring shown on the floor during WebXR hit-test placement
+    const reticle = new THREE.Group();
+    const reticleRings = [[0.10, 0.12, 0x7dd3fc], [0.22, 0.24, 0x9b5cff], [0.34, 0.36, 0xec4899]].map(([r0, r1, col]) => {
+      const m = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 48).rotateX(-Math.PI / 2),
+        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+      reticle.add(m); return m;
+    });
+    reticle.matrixAutoUpdate = false;
+    reticle.visible = false;
+    scene.add(reticle);
+
+    async function detectDeviceCapabilities() {
+      if (navigator.xr && await navigator.xr.isSessionSupported('immersive-ar')) {
+        state.mode = 'webxr';
+        ui.modeLabel.textContent = 'Android AR';
+        ui.btnArStart.style.display = 'inline-flex';
+      } else if (isIOS || isMobile) {
+        state.mode = 'ios-ar';
+        ui.modeLabel.textContent = 'Camera AR';
+        ui.btnIosMotion.style.display = 'inline-flex';
+      } else {
+        state.mode = 'desktop';
+        ui.modeLabel.textContent = 'Desktop 3D';
+        ui.qrPanel.classList.add('visible');
+        // Laptop view already shows the sky, so the phone-only tilt hint is hidden
+        state.tiltDismissed = true;
+        ui.tiltHint.classList.add('hidden');
+      }
+    }
+    detectDeviceCapabilities();
+
+    async function startWebXR() {
+      try {
+        const session = await navigator.xr.requestSession('immersive-ar', {
+          requiredFeatures: ['hit-test'],
+          optionalFeatures: ['dom-overlay'],
+          domOverlay: { root: document.getElementById('ui-overlay') }
+        });
+        xrSession = session;
+        scene.background = null;
+        desktopGround.visible = false;
+        starField.visible = false;
+        sparkMat.uniforms.uXrBoost.value = 1.45; // Compensate for bypassed bloom in XR
+
+        renderer.xr.setReferenceSpaceType('local');
+        await renderer.xr.setSession(session);
+        xrRefSpace = await session.requestReferenceSpace('local');
+        const viewerSpace = await session.requestReferenceSpace('viewer');
+        xrHitTestSource = await session.requestHitTestSource({ space: viewerSpace });
+
+        state.poolPlaced = false;
+        state.floorY = Infinity;
+        waterMat.uniforms.uAR.value = 1.0;
+        state.isMovingPool = true;
+        poolGroup.visible = false;
+        ui.btnArStart.style.display = 'none';
+        ui.btnPlaceFloor.style.display = 'inline-flex';
+        ui.btnMovePool.style.display = 'inline-flex';
+        state.placing = true;
+        // Each step makes a small bump in the phone's accelerometer: use it as a footstep too
+        if (!state.arStepListener) {
+          state.arStepListener = true;
+          let lastPeak = 0;
+          window.addEventListener('devicemotion', (e) => {
+            if (!xrSession || state.isMovingPool) return;
+            const a = e.accelerationIncludingGravity; if (!a) return;
+            const mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
+            const now = performance.now();
+            if (Math.abs(mag - 9.81) > 1.8 && now - lastPeak > 380) { lastPeak = now; footstepRipple(); }
+          });
+        }
+        // In AR a screen tap arrives as a "select" event; use it to place the puddle
+        session.addEventListener('select', () => { if (state.isMovingPool) placePuddleFromReticle(); });
+
+        session.addEventListener('end', () => {
+          xrSession = null;
+          xrHitTestSource = null;
+          reticle.visible = false;
+          poolGroup.visible = true;
+          scene.background = new THREE.Color(0x04050a);
+          desktopGround.visible = true;
+          starField.visible = true;
+          sparkMat.uniforms.uXrBoost.value = 1.0;
+          waterMat.uniforms.uAR.value = 0.0;
+          state.arShow = false;
+          ui.btnArStart.style.display = 'inline-flex';
+          ui.btnPlaceFloor.style.display = 'none';
+          ui.btnMovePool.style.display = 'none';
+          state.placing = false;
+          ui.noticeModal.classList.remove('hidden');   // show Start again
+        });
+      } catch (err) {
+        showToast('AR session unavailable; continuing in 3D view.');
+      }
+    }
+
+    // iPhone Safari Camera AR + Gyroscope Orientation + Step Detection
+    let iosGyroActive = false;
+    let iosHeadingOffset = null; // Stores first compass/alpha heading so the pool starts straight ahead
+    const iosEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+    const iosQuat = new THREE.Quaternion();
+    const iosScreenTransform = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
+    let lastAccelPeak = 0;
+
+    async function startIOSCameraAR() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        ui.video.srcObject = stream;
+        ui.video.style.display = 'block';
+        state.cameraAR = true;
+        waterMat.uniforms.uAR.value = 1.0;
+        state.arShow = true;
+        state.showDir.set(0, 0, -1);                      // draw without bloom so the camera stays visible
+        sparkMat.uniforms.uXrBoost.value = 1.45;    // brighten sparks to make up for no bloom
+        scene.background = null;
+        desktopGround.visible = false;
+        starField.visible = false;
+        controls.enabled = false;
+        // No floor tracking on iPhone: assume the phone is held ~1.4 m above the floor
+        // and put the puddle on the floor 2.6 m ahead. Motion sensors then keep it there as you turn.
+        camera.position.set(0, 1.4, 0);
+        poolGroup.position.set(0, 0, -2.6);
+        camera.lookAt(0, 0, -2.6);
+        poolGroup.visible = false;
+        state.placing = true;
+      } catch (err) {
+        showToast('Camera permission declined; using 3D view.');
+      }
+    }
+
+    function enableIOSMotion() {
+      const attachListeners = () => {
+        if (iosGyroActive) return;
+        iosGyroActive = true;
+        iosHeadingOffset = null;
+        ui.btnIosMotion.style.display = 'none';
+        showToast('Motion on · tilt down and tap the floor');
+        window.addEventListener('deviceorientation', (e) => {
+          if (e.alpha === null || e.beta === null || e.gamma === null) return;
+          // Record the initial compass/yaw heading and subtract it so the pool starts straight ahead
+          const isFirstReading = iosHeadingOffset === null;
+          if (isFirstReading) {
+            iosHeadingOffset = e.alpha;
+          }
+          const alpha = THREE.MathUtils.degToRad(e.alpha - iosHeadingOffset);
+          const beta  = THREE.MathUtils.degToRad(e.beta);
+          const gamma = THREE.MathUtils.degToRad(e.gamma);
+          iosEuler.set(beta, alpha, -gamma, 'YXZ');
+          iosQuat.setFromEuler(iosEuler).multiply(iosScreenTransform);
+          if (isFirstReading) {
+            camera.quaternion.copy(iosQuat);
+          } else {
+            camera.quaternion.slerp(iosQuat, 0.25);
+          }
+        });
+        // Step detection via accelerometer peaks
+        window.addEventListener('devicemotion', (e) => {
+          const acc = e.accelerationIncludingGravity;
+          if (!acc) return;
+          const mag = Math.hypot(acc.x || 0, acc.y || 0, acc.z || 0);
+          const now = performance.now();
+          if (Math.abs(mag - 9.81) > 2.4 && now - lastAccelPeak > 480) {
+            lastAccelPeak = now;
+            queueRipple(0.4 + Math.random() * 0.2, 0.18 + Math.random() * 0.12, 0.85, 0.04, true);
+          }
+        });
+      };
+
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission()
+          .then((res) => {
+            if (res === 'granted') attachListeners();
+            else showToast('Motion permission denied.');
+          })
+          .catch(() => showToast('Motion sensors unavailable.'));
+      } else {
+        attachListeners();
+      }
+    }
+
+    /* =========================================================================
+       SECTION 14: UI BUTTON EVENT HANDLERS
+       ========================================================================= */
+    function setFewerFlashes(enabled) {
+      state.fewerFlashes = enabled;
+      ui.noticeFewerFlashes.checked = enabled;
+      ui.btnFewerFlashes.textContent = `Fewer flashes: ${enabled ? 'On' : 'Off'}`;
+      ui.btnFewerFlashes.classList.toggle('active', enabled);
+      sparkMat.uniforms.uFewerFlashes.value = enabled ? 1.0 : 0.0;
+      waterMat.uniforms.uFewerFlashes.value = enabled ? 1.0 : 0.0;
+      bloomPass.strength = enabled ? 0.25 : 0.55;
+    }
+
+    ui.noticeFewerFlashes.addEventListener('change', (e) => setFewerFlashes(e.target.checked));
+    ui.btnFewerFlashes.addEventListener('click', () => setFewerFlashes(!state.fewerFlashes));
+
+    ui.btnEnterDemo.addEventListener('click', () => {
+      ui.noticeModal.classList.add('hidden');
+      if (state.mode === 'webxr') startWebXR();
+      if (state.mode === 'ios-ar') {
+        enableIOSMotion();   // same tap: iPhone only allows the motion prompt inside a tap
+        startIOSCameraAR();
+      }
+    });
+
+    ui.btnOpenNotice.addEventListener('click', () => ui.noticeModal.classList.remove('hidden'));
+    ui.btnOpenCredits.addEventListener('click', () => ui.creditsModal.classList.remove('hidden'));
+    ui.btnCloseCredits.addEventListener('click', () => ui.creditsModal.classList.add('hidden'));
+
+    ui.btnArStart.addEventListener('click', startWebXR);
+    ui.btnIosMotion.addEventListener('click', enableIOSMotion);
+
+    ui.btnPlaceFloor.addEventListener('click', () => placePuddleFromReticle());
+    function placePuddleFromReticle() {
+      if (reticle.visible) {
+        poolGroup.position.setFromMatrixPosition(reticle.matrix);
+        poolGroup.visible = true;
+        // Face the sky show away from the viewer, beyond the puddle
+        const camNow = state.xrCamPos;
+        state.viewerPos.copy(camNow);
+        state.showDir.set(poolGroup.position.x - camNow.x, 0, poolGroup.position.z - camNow.z);
+        if (state.showDir.lengthSq() < 0.01) state.showDir.set(0, 0, -1);
+        state.showDir.normalize();
+        state.arShow = true;
+        state.poolPlaced = true;
+        state.isMovingPool = false;
+        state.placing = false;
+            state.nextFinaleTime = clock.getElapsedTime() + 4.0;   // 2027 appears 4 s after placing
+        reticle.visible = false;
+        queueRipple(0.5, 0.5, 0.8, 0.04, true);
+        showToast(`Puddle placed ${Math.max(0, camNow.y - poolGroup.position.y).toFixed(2)} m below your phone · look up for the show`, 4000);
+      } else {
+        showToast('Sweep your phone slowly over the floor first');
+      }
+    }
+
+    ui.btnMovePool.addEventListener('click', () => {
+      state.isMovingPool = true;
+      state.placing = true;
+    });
+
+    ui.btnPoolSize.addEventListener('click', () => {
+      state.poolSizeIndex = (state.poolSizeIndex + 1) % state.poolSizes.length;
+      applyPoolSize(state.poolSizes[state.poolSizeIndex]);
+    });
+
+    ui.btnSound.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      if (state.soundEnabled) sound.init();
+      ui.btnSound.textContent = state.soundEnabled ? 'Sound off' : 'Sound on';
+      ui.btnSound.classList.toggle('active', state.soundEnabled);
+    });
+
+    ui.btnFinale.addEventListener('click', () => {
+      const nowSec = clock.getElapsedTime();
+      triggerGoldFinale(nowSec);
+      state.nextFinaleTime = nowSec + 20.0;
+    });
+
+    // v7 dock: Sound · Calm · Move · Info
+    const dock = {
+      sound: document.getElementById('dock-sound'), calm: document.getElementById('dock-calm'),
+      move: document.getElementById('dock-move'), sepMove: document.getElementById('sep-move'), info: document.getElementById('dock-info'),
+      target: document.getElementById('ww-target'), t1: document.getElementById('ww-t1'), t2: document.getElementById('ww-t2'),
+      chip: document.getElementById('ww-chip'), ring: document.getElementById('ww-ring'), secs: document.getElementById('ww-secs')
+    };
+    dock.sound.addEventListener('click', () => { ui.btnSound.click(); dock.sound.classList.toggle('on', state.soundEnabled); });
+    dock.calm.addEventListener('click', () => { setFewerFlashes(!state.fewerFlashes); dock.calm.classList.toggle('on', state.fewerFlashes); });
+    ui.noticeFewerFlashes.addEventListener('change', () => dock.calm.classList.toggle('on', state.fewerFlashes));
+    dock.info.addEventListener('click', () => ui.creditsModal.classList.remove('hidden'));
+    dock.move.addEventListener('click', () => {
+      if (xrSession) { ui.btnMovePool.click(); }
+      else if (state.cameraAR) { state.placing = true; poolGroup.visible = false; }
+    });
+    // Taps on the dock or sheets must not also count as an AR "tap the floor"
+    for (const el of [document.getElementById('ww-dock'), ui.creditsModal, ui.noticeModal]) {
+      el.addEventListener('beforexrselect', (e) => e.preventDefault());
+    }
+
+    // Called every frame: which HUD parts to show
+    let hudKey = '';
+    function updateHud(nowSec) {
+      const inXR = !!xrSession;
+      const placing = (inXR && state.isMovingPool) || (state.cameraAR && state.placing);
+      let t1 = 'TAP THE FLOOR', t2 = 'to place your puddle here';
+      if (inXR && placing && !reticle.visible) { t1 = 'SCAN THE FLOOR'; t2 = 'sweep your phone slowly over the floor'; }
+      const showMove = (inXR || state.cameraAR) && !placing;
+      const finaleDone = !isFinite(state.nextFinaleTime);
+      const key = [placing, inXR, t1, showMove, finaleDone].join('|');
+      if (key !== hudKey) {
+        hudKey = key;
+        dock.target.classList.toggle('hidden', !placing);
+        dock.target.classList.toggle('no-rings', inXR);   // in AR the rings are drawn on the real floor instead
+        dock.t1.textContent = t1; dock.t2.textContent = t2;
+        dock.move.classList.toggle('hidden', !showMove); dock.sepMove.classList.toggle('hidden', !showMove);
+        dock.chip.classList.toggle('hidden', placing || finaleDone);
+      }
+      if (!placing && !finaleDone) {
+        const left = Math.max(0, state.nextFinaleTime - nowSec);
+        dock.secs.textContent = Math.ceil(left) + 's';
+        dock.ring.style.setProperty('--p', (100 * (1 - left / 20)).toFixed(1) + '%');
+      }
+      // gentle pulse of the 3D floor rings
+      const k = 1 + 0.08 * Math.sin(nowSec * 3.0);
+      reticleRings.forEach((m, i) => m.scale.setScalar(k + i * 0.02));
+    }
+
+    /* =========================================================================
+       SECTION 15: PLANAR REFLECTION RENDER PASS
+       What: Mirrors the active camera vertically across the pool's Y plane and
+             renders the sky fireworks & smoke into reflectionRT (512x512).
+             In Android WebXR, copies the exact XR projection matrix from
+             renderer.xr.getCamera().cameras[0] without calling updateProjectionMatrix.
+       Why: Gives the water surface genuine, ripple-distorted reflections of
+            every firework burst and the glowing gold "Happy New Year 2027" text.
+       ========================================================================= */
+    const tempDir = new THREE.Vector3();
+    const tempCamPos = new THREE.Vector3();
+    function renderPlanarReflection(activeCam) {
+      const poolY = poolGroup.position.y;
+      const inXR = renderer.xr.isPresenting;
+      const xrCam = (inXR && activeCam.cameras && activeCam.cameras.length > 0)
+        ? activeCam.cameras[0]
+        : activeCam;
+
+      xrCam.getWorldPosition(tempCamPos);
+      reflectionCam.position.copy(tempCamPos);
+      reflectionCam.position.y = 2.0 * poolY - tempCamPos.y;
+
+      xrCam.getWorldDirection(tempDir);
+      tempDir.y = -tempDir.y;
+      reflectionCam.up.set(0, 1, 0);
+      reflectionCam.lookAt(
+        reflectionCam.position.x + tempDir.x,
+        reflectionCam.position.y + tempDir.y,
+        reflectionCam.position.z + tempDir.z
+      );
+      reflectionCam.updateMatrixWorld(true);
+
+      if (inXR) {
+        // Copy WebXR eye projection matrix directly; never call updateProjectionMatrix() in AR
+        reflectionCam.projectionMatrix.copy(xrCam.projectionMatrix);
+        reflectionCam.projectionMatrixInverse.copy(xrCam.projectionMatrixInverse);
+      } else {
+        reflectionCam.fov = xrCam.fov;
+        reflectionCam.aspect = xrCam.aspect;
+        reflectionCam.near = xrCam.near;
+        reflectionCam.far = xrCam.far;
+        reflectionCam.updateProjectionMatrix();
+      }
+
+      reflectionMatrix.multiplyMatrices(reflectionCam.projectionMatrix, reflectionCam.matrixWorldInverse);
+      waterMat.uniforms.uReflMatrix.value.copy(reflectionMatrix);
+
+      const wasPoolVisible = poolGroup.visible;
+      const wasGroundVisible = desktopGround.visible;
+      const prevBg = scene.background;
+      const prevXR = renderer.xr.enabled;
+
+      poolGroup.visible = false;
+      desktopGround.visible = false;
+      scene.background = new THREE.Color(0x030408);
+      renderer.xr.enabled = false;
+
+      const prevRT = renderer.getRenderTarget();
+      renderer.setRenderTarget(reflectionRT);
+      renderer.render(scene, reflectionCam);
+      renderer.setRenderTarget(prevRT);
+
+      renderer.xr.enabled = prevXR;
+      scene.background = prevBg;
+      poolGroup.visible = wasPoolVisible;
+      desktopGround.visible = wasGroundVisible;
+    }
+
+    /* =========================================================================
+       SECTION 16: MAIN ANIMATION LOOP & ADAPTIVE 60 FPS GOVERNOR
+       What: Advances wave simulation, spawns 20x continuous fireworks, triggers
+             the 20-second gold finale, decays tile burst lights, checks tilt
+             hint, and auto-adjusts spark count if FPS dips below 50 fps.
+       ========================================================================= */
+    const clock = new THREE.Clock();
+    let dbgTimer = 0;
+    const dbgEl = document.getElementById('ww-debug');
+    let spawnAccumulator = 0;
+    const lookDir = new THREE.Vector3();
+
+    // Pre-populate the sky immediately on load so there are zero quiet gaps
+    for (let i = 0; i < 6; i++) spawnFireworkShell(0.05 * i);
+    // Drop a gentle welcome ripple in the center of the pool
+    setTimeout(() => queueRipple(0.5, 0.5, 0.5, 0.032, false), 600);
+
+    renderer.setAnimationLoop((timestamp, frame) => {
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const nowSec = clock.getElapsedTime();
+
+      // 1. Adaptive FPS governor (target 60 fps on mid-range Android phones)
+      state.fpsFrames++;
+      state.fpsTimer += dt;
+      if (state.fpsTimer >= 1.0) {
+        state.currentFps = state.fpsFrames / state.fpsTimer;
+        if (state.currentFps < (renderer.xr.isPresenting ? 24 : 50)) {
+          state.sparkBudgetScale = Math.max(0.35, state.sparkBudgetScale - 0.12);
+        } else if (state.currentFps >= (renderer.xr.isPresenting ? 27 : 56)) {
+          state.sparkBudgetScale = Math.min(1.0, state.sparkBudgetScale + 0.05);
+        }
+        state.fpsFrames = 0;
+        state.fpsTimer = 0;
+      }
+
+      // 2a. Phone position, read from the SAME map the floor scan uses
+      if (frame && xrRefSpace) {
+        const vp = frame.getViewerPose(xrRefSpace);
+        if (vp) {
+          const t = vp.transform;
+          state.xrCamPos.set(t.position.x, t.position.y, t.position.z);
+          const q = new THREE.Quaternion(t.orientation.x, t.orientation.y, t.orientation.z, t.orientation.w);
+          state.xrCamFwd.set(0, 0, -1).applyQuaternion(q);
+        }
+      }
+
+      // 2. WebXR Hit-Test Floor Tracking
+      if (frame && xrHitTestSource && state.isMovingPool) {
+        const hitResults = frame.getHitTestResults(xrHitTestSource);
+        if (hitResults.length > 0) {
+          const pose = hitResults[0].getPose(xrRefSpace);
+          if (pose) {
+            // Remember the lowest surface seen: that is the floor.
+            const hitY = pose.transform.position.y;
+            state.floorY = Math.min(state.floorY, hitY);
+            // Only show the ring on the floor; ignore beds and tables (>25 cm higher)
+            reticle.visible = hitY < state.floorY + 0.25;
+            if (reticle.visible) reticle.matrix.fromArray(pose.transform.matrix);
+          }
+        } else {
+          reticle.visible = false;
+        }
+      }
+
+      // 3. Update uniforms & decay firework burst tile lights
+      sparkMat.uniforms.uTime.value = nowSec;
+      smokeMat.uniforms.uTime.value = nowSec;
+      waterMat.uniforms.uTime.value = nowSec;
+      rimMat.uniforms.uTime.value = nowSec;
+
+      for (let i = 0; i < MAX_LIGHTS; i++) {
+        burstLightPos[i].w *= Math.pow(0.22, dt);
+      }
+
+      // 4. 20x Continuous Fireworks Spawner (no quiet gaps)
+      spawnAccumulator += dt;
+      // In AR the crackers fill 360° instead of one side, so launch ~3x as many
+      const spawnInterval = (state.arShow ? 0.06 : 0.18) / Math.max(0.45, state.sparkBudgetScale);
+      while (spawnAccumulator >= spawnInterval) {
+        spawnAccumulator -= spawnInterval;
+        spawnFireworkShell(nowSec);
+      }
+
+      // 5. Every 20 seconds: Big Gold "Happy New Year 2027" Finale
+      if (nowSec >= state.nextFinaleTime && !state.placing) {
+        triggerGoldFinale(nowSec);
+        state.nextFinaleTime = Infinity;   // shown once, then it stays
+      }
+
+      // 6. Step GPU height-field ripple simulation
+      stepWaveSimulation();
+      waterMat.uniforms.uWaveTex.value = waveRT_A.texture;
+
+      // 7. Footstep detection & Desktop controls (keep camera above floor)
+      if (state.mode === 'desktop') {
+        syncOrbitFloorLimit();
+        controls.update();
+        if (camera.position.y < 0.25) camera.position.y = 0.25;
+      }
+      updateFootstepDetection(dt);
+
+      updateHud(nowSec);
+
+      // Feet spot on the water (AR only): ~25 cm behind the phone
+      if (renderer.xr.isPresenting && state.poolPlaced) {
+        const f = state.xrCamFwd; const len = Math.hypot(f.x, f.z) || 1;
+        const fx = state.xrCamPos.x - (f.x / len) * 0.25, fz = state.xrCamPos.z - (f.z / len) * 0.25;
+        const size = state.poolSizes[state.poolSizeIndex];
+        waterMat.uniforms.uFeet.value.set((fx - poolGroup.position.x) / size + 0.5, 0.5 - (fz - poolGroup.position.z) / size, 1.0);
+      } else {
+        waterMat.uniforms.uFeet.value.z = 0.0;
+      }
+
+      // Test-only number line (removed before go-live)
+      dbgTimer += dt;
+      if (dbgTimer > 0.5) {
+        state.shellRate = state.shellCount / dbgTimer; state.shellCount = 0; dbgTimer = 0;
+        const c = renderer.xr.isPresenting ? state.xrCamPos : camera.position, pp = poolGroup.position, f = (v) => v.toFixed(2);
+        if (dbgEl) dbgEl.textContent = `cam ${f(c.x)},${f(c.y)},${f(c.z)} · pool ${f(pp.x)},${f(pp.y)},${f(pp.z)} · you ${f(state.viewerPos.x)},${f(state.viewerPos.z)} · steps ${state.stepCount} · crackers/s ${state.shellRate.toFixed(1)} · fps ${Math.round(state.currentFps)} · budget ${state.sparkBudgetScale.toFixed(2)}`;
+      }
+
+      // 8. Check tilt hint ("Look up for the sky show ↑")
+      if (!state.tiltDismissed) {
+        const activeCam = renderer.xr.isPresenting ? renderer.xr.getCamera() : camera;
+        activeCam.getWorldDirection(lookDir);
+        if (lookDir.y > 0.34) { // ~20 degrees upward
+          state.tiltDismissed = true;
+          ui.tiltHint.classList.add('hidden');
+        }
+      }
+
+      // 9. Render Planar Reflection + Main Scene
+      const activeCam = renderer.xr.isPresenting ? renderer.xr.getCamera() : camera;
+      if (poolGroup.visible) {
+        renderPlanarReflection(activeCam);
+      }
+
+      if (renderer.xr.isPresenting || state.cameraAR) {
+        renderer.render(scene, camera);
+      } else {
+        composer.render();
+      }
+    });
+
+    /* =========================================================================
+       SECTION 17: RESPONSIVE WINDOW RESIZE HANDLER
+       ========================================================================= */
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      composer.setSize(w, h);
+      bloomPass.resolution.set(w, h);
+      sparkMat.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio, 2);
+      smokeMat.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio, 2);
+    });
+  </script>
+<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
