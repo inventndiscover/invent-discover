@@ -190,12 +190,12 @@ const DEMOS = [
   vr:"inventndiscover.com/demos/malabar-hill-trail",
   needs:"On a laptop: drag to look, W A S D to walk, Shift to walk briskly, F to fly above the trees, M for sound, T to replay the tour. On a phone: drag to look, two-finger drag to move. Best in a recent Chrome, Edge or Safari.",
   desc:"A 450-metre raised boardwalk winds through the forest canopy of Malabar Hill and ends on a viewing deck above the Arabian Sea, with Mumbai's towers rising out of the haze. Rain trees, banyans with hanging roots, palms and ferns; monsoon mist with sun shafts; kites circling overhead and live birdsong, rain and distant city hum. Slide the time of day, mist, cloud and rain. It starts with a slow cinematic tour, then you walk or fly. Everything is generated in one web page, with nothing to download."},
- {id:"tufani-samundar",name:"Tufani Samundar",line:"A real-time 3D storm ocean you can dive into, in VR too",cat:"XR",status:"Concept",makers:["Mohit Bhardwaj"],inst:"Real",tools:["WebGL 2","WebXR","Web Audio"],
+ {id:"tufani-samundar",added:"2026-10-01",name:"Tufani Samundar",line:"A real-time 3D storm ocean you can dive into, in VR too",cat:"XR",status:"Concept",makers:["Mohit Bhardwaj"],inst:"Real",tools:["WebGL 2","WebXR","Web Audio"],
   gif:"media/tufani-samundar.gif",img:"media/tufani-samundar-whale.jpg",sheetImg:"media/tufani-samundar-storm.jpg",url:"demos/tufani-samundar/",
   needs:"Best on a laptop or desktop with a recent Chrome, Edge or Safari. Older phones may not run it.",
   vr:"inventndiscover.com/demos/tufani-samundar",
   desc:"A force-10 storm at sea, simulated live in the browser. Dive under the waves to a coral reef with a humpback whale, sharks, manta rays, turtles and an octopus. Change the sea state, time of day, cloud and rain, switch on a dive torch, and hear sound made on the fly. Everything is generated in one web page, with nothing to download."},
- {id:"market-walkthrough",name:"Market Walkthrough Low Poly",line:"A walkable low-poly shopping plaza, in your browser or in VR",cat:"XR",status:"Concept",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Three.js","WebXR","Web Audio"],
+ {id:"market-walkthrough",added:"2026-10-01",name:"Market Walkthrough Low Poly",line:"A walkable low-poly shopping plaza, in your browser or in VR",cat:"XR",status:"Concept",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Three.js","WebXR","Web Audio"],
   gif:"media/market-walkthrough.gif",img:"media/market-walkthrough-cover.jpg",sheetImg:"media/market-walkthrough-cover.jpg",url:"demos/market-walkthrough-low-poly/",
   vr:"inventndiscover.com/demos/market-walkthrough-low-poly",
   needs:"On a laptop: click to enter, walk with W A S D, look with the mouse, scroll to zoom, press T to change the time of day. Walk up to a display to lift and turn a product. Works best in a recent Chrome, Edge or Safari.",
@@ -401,6 +401,15 @@ function eventCard(e){
       </div>
     </div></article>`;
 }
+// Posting date on a demo card, e.g. added:"2026-12-22" -> " · 22 Dec 2026". Uses the date part only (IST day).
+function postedOn(d){
+  if(!d.added)return "";
+  const [y,m,day]=d.added.slice(0,10).split("-").map(Number);
+  return ` <span class="posted">· ${day} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m-1]} ${y}</span>`;
+}
+// "New" tag only for demos posted in the last 15 days.
+// Example: posted 10 Dec -> "New" until 25 Dec at 12:30 IST, then no tag.
+const isNewDemo=d=>!!d.added&&(Date.now()-liveAt(d.added))/864e5<=15;
 function demoCard(d){
   const mxHTML=matrix([
     {k:"Category",v:esc([d.cat,...(d.also||[])].join(" · ")),cls:"cat"},
@@ -414,7 +423,7 @@ function demoCard(d){
     <div class="card-body">
       <h3><a href="#invent" data-open-demo="${d.id}" style="text-decoration:none">${esc(d.name)}</a></h3>
       <p style="margin:0;color:var(--ink2);font-size:14px">${esc(d.line)}</p>
-      <div class="card-foot"><span class="src">${esc(d.makers.join(", "))}</span>${d.inst==="Example"?'<span class="tag sample">Example</span>':'<span class="tag new">New</span>'}</div>
+      <div class="card-foot"><span class="src">${esc(d.makers.join(", "))}${postedOn(d)}</span>${d.inst==="Example"?'<span class="tag sample">Example</span>':isNewDemo(d)?'<span class="tag new">New</span>':''}</div>
     </div></article>`;
 }
 function articleRow(a){
