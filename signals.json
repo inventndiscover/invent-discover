@@ -1,15 +1,35 @@
 {
- "REFRESHED": "2026-12-18T21:51:05+05:30",
+ "REFRESHED": "2026-12-19T21:51:38+05:30",
  "SIGNALS": [
   {
-   "id": "2133624240683589660",
-   "handle": "claudeai",
-   "name": "Claude",
-   "url": "https://x.com/claudeai/status/2133624240683589660",
-   "posted": "2026-12-17T23:33:54+05:30",
-   "topic": "Tech",
+   "id": "2134042719609917524",
+   "handle": "MetaforDevs",
+   "name": "Meta for Developers",
+   "url": "https://x.com/MetaforDevs/status/2134042719609917524",
+   "posted": "2026-12-19T03:16:47+05:30",
+   "topic": "Open models",
    "kind": "Official",
-   "summary": "Claude's desktop app gets a quick write feature: hold a shortcut and speak in almost any app, or ask Claude to draft a reply. It is in beta on Free, Pro, Max and Ultra plans."
+   "summary": "Meta released Muse Glimmer 1.5, a local open model for long-running coding and agent workflows. Weights are Apache 2.0 licensed and on Hugging Face."
+  },
+  {
+   "id": "2134016302587035725",
+   "handle": "OpenAI",
+   "name": "OpenAI",
+   "url": "https://x.com/OpenAI/status/2134016302587035725",
+   "posted": "2026-12-19T01:31:49+05:30",
+   "topic": "Research",
+   "kind": "Official",
+   "summary": "OpenAI shared early findings on human oversight of AI-assisted research, noting it can be hard to tell which choices Codex made."
+  },
+  {
+   "id": "2134009075126161575",
+   "handle": "thsottiaux",
+   "name": "Tibo",
+   "url": "https://x.com/thsottiaux/status/2134009075126161575",
+   "posted": "2026-12-19T01:03:06+05:30",
+   "topic": "AI",
+   "kind": "Official",
+   "summary": "Live video and audio are rolling out in ChatGPT on all paid plans, with a quality upgrade to voice and intelligence."
   },
   {
    "id": "2133613460378243115",
@@ -32,64 +52,34 @@
    "summary": "Mistral posted torrent links, with no written description, for two downloads named NemoChonk Nano (95BA7B) and NemoChonk Flash (422BA24B)."
   },
   {
-   "id": "2133233042080883161",
-   "handle": "Replit",
-   "name": "Replit",
-   "url": "https://x.com/Replit/status/2133233042080883161",
-   "posted": "2026-12-16T21:39:25+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "Replit says it has acquired the coding agent maker Cline, its largest acquisition so far, to offer enterprises agents in the cloud or on their own premises."
-  },
-  {
-   "id": "2133231054593167371",
+   "id": "2133291643482599751",
    "handle": "GoogleDeepMind",
    "name": "Google DeepMind",
-   "url": "https://x.com/GoogleDeepMind/status/2133231054593167371",
-   "posted": "2026-12-16T21:31:31+05:30",
+   "url": "https://x.com/GoogleDeepMind/status/2133291643482599751",
+   "posted": "2026-12-17T01:32:17+05:30",
    "topic": "Models",
    "kind": "Official",
-   "summary": "Google DeepMind introduced Gemini Titanium, a frontier cybersecurity model meant to counter automated attacks, and reports leading results on external benchmarks."
+   "summary": "Google DeepMind introduced Gemini Live Duplex 1, a model that can see, listen and talk at the same time."
   },
   {
-   "id": "2133230700908183991",
-   "handle": "Arm",
-   "name": "Arm",
-   "url": "https://x.com/Arm/status/2133230700908183991",
-   "posted": "2026-12-16T21:30:07+05:30",
+   "id": "2133275978743087178",
+   "handle": "ClaudeDevs",
+   "name": "ClaudeDevs",
+   "url": "https://x.com/ClaudeDevs/status/2133275978743087178",
+   "posted": "2026-12-17T00:30:02+05:30",
    "topic": "Tech",
    "kind": "Official",
-   "summary": "Arm says it is working with Anthropic on the Model Hardware Standard, to help developers securely connect AI agents to lab instruments, factory robots and other devices."
+   "summary": "The Anthropic Rust SDK is in public beta, covering the full Messages API and Claude Managed Agents. Install with cargo add anthropic."
   },
   {
-   "id": "2133128956073120079",
-   "handle": "Kling_ai",
-   "name": "Kling AI",
-   "url": "https://x.com/Kling_ai/status/2133128956073120079",
-   "posted": "2026-12-16T14:45:49+05:30",
-   "topic": "Models",
+   "id": "2133248476440117552",
+   "handle": "perplexity_ai",
+   "name": "Perplexity",
+   "url": "https://x.com/perplexity_ai/status/2133248476440117552",
+   "posted": "2026-12-16T22:40:45+05:30",
+   "topic": "Open models",
    "kind": "Official",
-   "summary": "Kling AI says Kling 4.5 Preview is now available to creators worldwide on web and desktop, with MCP, command line and plugin access. A mobile app version is coming."
-  },
-  {
-   "id": "2133097302923284816",
-   "handle": "Reuters",
-   "name": "Reuters",
-   "url": "https://x.com/Reuters/status/2133097302923284816",
-   "posted": "2026-12-16T12:40:02+05:30",
-   "topic": "India",
-   "kind": "Report",
-   "summary": "Meta has launched its Muse AI agent in India. It can shop, book travel and send emails for users through its own app and through WhatsApp."
-  },
-  {
-   "id": "2132935810953728406",
-   "handle": "OpenAIDevs",
-   "name": "OpenAI Developers",
-   "url": "https://x.com/OpenAIDevs/status/2132935810953728406",
-   "posted": "2026-12-16T01:58:20+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "OpenAI says over 25,000 plugins now exist for ChatGPT and Codex, and it is adding plugin analytics plus changes to extensions, publishing and review."
+   "summary": "Perplexity released Hydra 1 Flash, an open-weight research model trained with multi-agent RL. It ranks first among open-weight models on Legal Research Bench v2."
   }
  ]
 }

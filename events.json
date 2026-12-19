@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-18T22:28:44+05:30",
+ "REFRESHED": "2026-12-19T22:28:47+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -1382,70 +1382,6 @@
    "hint": "2026-12-19"
   },
   {
-   "qid": "q-startups-meetup-seawoods-dec18",
-   "title": "Startups Meetup: Entrepreneurs, Founders, Investors",
-   "cat": "Startup",
-   "area": "Navi Mumbai",
-   "src": "Techsnap",
-   "url": "https://techsnap.in/events/startups-meetup-entrepreneurs-founders-investors-senior-management-770a1b05",
-   "access": "open",
-   "why": "Only an aggregator states 18 Dec.",
-   "conf": {
-    "date": 50,
-    "place": 75,
-    "category": 75
-   },
-   "hint": "2026-12-18"
-  },
-  {
-   "qid": "q-codesummit-rait",
-   "title": "Codesummit 3.0 National Coding Competition (RAIT)",
-   "cat": "Tech",
-   "area": "Navi Mumbai",
-   "src": "Unstop (via Techsnap)",
-   "url": "https://techsnap.in/events/codesummit-3-0-national-level-coding-competition-e872dc17",
-   "access": "open",
-   "why": "Sources disagree on the first round: 18 Dec (aggregator) or 28 Dec (college chapter page).",
-   "conf": {
-    "date": 40,
-    "place": 60,
-    "category": 90
-   },
-   "hint": "2026-12-18"
-  },
-  {
-   "qid": "q-codathon-ict-dec18",
-   "title": "Codathon (Institute of Chemical Technology)",
-   "cat": "Tech",
-   "area": "Mumbai",
-   "src": "Unstop (via Techsnap)",
-   "url": "https://techsnap.in/events/codathon-5ce4483b",
-   "access": "open",
-   "why": "Organiser page showed no date or venue; only an aggregator states 18 Dec.",
-   "conf": {
-    "date": 50,
-    "place": 40,
-    "category": 90
-   },
-   "hint": "2026-12-18"
-  },
-  {
-   "qid": "q-voice-compliance-dec18",
-   "title": "Enabling CompliantGrowth for Voice AI in India",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "AllAI",
-   "url": "https://allai.events/event/enabling-compliantgrowth-for-voice-ai-in-india-4",
-   "access": "open",
-   "why": "Two aggregators state 18 Dec, 10 am at Radisson Andheri MIDC; the Luma page could not be opened.",
-   "conf": {
-    "date": 70,
-    "place": 75,
-    "category": 85
-   },
-   "hint": "2026-12-18"
-  },
-  {
    "qid": "q-aws-agents-jan18",
    "title": "From AI Agents to AI Teams: Agentic AI on AWS",
    "cat": "AI",
@@ -1609,33 +1545,33 @@
  "RUNS": [
   {
    "src": "AllEvents",
-   "what": "Artificial intelligence and data science category pages",
-   "found": 17,
-   "pub": 7,
+   "what": "AI, data science and entrepreneurship category pages",
+   "found": 11,
+   "pub": 0,
    "review": 0,
-   "dup": 3,
-   "skip": 4,
-   "note": "Pages loaded. The AI page was current; the data science page was an old copy. Skipped insurance, fintech, theatre and STEM-expo items."
+   "dup": 1,
+   "skip": 10,
+   "note": "Pages loaded but were old stored copies from October; nothing new and dated for Mumbai. Skipped long-running paid courses and a non-Mumbai hackathon; the HRM Summit is outside the focus. Existing AllEvents entries were kept."
   },
   {
    "src": "dev.events",
-   "what": "Mumbai and meetups listing pages",
+   "what": "Mumbai conference and meetup listing pages",
    "found": 5,
-   "pub": 1,
+   "pub": 0,
    "review": 0,
-   "dup": 1,
+   "dup": 2,
    "skip": 3,
-   "note": "Pages loaded. Added WordCamp Mumbai 2027; the meetups list was mostly online events, so skipped."
+   "note": "Pages loaded. Conferences list only DrupalAsia and WordCamp (already published); others are outside the 45-day window. The meetups page was online-only events, so skipped."
   },
   {
    "src": "Luma",
-   "what": "Search for Mumbai AI meetups",
-   "found": 0,
+   "what": "Search for Mumbai AI meetups and design events; opened 5 event pages",
+   "found": 5,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 0,
-   "note": "Search surfaced pages but none were opened this run; the queue is unchanged."
+   "skip": 5,
+   "note": "Pages loaded but were old or closed events, or showed no date; queue unchanged apart from past items."
   },
   {
    "src": "hiddenevents",
@@ -1649,13 +1585,13 @@
   },
   {
    "src": "web search",
-   "what": "Mumbai AI meetup December 2026",
+   "what": "Mumbai AI meetup January 2026",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search returned listings only; no new pages were opened."
+   "note": "Search returned only listing pages and Meetup links (not opened); nothing new confirmed."
   }
  ],
  "COMMUNITIES": [
