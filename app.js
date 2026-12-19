@@ -239,10 +239,10 @@ const DEMOS = [
  {id:"flapping-bird",added:"2026-10-05",name:"Flapping Bird",line:"A neon, step-by-step origami bird whose wings really flap",cat:"Design",kind:"tutorial",status:"Live",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Claude","Python","FFmpeg"],
   gif:"media/flapping-bird.gif",video:"media/flapping-bird-tutorial.mp4",poster:"media/flapping-bird-poster.jpg",
   desc:"Twelve steps turn one square sheet into a classic flapping bird, drawn as glowing line art. Hold the base of the neck, gently pull the tail, and the wings flap. About ten minutes, no glue. The third animated tutorial in the series, made with AI."},
- {id:"paper-heart",name:"Paper Heart",line:"A neon, step-by-step origami heart tutorial",cat:"Design",kind:"tutorial",status:"Live",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Claude","Python","FFmpeg"],
+ {id:"paper-heart",added:"2026-10-01",name:"Paper Heart",line:"A neon, step-by-step origami heart tutorial",cat:"Design",kind:"tutorial",status:"Live",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Claude","Python","FFmpeg"],
   gif:"media/paper-heart.gif",video:"media/paper-heart-tutorial.mp4",poster:"media/paper-heart-poster.jpg",
   desc:"Seven folds turn one square sheet into a heart, drawn as glowing line art. No glue, under five minutes. A short animated tutorial made with AI, the second in a series turning origami into screen-based lessons."},
- {id:"paper-fan",name:"Paper Fan",line:"A neon, step-by-step origami tutorial",cat:"Design",kind:"tutorial",status:"Live",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Claude","Python","FFmpeg"],
+ {id:"paper-fan",added:"2026-10-01",name:"Paper Fan",line:"A neon, step-by-step origami tutorial",cat:"Design",kind:"tutorial",status:"Live",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Claude","Python","FFmpeg"],
   gif:"media/paper-fan.gif",video:"media/paper-fan-tutorial.mp4",poster:"media/paper-fan-poster.jpg",
   desc:"Eight folds, from a flat sheet to a finished fan, drawn as glowing line art. A one-minute animated tutorial made with AI, as part of a series turning origami into screen-based lessons."},
 ];
@@ -402,11 +402,12 @@ function eventCard(e){
     </div></article>`;
 }
 // Posting date on a demo card, e.g. added:"2026-12-22" -> " · 22 Dec 2026". Uses the date part only (IST day).
-function postedOn(d){
-  if(!d.added)return "";
-  const [y,m,day]=d.added.slice(0,10).split("-").map(Number);
-  return ` <span class="posted">· ${day} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m-1]} ${y}</span>`;
+// dateLabel("2026-12-17") -> "17 Dec 2026"  (used on demo, tutorial, tool and story cards)
+function dateLabel(added){
+  const [y,m,day]=added.slice(0,10).split("-").map(Number);
+  return `${day} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m-1]} ${y}`;
 }
+function postedOn(d){ return d.added?` <span class="posted">· ${dateLabel(d.added)}</span>`:""; }
 // "New" tag only for demos posted in the last 15 days.
 // Example: posted 10 Dec -> "New" until 25 Dec at 12:30 IST, then no tag.
 const isNewDemo=d=>!!d.added&&(Date.now()-liveAt(d.added))/864e5<=15;
@@ -809,7 +810,7 @@ function storyFeature(s){
 // Smaller cards for older stories (shown once there are two or more).
 function storyCard(s){
   return `<a class="story-card" href="${s.url}"><div class="story-img"><img src="${s.img}" alt="${esc(s.alt||"")}" loading="lazy" width="1280" height="720"></div>
-    <div class="story-body"><span class="label">${esc(s.read||"Story")}</span><h3>${esc(s.title)}</h3></div></a>`;
+    <div class="story-body"><span class="label">${esc(s.read||"Story")} · ${dateLabel(s.added)}</span><h3>${esc(s.title)}</h3></div></a>`;
 }
 // Only stories whose go-live time has passed, newest first (same rule as the banner).
 const liveStories=()=>{ const now=Date.now(); return STORIES.filter(x=>Date.parse(x.added)<=now).sort((a,b)=>Date.parse(b.added)-Date.parse(a.added)); };
@@ -1098,8 +1099,8 @@ function viewTools(){
         ${t.letters.map((l,i)=>`<b style="--c:${t.colors[i]};--a:${(360/t.letters.length*i-90).toFixed(2)}deg;--i:${i}">${l}</b>`).join("")}
         <span class="hub"><strong style="background-image:linear-gradient(135deg,${t.colors.join(",")})">${t.letters.length}</strong>${t.hub}</span>
       </div>`}
-      <div><span class="tag new">New</span><span class="tag" style="margin-left:6px">${t.tag||(t.id==="pshe"?"Career growth":"Idea generation")}</span><h3>${esc(t.name)}</h3><p>${esc(t.line)}</p>
-      <p class="tool-meta"><span class="label">Credit</span> ${esc(t.credit)}<br><span class="label">Time</span> ${esc(t.time)}</p></div>
+      <div>${isNewDemo(t)?'<span class="tag new" style="margin-right:6px">New</span>':""}<span class="tag">${t.tag||(t.id==="pshe"?"Career growth":"Idea generation")}</span><h3>${esc(t.name)}</h3><p>${esc(t.line)}</p>
+      <p class="tool-meta"><span class="label">Credit</span> ${esc(t.credit)}<br><span class="label">Time</span> ${esc(t.time)}${t.added?`<br><span class="label">Posted</span> ${dateLabel(t.added)}`:""}</p></div>
       <span class="tool-cta"><span class="btn-grad">${esc(t.cta||"Start "+t.name)} <span class="arr">→</span></span><small>Free · no sign-up</small></span></a>`).join("")}
     <div class="banner"><span aria-hidden="true">✦</span><span><b>More frameworks are on the way,</b> each credited to the people who created it. Want one sooner? <a href="mailto:hello@inventndiscover.com">Tell us which</a>.</span></div>
   </div>`;
