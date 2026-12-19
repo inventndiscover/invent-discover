@@ -796,7 +796,7 @@ function discoverStoryBanner(){
 // A big story card: thumbnail on the left, words on the right (stacked on phones).
 // Newest story = STORIES[0]. A "New" tag shows for 30 days after its `added` date.
 function storyFeature(s){
-  const day=s.added.slice(0,10), isNew=dayDiff(day,TODAY)>-31 && dayDiff(day,TODAY)<=0;
+  const day=s.added.slice(0,10), isNew=dayDiff(day,TODAY)>-16 && dayDiff(day,TODAY)<=0;
   return `<a class="story-feat${s.img?"":" no-img"}" href="${s.url}">
     ${s.img?`<div class="story-img"><img src="${s.img}" alt="${esc(s.alt||"")}" loading="lazy" width="1280" height="720"></div>`:""}
     <div class="story-body">
@@ -816,7 +816,7 @@ function storyCard(s){
 const liveStories=()=>{ const now=Date.now(); return STORIES.filter(x=>Date.parse(x.added)<=now).sort((a,b)=>Date.parse(b.added)-Date.parse(a.added)); };
 // Home: every story the same size, three across; only the newest gets a "New" tag (fix, 10 Nov 2026)
 function storyTile(s,isNewest){
-  const day=s.added.slice(0,10), isNew=isNewest && dayDiff(day,TODAY)>-31 && dayDiff(day,TODAY)<=0;
+  const day=s.added.slice(0,10), isNew=isNewest && dayDiff(day,TODAY)>-16 && dayDiff(day,TODAY)<=0;
   return `<a class="story-card story-tile" href="${s.url}"><div class="story-img"><img src="${s.img}" alt="${esc(s.alt||"")}" loading="lazy" width="1280" height="720"></div>
     <div class="story-body"><div class="story-kick"><span class="label">Discover · Story</span>${isNew?`<span class="story-new">New</span>`:""}</div>
       <h3>${esc(s.title)}</h3><p>${esc(s.line)}</p>
