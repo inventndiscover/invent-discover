@@ -560,6 +560,17 @@
     .ww-chip span { font: 600 .62rem Inter, sans-serif; letter-spacing: .24em; color: #fdf3d0; }
     .ww-chip b { font: 700 .8rem Inter, sans-serif; color: #ffd76a; letter-spacing: .05em; min-width: 26px; }
     @media (min-width: 769px) { .ww-chip { top: auto; bottom: 104px; } }  /* laptop: keep the chip clear of the 2027 text */
+    .ww-wish { padding: 12px 14px; border-radius: 14px; background: rgba(255,215,106,.06);
+      box-shadow: inset 0 0 0 1px rgba(255,215,106,.35), 0 0 18px rgba(255,215,106,.12); }
+    .ww-wish-t { font: 700 .64rem Inter, sans-serif; letter-spacing: .24em; color: #fdf3d0; margin-bottom: 8px; }
+    .ww-wish-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ww-wish-row input { flex: 1 1 140px; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(155,92,255,.5);
+      background: rgba(5,6,10,.8); color: #fff; font: 400 1.2rem 'Great Vibes', cursive; outline: none; }
+    .ww-wish-row input:focus { border-color: #EC4899; box-shadow: 0 0 12px rgba(236,72,153,.45); }
+    .ww-wish-btn { padding: 10px 14px; border-radius: 10px; border: 0; cursor: pointer; font: 600 .78rem Inter, sans-serif; color: #1a1205;
+      background: linear-gradient(180deg,#fff3c4,#ffd76a 60%,#d9a441); box-shadow: 0 0 14px rgba(255,215,106,.45); }
+    .ww-wish-btn.ghost { color: #fdf3d0; background: rgba(5,6,10,.6); box-shadow: inset 0 0 0 1px rgba(255,215,106,.5); }
+    .ww-wish-s { margin-top: 6px; font-size: .68rem; color: rgba(226,232,240,.65); }
     .ww-notice { font-size: .8rem; line-height: 1.5; color: #cbd5e1; margin: 0; padding-left: 18px; }
   </style>
 </head>
@@ -644,6 +655,17 @@
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h2 id="credits-title">About, Rights &amp; Credits</h2>
         <button id="btn-close-credits" class="neon-btn small" style="flex:0 0 auto;">Close</button>
+      </div>
+
+      <!-- Make your own greeting: puts the name into the link (?name=...) and reloads -->
+      <div class="ww-wish">
+        <div class="ww-wish-t">MAKE YOUR OWN BIRTHDAY GREETING</div>
+        <div class="ww-wish-row">
+          <input id="wish-name" maxlength="20" placeholder="Their name" autocomplete="off">
+          <button id="wish-go" class="ww-wish-btn">Show it</button>
+          <button id="wish-copy" class="ww-wish-btn ghost">Copy link</button>
+        </div>
+        <div class="ww-wish-s">Letters only, up to 20. The name stays in the link; nothing is saved.</div>
       </div>
 
       <ul class="ww-notice">
@@ -1902,6 +1924,19 @@
     }
 
     function buildFinaleTextPoints() { return isBirthday ? buildFinaleBirthday(wishName) : buildFinale2027(); }
+
+    // "Make your own greeting": build the link with the typed name and open it
+    const wishInput = document.getElementById('wish-name');
+    wishInput.value = wishName;
+    const wishLink = () => {
+      const n = wishInput.value.replace(/[^A-Za-z\u00C0-\u024F ]/g, '').trim().slice(0, 20);
+      return location.origin + location.pathname + (n ? '?name=' + encodeURIComponent(n) : '');
+    };
+    document.getElementById('wish-go').addEventListener('click', () => { location.href = wishLink(); });
+    document.getElementById('wish-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(wishLink()); showToast('Link copied · send it to them'); }
+      catch (_) { showToast(wishLink(), 6000); }
+    });
     buildFinaleTextPoints();
 
     /* =========================================================================
