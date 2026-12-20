@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-19T22:28:47+05:30",
+ "REFRESHED": "2026-12-20T22:28:41+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -29,191 +29,6 @@
    "org": "Nita Mukesh Ambani Cultural Centre",
    "access": "open",
    "desc": "A group exhibition of immersive works where technology and nature meet, with teamLab among the participating artists."
-  },
-  {
-   "id": "observability-hackathon-grafana-dec19",
-   "title": "Observability Hackathon 2026 (Grafana & Friends Mumbai)",
-   "cat": "Tech",
-   "tags": [
-    "Hackathon",
-    "Observability",
-    "DevOps"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue to be announced",
-   "start": "2026-12-19T09:00",
-   "end": "17:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; RSVP via the organiser page",
-   "aud": [
-    "Developer",
-    "Student"
-   ],
-   "src": "Organiser site",
-   "url": "https://www.grafanafriendsmumbai.in/",
-   "org": "Grafana & Friends Mumbai",
-   "access": "open",
-   "desc": "A one-day hackathon on monitoring and observability for developers, SRE and DevOps engineers, with students welcome."
-  },
-  {
-   "id": "cloud-native-thane-dec19",
-   "title": "Cloud Native Thane: December Meetup",
-   "cat": "Tech",
-   "tags": [
-    "Cloud native",
-    "Open source",
-    "Agentic AI"
-   ],
-   "area": "Thane",
-   "venue": "Venue not yet listed (Mumbai region)",
-   "start": "2026-12-19T10:00",
-   "end": "14:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; page shows a sold-out label but still takes ticket requests until 18 Dec",
-   "aud": [
-    "Developer",
-    "Student",
-    "Professional"
-   ],
-   "src": "Organiser site",
-   "url": "https://ocgroups.dev/cncf/group/cncfthane/event/5zt343a",
-   "org": "CNCF Cloud Native Thane",
-   "access": "approval",
-   "desc": "Technical talks on virtualisation, agentic AI, open source and platform engineering, co-hosted with Women in Cloud Native, plus community networking."
-  },
-  {
-   "id": "producttank-ai-pm-dec19",
-   "title": "AI Product Management Meetup",
-   "cat": "AI",
-   "tags": [
-    "Product management",
-    "AI products",
-    "Panel"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue shared after approval",
-   "start": "2026-12-19T11:00",
-   "end": "13:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free listing; limited seats",
-   "aud": [
-    "Designer",
-    "Founder",
-    "Developer",
-    "Student"
-   ],
-   "src": "AllEvents",
-   "also": "Luma, Techsnap",
-   "url": "https://allevents.in/mumbai/ai-product-management-meetup/4700031123357307",
-   "org": "ProductTank Mumbai",
-   "access": "approval",
-   "desc": "A ProductTank Mumbai edition on building AI products people trust, with a panel, live Q&A and networking for PMs, designers, founders and developers."
-  },
-  {
-   "id": "echai-mumbai-startup-meetup-dec19",
-   "title": "Mumbai Startup Meetup (eChai)",
-   "cat": "Startup",
-   "tags": [
-    "Founders",
-    "Networking"
-   ],
-   "area": "Andheri East",
-   "venue": "DevX, Dynasty Business Park, J B Nagar",
-   "start": "2026-12-19T11:00",
-   "end": "13:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free; sign in to book a slot",
-   "aud": [
-    "Founder",
-    "Professional"
-   ],
-   "src": "Organiser site",
-   "url": "https://echai.ventures/events/mumbai-startup-meetup-dec-19-2026",
-   "org": "eChai Ventures",
-   "access": "open",
-   "desc": "A late-morning meetup for founders and startup people to get to know each other in Andheri East."
-  },
-  {
-   "id": "opensearch-mumbai-dec19",
-   "title": "OpenSearch Mumbai User Group: December Meetup",
-   "cat": "Tech",
-   "tags": [
-    "OpenSearch",
-    "Search",
-    "Open source"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue shared on RSVP",
-   "start": "2026-12-19T15:00",
-   "end": "17:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free (per a listing of the meetup)",
-   "aud": [
-    "Developer"
-   ],
-   "src": "Official event site",
-   "url": "https://opensearch.org/event/mumbai-user-group-december-19-2026/",
-   "org": "OpenSearch Project Mumbai",
-   "access": "open",
-   "desc": "A community meetup on using OpenSearch for search, analytics, observability and AI applications."
-  },
-  {
-   "id": "founders-mixer-devx-dec19",
-   "title": "Founders Mixer (Mumbai)",
-   "cat": "Startup",
-   "tags": [
-    "Networking",
-    "Founders",
-    "Investors"
-   ],
-   "area": "Andheri East",
-   "venue": "DevX, Andheri-Kurla Road, J B Nagar",
-   "start": "2026-12-19T17:00",
-   "end": "20:00",
-   "fmt": "Offline",
-   "price": 800,
-   "priceNote": "₹800, paid only if approved; another listing shows ₹700",
-   "aud": [
-    "Founder",
-    "Professional"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/founders-mixer-mumbai-tickets/80008769289297",
-   "org": "Entrepreneurs Arch",
-   "access": "approval",
-   "desc": "A small, application-based evening where founders, CXOs and investors meet through guided introductions and open networking.",
-   "also": "Listed a second time as Entrepreneur's Mixer (Mumbai)"
-  },
-  {
-   "id": "founder-networking-borivali-dec19",
-   "title": "Founder Networking Event: Mumbai Offline Chapter Connect",
-   "cat": "Startup",
-   "tags": [
-    "Networking",
-    "Founders",
-    "Mentorship"
-   ],
-   "area": "Borivali West",
-   "venue": "Nuvola Cafe, Shimpoli Road",
-   "start": "2026-12-19T17:00",
-   "end": "19:00",
-   "fmt": "Offline",
-   "price": 600,
-   "priceNote": "₹600 plus fees",
-   "aud": [
-    "Founder",
-    "Professional"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/founder-networking-event-mumbai-offline-chapter-connect-tickets/80002235424448",
-   "org": "Primewise Founders Club",
-   "access": "open",
-   "desc": "A networking evening for founders, business leaders and investors, with room for collaborations, referrals and mentorship."
   },
   {
    "id": "bharat-2-conclave-ai-edition",
@@ -1270,22 +1085,6 @@
    }
   },
   {
-   "qid": "q-startup-mixer-dec19",
-   "title": "Startup Mixer (Mumbai)",
-   "cat": "Startup",
-   "area": "Mumbai",
-   "src": "StartupGrantsIndia",
-   "url": "https://www.startupgrantsindia.com/events/startup-mixer-mumbai-10",
-   "access": "open",
-   "why": "Aggregator says 19 Dec, free; ticket page not confirmed.",
-   "hint": "2026-12-19",
-   "conf": {
-    "date": 60,
-    "place": 50,
-    "category": 85
-   }
-  },
-  {
    "qid": "q-realms-xr-hackathon",
    "title": "Realms 2.0: National XR Hackathon",
    "cat": "XR",
@@ -1334,22 +1133,6 @@
    "hint": "2026-12-20"
   },
   {
-   "qid": "q-atlassian-ai-dec19",
-   "title": "Unleash the Power of Atlassian AI",
-   "cat": "Tech",
-   "area": "Mumbai",
-   "src": "Techsnap",
-   "url": "https://techsnap.in/events/unleash-the-power-of-atlassian-ai-7c7aa7a7",
-   "access": "open",
-   "why": "Only an aggregator states 19 Dec (10:30 am); organiser page could not be found.",
-   "conf": {
-    "date": 50,
-    "place": 20,
-    "category": 85
-   },
-   "hint": "2026-12-19"
-  },
-  {
    "qid": "q-elastic-ai-jan16",
    "title": "AI Build & Connect with Elastic (Mumbai)",
    "cat": "Tech",
@@ -1364,22 +1147,6 @@
     "category": 90
    },
    "hint": "2027-01-16"
-  },
-  {
-   "qid": "q-hellopm-dec19",
-   "title": "The HelloPM Meetup: Mumbai Edition",
-   "cat": "UX",
-   "area": "Lower Parel",
-   "src": "Techsnap",
-   "url": "https://techsnap.in/events/the-hellopm-meetup-mumbai-edition-3e4d9696",
-   "access": "open",
-   "why": "Only an aggregator states 19 Dec (2 pm); organiser page could not be found.",
-   "conf": {
-    "date": 60,
-    "place": 85,
-    "category": 90
-   },
-   "hint": "2026-12-19"
   },
   {
    "qid": "q-aws-agents-jan18",
@@ -1544,54 +1311,54 @@
  ],
  "RUNS": [
   {
-   "src": "AllEvents",
-   "what": "AI, data science and entrepreneurship category pages",
-   "found": 11,
+   "src": "dev.events",
+   "what": "Mumbai conference, meetup and AI listing pages",
+   "found": 0,
    "pub": 0,
    "review": 0,
-   "dup": 1,
-   "skip": 10,
-   "note": "Pages loaded but were old stored copies from October; nothing new and dated for Mumbai. Skipped long-running paid courses and a non-Mumbai hackathon; the HRM Summit is outside the focus. Existing AllEvents entries were kept."
+   "dup": 0,
+   "skip": 0,
+   "note": "Pages loaded (stored copies). Listings are almost all online events tagged for Mumbai, with no new in-person Mumbai event; DrupalAsia and WordCamp already published."
   },
   {
-   "src": "dev.events",
-   "what": "Mumbai conference and meetup listing pages",
-   "found": 5,
+   "src": "AllEvents",
+   "what": "AI, data science and entrepreneurship category pages",
+   "found": 0,
    "pub": 0,
    "review": 0,
-   "dup": 2,
-   "skip": 3,
-   "note": "Pages loaded. Conferences list only DrupalAsia and WordCamp (already published); others are outside the 45-day window. The meetups page was online-only events, so skipped."
+   "dup": 0,
+   "skip": 0,
+   "note": "Pages loaded but were stored copies from October 2026, so no fresh listings or re-checks were possible. The technology page was surfaced but not opened."
   },
   {
    "src": "Luma",
-   "what": "Search for Mumbai AI meetups and design events; opened 5 event pages",
-   "found": 5,
+   "what": "Mumbai AI meetup search",
+   "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 5,
-   "note": "Pages loaded but were old or closed events, or showed no date; queue unchanged apart from past items."
+   "skip": 0,
+   "note": "Searched only; surfaced pages were past editions and none gave a new confirmed date. Event pages were not opened, as they usually show no date."
   },
   {
    "src": "hiddenevents",
-   "what": "site search",
+   "what": "Mumbai mirror search",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Not surfaced by search, so not fetched."
+   "note": "Search did not surface the site, so it was skipped."
   },
   {
    "src": "web search",
-   "what": "Mumbai AI meetup January 2026",
+   "what": "Mumbai AI meetup January 2027",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search returned only listing pages and Meetup links (not opened); nothing new confirmed."
+   "note": "Results were Meetup groups (not opened) and past Luma editions; nothing new to publish."
   }
  ],
  "COMMUNITIES": [

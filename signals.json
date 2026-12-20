@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-19T21:51:38+05:30",
+ "REFRESHED": "2026-12-20T21:51:05+05:30",
  "SIGNALS": [
   {
    "id": "2134042719609917524",
@@ -32,6 +32,46 @@
    "summary": "Live video and audio are rolling out in ChatGPT on all paid plans, with a quality upgrade to voice and intelligence."
   },
   {
+   "id": "2133965782585377042",
+   "handle": "Google",
+   "name": "Google",
+   "url": "https://x.com/Google/status/2133965782585377042",
+   "posted": "2026-12-18T22:11:04+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Google rolls out Gemini Helium globally. It matches Hydrogen's top score with over 40% fewer output tokens and runs coding turns up to 2x faster."
+  },
+  {
+   "id": "2133960987606991335",
+   "handle": "OpenAI",
+   "name": "OpenAI",
+   "url": "https://x.com/OpenAI/status/2133960987606991335",
+   "posted": "2026-12-18T21:52:01+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "GPT-Live-1.2 becomes the default voice model in ChatGPT and Codex for paid plans, with live video and screen sharing; Free and Go users get a Quip variant."
+  },
+  {
+   "id": "2133631586675388855",
+   "handle": "TechCrunch",
+   "name": "TechCrunch",
+   "url": "https://x.com/TechCrunch/status/2133631586675388855",
+   "posted": "2026-12-18T00:03:05+05:30",
+   "topic": "Open models",
+   "kind": "Report",
+   "summary": "Reports that Mistral released two smaller open-weight models that rival Chinese competitors on performance and efficiency."
+  },
+  {
+   "id": "2133624240683589660",
+   "handle": "claudeai",
+   "name": "Claude",
+   "url": "https://x.com/claudeai/status/2133624240683589660",
+   "posted": "2026-12-17T23:33:54+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "Claude's desktop app adds quick write: hold a shortcut and speak in almost any app, or have Claude draft a reply. In beta on Free, Pro, Max and Ultra."
+  },
+  {
    "id": "2133613460378243115",
    "handle": "AnthropicAI",
    "name": "Anthropic",
@@ -40,46 +80,6 @@
    "topic": "Research",
    "kind": "Official",
    "summary": "Anthropic says it worked with Claude to produce tens of thousands of candidate discoveries in molecular biology, and is sharing the first several hundred as Claude Conjectures with up to $100m in grants."
-  },
-  {
-   "id": "2133584867233268201",
-   "handle": "MistralAI",
-   "name": "Mistral AI",
-   "url": "https://x.com/MistralAI/status/2133584867233268201",
-   "posted": "2026-12-17T20:57:27+05:30",
-   "topic": "Open models",
-   "kind": "Official",
-   "summary": "Mistral posted torrent links, with no written description, for two downloads named NemoChonk Nano (95BA7B) and NemoChonk Flash (422BA24B)."
-  },
-  {
-   "id": "2133291643482599751",
-   "handle": "GoogleDeepMind",
-   "name": "Google DeepMind",
-   "url": "https://x.com/GoogleDeepMind/status/2133291643482599751",
-   "posted": "2026-12-17T01:32:17+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Google DeepMind introduced Gemini Live Duplex 1, a model that can see, listen and talk at the same time."
-  },
-  {
-   "id": "2133275978743087178",
-   "handle": "ClaudeDevs",
-   "name": "ClaudeDevs",
-   "url": "https://x.com/ClaudeDevs/status/2133275978743087178",
-   "posted": "2026-12-17T00:30:02+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "The Anthropic Rust SDK is in public beta, covering the full Messages API and Claude Managed Agents. Install with cargo add anthropic."
-  },
-  {
-   "id": "2133248476440117552",
-   "handle": "perplexity_ai",
-   "name": "Perplexity",
-   "url": "https://x.com/perplexity_ai/status/2133248476440117552",
-   "posted": "2026-12-16T22:40:45+05:30",
-   "topic": "Open models",
-   "kind": "Official",
-   "summary": "Perplexity released Hydra 1 Flash, an open-weight research model trained with multi-agent RL. It ranks first among open-weight models on Legal Research Bench v2."
   }
  ]
 }
