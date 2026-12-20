@@ -1694,7 +1694,18 @@
             reference image rather than sparse dots.
        ========================================================================= */
     let finaleTextPoints = [];
-    async function buildFinaleTextPoints() {
+    /* Personal greeting from the link: ?name=Sarah adds "& Happy Birthday Sarah".
+       Only letters and spaces are kept, at most 20, so the link can't inject anything.
+       Example: "Sarah<script>" becomes "Sarah"; "   ana   maria " becomes "Ana Maria". */
+    const wishName = (new URLSearchParams(location.search).get('name') || '')
+      .replace(/<[^>]*>/g, '')            // drop anything that looks like a tag
+      .replace(/[^A-Za-z\u00C0-\u024F ]/g, '')
+      .replace(/\s+/g, ' ').trim().slice(0, 20)
+      .replace(/\b\w/g, (ch) => ch.toUpperCase());
+    const isBirthday = wishName.length > 0;
+    if (isBirthday) document.title = 'Happy New Year & Happy Birthday ' + wishName + ' · Water Walk';
+
+    async function buildFinale2027() {
       try {
         await document.fonts.ready;
       } catch (_) { /* proceed with fallback */ }
@@ -1804,6 +1815,93 @@
 
       finaleTextPoints = pts;
     }
+
+    async function buildFinaleBirthday(name) {
+      try {
+        await document.fonts.ready;
+      } catch (_) { /* proceed with fallback */ }
+
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 1120;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      // Draw 3-line stacked calligraphy with a warm stroke + bright white-hot core
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      // Personal version: New Year + Sarah's birthday (1 Jan), five lines
+      const lines = [
+        ['Happy', 150, 140], ['New Year', 160, 330], ['&', 170, 495],
+        ['Happy Birthday', 150, 660], [name, 200, 880]
+      ];
+      const drawScript = (fillStyle, strokeStyle, lineWidth) => {
+        ctx.fillStyle = fillStyle; ctx.strokeStyle = strokeStyle; ctx.lineWidth = lineWidth;
+        for (const [txt, size, y] of lines) {
+          let px = size;
+          ctx.font = px + 'px "Great Vibes", "Brush Script MT", cursive';
+          while (ctx.measureText(txt).width > 900 && px > 60) {   // long name? shrink until it fits
+            px -= 6; ctx.font = px + 'px "Great Vibes", "Brush Script MT", cursive';
+          }
+          ctx.strokeText(txt, 512, y);
+          ctx.fillText(txt, 512, y);
+        }
+      };
+      drawScript('#ffffff', '#ffd76a', 12);   // thicker gold stroke so the script reads clearly
+
+      // Flourishes like the reference card: crest over "Happy", curls beside "&", tail under "Sarah"
+      ctx.strokeStyle = '#ffd76a';
+      ctx.lineWidth = 6;
+      const swashes = [
+        [430, 70, 540, 10, 720, 20, 760, 100],
+        [200, 520, 260, 450, 380, 470, 440, 500],
+        [824, 520, 764, 450, 644, 470, 584, 500],
+        [330, 1000, 470, 1040, 600, 1035, 700, 995]
+      ];
+      for (const [x0, y0, cx1, cy1, cx2, cy2, x1, y1] of swashes) {
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(cx1, cy1, cx2, cy2, x1, y1); ctx.stroke();
+      }
+
+      const img = ctx.getImageData(0, 0, c.width, c.height).data;
+      const pts = [];
+      const step = 3; // High density for continuous glowing gold ribbons
+
+      for (let y = 0; y < c.height; y += step) {
+        for (let x = 0; x < c.width; x += step) {
+          const i = (y * c.width + x) * 4;
+          const alpha = img[i + 3];
+          if (alpha > 95) {
+            const px = ((x / c.width) - 0.5) * 6.8;
+            const py = (0.5 - (y / c.height)) * 7.4;
+            const pz = (Math.random() - 0.5) * 0.10;
+            const isCore = img[i + 2] > 210; // White-hot inner core
+            pts.push({ x: px, y: py, z: pz, kind: isCore ? 0 : 1 });
+
+            // Add a fine mist/aureole of golden glitter sparks hugging the ribbon
+            if (Math.random() < 0.22) {
+              pts.push({
+                x: px + (Math.random() - 0.5) * 0.24,
+                y: py + (Math.random() - 0.5) * 0.24,
+                z: pz + (Math.random() - 0.5) * 0.16,
+                kind: 2 // glitter mist
+              });
+            }
+          }
+        }
+      }
+
+      // A few starburst glints on the flourishes
+      for (const [gx, gy] of [[430, 70], [760, 100], [200, 520], [824, 520], [330, 1000], [700, 995]]) {
+        pts.push({ x: ((gx / c.width) - 0.5) * 6.8, y: (0.5 - (gy / c.height)) * 7.4, z: 0.08, kind: 3 });
+      }
+
+      finaleTextPoints = pts;
+    }
+
+    function buildFinaleTextPoints() { return isBirthday ? buildFinaleBirthday(wishName) : buildFinale2027(); }
     buildFinaleTextPoints();
 
     /* =========================================================================
@@ -1817,7 +1915,7 @@
        ========================================================================= */
     const MAX_SPARKS = 120000;
     // The last 24,000 slots are kept only for the gold 2027 text, so crackers can never erase it
-    const FINALE_SLOTS = 24000;
+    const FINALE_SLOTS = 40000;   // room for the longer 5-line birthday greeting
     const SHELL_SLOTS = MAX_SPARKS - FINALE_SLOTS;
     const sparkGeo = new THREE.BufferGeometry();
 
@@ -2314,7 +2412,7 @@
       const cosY = Math.cos(yaw);
       const sinY = Math.sin(yaw);
 
-      const bannerY = center.y + (state.arShow ? 2.6 : 5.0);
+      const bannerY = center.y + (isBirthday ? (state.arShow ? 3.0 : 4.6) : (state.arShow ? 2.6 : 5.0));
       ui.tiltHint.classList.add('hidden'); state.tiltDismissed = true;
       const flightTime = 0.85;
       const burstTime = nowSec + flightTime;
@@ -2330,7 +2428,7 @@
         const i4 = idx * 4;
 
         // In AR the text is 55% size so it fits a phone screen held upright
-        const k = state.arShow ? 0.55 : 1.0;
+        const k = state.arShow ? 0.55 : (isBirthday ? 0.72 : 1.0);
         const tx = center.x + pt.x * k * cosY + pt.z * sinY;
         const ty = bannerY + pt.y * k;
         const tz = center.z - pt.x * k * sinY + pt.z * cosY;
