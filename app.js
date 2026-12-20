@@ -747,6 +747,11 @@ function photoCredit(k){const c=PHOTO_CREDIT[k];if(!c)return"";
    Display: storiesBlock() shows live stories as a big card (newest) plus small cards on Home
    and Discover. Each also needs img (1280x720 jpg in media/stories/), alt and read. */
 const STORIES=[
+{id:"a-fish-of-many-joints",added:"2026-12-28T12:30:00+05:30",title:"A Fish of Many Joints",board:"BRASS FISH BOT",
+  line:"In Belaguntha, Odisha, Kansari artisans tie brass rings together with wire until a fish bends like a live one. Snake and fish robots are built the same way: many small links, each turning a little.",
+  url:"discover/a-fish-of-many-joints/", img:"media/stories/a-fish-of-many-joints.jpg",
+  alt:"A neon brass fish of close-set rings swimming to the left, its body curving up behind its head, with pink wire pins at the top and bottom of each ring and a dashed line showing the path the head took",
+  read:"6 min read"},
 {id:"the-spot-that-makes-a-drum-sing",added:"2026-12-21T12:30:00+05:30",title:"The Spot That Makes a Drum Sing",board:"TABLA SYAHI",
   line:"Most drums thud. The tabla's black spot, the syahi, loads the skin so its overtones line up like a string's, as C. V. Raman showed in 1920. Engineers now stick small weights on thin skins to block sound.",
   url:"discover/the-spot-that-makes-a-drum-sing/", img:"media/stories/the-spot-that-makes-a-drum-sing.jpg",
