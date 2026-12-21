@@ -1,6 +1,36 @@
 {
- "REFRESHED": "2026-12-20T21:51:05+05:30",
+ "REFRESHED": "2026-12-21T21:51:44+05:30",
  "SIGNALS": [
+  {
+   "id": "2134306078502629389",
+   "handle": "vikasjkn",
+   "name": "Vikas",
+   "url": "https://x.com/vikasjkn/status/2134306078502629389",
+   "posted": "2026-12-19T20:43:17+05:30",
+   "topic": "Tech",
+   "kind": "Report",
+   "summary": "An X user explains why Codex grew fast: OpenAI bundled it into ChatGPT and its desktop app, and Google's Antigravity coding tool reportedly reached 5M weekly users."
+  },
+  {
+   "id": "2134197520230441087",
+   "handle": "rohanpaul_ai",
+   "name": "Rohan Paul",
+   "url": "https://x.com/rohanpaul_ai/status/2134197520230441087",
+   "posted": "2026-12-19T13:31:54+05:30",
+   "topic": "Policy",
+   "kind": "Report",
+   "summary": "Reports say Anthropic's next Claude Opus will block research on LLM pretraining, such as data, tokenizers and scaling, while ordinary coding and non-LLM ML stay allowed."
+  },
+  {
+   "id": "2134107485401235845",
+   "handle": "HuggingPapers",
+   "name": "DailyPapers",
+   "url": "https://x.com/HuggingPapers/status/2134107485401235845",
+   "posted": "2026-12-19T07:34:08+05:30",
+   "topic": "Open models",
+   "kind": "Report",
+   "summary": "NVIDIA released Cascade-3 on Hugging Face: a 30B mixture-of-experts model with 3B active parameters, aimed at agentic coding and reasoning."
+  },
   {
    "id": "2134042719609917524",
    "handle": "MetaforDevs",
@@ -50,36 +80,6 @@
    "topic": "Models",
    "kind": "Official",
    "summary": "GPT-Live-1.2 becomes the default voice model in ChatGPT and Codex for paid plans, with live video and screen sharing; Free and Go users get a Quip variant."
-  },
-  {
-   "id": "2133631586675388855",
-   "handle": "TechCrunch",
-   "name": "TechCrunch",
-   "url": "https://x.com/TechCrunch/status/2133631586675388855",
-   "posted": "2026-12-18T00:03:05+05:30",
-   "topic": "Open models",
-   "kind": "Report",
-   "summary": "Reports that Mistral released two smaller open-weight models that rival Chinese competitors on performance and efficiency."
-  },
-  {
-   "id": "2133624240683589660",
-   "handle": "claudeai",
-   "name": "Claude",
-   "url": "https://x.com/claudeai/status/2133624240683589660",
-   "posted": "2026-12-17T23:33:54+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "Claude's desktop app adds quick write: hold a shortcut and speak in almost any app, or have Claude draft a reply. In beta on Free, Pro, Max and Ultra."
-  },
-  {
-   "id": "2133613460378243115",
-   "handle": "AnthropicAI",
-   "name": "Anthropic",
-   "url": "https://x.com/AnthropicAI/status/2133613460378243115",
-   "posted": "2026-12-17T22:51:04+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "Anthropic says it worked with Claude to produce tens of thousands of candidate discoveries in molecular biology, and is sharing the first several hundred as Claude Conjectures with up to $100m in grants."
   }
  ]
 }

@@ -2445,6 +2445,34 @@
   "desc": "A two-day Web3 conference for builders, founders and investors held just before Devcon in Mumbai. Student passes include workshop access and hackathon eligibility.",
   "firstSeen": "2026-09-30"
  },
+ "inside-founders-office-jan10": {
+  "id": "inside-founders-office-jan10",
+  "title": "Inside the Founder's Office",
+  "cat": "Startup",
+  "tags": [
+   "Founders",
+   "AI",
+   "Workshop"
+  ],
+  "area": "Mumbai",
+  "venue": "Mumbai (exact venue not stated)",
+  "start": "2027-01-10T15:00",
+  "end": "18:00",
+  "fmt": "In person",
+  "price": 999,
+  "priceNote": "Listed at ₹999 with coffee included; seats confirmed after a short conversation",
+  "aud": [
+   "Founder",
+   "Professional",
+   "Student"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/inside-the-founders-office/4700031330737749",
+  "org": "Not named (led by upGrad founder's office)",
+  "access": "approval",
+  "desc": "A three-hour session on how founders make decisions with AI, with a small-team exercise and an AI toolkit to take home.",
+  "firstSeen": "2026-12-22"
+ },
  "jai-hind-esummit-jan15": {
   "id": "jai-hind-esummit-jan15",
   "title": "Jai Hind College E-Summit",
@@ -3250,8 +3278,8 @@
    "Designer",
    "Creator"
   ],
-  "src": "Official event site",
   "url": "https://www.teamlab.art/de/e/nmacc/",
+  "src": "Official event site",
   "org": "Nita Mukesh Ambani Cultural Centre",
   "access": "open",
   "desc": "A group exhibition of immersive works where technology and nature meet, with teamLab among the participating artists.",

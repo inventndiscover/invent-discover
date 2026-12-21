@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-20T22:28:41+05:30",
+ "REFRESHED": "2026-12-21T22:28:49+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -24,198 +24,11 @@
     "Designer",
     "Creator"
    ],
-   "src": "Official event site",
    "url": "https://www.teamlab.art/de/e/nmacc/",
+   "src": "Official event site",
    "org": "Nita Mukesh Ambani Cultural Centre",
    "access": "open",
    "desc": "A group exhibition of immersive works where technology and nature meet, with teamLab among the participating artists."
-  },
-  {
-   "id": "bharat-2-conclave-ai-edition",
-   "title": "BHARAT 2.0 Conclave: AI Edition – Bharat and the Age of Intelligence",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "Conclave",
-    "Awards"
-   ],
-   "area": "Juhu",
-   "venue": "JW Marriott Mumbai Juhu",
-   "start": "2026-12-20T09:00",
-   "end": "17:00",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Ticket price not stated on the listing",
-   "aud": [
-    "Founder",
-    "Professional"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/bharat-20-conclave-ai-edition-bharat-and-the-age-of-intelligence/200031059303609",
-   "org": "Business Viewpoint Magazine",
-   "access": "open",
-   "desc": "A one-day conclave on AI's role in Indian business, with transformation sessions, an innovation showcase, networking and an awards segment."
-  },
-  {
-   "id": "claude-game-house-meetup-dec20",
-   "title": "Mumbai Claude Game House: Meetup",
-   "cat": "Tech",
-   "tags": [
-    "Claude",
-    "Games",
-    "Meetup"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue shown on registration",
-   "start": "2026-12-20T09:00",
-   "end": "12:00",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Price not shown on the listing",
-   "aud": [
-    "Designer",
-    "Developer",
-    "Student"
-   ],
-   "src": "AllEvents",
-   "also": "AllAI",
-   "url": "https://allevents.in/mumbai/mumbai-claude-game-house-meetup/4700031302407142",
-   "org": "Claude Game House Mumbai",
-   "access": "open",
-   "desc": "A morning meetup for people making games with AI tools, with demos and networking."
-  },
-  {
-   "id": "mug-mumbai-mongodb-dec20",
-   "title": "MUG Mumbai: Building Agentic AI Apps with MongoDB",
-   "cat": "AI",
-   "tags": [
-    "MongoDB",
-    "Agentic AI",
-    "Developers"
-   ],
-   "area": "Mumbai",
-   "venue": "ITM Institute of Design and Media",
-   "start": "2026-12-20T10:00",
-   "end": "14:00",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Price not shown on the listing",
-   "aud": [
-    "Developer",
-    "Student"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/mug-mumbai-building-agentic-ai-apps-with-mongodb/4700031244209358",
-   "org": "MongoDB User Group Mumbai",
-   "access": "open",
-   "desc": "A user group session on building agentic AI applications with MongoDB, aimed at developers and students."
-  },
-  {
-   "id": "klaudepod-12-cybersecurity-dec20",
-   "title": "Neuralarc KlaudePod 12: Cybersecurity",
-   "cat": "AI",
-   "tags": [
-    "AI security",
-    "Hands-on",
-    "Community"
-   ],
-   "area": "Oshiwara",
-   "venue": "Grandmama's Cafe, Oshiwara",
-   "start": "2026-12-20T12:00",
-   "end": "14:00",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free",
-   "aud": [
-    "Founder",
-    "Developer"
-   ],
-   "src": "AllEvents",
-   "also": "hiddenevents",
-   "url": "https://allevents.in/mumbai/neuralarc-klaudepod-12-cybersecurity/4700031226718049",
-   "org": "KlaudePod",
-   "access": "approval",
-   "desc": "An in-person session on using AI to find weak spots in your own apps and keeping AI tools and agents safe, with short demos and open building time. Bring a laptop."
-  },
-  {
-   "id": "claude-game-house-build-dec20",
-   "title": "Mumbai Claude Game House: Build Day",
-   "cat": "Tech",
-   "tags": [
-    "Claude",
-    "Games",
-    "Build day"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue shown on registration",
-   "start": "2026-12-20T13:00",
-   "end": "17:00",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Price not shown on the listing",
-   "aud": [
-    "Designer",
-    "Developer",
-    "Student"
-   ],
-   "src": "AllEvents",
-   "also": "AllAI",
-   "url": "https://allevents.in/mumbai/mumbai-claude-game-house-build-day/4700031302409246",
-   "org": "Claude Game House Mumbai",
-   "access": "open",
-   "desc": "An afternoon hands-on session for building small games with AI coding tools."
-  },
-  {
-   "id": "founders-x-investors-pitch-dec20",
-   "title": "The Founders X Investors Pitch",
-   "cat": "Startup",
-   "tags": [
-    "Pitching",
-    "Investors",
-    "Founders"
-   ],
-   "area": "Vile Parle West",
-   "venue": "AIC-NMIMS Incubation Centre",
-   "start": "2026-12-20T16:00",
-   "end": "20:00",
-   "fmt": "Offline",
-   "price": 699,
-   "priceNote": "INR 699 to 14,999 depending on pass",
-   "aud": [
-    "Founder",
-    "Investor"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/the-founders-x-investors-pitch-20th-december-2026-mumbai-tickets/80001751362980",
-   "org": "Founders X Investors",
-   "access": "open",
-   "desc": "An evening where early-stage founders pitch to investors, with passes for attendees and for pitching startups."
-  },
-  {
-   "id": "founders-investors-mixer-dec20",
-   "title": "Founders & Investors Mixer (Mumbai)",
-   "cat": "Startup",
-   "tags": [
-    "Networking",
-    "AI startups",
-    "Investors"
-   ],
-   "area": "Bandra West",
-   "venue": "Cafe in Bandra West (address shared after approval)",
-   "start": "2026-12-20T17:00",
-   "end": "20:00",
-   "fmt": "In person",
-   "price": 0,
-   "priceNote": "Free entry; food and drinks paid separately",
-   "aud": [
-    "Founder",
-    "Developer"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/founders-and-investors-mixer-mumbai/4700031282048433",
-   "org": "PATHSDATA",
-   "access": "approval",
-   "desc": "A small, pitch-free evening for up to 20 AI startup founders, tech leads and investors, with open discussion on what investors look for."
   },
   {
    "id": "iitb-generative-ai-dec22",
@@ -534,6 +347,33 @@
    "org": "Enterprise AI Roundtable",
    "access": "open",
    "desc": "A one-hour roundtable on how companies are putting AI to work."
+  },
+  {
+   "id": "inside-founders-office-jan10",
+   "title": "Inside the Founder's Office",
+   "cat": "Startup",
+   "tags": [
+    "Founders",
+    "AI",
+    "Workshop"
+   ],
+   "area": "Mumbai",
+   "venue": "Mumbai (exact venue not stated)",
+   "start": "2027-01-10T15:00",
+   "end": "18:00",
+   "fmt": "In person",
+   "price": 999,
+   "priceNote": "Listed at ₹999 with coffee included; seats confirmed after a short conversation",
+   "aud": [
+    "Founder",
+    "Professional",
+    "Student"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/inside-the-founders-office/4700031330737749",
+   "org": "Not named (led by upGrad founder's office)",
+   "access": "approval",
+   "desc": "A three-hour session on how founders make decisions with AI, with a small-team exercise and an AI toolkit to take home."
   },
   {
    "id": "mumbai-gallery-weekend-2027",
@@ -1069,22 +909,6 @@
    }
   },
   {
-   "qid": "q-build-codex-dec13",
-   "title": "Build with Codex – Mumbai",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "Techsnap",
-   "url": "https://techsnap.in/events/build-with-codex-mumbai-9ef26abb",
-   "access": "open",
-   "why": "Aggregator now says 20 Dec (earlier 13 Dec); no organiser page found.",
-   "hint": "2026-12-20",
-   "conf": {
-    "date": 50,
-    "place": 50,
-    "category": 85
-   }
-  },
-  {
    "qid": "q-realms-xr-hackathon",
    "title": "Realms 2.0: National XR Hackathon",
    "cat": "XR",
@@ -1115,22 +939,6 @@
     "category": 98
    },
    "hint": "2027-02-23"
-  },
-  {
-   "qid": "q-stripe-navimumbai-dec20",
-   "title": "Stripe Community Navi Mumbai launch: Building software in the age of AI",
-   "cat": "Tech",
-   "area": "Navi Mumbai",
-   "src": "Techsnap",
-   "url": "https://techsnap.in/events/stripe-community-navi-mumbai-launch-building-software-in-the-age-of-ai-a4ace6ff",
-   "access": "open",
-   "why": "Only an aggregator states 20 Dec (11 am); not on the Stripe Community events page.",
-   "conf": {
-    "date": 45,
-    "place": 40,
-    "category": 90
-   },
-   "hint": "2026-12-20"
   },
   {
    "qid": "q-elastic-ai-jan16",
@@ -1291,64 +1099,48 @@
     "category": 95
    },
    "hint": "2027-01-09"
-  },
-  {
-   "qid": "q-paytm-ai-hackathon-dec20",
-   "title": "Paytm Build for India AI Hackathon, Mumbai",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "Techsnap",
-   "url": "https://techsnap.in/hackathons/paytm-build-for-india-ai-hackathon-mumbai-1ba7c5fe",
-   "access": "approval",
-   "why": "Only an aggregator states 20 Dec; venue not given.",
-   "conf": {
-    "date": 50,
-    "place": 20,
-    "category": 95
-   },
-   "hint": "2026-12-20"
   }
  ],
  "RUNS": [
   {
-   "src": "dev.events",
-   "what": "Mumbai conference, meetup and AI listing pages",
-   "found": 0,
+   "src": "Luma",
+   "what": "Luma Mumbai AI meetup search and event pages",
+   "found": 3,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 0,
-   "note": "Pages loaded (stored copies). Listings are almost all online events tagged for Mumbai, with no new in-person Mumbai event; DrupalAsia and WordCamp already published."
+   "skip": 3,
+   "note": "Search results returned; the pages loaded as stored copies but were past (Dec 2025), dateless or closed/invite-only. Queue items unchanged."
   },
   {
    "src": "AllEvents",
-   "what": "AI, data science and entrepreneurship category pages",
-   "found": 0,
-   "pub": 0,
+   "what": "AI and data-science category pages plus one event page",
+   "found": 26,
+   "pub": 1,
    "review": 0,
-   "dup": 0,
-   "skip": 0,
-   "note": "Pages loaded but were stored copies from October 2026, so no fresh listings or re-checks were possible. The technology page was surfaced but not opened."
+   "dup": 12,
+   "skip": 13,
+   "note": "Pages loaded (data-science page was an old stored copy). Added Inside the Founder's Office; the rest were already published or off-topic or out of range."
   },
   {
-   "src": "Luma",
-   "what": "Mumbai AI meetup search",
-   "found": 0,
+   "src": "dev.events",
+   "what": "Mumbai conference and meetup listing pages",
+   "found": 11,
    "pub": 0,
    "review": 0,
-   "dup": 0,
-   "skip": 0,
-   "note": "Searched only; surfaced pages were past editions and none gave a new confirmed date. Event pages were not opened, as they usually show no date."
+   "dup": 2,
+   "skip": 9,
+   "note": "Pages loaded. Meetups are online events tagged Mumbai; DrupalAsia and WordCamp already published; later conferences are beyond 45 days."
   },
   {
    "src": "hiddenevents",
-   "what": "Mumbai mirror search",
+   "what": "hiddenevents.online Mumbai",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search did not surface the site, so it was skipped."
+   "note": "Search did not surface the site, so it was not opened."
   },
   {
    "src": "web search",
@@ -1358,7 +1150,7 @@
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Results were Meetup groups (not opened) and past Luma editions; nothing new to publish."
+   "note": "Search returned only Meetup, Luma and dev.events pages already covered; Meetup not opened."
   }
  ],
  "COMMUNITIES": [
