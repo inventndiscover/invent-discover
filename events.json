@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-21T22:28:49+05:30",
+ "REFRESHED": "2026-12-22T22:28:43+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -825,7 +825,7 @@
    "src": "Internshala",
    "url": "https://internshala.com/competitions/mumbai-builds-2027-hackathon/",
    "access": "open",
-   "why": "Student hackathon with finale 7 Feb 2027, beyond the 45-day window; the page shows inconsistent open/closed status.",
+   "why": "Official Internshala page gives finale 7 Feb 2027 (registration to 12 Jan) for Mumbai-region college students, but a Closed badge conflicts with the open deadline.",
    "conf": {
     "date": 60,
     "place": 60,
@@ -1103,54 +1103,54 @@
  ],
  "RUNS": [
   {
-   "src": "Luma",
-   "what": "Luma Mumbai AI meetup search and event pages",
-   "found": 3,
+   "src": "dev.events",
+   "what": "Mumbai conference and meetup listings",
+   "found": 4,
    "pub": 0,
    "review": 0,
-   "dup": 0,
-   "skip": 3,
-   "note": "Search results returned; the pages loaded as stored copies but were past (Dec 2025), dateless or closed/invite-only. Queue items unchanged."
+   "dup": 4,
+   "skip": 0,
+   "note": "Pages loaded (stored copies). Conferences page shows DrupalAsia, WordCamp Mumbai and Digital Transformation Summit; first two already published, the third is a generic summit and was skipped. The meetups page lists only online events."
   },
   {
    "src": "AllEvents",
-   "what": "AI and data-science category pages plus one event page",
-   "found": 26,
-   "pub": 1,
-   "review": 0,
-   "dup": 12,
-   "skip": 13,
-   "note": "Pages loaded (data-science page was an old stored copy). Added Inside the Founder's Office; the rest were already published or off-topic or out of range."
-  },
-  {
-   "src": "dev.events",
-   "what": "Mumbai conference and meetup listing pages",
-   "found": 11,
+   "what": "AI and data-science category pages",
+   "found": 28,
    "pub": 0,
    "review": 0,
    "dup": 2,
-   "skip": 9,
-   "note": "Pages loaded. Meetups are online events tagged Mumbai; DrupalAsia and WordCamp already published; later conferences are beyond 45 days."
+   "skip": 26,
+   "note": "Pages loaded but they are stored copies from October and early November 2026. Nothing new in range apart from HRM Summit Mumbai 2027, which is not on topic and was skipped."
+  },
+  {
+   "src": "Luma",
+   "what": "luma.com/mumbai and event pages",
+   "found": 20,
+   "pub": 0,
+   "review": 0,
+   "dup": 0,
+   "skip": 20,
+   "note": "Listing loaded but is a stored October copy with no dates; the Luma pages show no dates. Existing queue items stay in the queue."
   },
   {
    "src": "hiddenevents",
-   "what": "hiddenevents.online Mumbai",
+   "what": "Mumbai mirror",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search did not surface the site, so it was not opened."
+   "note": "Search did not surface any hiddenevents.online page, so it was not opened."
   },
   {
    "src": "web search",
-   "what": "Mumbai AI meetup January 2027",
-   "found": 0,
+   "what": "AI, hackathon, design, UX and XR searches",
+   "found": 4,
    "pub": 0,
-   "review": 0,
+   "review": 1,
    "dup": 0,
-   "skip": 0,
-   "note": "Search returned only Meetup, Luma and dev.events pages already covered; Meetup not opened."
+   "skip": 3,
+   "note": "Internshala Mumbai Builds 2027 page loaded and gave the finale date 7 Feb 2027, but the registration badge conflicts, so it stays in the queue with a hint. Other results were past events. Meetup pages not opened."
   }
  ],
  "COMMUNITIES": [
