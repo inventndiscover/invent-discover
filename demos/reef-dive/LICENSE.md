@@ -17,5 +17,6 @@
 - Staghorn Coral by PixForge: https://sketchfab.com/3d-models/staghorn-coral-ede640745c16457a9345ef1fa9e8d4d4
 - Barrel Sponge - Xestospongia testudinaria by jordanmakesmaps: https://sketchfab.com/3d-models/barrel-sponge-xestospongia-testudinaria-6e42a8bd6a5245a3a3fe6a1248045e4d
 - Fan Coral Med by Valery.Li: https://sketchfab.com/3d-models/fan-coral-med-f438cf7717284f9ea70b8fbff89dc836
+- Coral Model (table coral) by EBrinker: https://sketchfab.com/3d-models/coral-model-5a30f8638a2141abb289477d25f00ed1 (texture repainted)
 
 The reef floor, the wall, the anemones, the water, light and sounds are made in code for this demo (own work). Educational demo. Made for learning and research, not for commercial use.
