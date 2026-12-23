@@ -1,15 +1,35 @@
 {
- "REFRESHED": "2026-12-21T21:51:44+05:30",
+ "REFRESHED": "2026-12-23T21:52:28+05:30",
  "SIGNALS": [
   {
-   "id": "2134306078502629389",
-   "handle": "vikasjkn",
-   "name": "Vikas",
-   "url": "https://x.com/vikasjkn/status/2134306078502629389",
-   "posted": "2026-12-19T20:43:17+05:30",
-   "topic": "Tech",
-   "kind": "Report",
-   "summary": "An X user explains why Codex grew fast: OpenAI bundled it into ChatGPT and its desktop app, and Google's Antigravity coding tool reportedly reached 5M weekly users."
+   "id": "2135145199773073510",
+   "handle": "claudeai",
+   "name": "Claude",
+   "url": "https://x.com/claudeai/status/2135145199773073510",
+   "posted": "2026-12-22T04:17:39+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Claude shared a side-by-side of Opus 5.5 and Opus 5.6 given the same prompt: a dinosaur in a forest, made in 3D software."
+  },
+  {
+   "id": "2135138004805030288",
+   "handle": "github",
+   "name": "GitHub",
+   "url": "https://x.com/github/status/2135138004805030288",
+   "posted": "2026-12-22T03:49:03+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "GitHub made Claude Opus 5.6 and Sonnet 5.6 generally available in Copilot. It describes Opus 5.6 as built for agentic coding, long-running tasks and complex knowledge work."
+  },
+  {
+   "id": "2135097194029949001",
+   "handle": "claudeai",
+   "name": "Claude",
+   "url": "https://x.com/claudeai/status/2135097194029949001",
+   "posted": "2026-12-22T01:06:53+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "Claude says Opus 5.6 is much better than Opus 5.5 at simulations and visualizations, showing one built with code that zooms from a redwood forest down to atoms."
   },
   {
    "id": "2134197520230441087",
@@ -20,16 +40,6 @@
    "topic": "Policy",
    "kind": "Report",
    "summary": "Reports say Anthropic's next Claude Opus will block research on LLM pretraining, such as data, tokenizers and scaling, while ordinary coding and non-LLM ML stay allowed."
-  },
-  {
-   "id": "2134107485401235845",
-   "handle": "HuggingPapers",
-   "name": "DailyPapers",
-   "url": "https://x.com/HuggingPapers/status/2134107485401235845",
-   "posted": "2026-12-19T07:34:08+05:30",
-   "topic": "Open models",
-   "kind": "Report",
-   "summary": "NVIDIA released Cascade-3 on Hugging Face: a 30B mixture-of-experts model with 3B active parameters, aimed at agentic coding and reasoning."
   },
   {
    "id": "2134042719609917524",
@@ -52,16 +62,6 @@
    "summary": "OpenAI shared early findings on human oversight of AI-assisted research, noting it can be hard to tell which choices Codex made."
   },
   {
-   "id": "2134009075126161575",
-   "handle": "thsottiaux",
-   "name": "Tibo",
-   "url": "https://x.com/thsottiaux/status/2134009075126161575",
-   "posted": "2026-12-19T01:03:06+05:30",
-   "topic": "AI",
-   "kind": "Official",
-   "summary": "Live video and audio are rolling out in ChatGPT on all paid plans, with a quality upgrade to voice and intelligence."
-  },
-  {
    "id": "2133965782585377042",
    "handle": "Google",
    "name": "Google",
@@ -80,6 +80,16 @@
    "topic": "Models",
    "kind": "Official",
    "summary": "GPT-Live-1.2 becomes the default voice model in ChatGPT and Codex for paid plans, with live video and screen sharing; Free and Go users get a Quip variant."
+  },
+  {
+   "id": "2133623342573949182",
+   "handle": "GeminiApp",
+   "name": "Google Gemini",
+   "url": "https://x.com/GeminiApp/status/2133623342573949182",
+   "posted": "2026-12-17T23:30:20+05:30",
+   "topic": "AI",
+   "kind": "Official",
+   "summary": "The Gemini app team shared a few real examples of how the new Gemini agent helped them stay on top of their own work."
   }
  ]
 }
