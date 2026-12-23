@@ -691,6 +691,60 @@
   "desc": "A LegalTech gathering for founders, IP professionals, corporate leaders and lawyers.",
   "firstSeen": "2026-09-28"
  },
+ "codex-build-hours-dec27": {
+  "cat": "AI",
+  "area": "Mumbai",
+  "venue": "Venue to be revealed to approved attendees",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free",
+  "aud": [
+   "Developer",
+   "Student",
+   "Founder"
+  ],
+  "src": "AllEvents",
+  "org": "Codex Ambassador Mayank Raj (community event, not official OpenAI)",
+  "access": "approval",
+  "id": "codex-build-hours-dec27",
+  "title": "Codex Community Build Hours: Mumbai",
+  "tags": [
+   "Codex",
+   "AI coding"
+  ],
+  "start": "2026-12-27T14:00",
+  "end": "18:00",
+  "url": "https://allevents.in/mumbai/codex-community-build-hours-mumbai/4700031349751336",
+  "desc": "An in-person afternoon of building with the Codex coding agent, with a walkthrough, hands-on time and short lightning demos. Each attendee needs individual approval; bring a laptop.",
+  "firstSeen": "2026-12-24"
+ },
+ "codex-hackathon-jan3": {
+  "cat": "AI",
+  "area": "Mumbai",
+  "venue": "Venue to be revealed to approved attendees",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free",
+  "aud": [
+   "Developer",
+   "Student",
+   "Founder"
+  ],
+  "src": "AllEvents",
+  "org": "Codex Ambassador Mayank Raj (community event, not official OpenAI)",
+  "access": "approval",
+  "id": "codex-hackathon-jan3",
+  "title": "Codex Community Hackathon: Mumbai",
+  "tags": [
+   "Codex",
+   "Hackathon"
+  ],
+  "start": "2027-01-03T10:00",
+  "end": "16:00",
+  "url": "https://allevents.in/mumbai/codex-community-hackathon-mumbai/4700031349756208",
+  "desc": "A one-day community hackathon where solo builders or teams of up to three make a working project with the Codex coding agent. Beginners get a guided walkthrough first; each member must register and be approved.",
+  "firstSeen": "2026-12-24"
+ },
  "deeptech-builders-bombay": {
   "id": "deeptech-builders-bombay",
   "title": "DeepTech Builders of Bombay",
@@ -2556,6 +2610,32 @@
   "access": "open",
   "desc": "A community meetup on Databricks Lakebase, a serverless Postgres service, with a live demo, use cases such as AI agent memory, Q&A and networking.",
   "firstSeen": "2026-12-10"
+ },
+ "lenny-newsletter-meetup-jan24": {
+  "id": "lenny-newsletter-meetup-jan24",
+  "title": "Lenny's Newsletter Meetup in Mumbai",
+  "cat": "Startup",
+  "tags": [
+   "Product",
+   "Founders"
+  ],
+  "area": "Mumbai",
+  "venue": "Venue shown on registration",
+  "start": "2027-01-24",
+  "end": null,
+  "timeNote": "Time shown inconsistently on the listing; check the page",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free entry; drinks sponsored by Higgsfield",
+  "aud": [
+   "Founder"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/lennys-newsletter-meetup-in-mumbai-with-free-drinks-courtesy-of-higgsfield/4700031342645813",
+  "org": "Lenny's Newsletter community (Ranjit K. Nair, Sreejit)",
+  "access": "open",
+  "desc": "A networking evening for experienced tech and product leaders and established founders to discuss product and growth.",
+  "firstSeen": "2026-12-24"
  },
  "lunch-and-learn-meta": {
   "id": "lunch-and-learn-meta",

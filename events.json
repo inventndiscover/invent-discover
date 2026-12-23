@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-22T22:28:43+05:30",
+ "REFRESHED": "2026-12-23T22:28:45+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -29,58 +29,6 @@
    "org": "Nita Mukesh Ambani Cultural Centre",
    "access": "open",
    "desc": "A group exhibition of immersive works where technology and nature meet, with teamLab among the participating artists."
-  },
-  {
-   "id": "iitb-generative-ai-dec22",
-   "title": "Generative AI: 1-Day Workshop at IIT Bombay",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "LLM",
-    "RAG"
-   ],
-   "area": "Powai",
-   "venue": "IIT Bombay",
-   "start": "2026-12-22T10:00",
-   "end": "18:00",
-   "fmt": "Offline",
-   "price": 1500,
-   "priceNote": "From ₹1,500; ages 15+",
-   "aud": [
-    "Student",
-    "Developer",
-    "Professional"
-   ],
-   "src": "District",
-   "url": "https://www.district.in/events/generative-ai-1-day-workshop-at-iit-bombay-dec22-2026-buy-tickets",
-   "org": "District workshop listing",
-   "access": "open",
-   "desc": "Covers language models, prompting, retrieval-augmented generation and building LLM apps."
-  },
-  {
-   "id": "iitb-claude-nontech-dec22",
-   "title": "Claude AI for Non-Tech: 1-Day Workshop at IIT Bombay",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "No-code"
-   ],
-   "area": "Powai",
-   "venue": "IIT Bombay",
-   "start": "2026-12-22T10:00",
-   "end": "18:00",
-   "fmt": "Offline",
-   "price": 1500,
-   "priceNote": "From ₹1,500; ages 15+",
-   "aud": [
-    "Professional",
-    "Student"
-   ],
-   "src": "District",
-   "url": "https://www.district.in/events/claude-ai-for-non-tech-1-day-workshop-at-iit-bombay-dec22-2026-buy-tickets",
-   "org": "District workshop listing",
-   "access": "open",
-   "desc": "A no-coding, hands-on introduction to using Claude for everyday work."
   },
   {
    "id": "iitb-iot-robotics-ros-dec22",
@@ -241,32 +189,6 @@
    "org": "Global Startups Club",
    "access": "open",
    "desc": "An afternoon networking meetup where founders, small-business owners and consultants introduce their work and look for collaborations."
-  },
-  {
-   "id": "ai-agents-build-circle-dec27",
-   "title": "AI Agents Build Circle (Mumbai)",
-   "cat": "AI",
-   "tags": [
-    "AI agents",
-    "Build circle"
-   ],
-   "area": "Mumbai",
-   "venue": "Venue shown on registration",
-   "start": "2026-12-27T18:30",
-   "end": "20:30",
-   "fmt": "Offline",
-   "price": null,
-   "priceNote": "Price not shown on the listing",
-   "aud": [
-    "Developer",
-    "Founder",
-    "Student"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/ai-agents-build-circle-mumbai/4700031150854432",
-   "org": "AI Agents Build Circle",
-   "access": "open",
-   "desc": "An evening hands-on circle where builders work on AI agent projects together."
   },
   {
    "id": "webathon-3-mhsscoe-2027",
@@ -649,6 +571,83 @@
    "org": "WordPress Mumbai",
    "access": "open",
    "desc": "A community conference for WordPress developers, designers and site owners."
+  },
+  {
+   "cat": "AI",
+   "area": "Mumbai",
+   "venue": "Venue to be revealed to approved attendees",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free",
+   "aud": [
+    "Developer",
+    "Student",
+    "Founder"
+   ],
+   "src": "AllEvents",
+   "org": "Codex Ambassador Mayank Raj (community event, not official OpenAI)",
+   "access": "approval",
+   "id": "codex-build-hours-dec27",
+   "title": "Codex Community Build Hours: Mumbai",
+   "tags": [
+    "Codex",
+    "AI coding"
+   ],
+   "start": "2026-12-27T14:00",
+   "end": "18:00",
+   "url": "https://allevents.in/mumbai/codex-community-build-hours-mumbai/4700031349751336",
+   "desc": "An in-person afternoon of building with the Codex coding agent, with a walkthrough, hands-on time and short lightning demos. Each attendee needs individual approval; bring a laptop."
+  },
+  {
+   "cat": "AI",
+   "area": "Mumbai",
+   "venue": "Venue to be revealed to approved attendees",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free",
+   "aud": [
+    "Developer",
+    "Student",
+    "Founder"
+   ],
+   "src": "AllEvents",
+   "org": "Codex Ambassador Mayank Raj (community event, not official OpenAI)",
+   "access": "approval",
+   "id": "codex-hackathon-jan3",
+   "title": "Codex Community Hackathon: Mumbai",
+   "tags": [
+    "Codex",
+    "Hackathon"
+   ],
+   "start": "2027-01-03T10:00",
+   "end": "16:00",
+   "url": "https://allevents.in/mumbai/codex-community-hackathon-mumbai/4700031349756208",
+   "desc": "A one-day community hackathon where solo builders or teams of up to three make a working project with the Codex coding agent. Beginners get a guided walkthrough first; each member must register and be approved."
+  },
+  {
+   "id": "lenny-newsletter-meetup-jan24",
+   "title": "Lenny's Newsletter Meetup in Mumbai",
+   "cat": "Startup",
+   "tags": [
+    "Product",
+    "Founders"
+   ],
+   "area": "Mumbai",
+   "venue": "Venue shown on registration",
+   "start": "2027-01-24",
+   "end": null,
+   "timeNote": "Time shown inconsistently on the listing; check the page",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free entry; drinks sponsored by Higgsfield",
+   "aud": [
+    "Founder"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/lennys-newsletter-meetup-in-mumbai-with-free-drinks-courtesy-of-higgsfield/4700031342645813",
+   "org": "Lenny's Newsletter community (Ranjit K. Nair, Sreejit)",
+   "access": "open",
+   "desc": "A networking evening for experienced tech and product leaders and established founders to discuss product and growth."
   }
  ],
  "QUEUE_RAW": [
@@ -1099,6 +1098,22 @@
     "category": 95
    },
    "hint": "2027-01-09"
+  },
+  {
+   "qid": "q-ai-agents-build-circle-dec27",
+   "title": "AI Agents Build Circle (Mumbai)",
+   "cat": "AI",
+   "area": "Mumbai",
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/ai-agents-build-circle-mumbai/4700031150854432",
+   "access": "open",
+   "why": "Page says it is a proposed event that goes ahead only once a host and venue are confirmed.",
+   "conf": {
+    "date": 60,
+    "place": 20,
+    "category": 95
+   },
+   "hint": "2026-12-27"
   }
  ],
  "RUNS": [
@@ -1108,29 +1123,29 @@
    "found": 4,
    "pub": 0,
    "review": 0,
-   "dup": 4,
-   "skip": 0,
-   "note": "Pages loaded (stored copies). Conferences page shows DrupalAsia, WordCamp Mumbai and Digital Transformation Summit; first two already published, the third is a generic summit and was skipped. The meetups page lists only online events."
+   "dup": 2,
+   "skip": 2,
+   "note": "Pages loaded (stored copy from 23 Dec). Conferences page shows DrupalAsia and WordCamp (already published); meetups page lists only online events, skipped."
   },
   {
    "src": "AllEvents",
-   "what": "AI and data-science category pages",
-   "found": 28,
-   "pub": 0,
-   "review": 0,
-   "dup": 2,
-   "skip": 26,
-   "note": "Pages loaded but they are stored copies from October and early November 2026. Nothing new in range apart from HRM Summit Mumbai 2027, which is not on topic and was skipped."
+   "what": "AI, data-science and entrepreneurship category pages",
+   "found": 18,
+   "pub": 3,
+   "review": 1,
+   "dup": 5,
+   "skip": 9,
+   "note": "AI page loaded with fresh data; data-science and entrepreneurship pages were old stored copies with nothing in range. Added two Codex community events and Lenny's meetup; AI Agents Build Circle moved to the queue because the page calls it unconfirmed. Super Intelligence Creators Circle skipped (online, date unclear)."
   },
   {
    "src": "Luma",
-   "what": "luma.com/mumbai and event pages",
-   "found": 20,
+   "what": "Luma Mumbai AI meetup search",
+   "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 20,
-   "note": "Listing loaded but is a stored October copy with no dates; the Luma pages show no dates. Existing queue items stay in the queue."
+   "skip": 0,
+   "note": "Search surfaced Luma pages but they were not opened this run; queue items unchanged."
   },
   {
    "src": "hiddenevents",
@@ -1140,17 +1155,17 @@
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search did not surface any hiddenevents.online page, so it was not opened."
+   "note": "Not surfaced by search, not opened."
   },
   {
    "src": "web search",
-   "what": "AI, hackathon, design, UX and XR searches",
-   "found": 4,
+   "what": "Mumbai AI meetup January 2027",
+   "found": 0,
    "pub": 0,
-   "review": 1,
+   "review": 0,
    "dup": 0,
-   "skip": 3,
-   "note": "Internshala Mumbai Builds 2027 page loaded and gave the finale date 7 Feb 2027, but the registration badge conflicts, so it stays in the queue with a hint. Other results were past events. Meetup pages not opened."
+   "skip": 0,
+   "note": "Results were Meetup and older Luma pages; Meetup not opened."
   }
  ],
  "COMMUNITIES": [
@@ -1544,6 +1559,28 @@
    ],
    "area": "Mumbai",
    "url": "https://dev.events/conferences/word-camp-mumbai-2027-n4icatdr"
+  },
+  {
+   "id": "codex-community-mumbai",
+   "name": "Codex Community Mumbai",
+   "org": "Codex Ambassador Mayank Raj (community event, not official OpenAI)",
+   "focus": "Community-run Codex build events in Mumbai led by a Codex Ambassador.",
+   "cats": [
+    "AI"
+   ],
+   "area": "Mumbai",
+   "url": "https://allevents.in/mumbai/codex-community-hackathon-mumbai/4700031349756208"
+  },
+  {
+   "id": "lenny-newsletter-mumbai",
+   "name": "Lenny's Newsletter Mumbai",
+   "org": "Lenny's Newsletter community (Ranjit K. Nair, Sreejit)",
+   "focus": "Meetups for tech and product leaders and founders from Lenny's Newsletter readers.",
+   "cats": [
+    "Startup"
+   ],
+   "area": "Mumbai",
+   "url": "https://allevents.in/mumbai/lennys-newsletter-meetup-in-mumbai-with-free-drinks-courtesy-of-higgsfield/4700031342645813"
   }
  ]
 }
