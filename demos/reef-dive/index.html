@@ -70,7 +70,7 @@ footer{width:100%;padding:5px 14px calc(5px + env(safe-area-inset-bottom));font-
 </div>
 <div id="err"></div>
 <div id="notice" role="dialog" aria-modal="true" aria-labelledby="nh"><div id="card">
-  <h1 id="nh">Notice before you begin</h1><p class="bt">Build 23 Dec 2026 (c)</p>
+  <h1 id="nh">Notice before you begin</h1><p class="bt">Build 23 Dec 2026 (d)</p>
   <p><b>A made-up place.</b> This reef is a fictional digital creation. It is not a real dive site, and it is not dive training.</p>
   <p><b>Motion.</b> Swimming around in VR can cause dizziness or nausea. Use a clear space, take breaks, and stop if you feel unwell.</p>
   <p><b>Moving light.</b> Rippling sunlight patterns move across the reef all the time. If moving light patterns make you unwell, please do not use this demo. The Light rays button turns off the beams in the water, but the patterns stay.</p>
@@ -2555,7 +2555,7 @@ REEF_DATA.solids = REEF_DATA.solids.filter(b=>!/^Wall/.test(b.label));
 const getFloorY=REEF_DATA.getFloorY, getWallX=REEF_DATA.getWallX, getCrestX=REEF_DATA.getWallCrestX;
 // ---- the wall, made real: Gemini's smooth cliff sheet is replaced by a finer one with cracks, grooves and rough rock,
 // and the face is dressed with plate corals, sponges, sea fans and soft corals, the way real reef walls look.
-let rough=()=>0; const WALL_SPONGES=[], TABLE_PLATES=[];
+let rough=()=>0; const WALL_SPONGES=[], TABLE_PLATES=[], LEATHER=[];
 { const R=REEF, nv0=R.P.length/3, on=new Uint8Array(nv0);
   // the reef-top grid ends exactly on the cliff edge; rounding put a few of its edge points just past the edge, where the floor is 34 m down,
   // which drew thin blades hanging under the ledge. Those points are put back on the edge.
@@ -2563,7 +2563,7 @@ let rough=()=>0; const WALL_SPONGES=[], TABLE_PLATES=[];
   for(let i=0;i<nv0;i++) if(R.M[i]===13){ const x=R.P[i*3],y=R.P[i*3+1],z=R.P[i*3+2]; if(Math.abs(x-getWallX(z,y))<1e-3||Math.abs(x-getCrestX(z))<1e-3) on[i]=1; }
   // Gemini's coral heads, staghorns, sponges and rocks are replaced by real scanned models (section 2b); their triangles are left out here
   const FLOOR_V=91*91, scanned=m=>m===2||m===4||m===5||m===11||m===10||m===8||m===9||m===7||m===3;   // 3 = Gemini's table corals (flat paper sheets), rebuilt below   // 7 = Gemini soft corals (looked like cages), 8,9 = giant clams: removed   // 10 = Gemini's stiff anemones, rebuilt below
-  const keep=[]; for(let i=0;i<R.I.length;i+=3){ const a=R.I[i],b=R.I[i+1],c=R.I[i+2], m=R.M[a]; if(on[a]&&on[b]&&on[c]) continue; if(scanned(m)) continue; if(m===1&&a>=FLOOR_V) continue; keep.push(a,b,c); }
+  const keep=[]; for(let i=0;i<R.I.length;i+=3){ const a=R.I[i],b=R.I[i+1],c=R.I[i+2], m=R.M[a]; if(on[a]&&on[b]&&on[c]) continue; if(a>=FLOOR_V&&scanned(m)) continue;   /* only Gemini's objects, never the sea floor itself */ if(m===1&&a>=FLOOR_V) continue; keep.push(a,b,c); }
   const P=Array.from(R.P), Nn=Array.from(R.N), Mm=Array.from(R.M), Ss=Array.from(R.S), I=keep, rnd=mulberry(9091);
   const vh=(x,y)=>{ const s=Math.sin(x*127.1+y*311.7)*43758.5453; return s-Math.floor(s); };
   const vn=(x,y)=>{ const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy); return (vh(xi,yi)*(1-u)+vh(xi+1,yi)*u)*(1-v)+(vh(xi,yi+1)*(1-u)+vh(xi+1,yi+1)*u)*v; };
@@ -2623,6 +2623,19 @@ let rough=()=>0; const WALL_SPONGES=[], TABLE_PLATES=[];
     const y1=fy+tc.stemH+.04; stalk(tc.x,y1,tc.z,tc.radius,fy); TABLE_PLATES.push([tc.x,y1-.12,tc.z,tc.radius,r()*6.28]);
     if(tc.tiers>1){ const R2=tc.radius*(.5+.15*r()), a=r()*6.28, o=tc.radius*.25, x2=tc.x+Math.cos(a)*o, z2=tc.z+Math.sin(a)*o, y2=y1+.20+.08*r(); stalk(x2,y2,z2,R2,y1-.02); TABLE_PLATES.push([x2,y2-.10,z2,R2,r()*6.28]); }
     add(pos,idx,3,0); }
+  // leather corals (Sarcophyton), soft corals common on Indian Ocean reefs: a thick smooth trunk and a fleshy cap whose
+  // edge folds up and down in waves (more folds the bigger it gets). Mat 14 gives the tan skin with tiny polyp dots.
+  { const r=mulberry(4242), L=REEF_DATA._layout;
+    for(let i=0;i<L.softs.length;i+=2){ const s0=L.softs[i], a0=r()*6.28, x=s0.x+Math.cos(a0)*.9, z=s0.z+Math.sin(a0)*.9;
+      if(Math.abs(x)>21||Math.abs(z)>21) continue; const fy=getFloorY(x,z)-.03, R=.30+.22*r(), H=.20+.12*r(), folds=5+Math.floor(r()*4), amp=.07+.07*r(), ph=r()*6.28;
+      const pos=[], idx=[], sw=[]; tube(pos,idx,[[x,fy,z],[x,fy+H*.55,z],[x,fy+H,z]],[R*.55,R*.46,R*.55],14,.02,sw);
+      const NR=7, NS=56, v0=pos.length/3, cy=fy+H;
+      for(const side of [0,1]) for(let k=0;k<=NR;k++){ const f=k/NR; for(let j=0;j<NS;j++){ const a=j/NS*6.2832, rr=R*f+R*.07*Math.sin(3*a+ph)*f, wave=amp*f*f*Math.sin(folds*a+ph);
+        const th=(.08-.04*f)*(side?1:0); pos.push(x+Math.cos(a)*rr, cy+.05*(1-f*f)+wave-th-.05*f*f, z+Math.sin(a)*rr); sw.push(.25*f); } }
+      const sO=(NR+1)*NS;
+      for(const side of [0,1]) for(let k=0;k<NR;k++) for(let j=0;j<NS;j++){ const a=v0+side*sO+k*NS+j, b=v0+side*sO+k*NS+(j+1)%NS, c=a+NS, d=b+NS; if(side) idx.push(a,c,b,b,c,d); else idx.push(a,b,c,b,d,c); }
+      for(let j=0;j<NS;j++){ const a=v0+NR*NS+j, b=v0+NR*NS+(j+1)%NS; idx.push(a,a+sO,b,b,a+sO,b+sO); }
+      add(pos,idx,14,v=>sw[v]); LEATHER.push([x,cy+.1,z]); } }
   // sea anemones (rebuilt): a short column with a flared oral disc, and soft, round-tipped tentacles that
   // rise and then droop outwards in a curl, like a magnificent anemone (the clownfish host)
   for(const an of REEF_DATA._layout.anemones){ const pos=[], idx=[], sw=[], r=mulberry(Math.floor(an.seed*1000)+77), y0=getFloorY(an.x,an.z)-.03;
@@ -2722,7 +2735,49 @@ async function loadDecor(id){ if(DECOR_LO[id]){ await loadModel(DECOR_LO[id],DEC
   await loadDecorHi(id); }
 async function loadDecorHi(id){ await loadModel(id,DECOR[id].length); const M=models[id], d=new Float32Array(DECOR[id].flat()); M.data.set(d); M.n=DECOR[id].length; M.decor=true;
   gl.bindBuffer(gl.ARRAY_BUFFER,M.ib); gl.bufferSubData(gl.ARRAY_BUFFER,0,d); }
-const creditsReady=Promise.all([...[...new Set(Object.values(DRAW))].map(id=>loadModel(id)),...Object.keys(DECOR).map(loadDecor)]).then(()=>{ shadowKey='';
+// ---------------------------------------------------------------- 2c. pulsing Xenia, a soft coral whose feathery polyps open and close about once a second
+// The colony (7 stalks, each topped by a polyp with 8 feathery tentacles) is built here in code. Like the fish, its movement is
+// recorded into a texture: 16 frames of one pulse, which the graphics card plays in a loop (each colony at its own phase).
+const XENIA=[];
+function buildXenia(){ const F=16, r=mulberry(99), stalks=[], uv=[], idx=[], frames=[...Array(F)].map(()=>[]), norms=[...Array(F)].map(()=>[]);
+  for(let s=0;s<11;s++){ const a=s===0?0:(s-1)/10*6.2832+r()*.5, d=s===0?0:.025+.02*r(); stalks.push({bx:Math.cos(a)*d*.5,bz:Math.sin(a)*d*.5,tx:Math.cos(a)*d*1.5,tz:Math.sin(a)*d*1.5,h:.045+.03*r(),ph:r()}); }   // short, thick stalks packed together
+  const quads=[]; // every piece is a list of points per frame; ribbons for tentacles, tubes for stalks
+  const addVert=(u,v)=>{ uv.push(u,v); return uv.length/2-1; };
+  for(const st of stalks){ const NS=6, NY=4, base=uv.length/2;
+    for(let k=0;k<=NY;k++) for(let j=0;j<NS;j++) addVert(.05+.4*j/(NS-1),k/NY);
+    for(let k=0;k<NY;k++) for(let j=0;j<NS;j++){ const a=base+k*NS+j, b=base+k*NS+(j+1)%NS; idx.push(a,b,a+NS,b,b+NS,a+NS); }
+    quads.push({type:'stalk',st,base,NS,NY});
+    for(let t=0;t<8;t++){ const TB=uv.length/2; for(let k=0;k<=4;k++){ addVert(.55,k/4); addVert(.95,k/4); }
+      for(let k=0;k<4;k++){ const a=TB+k*2; idx.push(a,a+1,a+2,a+1,a+3,a+2); }
+      quads.push({type:'tent',st,t,base:TB}); } }
+  for(let f=0;f<F;f++){ const P=frames[f], N=norms[f];
+    for(const q of quads){ const st=q.st, open=(()=>{ const x=((f/F+st.ph)%1); return x<.35?Math.sin(x/.35*Math.PI/2):Math.cos((x-.35)/.65*Math.PI/2); })();   // opens quickly, closes slowly
+      const top=[st.tx,st.h,st.tz];
+      if(q.type==='stalk'){ for(let k=0;k<=q.NY;k++){ const y=k/q.NY, cx=st.bx+(st.tx-st.bx)*y, cz=st.bz+(st.tz-st.bz)*y, rr=.009+.003*y; for(let j=0;j<q.NS;j++){ const a=j/q.NS*6.2832; P.push(cx+Math.cos(a)*rr,y*st.h,cz+Math.sin(a)*rr); N.push(Math.cos(a),0,Math.sin(a)); } } }
+      else { const ang=q.t/8*6.2832+st.ph, dir=[Math.cos(ang),0,Math.sin(ang)], side=[-dir[2],0,dir[0]], tilt=(.18+1.25*open);   // tentacle lean from the vertical: closed 10°, open ~80°
+        for(let k=0;k<=4;k++){ const s=k/4*.038, curl=tilt+.35*k/4*open, ox=Math.sin(curl)*s, oy=Math.cos(curl)*s, w=.007*(1-.45*k/4);
+          const c=[top[0]+dir[0]*ox, top[1]+oy, top[2]+dir[2]*ox], nrm=[dir[0]*Math.cos(curl)*-1,Math.sin(curl),dir[2]*Math.cos(curl)*-1];
+          P.push(c[0]-side[0]*w,c[1],c[2]-side[2]*w, c[0]+side[0]*w,c[1],c[2]+side[2]*w); N.push(...nrm,...nrm); } } } }
+  const n=uv.length/2, W=Math.min(n,2048), rows=Math.ceil(n/W), posA=new Uint16Array(W*rows*F*4), nrmA=new Int8Array(W*rows*F*4);
+  const h=(v)=>{ const f32=new Float32Array([v]), u=new Uint32Array(f32.buffer)[0], sgn=(u>>16)&0x8000, e=((u>>23)&255)-112, m=u&0x7fffff; return e<=0?sgn:e>=31?sgn|0x7c00:sgn|(e<<10)|(m>>13); };
+  for(let f=0;f<F;f++) for(let i=0;i<n;i++){ const o=((f*rows)*W+i)*4; for(let c=0;c<3;c++){ posA[o+c]=h(frames[f][i*3+c]); nrmA[o+c]=Math.round(clamp(norms[f][i*3+c],-1,1)*127); } posA[o+3]=h(1); }
+  // feather texture: left part the smooth stalk, right part the tentacle with its row of side branches (pinnules)
+  const cv=document.createElement('canvas'); cv.width=256; cv.height=128; const c=cv.getContext('2d'); c.fillStyle='#d8cbdc'; c.fillRect(0,0,128,128);
+  c.strokeStyle='#efe6f2'; c.lineCap='round'; c.lineWidth=7; c.beginPath(); c.moveTo(192,0); c.lineTo(192,128); c.stroke(); c.lineWidth=4;
+  for(let y=6;y<124;y+=9){ c.beginPath(); c.moveTo(192,y); c.lineTo(140,y+10); c.moveTo(192,y); c.lineTo(244,y+10); c.stroke(); }
+  const ct=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,ct); gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,cv); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  const tex=(arr,fmt,type,ifmt)=>{ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texStorage2D(gl.TEXTURE_2D,1,ifmt,W,rows*F); gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,W,rows*F,fmt,type,arr); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST); return t; };
+  const posT=tex(posA,gl.RGBA,gl.HALF_FLOAT,gl.RGBA16F), nrmT=tex(nrmA,gl.RGBA,gl.BYTE,gl.RGBA8_SNORM);
+  const count=XENIA.length, ib=gl.createBuffer(), data=new Float32Array(Math.max(1,count)*20); XENIA.forEach((m,i)=>data.set(m,i*20)); gl.bindBuffer(gl.ARRAY_BUFFER,ib); gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+  const vao=gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(uv),gl.STATIC_DRAW); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2,2,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,ib); for(let k=0;k<5;k++){ gl.enableVertexAttribArray(4+k); gl.vertexAttribPointer(4+k,4,gl.FLOAT,false,80,k*16); gl.vertexAttribDivisor(4+k,1); }
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW); gl.bindVertexArray(null);
+  models.xenia={F,prims:[{W,rows,n,ni:idx.length,i32:false,vao,posT,nrmT,cTex:ct,nTex:flatN,color:[1,1,1],rough:.5,metal:0,alpha:.5}],ib,data,n:count,len:.2,decor:true,k:1,rate:.9,size:[.3,.2,.3]}; }
+{ const r=mulberry(515), L=REEF_DATA._layout;
+  const put=(x,y,z,k)=>{ const a=r()*6.28, c=Math.cos(a), s2=Math.sin(a); XENIA.push([c*k,0,-s2*k,0, 0,k,0,0, s2*k,0,c*k,0, x,y,z,1, r()*6.2832,1,1,1]); };
+  DECOR.d_rock.forEach(m=>{ const k=1.6+r()*.8; put(m[12]+(r()-.5)*.3,m[13]+Math.hypot(m[4],m[5],m[6])*.16,m[14]+(r()-.5)*.3,k); });   // on top of the reef rocks
+  for(let i=1;i<L.softs.length;i+=2){ const s0=L.softs[i], a=r()*6.28, x=s0.x+Math.cos(a)*.7, z=s0.z+Math.sin(a)*.7; for(let j=0;j<3;j++){ const dx=(r()-.5)*.35, dz=(r()-.5)*.35; put(x+dx,getFloorY(x+dx,z+dz)-.01,z+dz,1.4+r()*.8); } } }
+const creditsReady=Promise.all([Promise.resolve().then(buildXenia),...[...new Set(Object.values(DRAW))].map(id=>loadModel(id)),...Object.keys(DECOR).map(loadDecor)]).then(()=>{ shadowKey='';
   const seen=new Set(), list=[]; for(const id in models){ const c=models[id].credit; if(!c||!c.source||seen.has(c.source)) continue; seen.add(c.source); list.push(c); }
   const el=document.getElementById('credits'); if(el) el.innerHTML='3D models: '+list.map(c=>`<a href="${c.source}" target="_blank" rel="noopener">${(c.title||'').replace(/[<>]/g,'')}</a> by ${(c.author||'').replace(/\s*\(.*$/,'').replace(/[<>]/g,'')} (${(c.license||'').split(' ')[0]})`).join(' · ')+'. Reef, wall and sounds made in code.';
 });
@@ -2765,6 +2820,8 @@ const SURF=(()=>{ let s=SURFACE_GLSL; const cut=(a,b,rep)=>{ const i=s.indexOf(a
   // table coral colour: living Acropora is olive-brown with paler, creamy growing tips (Gemini's was pale pink-grey)
   s=s.replace('mix(vec3(0.46, 0.31, 0.26), vec3(0.62, 0.46, 0.36), rf_fbm3(p * 3.5))','mix(vec3(0.33, 0.27, 0.15), vec3(0.47, 0.39, 0.22), rf_fbm3(p * 3.5))')
      .replace('albedo = mix(baseCol, vec3(0.84, 0.77, 0.72), smoothstep(0.45, 0.85, 1.0 - abs(n.y)) * 0.65);','albedo = mix(baseCol, vec3(0.78, 0.72, 0.56), smoothstep(0.45, 0.85, 1.0 - abs(n.y)) * 0.45);');
+  // material 14: leather coral, smooth tan-olive skin dotted with tiny pale polyps
+  s=s.replace('  } else if (id == 8) {','  } else if (id == 14) {\n    vec2 pol = rf_voronoi3(p * 70.0);\n    albedo = mix(vec3(0.52, 0.47, 0.30), vec3(0.66, 0.60, 0.42), rf_fbm3(p * 3.0));\n    albedo = mix(albedo, vec3(0.80, 0.78, 0.62), smoothstep(0.10, 0.03, pol.x) * 0.6);\n    rough = 0.55;\n  } else if (id == 8) {');
   return s; })();
 
 // ---------------------------------------------------------------- 4. sunlight patterns (caustics): a network of bright lines, as the waves focus the sun
@@ -2883,19 +2940,20 @@ void main(){ vec3 Vd=uCam-vW; float d=length(Vd); vec3 V=Vd/d;
   vec3 Ng=normalize(cross(dFdx(vW),dFdy(vW))); if(dot(Ng,V)<0.) Ng=-Ng;
   vec3 N=normalize(vN); if(dot(N,Ng)<0.) N=-N;                 // a few of Gemini's faces point inward: light them from the side we see
   vec3 alb; float rough, metal; surface(vM,vW,N,alb,rough,metal);
-  if(vM<1.5){ vec3 a2; float r2,m2; surface(0.,vW,N,a2,r2,m2); float k=smoothstep(.25,.75,vSand+(rf_noise3(vW*1.7)-.5)*.5); alb=mix(alb,a2,k); rough=mix(rough,r2,k); }   // sand and rock blend smoothly instead of in triangles
+  if(vM<1.5){ surface(1.,vW,N,alb,rough,metal); vec3 a2; float r2,m2; surface(0.,vW,N,a2,r2,m2);   /* the floor: always mix floor rock and sand by the smooth vSand, never by the per-triangle material */
+    float k=smoothstep(.3,.7,vSand+(rf_noise3(vW*1.3)-.5)*.8+(rf_noise3(vW*4.1)-.5)*.35);   /* two sizes of noise, so the sand edge wanders instead of following the triangles */ alb=mix(alb,a2,k); rough=mix(rough,r2,k); }   // sand and rock blend smoothly instead of in triangles
   N=surfaceNormalPerturb(vM,vW,N); if(dot(N,V)<0.) N=normalize(N+V*(.01-dot(N,V)));
   float px=length(fwidth(vW));
   float sh=mix(.28,1.,shadowAt(vW,Ng));
   vec3 col=uwShade(alb,rough,metal,vW,N,V,sh,px);
   o=vec4(uwFog(col,uCam,-V,d),1.); }`;
-const MODEL_VS=`uniform mat4 uVPr; uniform vec3 uCam; uniform highp sampler2D uPosT; uniform mediump sampler2D uNrmT; uniform int uF, uW, uRows; uniform float uK, uLen, uBend;
+const MODEL_VS=`uniform mat4 uVPr; uniform vec3 uCam; uniform highp sampler2D uPosT; uniform mediump sampler2D uNrmT; uniform int uF, uW, uRows; uniform float uK, uLen, uBend, uT, uRate;
 layout(location=2) in vec2 aUV;
 layout(location=4) in vec4 i0; layout(location=5) in vec4 i1; layout(location=6) in vec4 i2; layout(location=7) in vec4 i3; layout(location=8) in vec4 iD;
 out vec3 vW; out vec3 vL; out vec3 vN; out vec2 vUV; flat out vec4 vD;
 void main(){ int id=gl_VertexID;
   // where this point is in the recorded swim: two neighbouring frames, blended
-  float ff=fract(iD.x/6.2831853*uK)*float(uF); int f0=int(ff)%uF, f1=(f0+1)%uF; float w=uF>1?fract(ff):0.;
+  float ff=fract(iD.x/6.2831853*uK+uT*uRate)*float(uF); int f0=int(ff)%uF, f1=(f0+1)%uF; float w=uF>1?fract(ff):0.;
   ivec2 t0=ivec2(id%uW,id/uW+f0*uRows), t1=ivec2(id%uW,id/uW+f1*uRows);
   vec3 p=mix(texelFetch(uPosT,t0,0).xyz,texelFetch(uPosT,t1,0).xyz,w), n=normalize(mix(texelFetch(uNrmT,t0,0).xyz,texelFetch(uNrmT,t1,0).xyz,w)+1e-5);
   if(uBend>0.){ float ax=clamp((uLen*.5-p.z)/uLen,0.,1.); float a=iD.y*uBend*uLen*2.2; p.x+=sin(iD.x-ax*4.2)*a*ax*ax; n.x-=cos(iD.x-ax*4.2)*a*ax*1.5/uLen; n=normalize(n); }   // a still fish bends its body as it swims
@@ -2915,7 +2973,7 @@ void main(){ vec4 c=texture(uCol,vUV); if(uAlpha>0.&&c.a<uAlpha) discard;
   vec3 col=uwShade(alb,uRough,uMetal,vW,N,V,sh,px);
   o=vec4(uwFog(col,uCam,-V,d),1.); }`;
 function drawModels(VPr){ uwU(P_model.use()).m('uVPr',VPr).tex('uShadow',shadowTex).m('uShadowVP',shadowVP);
-  for(const id in models){ const M=models[id]; if(!M.n) continue; P_model.i('uF',M.F).f('uK',M.k||0).f('uLen',M.len).f('uBend',M.bend||0).f('uOcto',id==='octo2'?1:0).f('uDecor',M.decor?1:0).f('uMTint',...(M.tint||[1,1,1]));
+  for(const id in models){ const M=models[id]; if(!M.n) continue; P_model.i('uF',M.F).f('uK',M.k||0).f('uLen',M.len).f('uBend',M.bend||0).f('uOcto',id==='octo2'?1:0).f('uDecor',M.decor?1:0).f('uMTint',...(M.tint||[1,1,1])).f('uRate',M.rate||0).f('uT',simT);
     for(const p of M.prims){ P_model.use().tex('uCaus',caus.tex).tex('uShadow',shadowTex); P_model.i('uW',p.W).i('uRows',p.rows).tex('uPosT',p.posT).tex('uNrmT',p.nrmT).tex('uCol',p.cTex).tex('uNrm',p.nTex).f('uNmap',p.nmap?1:0)
       .f('uTint',...p.color).f('uRough',clamp(p.rough,.3,.85)).f('uMetal',Math.min(p.metal,.2)).f('uAlpha',p.alpha||0);
       gl.bindVertexArray(p.vao); gl.drawElementsInstanced(gl.TRIANGLES,p.ni,p.i32?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0,M.n); } } }
@@ -3292,6 +3350,8 @@ const FACTS={
  d_stag:{n:'Staghorn coral',s:'Acropora',f:['Among the fastest-growing corals: its branches can grow 10 cm or more a year.','The branches give small fish a place to hide.','Very sensitive to warm water: it is one of the first corals to bleach.']},
  d_sponge:{n:'Barrel sponge',s:'Xestospongia testudinaria',f:['A sponge is an animal with no organs: it pumps water through its body and filters out food.','A big one can filter thousands of litres of water a day.','The largest barrel sponges are thought to be hundreds of years old.']},
  d_table:{n:'Table coral',s:'Acropora',f:['Grows as a flat plate on a short stalk, so it catches as much sunlight as possible.','Its top is a carpet of short upward branches.','A favourite shelter for fish, which hide underneath.']},
+ leather:{n:'Leather coral',s:'Sarcophyton',f:['A soft coral with a thick, rubbery body and no stony skeleton.']},
+ xenia:{n:'Pulsing Xenia',s:'Xenia',f:['Its feathery polyps open and close all day; scientists are still studying why.']},
  d_fan:{n:'Sea whips',s:'Gorgonian soft corals',f:['Soft corals with a bendy skeleton made of protein, not stone.','They hold their branches across the current to catch drifting plankton.','Their polyps have eight feathery tentacles.']},
  anem:{n:'Sea anemone',s:'Actiniaria',f:['A relative of corals and jellyfish, but without a hard skeleton.','Its tentacles carry stinging cells that catch small prey.','Some, like this one, host clownfish among their tentacles.']}
 };
@@ -3314,8 +3374,10 @@ function updateInfo(dt){
     if(info.on&&!above.on){
       for(const sp of LIFE.species){ const id=DRAW[sp.id]; if(!FACTS[id]) continue; for(let i=0;i<sp.count;i++){ const m=sp.matrices; test(id,m[i*16+12],m[i*16+13],m[i*16+14],{sp,i}); } }
       for(const id in DECOR) for(const m of DECOR[id]){ const top=m[13]+Math.hypot(m[4],m[5],m[6])*.75+.15; test(id,m[12],top,m[14],{p:[m[12],top,m[14]]}); }
+      for(const q of LEATHER) test('leather',q[0],q[1],q[2],{p:q});
+      for(const m of XENIA){ const y=m[13]+.25*m[5]; test('xenia',m[12],y,m[14],{p:[m[12],y,m[14]]}); }
       for(const a of REEF_DATA._layout.anemones){ const y=getFloorY(a.x,a.z)+LIFT.anem; test('anem',a.x,y,a.z,{p:[a.x,y,a.z]}); } }
-    const w=k=>k.d*(k.id[0]==='d'?1.6:1);   // animals and the anemone win over corals when there are more than 3
+    const w=k=>k.d*(k.id[0]==='d'||k.id==='leather'||k.id==='xenia'?1.6:1);   // animals and the anemone win over corals when there are more than 3
     info.pick=Object.values(cand).sort((a,b)=>w(a)-w(b)).slice(0,3); }
   // keep a card per picked thing; a card whose thing moved on fades out, then frees its picture
   for(const k of info.pick){ const key=k.id+':'+(k.sp?k.sp.id+k.i:k.p.join(',')); let c=info.cards[key]; if(!c){ c=info.cards[key]={id:k.id,ref:k,a:0,pos:anchorOf(k),tex:cardTex(k.id)}; } c.live=true; }
@@ -3336,7 +3398,7 @@ function drawCards(VPr,pos){ const keys=Object.keys(info.cards); if(!keys.length
   gl.disable(gl.BLEND); }
 // ================================================================ START
 setSea(S.sea); applyS(); refreshLabels(); cam.pos=[me.x,me.y,me.z]; updateUW(cam.pos);
-window.rig={models,info,updateInfo,FACTS,S,E,me,cam,above,xr,menu,VP,MI,audio,REEF_DATA,LIFE,REEF,get UW(){return UW;},get W(){return W;},get simT(){return simT;},reefTris:reefGL.tris,get lifeTris(){return lifeTris;},solveSwim,inRock,
+window.rig={models,info,LEATHER,XENIA,updateInfo,FACTS,S,E,me,cam,above,xr,menu,VP,MI,audio,REEF_DATA,LIFE,REEF,get UW(){return UW;},get W(){return W;},get simT(){return simT;},reefTris:reefGL.tris,get lifeTris(){return lifeTris;},solveSwim,inRock,
   set(o){ Object.assign(S,o); setSea(S.sea); applyS(); refreshLabels(); }, pose(p,t,fov){ if(!p){ camFix=null; return; } const l=look(p,t); camFix={pos:p,yaw:l.yaw,pitch:l.pitch,fov:(fov||60)*Math.PI/180}; },
   plan(on){ planOn=!!on; }, bias(b){ expBias=b; }, step(n,dt){ for(let i=0;i<n;i++) screenFrame(dt); gl.finish(); }};
 creditsReady.then(()=>{ if(!TEST) requestAnimationFrame(loop); else window.ready=true; }).catch(e=>{ const el=document.getElementById('err'); el.style.display='grid'; el.textContent='Could not load the sea life: '+e.message; });
