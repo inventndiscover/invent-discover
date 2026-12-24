@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-23T22:28:45+05:30",
+ "REFRESHED": "2026-12-24T22:28:38+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -29,139 +29,6 @@
    "org": "Nita Mukesh Ambani Cultural Centre",
    "access": "open",
    "desc": "A group exhibition of immersive works where technology and nature meet, with teamLab among the participating artists."
-  },
-  {
-   "id": "iitb-iot-robotics-ros-dec22",
-   "title": "IoT, Robotics and ROS: 2-Day Workshop at IIT Bombay",
-   "cat": "Tech",
-   "tags": [
-    "Robotics",
-    "IoT",
-    "Computer vision"
-   ],
-   "area": "Powai",
-   "venue": "IIT Bombay",
-   "start": "2026-12-22T10:00",
-   "end": "17:00",
-   "fmt": "Offline",
-   "price": 2800,
-   "priceNote": "From ₹2,800",
-   "aud": [
-    "Student",
-    "Developer",
-    "Professional"
-   ],
-   "src": "District",
-   "url": "https://www.district.in/events/iotroboticsros-2-days-workshop-at-iit-bombay-dec22-2026-buy-tickets",
-   "org": "District workshop listing",
-   "access": "open",
-   "desc": "Hands-on electronics, robot assembly, computer vision and ROS, ending in a robot project.",
-   "endDate": "2026-12-23"
-  },
-  {
-   "id": "iitb-genai-agentic-2day-dec22",
-   "title": "Mastering Generative and Agentic AI: 2-Day Workshop at IIT Bombay",
-   "cat": "AI",
-   "tags": [
-    "Generative AI",
-    "Agents",
-    "Workshop"
-   ],
-   "start": "2026-12-22T10:00",
-   "endDate": "2026-12-23",
-   "end": "17:00",
-   "price": 2800,
-   "priceNote": "From ₹2,800; ages 15+",
-   "url": "https://www.district.in/events/mastering-generative-agentic-ai-2-days-workshop-at-iit-bombay-dec22-2026-buy-tickets",
-   "desc": "A two-day paid workshop on generative and agentic AI; basic Python is recommended.",
-   "area": "Powai, Mumbai",
-   "venue": "IIT Bombay",
-   "fmt": "Offline",
-   "aud": [
-    "Student",
-    "Developer"
-   ],
-   "src": "District",
-   "org": "District workshop listing",
-   "access": "open"
-  },
-  {
-   "id": "iitb-ai-filmmaking-dec22",
-   "title": "AI in Film and Video Making: 2-Day Workshop at IIT Bombay",
-   "cat": "AI",
-   "tags": [
-    "AI",
-    "film",
-    "creative tech"
-   ],
-   "start": "2026-12-22T10:00",
-   "end": "17:00",
-   "price": 2800,
-   "priceNote": "From ₹2,800",
-   "url": "https://www.district.in/events/ai-in-filmvideo-making-2-days-workshop-at-iit-bombay-dec22-2026-buy-tickets",
-   "desc": "A hands-on workshop on using AI tools across pre-production, production and post-production of films. Entry is for ages 15 and above.",
-   "area": "Powai, Mumbai",
-   "venue": "IIT Bombay",
-   "fmt": "Offline",
-   "aud": [
-    "Student",
-    "Developer"
-   ],
-   "src": "District",
-   "org": "District workshop listing",
-   "access": "open",
-   "endDate": "2026-12-23"
-  },
-  {
-   "id": "iitb-agentic-workflow-dec23",
-   "title": "Agentic AI and Workflow Automation: 1-Day Workshop at IIT Bombay",
-   "cat": "AI",
-   "tags": [
-    "Agents",
-    "Automation",
-    "Workshop"
-   ],
-   "start": "2026-12-23T10:00",
-   "end": "18:00",
-   "price": 1500,
-   "priceNote": "From ₹1,500; ages 16+",
-   "url": "https://www.district.in/events/agentic-ai-workflow-automation-1-day-workshop-at-iit-bombay-dec23-2026-buy-tickets",
-   "desc": "A one-day paid workshop on building AI agents and automated workflows; Python and LLM basics help.",
-   "area": "Powai, Mumbai",
-   "venue": "IIT Bombay",
-   "fmt": "Offline",
-   "aud": [
-    "Student",
-    "Developer"
-   ],
-   "src": "District",
-   "org": "District workshop listing",
-   "access": "open"
-  },
-  {
-   "id": "edtech-founders-mixer-dec23",
-   "title": "EdTech Founders Mixer (Mumbai)",
-   "cat": "Startup",
-   "tags": [
-    "EdTech",
-    "Founders",
-    "Mixer"
-   ],
-   "area": "Andheri East",
-   "venue": "Oshiwara area (exact venue shared after approval)",
-   "start": "2026-12-23T16:00",
-   "end": "19:00",
-   "fmt": "Offline",
-   "price": 800,
-   "priceNote": "₹800, paid after approval; fees may apply",
-   "aud": [
-    "Founder"
-   ],
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/edtech-founders-mixer-mumbai-tickets/80002647278725",
-   "org": "Entrepreneurs Arch",
-   "access": "approval",
-   "desc": "An application-based small mixer for founders and investors in education technology and skilling."
   },
   {
    "id": "global-startups-club-dec26",
@@ -648,6 +515,32 @@
    "org": "Lenny's Newsletter community (Ranjit K. Nair, Sreejit)",
    "access": "open",
    "desc": "A networking evening for experienced tech and product leaders and established founders to discuss product and growth."
+  },
+  {
+   "id": "mumbai-builds-2027-finale-feb7",
+   "title": "Mumbai Builds 2027 Hackathon: Offline Finale",
+   "cat": "Education",
+   "tags": [
+    "Hackathon",
+    "Students",
+    "Builders"
+   ],
+   "area": "Mumbai",
+   "venue": "Mumbai (venue shared with finalists)",
+   "start": "2027-02-07T08:00",
+   "end": "18:00",
+   "fmt": "Hybrid",
+   "price": 0,
+   "priceNote": "Free; registration and Round 1 submission by 12 Jan 2027",
+   "aud": [
+    "Student",
+    "Developer"
+   ],
+   "src": "Internshala",
+   "url": "https://internshala.com/competitions/mumbai-builds-2027-hackathon/",
+   "org": "Mumbai Builds (Internshala Competitions)",
+   "access": "approval",
+   "desc": "A hybrid hackathon for undergraduate students from colleges in Mumbai, Thane, Palghar and Raigad, ending in a one-day offline finale. Teams of four can be inter-college and need a college ID at the finale."
   }
  ],
  "QUEUE_RAW": [
@@ -815,22 +708,6 @@
     "place": 20,
     "category": 70
    }
-  },
-  {
-   "qid": "q-mumbai-builds-2027",
-   "title": "Mumbai Builds 2027 Hackathon (Internshala)",
-   "cat": "Education",
-   "area": "Mumbai",
-   "src": "Internshala",
-   "url": "https://internshala.com/competitions/mumbai-builds-2027-hackathon/",
-   "access": "open",
-   "why": "Official Internshala page gives finale 7 Feb 2027 (registration to 12 Jan) for Mumbai-region college students, but a Closed badge conflicts with the open deadline.",
-   "conf": {
-    "date": 60,
-    "place": 60,
-    "category": 90
-   },
-   "hint": "2027-02-07"
   },
   {
    "qid": "q-tcg-climate-mixer",
@@ -1107,7 +984,7 @@
    "src": "AllEvents",
    "url": "https://allevents.in/mumbai/ai-agents-build-circle-mumbai/4700031150854432",
    "access": "open",
-   "why": "Page says it is a proposed event that goes ahead only once a host and venue are confirmed.",
+   "why": "Page gives 27 Dec 2026, 6:30-8:30 pm IST but calls it a proposed event with no host or venue yet.",
    "conf": {
     "date": 60,
     "place": 20,
@@ -1120,32 +997,32 @@
   {
    "src": "dev.events",
    "what": "Mumbai conference and meetup listings",
-   "found": 4,
+   "found": 5,
    "pub": 0,
    "review": 0,
    "dup": 2,
-   "skip": 2,
-   "note": "Pages loaded (stored copy from 23 Dec). Conferences page shows DrupalAsia and WordCamp (already published); meetups page lists only online events, skipped."
+   "skip": 3,
+   "note": "Pages loaded (stored copy from 23-24 Dec). Conferences page shows DrupalAsia and WordCamp (already published); the meetup pages list only online, non-Mumbai events, skipped."
   },
   {
    "src": "AllEvents",
    "what": "AI, data-science and entrepreneurship category pages",
-   "found": 18,
-   "pub": 3,
-   "review": 1,
-   "dup": 5,
-   "skip": 9,
-   "note": "AI page loaded with fresh data; data-science and entrepreneurship pages were old stored copies with nothing in range. Added two Codex community events and Lenny's meetup; AI Agents Build Circle moved to the queue because the page calls it unconfirmed. Super Intelligence Creators Circle skipped (online, date unclear)."
+   "found": 26,
+   "pub": 0,
+   "review": 0,
+   "dup": 7,
+   "skip": 19,
+   "note": "AI page loaded with fresh data; data-science and entrepreneurship pages were old October stored copies with nothing in range. Nothing new to publish; skipped trade expos, data-centre summits beyond the window, a finance webinar, a corporate awards event and The Future of Human History (general talk). AI Agents Build Circle stays queued (proposed, no host or venue)."
   },
   {
    "src": "Luma",
-   "what": "Luma Mumbai AI meetup search",
-   "found": 0,
+   "what": "Luma Mumbai AI meetup and design searches",
+   "found": 2,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 0,
-   "note": "Search surfaced Luma pages but they were not opened this run; queue items unchanged."
+   "skip": 2,
+   "note": "Pages loaded but were stale or past: Mumbai Meets AI (Dec 2025) and XR Creator Hackathon meetup (Jan 2025) are past. Design search returned no Luma pages. Queue items unchanged (dates not shown)."
   },
   {
    "src": "hiddenevents",
@@ -1159,13 +1036,13 @@
   },
   {
    "src": "web search",
-   "what": "Mumbai AI meetup January 2027",
-   "found": 0,
-   "pub": 0,
+   "what": "Mumbai hackathons and XR searches",
+   "found": 3,
+   "pub": 1,
    "review": 0,
    "dup": 0,
-   "skip": 0,
-   "note": "Results were Meetup and older Luma pages; Meetup not opened."
+   "skip": 2,
+   "note": "Internshala pages loaded. Mumbai Builds 2027 finale (7 Feb 2027) confirmed on its own page and moved from the queue to published; MCW Innovation Challenge skipped (proposal deadline passed, postgraduate/institution-nominated). Techsnap page was refused (not on allowlist); Meetup not opened."
   }
  ],
  "COMMUNITIES": [

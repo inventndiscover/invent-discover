@@ -1,6 +1,36 @@
 {
- "REFRESHED": "2026-12-23T21:52:28+05:30",
+ "REFRESHED": "2026-12-24T21:52:23+05:30",
  "SIGNALS": [
+  {
+   "id": "2135841878721589325",
+   "handle": "sama",
+   "name": "Sam Altman",
+   "url": "https://x.com/sama/status/2135841878721589325",
+   "posted": "2026-12-24T02:26:00+05:30",
+   "topic": "Policy",
+   "kind": "Official",
+   "summary": "Altman says AI is now smarter than people in some important ways and needs the federal government's attention, and that OpenAI's safety commitment does not depend on regulation."
+  },
+  {
+   "id": "2135411826674254040",
+   "handle": "MistralAI",
+   "name": "Mistral AI",
+   "url": "https://x.com/MistralAI/status/2135411826674254040",
+   "posted": "2026-12-22T21:57:08+05:30",
+   "topic": "Open models",
+   "kind": "Official",
+   "summary": "Mistral says its Mistral 5 Flash and Nano models are open-weight, so researchers can download them from Hugging Face and run them on academic hardware."
+  },
+  {
+   "id": "2135405145169047564",
+   "handle": "Figure_robot",
+   "name": "Figure",
+   "url": "https://x.com/Figure_robot/status/2135405145169047564",
+   "posted": "2026-12-22T21:30:35+05:30",
+   "topic": "Tech",
+   "kind": "Official",
+   "summary": "Figure introduces The Loop, a research facility for real-world reinforcement learning with a fleet of humanoid robots learning from experience."
+  },
   {
    "id": "2135145199773073510",
    "handle": "claudeai",
@@ -22,6 +52,16 @@
    "summary": "GitHub made Claude Opus 5.6 and Sonnet 5.6 generally available in Copilot. It describes Opus 5.6 as built for agentic coding, long-running tasks and complex knowledge work."
   },
   {
+   "id": "2135114759423078503",
+   "handle": "OpenAI",
+   "name": "OpenAI",
+   "url": "https://x.com/OpenAI/status/2135114759423078503",
+   "posted": "2026-12-22T02:16:41+05:30",
+   "topic": "Models",
+   "kind": "Official",
+   "summary": "OpenAI introduces GPT-6.2 Cyber, which it calls its best model for finding exploits, writing patches and red teaming fixes before release."
+  },
+  {
    "id": "2135097194029949001",
    "handle": "claudeai",
    "name": "Claude",
@@ -30,66 +70,6 @@
    "topic": "Models",
    "kind": "Official",
    "summary": "Claude says Opus 5.6 is much better than Opus 5.5 at simulations and visualizations, showing one built with code that zooms from a redwood forest down to atoms."
-  },
-  {
-   "id": "2134197520230441087",
-   "handle": "rohanpaul_ai",
-   "name": "Rohan Paul",
-   "url": "https://x.com/rohanpaul_ai/status/2134197520230441087",
-   "posted": "2026-12-19T13:31:54+05:30",
-   "topic": "Policy",
-   "kind": "Report",
-   "summary": "Reports say Anthropic's next Claude Opus will block research on LLM pretraining, such as data, tokenizers and scaling, while ordinary coding and non-LLM ML stay allowed."
-  },
-  {
-   "id": "2134042719609917524",
-   "handle": "MetaforDevs",
-   "name": "Meta for Developers",
-   "url": "https://x.com/MetaforDevs/status/2134042719609917524",
-   "posted": "2026-12-19T03:16:47+05:30",
-   "topic": "Open models",
-   "kind": "Official",
-   "summary": "Meta released Muse Glimmer 1.5, a local open model for long-running coding and agent workflows. Weights are Apache 2.0 licensed and on Hugging Face."
-  },
-  {
-   "id": "2134016302587035725",
-   "handle": "OpenAI",
-   "name": "OpenAI",
-   "url": "https://x.com/OpenAI/status/2134016302587035725",
-   "posted": "2026-12-19T01:31:49+05:30",
-   "topic": "Research",
-   "kind": "Official",
-   "summary": "OpenAI shared early findings on human oversight of AI-assisted research, noting it can be hard to tell which choices Codex made."
-  },
-  {
-   "id": "2133965782585377042",
-   "handle": "Google",
-   "name": "Google",
-   "url": "https://x.com/Google/status/2133965782585377042",
-   "posted": "2026-12-18T22:11:04+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Google rolls out Gemini Helium globally. It matches Hydrogen's top score with over 40% fewer output tokens and runs coding turns up to 2x faster."
-  },
-  {
-   "id": "2133960987606991335",
-   "handle": "OpenAI",
-   "name": "OpenAI",
-   "url": "https://x.com/OpenAI/status/2133960987606991335",
-   "posted": "2026-12-18T21:52:01+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "GPT-Live-1.2 becomes the default voice model in ChatGPT and Codex for paid plans, with live video and screen sharing; Free and Go users get a Quip variant."
-  },
-  {
-   "id": "2133623342573949182",
-   "handle": "GeminiApp",
-   "name": "Google Gemini",
-   "url": "https://x.com/GeminiApp/status/2133623342573949182",
-   "posted": "2026-12-17T23:30:20+05:30",
-   "topic": "AI",
-   "kind": "Official",
-   "summary": "The Gemini app team shared a few real examples of how the new Gemini agent helped them stay on top of their own work."
   }
  ]
 }

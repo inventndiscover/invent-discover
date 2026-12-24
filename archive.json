@@ -2857,6 +2857,33 @@
   "desc": "A relaxed Saturday evening co-working session where AI builders and beginners work on their laptops and swap ideas.",
   "firstSeen": "2026-11-05"
  },
+ "mumbai-builds-2027-finale-feb7": {
+  "id": "mumbai-builds-2027-finale-feb7",
+  "title": "Mumbai Builds 2027 Hackathon: Offline Finale",
+  "cat": "Education",
+  "tags": [
+   "Hackathon",
+   "Students",
+   "Builders"
+  ],
+  "area": "Mumbai",
+  "venue": "Mumbai (venue shared with finalists)",
+  "start": "2027-02-07T08:00",
+  "end": "18:00",
+  "fmt": "Hybrid",
+  "price": 0,
+  "priceNote": "Free; registration and Round 1 submission by 12 Jan 2027",
+  "aud": [
+   "Student",
+   "Developer"
+  ],
+  "src": "Internshala",
+  "url": "https://internshala.com/competitions/mumbai-builds-2027-hackathon/",
+  "org": "Mumbai Builds (Internshala Competitions)",
+  "access": "approval",
+  "desc": "A hybrid hackathon for undergraduate students from colleges in Mumbai, Thane, Palghar and Raigad, ending in a one-day offline finale. Teams of four can be inter-college and need a college ID at the finale.",
+  "firstSeen": "2026-12-25"
+ },
  "mumbai-community-year-end-meetup": {
   "id": "mumbai-community-year-end-meetup",
   "title": "Mumbai Community Year End Meet-Up",
