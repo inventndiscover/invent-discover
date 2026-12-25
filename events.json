@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-24T22:28:38+05:30",
+ "REFRESHED": "2026-12-25T22:28:54+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -995,54 +995,54 @@
  ],
  "RUNS": [
   {
-   "src": "dev.events",
-   "what": "Mumbai conference and meetup listings",
-   "found": 5,
-   "pub": 0,
-   "review": 0,
-   "dup": 2,
-   "skip": 3,
-   "note": "Pages loaded (stored copy from 23-24 Dec). Conferences page shows DrupalAsia and WordCamp (already published); the meetup pages list only online, non-Mumbai events, skipped."
-  },
-  {
-   "src": "AllEvents",
-   "what": "AI, data-science and entrepreneurship category pages",
-   "found": 26,
-   "pub": 0,
-   "review": 0,
-   "dup": 7,
-   "skip": 19,
-   "note": "AI page loaded with fresh data; data-science and entrepreneurship pages were old October stored copies with nothing in range. Nothing new to publish; skipped trade expos, data-centre summits beyond the window, a finance webinar, a corporate awards event and The Future of Human History (general talk). AI Agents Build Circle stays queued (proposed, no host or venue)."
-  },
-  {
    "src": "Luma",
-   "what": "Luma Mumbai AI meetup and design searches",
-   "found": 2,
+   "what": "Search surfaced Luma event pages; fetched 3 (Mumbai Meets AI, OpenClaw meetup, MumbAI Sundowner) and the AI Mumbai calendar",
+   "found": 3,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 2,
-   "note": "Pages loaded but were stale or past: Mumbai Meets AI (Dec 2025) and XR Creator Hackathon meetup (Jan 2025) are past. Design search returned no Luma pages. Queue items unchanged (dates not shown)."
+   "skip": 3,
+   "note": "Pages loaded but were stored copies; all three show past or closed events with no usable date. The calendar page listed no events. Queue items could not be dated."
+  },
+  {
+   "src": "AllEvents",
+   "what": "Category pages: artificial-intelligence, data-science, entrepreneurship",
+   "found": 10,
+   "pub": 0,
+   "review": 0,
+   "dup": 0,
+   "skip": 10,
+   "note": "Pages loaded but were old stored copies (Oct 2026). Only long-running paid courses and the HRM Summit appeared; none matched the focus or added anything new."
+  },
+  {
+   "src": "dev.events",
+   "what": "Mumbai listing and AI meetups pages",
+   "found": 1,
+   "pub": 0,
+   "review": 0,
+   "dup": 1,
+   "skip": 0,
+   "note": "Pages loaded. DrupalAsia Connect and WordCamp Mumbai are already published. The meetups list is mostly online, non-Mumbai events, so none were added."
   },
   {
    "src": "hiddenevents",
-   "what": "Mumbai mirror",
+   "what": "Search for hiddenevents.online Mumbai",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Not surfaced by search, not opened."
+   "note": "Search did not return the site, so it could not be fetched."
   },
   {
    "src": "web search",
-   "what": "Mumbai hackathons and XR searches",
-   "found": 3,
-   "pub": 1,
+   "what": "Mumbai AI meetup Jan 2027, student hackathons, XR/VR/design/UX",
+   "found": 0,
+   "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 2,
-   "note": "Internshala pages loaded. Mumbai Builds 2027 finale (7 Feb 2027) confirmed on its own page and moved from the queue to published; MCW Innovation Challenge skipped (proposal deadline passed, postgraduate/institution-nominated). Techsnap page was refused (not on allowlist); Meetup not opened."
+   "skip": 0,
+   "note": "Searches ran but returned mostly past or already-known events; no new dated Mumbai event confirmed. Existing events were not re-verified individually this run. Meetup pages not opened."
   }
  ],
  "COMMUNITIES": [
