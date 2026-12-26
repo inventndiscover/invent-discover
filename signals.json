@@ -1,6 +1,26 @@
 {
- "REFRESHED": "2026-12-24T21:52:23+05:30",
+ "REFRESHED": "2026-12-26T21:51:34+05:30",
  "SIGNALS": [
+  {
+   "id": "2136222634945790377",
+   "handle": "elonmusk",
+   "name": "Elon Musk",
+   "url": "https://x.com/elonmusk/status/2136222634945790377",
+   "posted": "2026-12-25T03:38:59+05:30",
+   "topic": "Models",
+   "kind": "Report",
+   "summary": "Musk says xAI chose a 1.8T looped model for Grok 4.8 after it beat a 1.7T unlooped one, with a beta expected soon after Christmas. A 3.6T looped model has begun training, about 20 days from done."
+  },
+  {
+   "id": "2136113685974421903",
+   "handle": "MistralAI",
+   "name": "Mistral AI",
+   "url": "https://x.com/MistralAI/status/2136113685974421903",
+   "posted": "2026-12-24T20:26:04+05:30",
+   "topic": "Open models",
+   "kind": "Official",
+   "summary": "Mistral announces an improved Vibe coding-agent harness with no change to model weights. Its Artificial Analysis coding index rises from 31 to 42 for Nano and from 43 to 47 for Flash."
+  },
   {
    "id": "2135841878721589325",
    "handle": "sama",

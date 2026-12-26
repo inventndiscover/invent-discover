@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-25T22:28:54+05:30",
+ "REFRESHED": "2026-12-26T22:28:49+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -881,22 +881,6 @@
    "hint": "2027-01-16"
   },
   {
-   "qid": "q-we4tech-dec26",
-   "title": "We4Tech 6.5",
-   "cat": "Tech",
-   "area": "Matunga",
-   "src": "Techsnap",
-   "url": "https://techsnap.in/events/we4tech-6-5-3bc3e066",
-   "access": "open",
-   "why": "Only an aggregator states 26 Dec; organiser page would not load.",
-   "conf": {
-    "date": 45,
-    "place": 40,
-    "category": 80
-   },
-   "hint": "2026-12-26"
-  },
-  {
    "qid": "q-kgaf-2027",
    "title": "Kala Ghoda Arts Festival 2027",
    "cat": "Art",
@@ -996,33 +980,33 @@
  "RUNS": [
   {
    "src": "Luma",
-   "what": "Search surfaced Luma event pages; fetched 3 (Mumbai Meets AI, OpenClaw meetup, MumbAI Sundowner) and the AI Mumbai calendar",
-   "found": 3,
-   "pub": 0,
-   "review": 0,
-   "dup": 0,
-   "skip": 3,
-   "note": "Pages loaded but were stored copies; all three show past or closed events with no usable date. The calendar page listed no events. Queue items could not be dated."
-  },
-  {
-   "src": "AllEvents",
-   "what": "Category pages: artificial-intelligence, data-science, entrepreneurship",
-   "found": 10,
-   "pub": 0,
-   "review": 0,
-   "dup": 0,
-   "skip": 10,
-   "note": "Pages loaded but were old stored copies (Oct 2026). Only long-running paid courses and the HRM Summit appeared; none matched the focus or added anything new."
-  },
-  {
-   "src": "dev.events",
-   "what": "Mumbai listing and AI meetups pages",
-   "found": 1,
+   "what": "Search surfaced Luma pages; fetched mumbai calendar, Codex Community Hackathon page",
+   "found": 2,
    "pub": 0,
    "review": 0,
    "dup": 1,
    "skip": 0,
-   "note": "Pages loaded. DrupalAsia Connect and WordCamp Mumbai are already published. The meetups list is mostly online, non-Mumbai events, so none were added."
+   "note": "Pages loaded but were stored copies (Oct 2026 calendar, no dates shown). Codex Hackathon page shows no date and says registration is closed; the AllEvents date was kept. Queue items could not be dated."
+  },
+  {
+   "src": "AllEvents",
+   "what": "Category pages: artificial-intelligence, data-science, entrepreneurship",
+   "found": 6,
+   "pub": 0,
+   "review": 0,
+   "dup": 0,
+   "skip": 6,
+   "note": "Pages loaded but were old stored copies (Oct 2026). Only courses, expos and out-of-city events appeared; none matched the focus or added anything new."
+  },
+  {
+   "src": "dev.events",
+   "what": "Mumbai listing and Mumbai meetups pages",
+   "found": 3,
+   "pub": 0,
+   "review": 0,
+   "dup": 2,
+   "skip": 1,
+   "note": "Pages loaded. DrupalAsia Connect and WordCamp Mumbai are already published. Digital Transformation Summit (24 Feb 2027) is outside the 45-day window. The meetups list is mostly online events, so none were added."
   },
   {
    "src": "hiddenevents",
@@ -1036,13 +1020,13 @@
   },
   {
    "src": "web search",
-   "what": "Mumbai AI meetup Jan 2027, student hackathons, XR/VR/design/UX",
-   "found": 0,
+   "what": "Mumbai AI meetup Jan 2027, student hackathons, XR/VR, Luma design/startup, Mumbai Builds, MCW Innovation Challenge",
+   "found": 3,
    "pub": 0,
    "review": 0,
-   "dup": 0,
-   "skip": 0,
-   "note": "Searches ran but returned mostly past or already-known events; no new dated Mumbai event confirmed. Existing events were not re-verified individually this run. Meetup pages not opened."
+   "dup": 1,
+   "skip": 2,
+   "note": "Mumbai Builds 2027 page loaded and matches the published finale (7 Feb 2027). MCW Innovation Challenge is institution-only with its proposal deadline passed, so skipped. Most other events were not re-verified; today's Global Startups Club entry stays until tomorrow. Dropped We4Tech 6.5 from the queue as past."
   }
  ],
  "COMMUNITIES": [
