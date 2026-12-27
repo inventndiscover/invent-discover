@@ -55,6 +55,11 @@ async function sendForm(data){
 
 // Demos in Invent; kind:"tutorial" cards show in Learn instead. inst:"Example" marks sample cards that only show the format; real demos have a gif (card) and video (sheet).
 const DEMOS = [
+ {id:"euclids-tabla",added:"2027-01-03",name:"Euclid's Tabla",board:"EUCLID'S TABLA",line:"Three neon rings spread tabla strokes as evenly as maths allows, and the answers turn out to be real rhythms: tresillo, Rupak, Jhaptaal",cat:"Sound",status:"Prototype",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Canvas","Web Audio"],
+  gif:"media/euclids-tabla.gif",img:"media/euclids-tabla-cover.jpg",sheetImg:"media/euclids-tabla-arrival.jpg",url:"/genuary-2027/day-03/",cta:"Play the rhythm",
+  credit:"Genuary 2027, Day 3: prompt “A new tool in the toolbox.” by Paolo Curtoni",
+  needs:"Sound on: tap PLAY to start (on iPhone, turn the silent switch off). Works on a phone or a laptop. Pick a preset, then change each ring's steps, hits, rotation, bol and mix.",
+  desc:"How do you spread K strokes as evenly as possible over N beats? Bjorklund's algorithm, a cousin of Euclid's method for dividing numbers, answers it, and the answers are real rhythms: 3 over 8 is the Cuban tresillo, and 3 over 7 turned by 3 is the 3+2+2 of Rupak taal. Three rings each ask that question, play one of Mohit's own recorded tabla bols on every hit and light up in neon. Presets for Tresillo, Teentaal, Rupak and Jhaptaal; one step is one mātrā. Made for Genuary 2027, Day 3."},
  {id:"y2k-countdown",added:"2027-01-02",name:"Millennium Bug Countdown",board:"Y2K COUNTDOWN",line:"A 1999 CRT monitor in your own room counts down to midnight, rolls over to 1900 and glitches into a 1999 trance drop",cat:"AR",also:["Sound"],status:"Prototype",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Three.js","WebXR","Web Audio"],
   gif:"media/y2k-countdown.gif",img:"media/y2k-countdown-cover.jpg",sheetImg:"media/y2k-countdown-arrival.jpg",url:"/genuary-2027/day-02/",cta:"Live through midnight",
   credit:"Genuary 2027, Day 2: prompt “Y2K.” by steviep",

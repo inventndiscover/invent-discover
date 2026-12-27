@@ -3,27 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Genuary 2027 Day 3: A new tool in the toolbox | Invent + Discover</title>
-<meta name="description" content="Genuary 2027, day 3 of 31. Prompt: &quot;A new tool in the toolbox.&quot; A live generative artwork in your browser, made in Mumbai by Invent + Discover.">
+<title>Genuary 2027 Day 3: Euclid&#x27;s Tabla | Invent + Discover</title>
+<meta name="description" content="A rhythm machine built on a 2,300-year-old maths trick. Each of the three rings asks one question: how do you spread K strokes as evenly as possible over N beats? Euclid&#x27;s method for dividing numbers gives the answer, and the answers turn out to be real rhythms: the Cuban tresillo, a samba bell, the 3+2+2 of Rupak taal. Every hit plays one of Mohit&#x27;s own recorded tabla bols and lights up in neon. Change the steps, hits, rotation and mix, or start from Teentaal, Rupak or Jhaptaal, and watch the shapes change as the rhythm does.">
 <link rel="canonical" href="https://inventndiscover.com/genuary-2027/day-03/">
-<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 3: A new tool in the toolbox | Invent + Discover">
-<meta property="og:description" content="Genuary 2027, day 3 of 31. Prompt: &quot;A new tool in the toolbox.&quot; A live generative artwork in your browser, made in Mumbai by Invent + Discover."><meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-03/">
+<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 3: Euclid&#x27;s Tabla | Invent + Discover">
+<meta property="og:description" content="A rhythm machine built on a 2,300-year-old maths trick. Each of the three rings asks one question: how do you spread K strokes as evenly as possible over N beats? Euclid&#x27;s method for dividing numbers gives the answer, and the answers turn out to be real rhythms: the Cuban tresillo, a samba bell, the 3+2+2 of Rupak taal. Every hit plays one of Mohit&#x27;s own recorded tabla bols and lights up in neon. Change the steps, hits, rotation and mix, or start from Teentaal, Rupak or Jhaptaal, and watch the shapes change as the rhythm does."><meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-03/">
 <meta property="og:image" content="https://inventndiscover.com/genuary-2027/day-03/thumb.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg"><script src="/favicon-pulse.js" defer></script>
 <link rel="stylesheet" href="/genuary-2027/shared/genuary.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "A new tool in the toolbox", "artMedium": "Generative code (browser)", "creator": {"@type": "Person", "name": "Mohit V. Bhardwaj"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Genuary 2027"}, "dateCreated": "2027-01-03", "url": "https://inventndiscover.com/genuary-2027/day-03/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "Euclid's Tabla", "artMedium": "Generative code (browser)", "creator": {"@type": "Person", "name": "Mohit V. Bhardwaj"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Genuary 2027"}, "dateCreated": "2027-01-03", "url": "https://inventndiscover.com/genuary-2027/day-03/"}</script>
 </head>
 <body data-day="3" data-slug="genuary-2027-day-03">
 <div class="wrap">
   <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip Learn">Learn · Music</span></div>
   <div class="daynum">DAY 3 OF 31 · SUN 3 JAN 2027</div>
-  <h1>A new tool in the toolbox</h1>
+  <h1>Euclid&#x27;s Tabla</h1>
   <p class="prompt">Piece by <b>Mohit V. Bhardwaj</b> · <a href="https://genuary.art/themes" rel="noopener">Genuary 2027</a> prompt by Paolo Curtoni: <b>“A new tool in the toolbox.”</b></p>
   <div class="stage"><canvas aria-label="Generative artwork for Genuary 2027 day 3"></canvas></div>
   <div class="controls"><button id="pause">Pause</button><button id="save">Save PNG</button><button id="full">Full screen</button></div>
-  <section><h2>About this piece</h2><p>Coming on 3 January 2027, 12:30 IST.</p></section>
-  <section><h2>How it's made</h2><ol><li>Steps added when the piece goes live.</li></ol></section>
+<style>
+/* Day 3 only: the rings and the controls share one canvas, so on phones the stage is tall (vertical layout), not square. */
+@media (max-width:759px){.stage{aspect-ratio:9/17}}
+</style>
+<p class="honest"><b>Tap ▶ PLAY for sound.</b> Real tabla bols, recorded by Mohit on his own tabla. On iPhone, switch off silent mode to hear them.</p>
+  <section><h2>About this piece</h2><p>A rhythm machine built on a 2,300-year-old maths trick. Each of the three rings asks one question: how do you spread K strokes as evenly as possible over N beats? Euclid&#x27;s method for dividing numbers gives the answer, and the answers turn out to be real rhythms: the Cuban tresillo, a samba bell, the 3+2+2 of Rupak taal. Every hit plays one of Mohit&#x27;s own recorded tabla bols and lights up in neon. Change the steps, hits, rotation and mix, or start from Teentaal, Rupak or Jhaptaal, and watch the shapes change as the rhythm does.</p></section>
+  <section><h2>How it's made</h2><ol><li>Each ring is one question: spread K hits over N steps, as evenly as possible. Example: 3 hits over 8 steps.</li><li>Bjorklund&#x27;s algorithm (1) puts the hits and rests in two piles: [x][x][x] and [.][.][.][.][.].</li><li>(2) Pair them up: one rest joins each hit, giving [x.][x.][x.] with [.][.] left over.</li><li>(3) Pair again: the leftovers join the first groups, giving [x..][x..] with [x.] left over.</li><li>(4) Only one group is left over, so stop and read left to right: x..x..x. That is the tresillo, heard across Cuban and Latin music. It follows the same steps as Euclid&#x27;s method for the highest common factor of 8 and 3.</li><li>Rotate turns the pattern around the ring. Example: 3 over 7 is x.x.x..; rotated by 3 it becomes x..x.x., the 3+2+2 feel of Rupak taal.</li><li>One step is one mātrā (beat), so Rupak&#x27;s circle lasts 7 beats, Jhaptaal&#x27;s 10 and Teentaal&#x27;s 16. Tresillo counts 8 eighth-notes in 4 beats.</li><li>Sound: Mohit&#x27;s 11 recorded bols (Dha, Dhin, Na, Tin and more) are played with Web Audio. Each stroke is booked about 0.2 s ahead on the sound card&#x27;s own clock (for example, play Dha at exactly 12.500 s), so hits stay on time even if the screen stutters.</li><li>Glow: every shape is drawn 3 times on top of itself (wide and faint, medium, then thin and bright) and fades in about a quarter of a second after each hit. There is no blur effect, so it stays smooth on phones.</li><li>MIX sets each ring&#x27;s volume on a curve the ear hears evenly: 50 % on the slider is a quarter of the volume, and 0 % mutes and dims that ring.</li><li>Shapes and layout drafted with Gemini; sound, timing, glow and testing finished with Claude. The bols are human: recorded by hand on a real tabla.</li></ol></section>
   <p class="made">Shapes drafted with Gemini, finished in code with Claude, directed and checked by Mohit (MoB).</p>
   <div class="nav"><a class="btn" href="/genuary-2027/day-02/">← Day 2</a><a class="btn" href="/genuary-2027/day-04/">Day 4 →</a></div>
   <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: Paolo Curtoni.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">Build 28 Dec 2026 (live)</span></footer>
