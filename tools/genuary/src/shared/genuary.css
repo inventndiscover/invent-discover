@@ -1,0 +1,71 @@
+/* Genuary 2027 on Invent + Discover: shared look for the hub and all 31 day pages.
+   Site neon theme: near-black #05060A, faint grid, violet / blue / pink glows, Geist font. */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono&display=swap');
+:root{--bg:#05060A;--ink:#e8e9ff;--dim:#9a9cc0;--violet:#6a5cff;--blue:#3fa9ff;--pink:#ff4fd8;--teal:#2EE6C8;--card:#0b0d16;--line:rgba(120,110,255,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55}
+body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px}
+a{color:var(--blue)} a:hover{color:var(--pink)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 48px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--dim)}
+.top a{color:var(--dim);text-decoration:none} .top a:hover{color:var(--ink)}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--violet);font-size:13px;color:var(--ink);background:rgba(106,92,255,.12)}
+.chip.Invent{border-color:var(--blue);background:rgba(63,169,255,.12)}
+.chip.Discover{border-color:var(--pink);background:rgba(255,79,216,.12)}
+.chip.Learn{border-color:#3ddc84;background:rgba(61,220,132,.12)}
+.chip.Tools{border-color:var(--violet)}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:18px 0 6px;text-shadow:0 0 24px rgba(106,92,255,.55)}
+.daynum{font-family:'Geist Mono',monospace;color:var(--pink);font-size:15px;letter-spacing:.08em}
+.prompt{color:var(--dim);margin:0 0 18px}
+.prompt b{color:var(--ink);font-weight:500}
+/* Art stage: square on phones (vertical layout), wide on desktop */
+.stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid rgba(106,92,255,.5);
+  box-shadow:0 0 30px rgba(106,92,255,.25);background:#000}
+@media (min-width:760px){.stage{aspect-ratio:16/9}}
+.stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.stage:fullscreen{border:0;border-radius:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 26px}
+button,.btn{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--violet);border-radius:10px;padding:8px 14px;
+  box-shadow:0 0 10px rgba(106,92,255,.35);cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--pink);box-shadow:0 0 14px rgba(255,79,216,.45);color:var(--ink)}
+button:disabled{opacity:.4;cursor:default;box-shadow:none}
+section{background:rgba(11,13,22,.85);border:1px solid rgba(106,92,255,.25);border-radius:14px;padding:18px 20px;margin:0 0 16px}
+section h2{font-size:18px;margin:0 0 8px}
+section ol{margin:0;padding-left:20px} section li{margin:4px 0}
+.made{font-size:14px;color:var(--dim)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:22px 0}
+footer{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:30px}
+.stamp{font-family:'Geist Mono',monospace;font-size:12px;opacity:.6}
+/* Day panels (optional per day: src/days/day-NN/panel.html) */
+.honest{margin:-14px 0 20px;font-size:14px;color:var(--dim)}
+.honest b{color:var(--pink);font-weight:500}
+.measures{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 20px}
+@media (min-width:760px){.measures{grid-template-columns:repeat(4,1fr)}}
+.mcard{background:var(--card);border:1px solid rgba(106,92,255,.35);border-radius:12px;padding:12px 14px;transition:border-color .3s,box-shadow .3s}
+.mcard .lbl{font-size:13px;color:var(--dim)}
+.mcard .val{font-family:'Geist Mono',monospace;font-size:26px;line-height:1.2;color:var(--ink)}
+.mcard .bar{height:4px;border-radius:2px;background:#1b1f30;margin:6px 0 8px;overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0;border-radius:2px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.mcard .hint{font-size:12px;color:var(--dim);line-height:1.4}
+.mcard.on{border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.mcard.on .val{text-shadow:0 0 12px var(--c)}
+.mcard .bar i{background:var(--c);box-shadow:0 0 8px var(--c)}
+/* Hub */
+.banner{display:inline-block;margin:6px 0 14px;padding:8px 14px;border-radius:10px;border:1px solid var(--pink);box-shadow:0 0 14px rgba(255,79,216,.4);font-family:'Geist Mono',monospace}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.filters button.on{border-color:var(--pink);box-shadow:0 0 14px rgba(255,79,216,.5)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:980px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid rgba(106,92,255,.35);border-radius:12px;overflow:hidden}
+.card:hover{border-color:var(--pink);color:var(--ink)}
+.thumb{aspect-ratio:1/1;display:grid;place-items:center;font-family:'Geist Mono',monospace;font-size:42px;color:var(--violet);
+  text-shadow:0 0 18px var(--violet);background:radial-gradient(circle at 50% 40%,rgba(106,92,255,.25),transparent 70%)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.card .meta{padding:8px 10px 10px;font-size:13px}
+.card .meta .p{display:block;color:var(--ink);font-weight:500;margin:2px 0}
+.card.locked{opacity:.45;pointer-events:none}
+.card.locked .when{color:var(--pink)}
+.card.today{border-color:var(--pink);box-shadow:0 0 16px rgba(255,79,216,.45)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

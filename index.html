@@ -193,6 +193,14 @@ h1,h2,h3{text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.03em}
 .tool-trip .tp-g{grid-column:1/-1;font:600 9px var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#ff7bd8;text-align:center;text-shadow:0 0 6px rgba(255,43,214,.7)}
 .tool-trip>em{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font:600 12px var(--mono);font-style:normal;letter-spacing:.06em;color:var(--ink2);white-space:nowrap}
 @keyframes id-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.8)}}
+.tool-rings{position:relative;width:200px;height:200px;flex:none;display:grid;place-items:center;align-content:center;gap:8px}
+.tool-rings svg{width:190px;height:124px;overflow:visible}
+.tool-rings .hm-r{fill:none;stroke:var(--c);stroke-width:var(--w);stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.tool-rings .hm-core{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 3px #A58BFF) drop-shadow(0 0 7px #6A5CFF);stroke-dasharray:220;stroke-dashoffset:220;animation:hm-draw 4.5s ease-in-out infinite}
+.tool-rings .hm-knot{fill:#FF4FD8;filter:drop-shadow(0 0 5px #FF4FD8)}
+.tool-rings em{font-style:normal;font-size:12px;color:#9a9cc0}
+@keyframes hm-draw{0%{stroke-dashoffset:220}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-220}}
+@media (prefers-reduced-motion:reduce){.tool-rings .hm-core{animation:none;stroke-dashoffset:0}}
 .tool-fold{position:relative;width:200px;height:200px;flex:none;display:grid;place-items:center;perspective:500px}
 .tool-fold::before{content:"";position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(255,43,214,.16),rgba(0,240,255,.12) 55%,transparent 70%)}
 .tool-fold .fd-sheet{width:110px;height:110px;overflow:visible;animation:id-fold 7s ease-in-out infinite}

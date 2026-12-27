@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genuary 2027 Day 1: Your Human Mark | Invent + Discover</title>
+<meta name="description" content="Draw one line with your finger or mouse. The tool measures what only a human hand does: the tiny wobble, where you rushed or slowed, where you paused and how hard you pressed. Then it turns them into a glowing neon print. Draw the same line twice and you still get two different marks. Your drawing stays on your device; nothing is saved or sent.">
+<link rel="canonical" href="https://inventndiscover.com/genuary-2027/day-01/">
+<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 1: Your Human Mark | Invent + Discover">
+<meta property="og:description" content="Draw one line with your finger or mouse. The tool measures what only a human hand does: the tiny wobble, where you rushed or slowed, where you paused and how hard you pressed. Then it turns them into a glowing neon print. Draw the same line twice and you still get two different marks. Your drawing stays on your device; nothing is saved or sent."><meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-01/">
+<meta property="og:image" content="https://inventndiscover.com/genuary-2027/day-01/thumb.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg"><script src="/favicon-pulse.js" defer></script>
+<link rel="stylesheet" href="/genuary-2027/shared/genuary.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "Your Human Mark", "artMedium": "Generative code (browser)", "creator": {"@type": "Person", "name": "Mohit V. Bhardwaj"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Genuary 2027"}, "dateCreated": "2027-01-01", "url": "https://inventndiscover.com/genuary-2027/day-01/"}</script>
+</head>
+<body data-day="1" data-slug="genuary-2027-day-01">
+<div class="wrap">
+  <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip Tools">Tools · Tool</span></div>
+  <div class="daynum">DAY 1 OF 31 · FRI 1 JAN 2027</div>
+  <h1>Your Human Mark</h1>
+  <p class="prompt">Piece by <b>Mohit V. Bhardwaj</b> · <a href="https://genuary.art/themes" rel="noopener">Genuary 2027</a> prompt by Matthijs Keuper: <b>“No AI could do this.”</b></p>
+  <div class="stage"><canvas aria-label="Generative artwork for Genuary 2027 day 1"></canvas></div>
+  <div class="controls"><button id="pause">Pause</button><button id="save">Save PNG</button><button id="full">Full screen</button></div>
+<p class="honest"><b>Made with AI, but the input is human.</b> The code was drafted with Gemini and finished with Claude. The line, its shake, its rush and its pauses come only from your hand. Nothing is saved or sent: your drawing stays on this device.</p>
+<div class="measures" id="measures" aria-live="polite">
+  <div class="mcard" style="--c:#6a5cff" data-k="wobble"><div class="lbl">Wobble</div><div class="val">–</div><div class="bar"><i></i></div><div class="hint">The tiny side-to-side shake of your hand.</div></div>
+  <div class="mcard" style="--c:#3fa9ff" data-k="speedChanges"><div class="lbl">Speed changes</div><div class="val">–</div><div class="bar"><i></i></div><div class="hint">Where you rushed and where you slowed down.</div></div>
+  <div class="mcard" style="--c:#ff4fd8" data-k="pauses"><div class="lbl">Pauses</div><div class="val">–</div><div class="bar"><i></i></div><div class="hint">Spots where you stopped for more than 0.12 s.</div></div>
+  <div class="mcard" style="--c:#6a5cff" data-k="pressure"><div class="lbl">Pressure</div><div class="val">–</div><div class="bar"><i></i></div><div class="hint">How hard you pressed (or how slowly you moved, if the screen can't feel pressure).</div></div>
+</div>
+  <section><h2>About this piece</h2><p>Draw one line with your finger or mouse. The tool measures what only a human hand does: the tiny wobble, where you rushed or slowed, where you paused and how hard you pressed. Then it turns them into a glowing neon print. Draw the same line twice and you still get two different marks. Your drawing stays on your device; nothing is saved or sent.</p></section>
+  <section><h2>How it's made</h2><ol><li>Your line is recorded as dots, each with a position, a time and a pressure (example: x 120, y 340, at 0.82 s, pressure 0.5).</li><li>Wobble: the line is smoothed, then we measure how far your real dots sit from the smooth copy. A steady hand scores about 0.1, a shaky one about 0.7.</li><li>Speed changes: the speed between dots (pixels per millisecond), then how much it varies compared with your average speed. Even speed scores low; rush-and-brake scores high.</li><li>Pauses: any spot where the pointer stayed within 5 pixels for more than 120 ms. 1.5 seconds of pauses in total scores 1.0.</li><li>Pressure: read from a stylus or a phone that reports it. Where the screen can&#x27;t feel pressure, moving slowly counts as pressing harder.</li><li>The mark: 7 to 16 rings follow your line. Speed changes add rings and small ticks, pressure pushes the rings outward, wobble adds ripples, and each pause becomes a pink knot.</li><li>The neon glow: every line is drawn 3 times on top of itself (wide and faint, medium, then thin and bright) with no blur effect, so it stays fast on phones.</li><li>Save as A4 PNG puts your mark, its 4 numbers and the date on a printable A4 sheet (1240 × 1754 px, 150 dpi).</li><li>Shapes and measurements drafted with Gemini; glow, page, A4 export and testing finished with Claude. The input, your hand, is human.</li></ol></section>
+  <p class="made">Shapes drafted with Gemini, finished in code with Claude, directed and checked by Mohit (MoB).</p>
+  <div class="nav"><span></span><a class="btn" href="/genuary-2027/day-02/">Day 2 →</a></div>
+  <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: Matthijs Keuper.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">Build 27 Dec 2026 (live)</span></footer>
+</div>
+<script src="/genuary-2027/day-01/art.js"></script>
+<script src="/genuary-2027/shared/runner.js"></script>
+<script src="/genuary-2027/day-01/page.js"></script>
+<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

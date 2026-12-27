@@ -588,6 +588,13 @@ def main():
     tool_root = os.path.join(ROOT, "toolkit")  # hand-made framework tools, e.g. toolkit/scamper/
     if os.path.isdir(tool_root):
         urls += [(f"{SITE}/toolkit/{d}/", today) for d in sorted(os.listdir(tool_root)) if os.path.exists(os.path.join(tool_root, d, "index.html"))]
+    gen_root = os.path.join(ROOT, "genuary-2027")  # Genuary 2027 hub + day pages (built by tools/genuary/build_genuary.py)
+    if os.path.exists(os.path.join(gen_root, "index.html")):
+        urls.append((f"{SITE}/genuary-2027/", today))
+        for d in sorted(os.listdir(gen_root)):  # only days with a real piece: placeholder days carry noindex
+            f = os.path.join(gen_root, d, "index.html")
+            if d.startswith("day-") and os.path.exists(f) and "noindex" not in open(f, encoding="utf-8").read():
+                urls.append((f"{SITE}/genuary-2027/{d}/", today))
     urls += [(f"{SITE}/weekly/{m}/", today if m >= monday(today) else (datetime.strptime(m, "%Y-%m-%d") + timedelta(days=7)).strftime("%Y-%m-%d")) for m in sorted(weeks)]
     urls += [(f"{SITE}/events/{e['id']}/", today if status(e) == "upcoming" else min(today, (datetime.strptime(last_day(e), "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d"))) for e in everything]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
