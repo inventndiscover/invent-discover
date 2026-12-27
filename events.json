@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-26T22:28:49+05:30",
+ "REFRESHED": "2026-12-27T22:28:49+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -29,33 +29,6 @@
    "org": "Nita Mukesh Ambani Cultural Centre",
    "access": "open",
    "desc": "A group exhibition of immersive works where technology and nature meet, with teamLab among the participating artists."
-  },
-  {
-   "id": "global-startups-club-dec26",
-   "title": "Global Startups Club: Startup Networking Mumbai",
-   "cat": "Startup",
-   "tags": [
-    "Networking",
-    "Founders",
-    "MSME"
-   ],
-   "area": "Andheri East",
-   "venue": "DevX, Dynasty Business Park, J B Nagar",
-   "start": "2026-12-26T14:00",
-   "end": "17:00",
-   "fmt": "Offline",
-   "price": 499,
-   "priceNote": "₹499 plus fees; non-refundable",
-   "aud": [
-    "Founder",
-    "Professional"
-   ],
-   "src": "AllEvents",
-   "also": "District; also listed as WFC Entrepreneurs Meet",
-   "url": "https://allevents.in/mumbai/global-startups-club-startup-networking-mumbai-26-december-2026-tickets/80002958141880",
-   "org": "Global Startups Club",
-   "access": "open",
-   "desc": "An afternoon networking meetup where founders, small-business owners and consultants introduce their work and look for collaborations."
   },
   {
    "id": "webathon-3-mhsscoe-2027",
@@ -980,33 +953,33 @@
  "RUNS": [
   {
    "src": "Luma",
-   "what": "Search surfaced Luma pages; fetched mumbai calendar, Codex Community Hackathon page",
-   "found": 2,
-   "pub": 0,
-   "review": 0,
-   "dup": 1,
-   "skip": 0,
-   "note": "Pages loaded but were stored copies (Oct 2026 calendar, no dates shown). Codex Hackathon page shows no date and says registration is closed; the AllEvents date was kept. Queue items could not be dated."
-  },
-  {
-   "src": "AllEvents",
-   "what": "Category pages: artificial-intelligence, data-science, entrepreneurship",
-   "found": 6,
-   "pub": 0,
-   "review": 0,
-   "dup": 0,
-   "skip": 6,
-   "note": "Pages loaded but were old stored copies (Oct 2026). Only courses, expos and out-of-city events appeared; none matched the focus or added anything new."
-  },
-  {
-   "src": "dev.events",
-   "what": "Mumbai listing and Mumbai meetups pages",
+   "what": "Fetched Mumbai Meets AI pages (t7ifye5x, 5ki28vc8) and OpenClaw meetup page (c01ky1ae)",
    "found": 3,
    "pub": 0,
    "review": 0,
+   "dup": 0,
+   "skip": 3,
+   "note": "Pages loaded but were stored copies. Two are past editions (Oct 2026, Dec 2025); the OpenClaw meetup shows no date and registration is closed. Queue items could not be dated."
+  },
+  {
+   "src": "AllEvents",
+   "what": "Category pages: artificial-intelligence, data-science",
+   "found": 9,
+   "pub": 0,
+   "review": 0,
+   "dup": 0,
+   "skip": 9,
+   "note": "Pages loaded but were old stored copies (Oct 2026): ongoing courses, one HR summit; nothing matched the focus. Codex Build Hours page was refused (not surfaced by search), so it was kept as is."
+  },
+  {
+   "src": "dev.events",
+   "what": "Mumbai listing, Mumbai tech and meetups pages",
+   "found": 2,
+   "pub": 0,
+   "review": 0,
    "dup": 2,
-   "skip": 1,
-   "note": "Pages loaded. DrupalAsia Connect and WordCamp Mumbai are already published. Digital Transformation Summit (24 Feb 2027) is outside the 45-day window. The meetups list is mostly online events, so none were added."
+   "skip": 0,
+   "note": "Pages loaded. DrupalAsia Connect (28-30 Jan 2027) and WordCamp Mumbai (13 Feb 2027) confirmed and already published. The meetups list is online-only events, so none were added."
   },
   {
    "src": "hiddenevents",
@@ -1020,13 +993,13 @@
   },
   {
    "src": "web search",
-   "what": "Mumbai AI meetup Jan 2027, student hackathons, XR/VR, Luma design/startup, Mumbai Builds, MCW Innovation Challenge",
-   "found": 3,
+   "what": "Mumbai AI meetup January 2027",
+   "found": 0,
    "pub": 0,
    "review": 0,
-   "dup": 1,
-   "skip": 2,
-   "note": "Mumbai Builds 2027 page loaded and matches the published finale (7 Feb 2027). MCW Innovation Challenge is institution-only with its proposal deadline passed, so skipped. Most other events were not re-verified; today's Global Startups Club entry stays until tomorrow. Dropped We4Tech 6.5 from the queue as past."
+   "dup": 0,
+   "skip": 0,
+   "note": "Results were Meetup and older Luma pages; Meetup is blocked, nothing new could be confirmed with a date."
   }
  ],
  "COMMUNITIES": [
