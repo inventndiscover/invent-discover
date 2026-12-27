@@ -15,6 +15,9 @@ A day folder src/days/day-NN/ can hold:
   panel.html  (optional, added 27 Dec 2026) extra page parts shown under the buttons, e.g. Day 1's measure cards.
               It is pasted into the static HTML, so Google can read it too.
   page.js     (optional) script for those page parts, loaded after the runner.
+  page.html   (optional, added 28 Dec 2026) a complete page of its own, for pieces that are not a 2D canvas
+              (Day 2 is 3D + AR). The builder only fills in {{ROBOTS}} (noindex on test builds), {{BUILD}} (the stamp)
+              and {{GOAT}} (visitor counter on live builds); everything else on that page is written by hand.
 """
 import json, os, shutil, sys, html
 from datetime import date
@@ -66,7 +69,13 @@ for d in days:
     panel, page_js = '', ''
     real = os.path.isdir(own)
     if real:
-        shutil.copytree(own, folder, dirs_exist_ok=True, ignore=shutil.ignore_patterns('panel.html'))
+        shutil.copytree(own, folder, dirs_exist_ok=True, ignore=shutil.ignore_patterns('panel.html', 'page.html'))
+        if os.path.exists(f'{own}/page.html'):   # a hand-made page: fill the 3 blanks and move on to the next day
+            custom = open(f'{own}/page.html', encoding='utf-8').read()
+            custom = (custom.replace('{{ROBOTS}}', '' if LIVE else '<meta name="robots" content="noindex,nofollow">\n')
+                            .replace('{{BUILD}}', BUILD).replace('{{GOAT}}', GOAT if LIVE else ''))
+            open(f'{folder}/index.html', 'w', encoding='utf-8').write(custom)
+            continue
         if os.path.exists(f'{own}/panel.html'): panel = open(f'{own}/panel.html', encoding='utf-8').read()
         if os.path.exists(f'{own}/page.js'): page_js = f'<script src="/genuary-2027/{slug}/page.js"></script>\n'
     else: shutil.copy(f'{SRC}/shared/placeholder-art.js', f'{folder}/art.js')

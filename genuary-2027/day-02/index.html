@@ -2,34 +2,1485 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Genuary 2027 Day 2: Y2K | Invent + Discover</title>
-<meta name="description" content="Genuary 2027, day 2 of 31. Prompt: &quot;Y2K.&quot; A live generative artwork in your browser, made in Mumbai by Invent + Discover.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Genuary 2027 Day 2: Millennium Bug Countdown | Invent + Discover</title>
+<meta name="description" content="Genuary 2027, day 2 (Y2K). A 1999 CRT monitor stands in your room, counts down to midnight, rolls over to 1900 and glitches into a 1999 trance drop. Phone AR, made in Mumbai.">
 <link rel="canonical" href="https://inventndiscover.com/genuary-2027/day-02/">
-<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 2: Y2K | Invent + Discover">
-<meta property="og:description" content="Genuary 2027, day 2 of 31. Prompt: &quot;Y2K.&quot; A live generative artwork in your browser, made in Mumbai by Invent + Discover."><meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-02/">
+<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 2: Millennium Bug Countdown | Invent + Discover">
+<meta property="og:description" content="A 1999 CRT in your room counts down to midnight, rolls over to 1900 and glitches into a 1999 trance drop.">
+<meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-02/">
 <meta property="og:image" content="https://inventndiscover.com/genuary-2027/day-02/thumb.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg"><script src="/favicon-pulse.js" defer></script>
-<link rel="stylesheet" href="/genuary-2027/shared/genuary.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "Y2K", "artMedium": "Generative code (browser)", "creator": {"@type": "Person", "name": "Mohit V. Bhardwaj"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Genuary 2027"}, "dateCreated": "2027-01-02", "url": "https://inventndiscover.com/genuary-2027/day-02/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VisualArtwork","name":"Millennium Bug Countdown","artMedium":"Generative code (browser, WebXR)","creator":{"@type":"Person","name":"Mohit V. Bhardwaj"},"isPartOf":{"@type":"CreativeWorkSeries","name":"Genuary 2027"},"dateCreated":"2027-01-02","url":"https://inventndiscover.com/genuary-2027/day-02/"}</script>
+<style>
+/* ---- Shared Genuary look (same as /genuary-2027/shared/genuary.css, copied in so the test build works on its own) ---- */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono&display=swap');
+:root{--bg:#05060A;--ink:#e8e9ff;--dim:#9a9cc0;--violet:#6a5cff;--blue:#3fa9ff;--pink:#ff4fd8;--green:#33ff66;--card:#0b0d16;--line:rgba(120,110,255,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55}
+body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+a{color:var(--blue)} a:hover{color:var(--pink)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 48px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--dim)}
+.top a{color:var(--dim);text-decoration:none}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--blue);font-size:13px;background:rgba(63,169,255,.12)}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:18px 0 6px;text-shadow:0 0 24px rgba(106,92,255,.55)}
+.daynum{font-family:'Geist Mono',monospace;color:var(--pink);font-size:15px;letter-spacing:.08em}
+.prompt{color:var(--dim);margin:0 0 18px} .prompt b{color:var(--ink);font-weight:500}
+button,.btn{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--violet);border-radius:10px;padding:8px 14px;box-shadow:0 0 10px rgba(106,92,255,.35);cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--pink);box-shadow:0 0 14px rgba(255,79,216,.45)}
+section{background:rgba(11,13,22,.85);border:1px solid rgba(106,92,255,.25);border-radius:14px;padding:18px 20px;margin:0 0 16px}
+section h2{font-size:18px;margin:0 0 8px} section ol,section ul{margin:0;padding-left:20px} section li{margin:4px 0}
+.made{font-size:14px;color:var(--dim)} .nav{display:flex;justify-content:space-between;gap:10px;margin:22px 0}
+footer{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:30px}
+.stamp{font-family:'Geist Mono',monospace;font-size:12px;opacity:.6}
+
+/* ---- Day 2 stage: vertical on phones (3:4), wide on laptops (16:9) ---- */
+.stage{position:relative;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1px solid rgba(51,255,102,.45);
+  box-shadow:0 0 30px rgba(51,255,102,.18),0 0 60px rgba(106,92,255,.18);background:#05060A}
+@media (min-width:760px){.stage{aspect-ratio:16/9}}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.stage:fullscreen{border:0;border-radius:0;aspect-ratio:auto}
+/* Camera view (iPhone): the stage fills the whole phone screen, still vertical */
+.stage.cam{position:fixed;inset:0;width:100vw;height:100dvh;aspect-ratio:auto;border-radius:0;z-index:50;border:0}
+.stage.cam video{display:block}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.controls button.on{border-color:var(--green);box-shadow:0 0 12px rgba(51,255,102,.45)}
+#arBtn{border-color:var(--green);box-shadow:0 0 14px rgba(51,255,102,.5)}
+/* Notice card sits over the stage until Start is tapped */
+#notice{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(5,6,10,.82);backdrop-filter:blur(3px)}
+#notice .card{max-width:470px;max-height:100%;overflow:auto;background:#0b0d16;border:1px solid var(--violet);border-radius:14px;padding:16px 18px;box-shadow:0 0 24px rgba(106,92,255,.4);font-size:14px}
+#notice h2{margin:0 0 8px;font-size:18px} #notice ul{padding-left:18px;margin:0 0 10px} #notice li{margin:5px 0}
+#notice .edu{color:var(--dim);font-size:13px;margin:8px 0 12px}
+#notice .row{display:flex;gap:8px;flex-wrap:wrap}
+#startBtn{border-color:var(--green);box-shadow:0 0 16px rgba(51,255,102,.55);font-weight:500}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:'Geist Mono',monospace;font-size:12px;color:#9fffbe;text-shadow:0 0 8px #33ff66;pointer-events:none;opacity:.85}
+/* Overlay buttons used in AR (Android) and camera view (iPhone) */
+#arui{display:none;position:fixed;inset:0;z-index:60;pointer-events:none;font-family:Geist,system-ui,sans-serif;color:#e8e9ff}
+#arui.show{display:block}
+#arui .msg{position:absolute;top:calc(14px + env(safe-area-inset-top));left:12px;right:12px;text-align:center;font-size:14px;background:rgba(5,6,10,.7);border:1px solid rgba(51,255,102,.5);border-radius:12px;padding:8px 10px}
+#arui .dock{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:10px;right:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;pointer-events:auto}
+#arui .dock button{background:rgba(11,13,22,.85);min-width:74px}
+/* Laptop QR panel */
+#qrBox{display:none;align-items:center;gap:16px}
+#qrBox .qr{background:#fff;border-radius:10px;padding:6px;line-height:0;box-shadow:0 0 18px rgba(51,255,102,.4)}
+#qrBox .qr svg{width:132px;height:132px}
+table{border-collapse:collapse;width:100%;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+.tablewrap{overflow-x:auto}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body data-day="2" data-slug="genuary-2027-day-02">
 <div class="wrap">
-  <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip Invent">Invent · Music + AR</span></div>
+  <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip">Invent · Music + AR</span></div>
   <div class="daynum">DAY 2 OF 31 · SAT 2 JAN 2027</div>
-  <h1>Y2K</h1>
+  <h1>Millennium Bug Countdown</h1>
   <p class="prompt">Piece by <b>Mohit V. Bhardwaj</b> · <a href="https://genuary.art/themes" rel="noopener">Genuary 2027</a> prompt by steviep: <b>“Y2K.”</b></p>
-  <div class="stage"><canvas aria-label="Generative artwork for Genuary 2027 day 2"></canvas></div>
-  <div class="controls"><button id="pause">Pause</button><button id="save">Save PNG</button><button id="full">Full screen</button></div>
-  <section><h2>About this piece</h2><p>Coming on 2 January 2027, 12:30 IST.</p></section>
-  <section><h2>How it's made</h2><ol><li>Steps added when the piece goes live.</li></ol></section>
+
+  <div class="stage" id="stage">
+    <video id="cam" playsinline muted></video>
+    <canvas id="c" aria-label="A 1999 CRT monitor counting down to midnight, then glitching to 1900"></canvas>
+    <div class="hint" id="hint">Tap the monitor to replay · drag to turn</div>
+    <div id="notice">
+      <div class="card">
+        <h2>Notice before you begin</h2>
+        <ul>
+          <li><b>Flashing light:</b> at the rollover (about 12 seconds in) the screen and room glitch with fast flashing colours. If you are sensitive to flashing light, turn on <b>Fewer flashes</b> or skip this piece.</li>
+          <li><b>Sound:</b> a dial-up modem plays during the countdown and dance music starts at the rollover. Sound plays only after you tap Start.</li>
+          <li><b>AR:</b> place it on a clear floor and watch for furniture, stairs and people. Camera and motion data stay on your device; nothing is stored or sent.</li>
+          <li><b>Digital creation:</b> the "MB-2000" is a made-up monitor, not a real product.</li>
+        </ul>
+        <div class="row"><button id="startBtn">Start</button><button id="calmBtn2">Fewer flashes: Off</button></div>
+        <p class="edu">Educational demo. Made for learning and research, not for commercial use.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="replayBtn">Replay</button>
+    <button id="soundBtn" class="on">Sound: On</button>
+    <button id="finishBtn">Finish: 1999 beige</button>
+    <button id="calmBtn">Fewer flashes: Off</button>
+    <button id="arBtn" style="display:none">View in your room</button>
+    <button id="fullBtn">Full screen</button>
+  </div>
+
+  <section id="qrBox"><div class="qr" id="qr"></div><div><h2>Scan with your phone for AR</h2>
+    <p style="margin:0;color:var(--dim)">Android (Chrome): the monitor stands on your real floor (place it, Move, Size).<br>iPhone (Safari): camera view, turn your phone to look around it.</p></div></section>
+
+  <section><h2>About this piece</h2>
+    <p>On 31 December 1999 many computers stored the year as two digits: "99" for 1999. Add one year and "99" becomes "00", which old code read as <b>1900</b>, not 2000. That was the Y2K bug, or Millennium Bug. Here a late-90s CRT monitor stands in your room, counts the last ten seconds of 1999, rolls over to 01-01-1900 and glitches into a 1999 trance drop. While the clock counts, a dial-up modem connects, the sound of going online in 1999. Tap it to live through midnight again.</p>
+  </section>
+  <section><h2>How it's made</h2><ol>
+    <li>The monitor is built only from code: a bent box for the deep back, an extruded frame with a hole for the screen, and a curved plane for the glass (no downloaded models).</li>
+    <li>The screen is a 512 x 384 drawing canvas. Every digit is drawn as tiny squares from a 5 x 7 dot grid, like real 1990s screens.</li>
+    <li>One timeline (a list like <code>{t: 12, event: 'rollover'}</code>) drives the clock, the glitch, the lights and the music, so any moment can be frozen with <code>?t=13</code>.</li>
+    <li>Every sound is made live by Web Audio, with no recordings. The modem is pairs of tones (keypad "5" = 770 Hz + 1336 Hz), a wobbling screech and filtered hiss. The trance drop uses "supersaws": 3 to 5 sawtooth waves slightly out of tune, which is the big 1999 sound. The chords dip on every kick ("pumping").</li>
+    <li>The bug in sound: at midnight the drop is interrupted by 8-bit beeps going haywire, then 16 bars of 128 BPM trance (Em, C, G, D) end on one big chord.</li>
+    <li>The glitch is planned randomness: the same seed always gives the same torn blocks and colour split, so the rollover looks the same every replay.</li>
+    <li>AR uses WebXR hit-test on Android to find your floor; on iPhone the camera feed sits behind the 3D scene and the phone's motion sensor turns the view.</li>
+  </ol></section>
   <p class="made">Shapes drafted with Gemini, finished in code with Claude, directed and checked by Mohit (MoB).</p>
+
+  <section><h2>Rights &amp; Credits</h2><div class="tablewrap"><table>
+    <tr><th>Asset</th><th>Licence</th><th>Link</th><th>Date checked</th><th>Action needed</th></tr>
+    <tr><td>Genuary 2027 prompt "Y2K." by steviep</td><td>Credited prompt</td><td><a href="https://genuary.art/themes">genuary.art</a></td><td>27 Dec 2026</td><td>None (credit shown)</td></tr>
+    <tr><td>three.js r170 (3D engine, RoomEnvironment, OrbitControls)</td><td>MIT</td><td><a href="https://github.com/mrdoob/three.js">github.com/mrdoob/three.js</a></td><td>27 Dec 2026</td><td>None</td></tr>
+    <tr><td>qrcode-generator 1.4.4 (laptop QR code)</td><td>MIT</td><td><a href="https://github.com/kazuhikoarase/qrcode-generator">github.com/kazuhikoarase/qrcode-generator</a></td><td>27 Dec 2026</td><td>None</td></tr>
+    <tr><td>Geist and Geist Mono fonts</td><td>SIL OFL 1.1</td><td><a href="https://fonts.google.com/specimen/Geist">fonts.google.com</a></td><td>27 Dec 2026</td><td>None</td></tr>
+    <tr><td>Monitor model, pixel font, screen art, wireframe panels</td><td>Own work (code)</td><td>This page</td><td>27 Dec 2026</td><td>None</td></tr>
+    <tr><td>Trance music, dial-up modem tones and sound effects</td><td>Own work (original, synthesised live in code)</td><td>This page</td><td>27 Dec 2026</td><td>None</td></tr>
+  </table></div></section>
+
   <div class="nav"><a class="btn" href="/genuary-2027/day-01/">← Day 1</a><a class="btn" href="/genuary-2027/day-03/">Day 3 →</a></div>
-  <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: steviep.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">Build 27 Dec 2026 (live)</span></footer>
+  <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: steviep.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">Build 28 Dec 2026 (live) · v3</span></footer>
 </div>
-<script src="/genuary-2027/day-02/art.js"></script>
-<script src="/genuary-2027/shared/runner.js"></script>
+
+<!-- Buttons shown on top of the camera in AR / camera view -->
+<div id="arui"><div class="msg" id="arMsg">Move your phone slowly to find the floor</div>
+  <div class="dock"><button id="arMove">Move</button><button id="arSize">Size: 45 cm</button><button id="arReplay">Replay</button><button id="arExit">Exit</button></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ===================== 0. SETTINGS shared by every part ===================== */
+// FX.calm = "Fewer flashes" (slower glitch, no room flicker). Example: FX.calm = true -> glitch changes 5x a second instead of 24x.
+const FX = { calm: false, finish: 'beige', sound: true };
+const params = new URLSearchParams(location.search);
+const FROZEN = params.has('t');   // (window.Y2K.show(t) is added for frozen pages: used to film the card GIF)
+const $ = id => document.getElementById(id);                 // ?t=13 freezes the scene at 13 s (for checking and thumbnails)
+
+    /* =========================================================================
+       2. TIMELINE DATA (One sorted list of events driven by a single time `t`)
+       =========================================================================
+       - t = 0.0s  to 2.0s  : Monitor boots up
+       - t = 2.0s  to 12.0s : Clock counts 23:59:50 -> 23:59:59
+       - t = 8.25s          : Music Bars 1–2 start (exact 2 bars = 3.75s at 128 BPM)
+       - t = 12.0s          : Rollover to 01-01-1900 + Music Bar 3 drop starts!
+       - t = 12.0s to 14.5s : Heavy glitch (block tears, colour split, scrambled text)
+       - t = 14.5s onward   : "01-01-1900 ?!" + blinking cursor
+       - t = 23.25s         : End of 8-bar music pattern (12.0 + 6 bars * 1.875s)
+    */
+    const TIMELINE = [
+      { t: 0.0,   end: 2.0,   event: 'boot' },
+      { t: 2.0,   end: 3.0,   event: 'clock 23:59:50' },
+      { t: 3.0,   end: 4.0,   event: 'clock 23:59:51' },
+      { t: 4.0,   end: 5.0,   event: 'clock 23:59:52' },
+      { t: 5.0,   end: 6.0,   event: 'clock 23:59:53' },
+      { t: 6.0,   end: 7.0,   event: 'clock 23:59:54' },
+      { t: 7.0,   end: 8.0,   event: 'clock 23:59:55' },
+      { t: 8.0,   end: 8.25,  event: 'clock 23:59:56' },
+      { t: 8.25,  end: 9.0,   event: 'music tick start (bar 1)' },
+      { t: 9.0,   end: 10.0,  event: 'clock 23:59:57' },
+      { t: 10.0,  end: 11.0,  event: 'clock 23:59:58' },
+      { t: 11.0,  end: 12.0,  event: 'clock 23:59:59' },
+      { t: 12.0,  end: 12.0,  event: 'rollover' },
+      { t: 12.0,  end: 14.5,  event: 'glitch' },
+      { t: 14.5,  end: 23.25, event: '1900 + cursor' },
+      { t: 23.25, end: 23.25, event: 'music end' }
+    ];
+
+    /* =========================================================================
+       3. MUSIC DATA ONLY (No sound code — pure JSON arrays for your audio engine)
+       =========================================================================
+       - Tempo: 128 BPM -> 1 step (16th note) = 60 / 128 / 4 = 0.1171875 seconds
+       - 1 bar (16 steps) = 1.875 seconds
+       - 8 bars total = 128 steps = 15.0 seconds
+       - Bars 1–2 (steps 0..31): quiet clock-like hi-hat ticking only (before rollover)
+       - Bars 3–8 (steps 32..127): original E-minor chiptune drop starting right at rollover
+    */
+    const MUSIC_DATA = {
+      bpm: 128,
+      stepsPerBar: 16,
+      bars: 8,
+      totalSteps: 128,
+      startTimeSec: 8.25,    // Bar 1, step 0 starts 3.75s before rollover
+      dropTimeSec: 12.0,     // Bar 3, step 32 starts exactly at rollover
+      key: 'E minor',
+
+      lead: [
+        // Bar 1 (steps 0–15): quiet before rollover
+        null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+        // Bar 2 (steps 16–31): quiet before rollover
+        null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+        // Bar 3 (steps 32–47): DROP — original E-minor lead hook
+        'E5', null, 'B4', 'E5', 'G5', null, 'F#5', null, 'E5', null, 'D5', 'B4', 'E5', null, null, null,
+        // Bar 4 (steps 48–63): C major lift
+        'C5', null, 'G5', null, 'E5', null, 'D5', 'C5', 'E5', null, 'G5', 'A5', 'G5', null, 'E5', null,
+        // Bar 5 (steps 64–79): G major bounce
+        'D5', null, 'B4', 'D5', 'G5', null, 'F#5', 'D5', 'B4', null, 'D5', null, 'G5', 'A5', 'B5', null,
+        // Bar 6 (steps 80–95): B7 tension turnaround
+        'A5', null, 'F#5', null, 'D#5', null, 'F#5', 'A5', 'B5', null, 'F#5', 'D#5', 'B4', null, null, null,
+        // Bar 7 (steps 96–111): Em -> D syncopated glitch arpeggio
+        'E5', 'G5', null, 'B5', null, 'G5', 'E5', null, 'D5', 'F#5', null, 'A5', null, 'F#5', 'D5', null,
+        // Bar 8 (steps 112–127): C -> B7 resolve back to E5
+        'C5', null, 'E5', 'G5', 'A5', null, 'G5', 'E5', 'F#5', null, 'D#5', 'F#5', 'B5', null, 'E5', null
+      ],
+
+      bass: [
+        // Bar 1 (steps 0–15): silent
+        null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+        // Bar 2 (steps 16–31): silent
+        null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+        // Bar 3 (steps 32–47): Em octave pulse
+        'E2', null, 'E3', null, 'E2', null, 'E3', null, 'E2', null, 'E3', null, 'E2', 'G2', 'B2', null,
+        // Bar 4 (steps 48–63): C octave pulse
+        'C2', null, 'C3', null, 'C2', null, 'C3', null, 'C2', null, 'C3', null, 'C2', 'E2', 'G2', null,
+        // Bar 5 (steps 64–79): G octave pulse
+        'G2', null, 'G3', null, 'G2', null, 'G3', null, 'G2', null, 'G3', null, 'G2', 'A2', 'B2', null,
+        // Bar 6 (steps 80–95): B7 octave pulse
+        'B1', null, 'B2', null, 'B1', null, 'B2', null, 'B1', null, 'B2', null, 'B1', 'D#2', 'F#2', null,
+        // Bar 7 (steps 96–111): Em -> D drive
+        'E2', null, 'E3', null, 'E2', 'G2', 'E2', null, 'D2', null, 'D3', null, 'D2', 'F#2', 'D2', null,
+        // Bar 8 (steps 112–127): C -> B7 -> E landing
+        'C2', null, 'C3', null, 'C2', 'E2', 'C2', null, 'B1', null, 'B2', null, 'B1', null, 'E2', null
+      ],
+
+      drums: {
+        kick: [
+          // Bar 1 (0–15)
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          // Bar 2 (16–31)
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          // Bar 3 (32–47)
+          1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0,
+          // Bar 4 (48–63)
+          1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0,
+          // Bar 5 (64–79)
+          1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0,
+          // Bar 6 (80–95)
+          1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0,
+          // Bar 7 (96–111)
+          1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0,
+          // Bar 8 (112–127)
+          1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0
+        ],
+
+        snare: [
+          // Bar 1 (0–15)
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          // Bar 2 (16–31)
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          // Bar 3 (32–47)
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+          // Bar 4 (48–63)
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1,
+          // Bar 5 (64–79)
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+          // Bar 6 (80–95)
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1,
+          // Bar 7 (96–111)
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+          // Bar 8 (112–127)
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1
+        ],
+
+        hat: [
+          // Bar 1 (0–15): quiet steady clock ticking
+          1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0,
+          // Bar 2 (16–31): ticking speeds up right before rollover
+          1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1,
+          // Bar 3 (32–47)
+          1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1,
+          // Bar 4 (48–63)
+          1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0,
+          // Bar 5 (64–79)
+          1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1,
+          // Bar 6 (80–95)
+          1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1,
+          // Bar 7 (96–111)
+          1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1,
+          // Bar 8 (112–127)
+          1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0
+        ]
+      }
+    };
+
+    /* =========================================================================
+       4. PIXEL FONT MADE IN CODE (7 rows x 5 columns per character, no font files)
+       =========================================================================
+       Each character is a tiny grid of '1' (draw pixel) and '0' (leave blank).
+       We draw these onto the 512x384 screen canvas using plain fillRect() calls.
+    */
+    const FONT_5X7 = {
+      '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+      '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+      '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
+      '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
+      '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+      '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+      '6': ['01110', '10000', '11110', '10001', '10001', '10001', '01110'],
+      '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+      '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+      '9': ['01110', '10001', '10001', '01111', '00001', '00001', '01110'],
+
+      'A': ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+      'B': ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
+      'C': ['01110', '10001', '10000', '10000', '10000', '10001', '01110'],
+      'D': ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
+      'E': ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
+      'F': ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
+      'G': ['01110', '10001', '10000', '10111', '10001', '10001', '01110'],
+      'H': ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
+      'I': ['01110', '00100', '00100', '00100', '00100', '00100', '01110'],
+      'J': ['00111', '00010', '00010', '00010', '10010', '10010', '01100'],
+      'K': ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
+      'L': ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
+      'M': ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
+      'N': ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
+      'O': ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
+      'P': ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
+      'Q': ['01110', '10001', '10001', '10001', '10101', '10010', '01101'],
+      'R': ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
+      'S': ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
+      'T': ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+      'U': ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
+      'V': ['10001', '10001', '10001', '10001', '10001', '01010', '00100'],
+      'W': ['10001', '10001', '10001', '10101', '10101', '11011', '10001'],
+      'X': ['10001', '10001', '01010', '00100', '01010', '10001', '10001'],
+      'Y': ['10001', '10001', '01010', '00100', '00100', '00100', '00100'],
+      'Z': ['11111', '00001', '00010', '00100', '01000', '10000', '11111'],
+
+      '-': ['00000', '00000', '00000', '11111', '00000', '00000', '00000'],
+      ':': ['00000', '00100', '00100', '00000', '00100', '00100', '00000'],
+      '?': ['01110', '10001', '00010', '00100', '00100', '00000', '00100'],
+      '!': ['00100', '00100', '00100', '00100', '00100', '00000', '00100'],
+      '.': ['00000', '00000', '00000', '00000', '00000', '01100', '01100'],
+      '/': ['00001', '00010', '00100', '00100', '01000', '10000', '00000'],
+      '>': ['10000', '01000', '00100', '00010', '00100', '01000', '10000'],
+      '[': ['01110', '01000', '01000', '01000', '01000', '01000', '01110'],
+      ']': ['01110', '00010', '00010', '00010', '00010', '00010', '01110'],
+      '#': ['01010', '11111', '01010', '01010', '11111', '01010', '00000'],
+      '%': ['11001', '11010', '00100', '00100', '01011', '10011', '00000'],
+      '@': ['01110', '10001', '10111', '10101', '10110', '10000', '01110'],
+      '*': ['00100', '10101', '01110', '11111', '01110', '10101', '00100'],
+      ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000']
+    };
+
+    // Draw a string using our 7x5 rectangle grid.
+    // align can be 'left' or 'center'.
+    function drawPixelText(ctx, text, x, y, pixelSize, color, align = 'left') {
+      const upper = String(text).toUpperCase();
+      const charStep = 6 * pixelSize; // 5 dots wide + 1 dot gap
+      const totalWidth = upper.length > 0 ? upper.length * charStep - pixelSize : 0;
+      let startX = align === 'center' ? Math.round(x - totalWidth / 2) : Math.round(x);
+      const startY = Math.round(y);
+
+      ctx.fillStyle = color;
+      for (let i = 0; i < upper.length; i++) {
+        const glyph = FONT_5X7[upper[i]] || FONT_5X7[' '];
+        for (let row = 0; row < 7; row++) {
+          const bits = glyph[row];
+          for (let col = 0; col < 5; col++) {
+            if (bits[col] === '1') {
+              ctx.fillRect(
+                startX + col * pixelSize,
+                startY + row * pixelSize,
+                pixelSize,
+                pixelSize
+              );
+            }
+          }
+        }
+        startX += charStep;
+      }
+      return totalWidth;
+    }
+
+    // Simple repeatable pseudo-random function so scrubbing to ?t=13
+    // always produces the exact same glitch frame every time.
+    function seededRand(seed) {
+      const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    /* =========================================================================
+
+/* ===================== Timeline lookups (everything reads its times from TIMELINE) =====================
+   Example: T.rollover = 12 comes from {t: 12.0, event: 'rollover'}. Change it in TIMELINE and the screen, lights
+   and music all move together. */
+const at = name => TIMELINE.find(e => e.event.startsWith(name)).t;
+
+const STEP = 60 / MUSIC_DATA.bpm / 4;            // one 16th-note step = 0.117 s at 128 BPM
+/* "Real 1999" music: 2 bars of build before midnight, 16 bars of trance after it. Gemini's note data is kept below
+   for reference but no longer played. Example: music end = 12 s + 16 bars x 1.875 s = 42 s. */
+const BEAT = STEP * 4, BAR = STEP * 16, DROP_BARS = 16;
+TIMELINE.find(e => e.event === 'music end').t = at('rollover') + DROP_BARS * BAR;
+TIMELINE.find(e => e.event.startsWith('1900')).end = TIMELINE.find(e => e.event === 'music end').t;
+const T = { clock: at('clock 23:59:50'), rollover: at('rollover'), settle: at('1900'), musicEnd: at('music end') };
+
+/* ===================== Screen glow helpers =====================
+   After the screen is drawn we (1) darken the corners like a curved tube and (2) copy a tiny blurry version
+   that shines around the glass (fake "bloom"), and (3) measure its average colour to light the room. */
+const glowCanvas = document.createElement('canvas'); glowCanvas.width = 32; glowCanvas.height = 24;
+const glowCtx = glowCanvas.getContext('2d', { willReadFrequently: true });
+const screenAvg = new THREE.Color(0x33ff66); let screenBright = 0.3;
+let glowTexture = null;
+function finishScreen(ctx) {
+  const g = ctx.createRadialGradient(256, 192, 110, 256, 192, 330);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.6)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 384);
+  screenTexture.needsUpdate = true;
+  glowCtx.drawImage(screenCanvas, 0, 0, 32, 24);
+  if (glowTexture) glowTexture.needsUpdate = true;
+  const d = glowCtx.getImageData(0, 0, 32, 24).data; let r = 0, gg = 0, b = 0;
+  for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; }
+  const n = d.length / 4 * 255; r /= n; gg /= n; b /= n;
+  screenBright = Math.max(r, gg, b);
+  screenAvg.setRGB(r, gg, b).multiplyScalar(1 / Math.max(screenBright, 0.05));   // keep the hue, full strength
+}
+
+    /* =========================================================================
+       5. CRT SCREEN CANVAS (512 x 384 CanvasTexture updated from one time `t`)
+       ========================================================================= */
+    const screenCanvas = document.createElement('canvas');
+    screenCanvas.width = 512;
+    screenCanvas.height = 384;
+    const screenCtx = screenCanvas.getContext('2d');
+
+    const screenTexture = new THREE.CanvasTexture(screenCanvas);
+    screenTexture.colorSpace = THREE.SRGBColorSpace;
+    screenTexture.magFilter = THREE.NearestFilter;
+    screenTexture.minFilter = THREE.LinearFilter;
+
+    // Subtle dark horizontal scanlines across the whole CRT screen
+    function drawScanlines(ctx, alpha = 0.28) {
+      ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
+      for (let y = 0; y < 384; y += 4) {
+        ctx.fillRect(0, y, 512, 2);
+      }
+    }
+
+    // Pad a number to 2 digits (e.g. 5 -> "05")
+    function pad2(n) {
+      return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+    }
+
+    // Redraw the entire 512x384 CRT screen purely from the single time value `t`
+    function renderScreenAtTime(t) {
+      const ctx = screenCtx;
+      ctx.globalCompositeOperation = 'source-over';
+
+      // Clear screen to deep CRT black
+      ctx.fillStyle = '#040a05';
+      ctx.fillRect(0, 0, 512, 384);
+
+      // --- PHASE 1: BOOT (0.0s to 2.0s) ---
+      if (t < T.clock) {
+        if (t < 0.35) {
+          // Classic CRT power-on horizontal line expanding vertically
+          const p = THREE.MathUtils.clamp(t / 0.35, 0, 1);
+          const barW = Math.max(8, Math.round(460 * Math.min(1, p * 1.8)));
+          const barH = Math.max(4, Math.round(4 + 340 * Math.pow(p, 3)));
+          ctx.fillStyle = '#55ff88';
+          ctx.fillRect(256 - barW / 2, 192 - barH / 2, barW, barH);
+        } else {
+          const green = '#33ff66';
+          const dimGreen = '#1d8a3c';
+          drawPixelText(ctx, 'MB-2000 SYSTEM BIOS V1.99', 26, 34, 3, green);
+          drawPixelText(ctx, '-------------------------', 26, 62, 3, dimGreen);
+          if (t >= 0.55) drawPixelText(ctx, '> MEMORY CHECK: 640K OK', 26, 102, 3, green);
+          if (t >= 0.90) drawPixelText(ctx, '> RTC YEAR MODE: 2-DIGIT', 26, 140, 3, green);
+          if (t >= 1.25) drawPixelText(ctx, '> DATE SYNC: 31-12-1999', 26, 178, 3, green);
+          if (t >= 1.55) drawPixelText(ctx, '> STARTING CLOCK...', 26, 230, 3, '#7dff9e');
+        }
+        drawScanlines(ctx, 0.28);
+        finishScreen(ctx);
+        return;
+      }
+
+      // --- PHASE 2: 1999 COUNTDOWN (2.0s to 12.0s) ---
+      if (t < T.rollover) {
+        const elapsed = t - T.clock;                         // 0.0 -> 9.999
+        const second = 50 + Math.min(9, Math.floor(elapsed)); // 50 -> 59
+        const frac = elapsed - Math.floor(elapsed);      // 0.0 -> 0.999 inside each second
+        const colonOn = frac < 0.72;
+        const sep = colonOn ? ':' : ' ';
+
+        const green = '#33ff66';
+        const softGreen = '#1f9e44';
+
+        // Header line
+        drawPixelText(ctx, 'SYSTEM CLOCK // RTC-99', 256, 36, 3, softGreen, 'center');
+
+        // Frame border drawn from pixel blocks
+        ctx.strokeStyle = '#186b30';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(24, 76, 464, 224);
+
+        // Date: 31-12-1999
+        drawPixelText(ctx, '31-12-1999', 256, 106, 6, green, 'center');
+
+        // Large Time: 23:59:50 .. 23:59:59
+        drawPixelText(ctx, `23${sep}59${sep}${pad2(second)}`, 256, 186, 9, '#5cff85', 'center');
+
+        // Countdown ticker bar at bottom
+        const remaining = 60 - second; // 10 down to 1
+        drawPixelText(ctx, `T-MINUS 00:${pad2(remaining)}`, 256, 326, 3, softGreen, 'center');
+
+        drawScanlines(ctx, 0.26);
+        finishScreen(ctx);
+        return;
+      }
+
+      // --- PHASE 3: ROLLOVER GLITCH (12.0s to 14.5s) ---
+      if (t < T.settle) {
+        const glitchProgress = (t - T.rollover) / (T.settle - T.rollover); // 0.0 -> 1.0
+        const frameSeed = Math.floor(t * (FX.calm ? 5 : 24)); // Fewer flashes: 5 changes a second instead of 24    // Updates 24 times/sec deterministically
+        const intensity = 1.0 - glitchProgress * 0.45; // Strongest right at rollover
+
+        // Scramble characters inside the rolled-over date/time string
+        const targetDate = '01-01-1900';
+        const targetTime = '00:00:00';
+        const glitchChars = '#%@?!90X*E/';
+
+        let scrambledDate = '';
+        for (let i = 0; i < targetDate.length; i++) {
+          const r = seededRand(frameSeed * 31 + i * 7);
+          if (r < 0.45 * intensity) {
+            const pick = Math.floor(seededRand(frameSeed * 19 + i * 13) * glitchChars.length);
+            scrambledDate += glitchChars[pick];
+          } else {
+            scrambledDate += targetDate[i];
+          }
+        }
+
+        let scrambledTime = '';
+        for (let i = 0; i < targetTime.length; i++) {
+          const r = seededRand(frameSeed * 53 + i * 11);
+          if (r < 0.55 * intensity) {
+            const pick = Math.floor(seededRand(frameSeed * 29 + i * 17) * glitchChars.length);
+            scrambledTime += glitchChars[pick];
+          } else {
+            scrambledTime += targetTime[i];
+          }
+        }
+
+        // Background glitch flash blocks
+        const blockCount = Math.floor(14 + 18 * intensity);
+        const palette = ['#33ff66', '#ff2255', '#00e5ff', '#ffe600', '#122918'];
+        for (let b = 0; b < blockCount; b++) {
+          const bx = Math.floor(seededRand(frameSeed * 71 + b * 3) * 480);
+          const by = Math.floor(seededRand(frameSeed * 73 + b * 5) * 360);
+          const bw = Math.floor(16 + seededRand(frameSeed * 79 + b * 7) * 140);
+          const bh = Math.floor(6 + seededRand(frameSeed * 83 + b * 11) * 26);
+          const col = palette[Math.floor(seededRand(frameSeed * 89 + b) * palette.length)];
+          ctx.fillStyle = col;
+          ctx.globalAlpha = (0.25 + 0.45 * seededRand(frameSeed * 97 + b)) * (FX.calm ? 0.35 : 1);
+          ctx.fillRect(bx, by, bw, bh);
+        }
+        ctx.globalAlpha = 1.0;
+
+        // Colour split (RGB chromatic separation) using additive 'lighter' blending
+        const splitOffset = Math.round((8 + 14 * intensity) * (seededRand(frameSeed * 13) > 0.5 ? 1 : -1));
+        const jitterY = Math.round((seededRand(frameSeed * 41) - 0.5) * 18 * intensity);
+
+        ctx.globalCompositeOperation = 'lighter';
+        // Red channel shifted left
+        drawPixelText(ctx, scrambledDate, 256 - splitOffset, 106 + jitterY, 6, '#ff2255', 'center');
+        drawPixelText(ctx, scrambledTime, 256 - splitOffset, 186 - jitterY, 9, '#ff2255', 'center');
+        // Cyan/blue channel shifted right
+        drawPixelText(ctx, scrambledDate, 256 + splitOffset, 106 - jitterY, 6, '#00ddff', 'center');
+        drawPixelText(ctx, scrambledTime, 256 + splitOffset, 186 + jitterY, 9, '#00ddff', 'center');
+        // Core green channel
+        drawPixelText(ctx, scrambledDate, 256, 106, 6, '#33ff66', 'center');
+        drawPixelText(ctx, scrambledTime, 256, 186, 9, '#33ff66', 'center');
+
+        ctx.globalCompositeOperation = 'source-over';
+
+        // Error warning lines flickering
+        if (seededRand(frameSeed * 101) > 0.25) {
+          drawPixelText(ctx, 'ERR: YEAR OVERFLOW 99->00', 256, 38, 3, '#ff4466', 'center');
+        }
+        drawPixelText(ctx, 'RTC FATAL // 1900', 256, 326, 3, '#00e5ff', 'center');
+
+        // Horizontal pixel-block tearing: slice bands of the canvas and shift them sideways
+        const tearCount = Math.floor(6 + 10 * intensity);
+        for (let k = 0; k < tearCount; k++) {
+          const sy = Math.floor(seededRand(frameSeed * 113 + k * 7) * 350);
+          const sh = Math.floor(8 + seededRand(frameSeed * 127 + k * 11) * 32);
+          const dx = Math.round((seededRand(frameSeed * 131 + k * 13) - 0.5) * 90 * intensity);
+          ctx.drawImage(screenCanvas, 0, sy, 512, sh, dx, sy, 512, sh);
+        }
+
+        drawScanlines(ctx, 0.34);
+        finishScreen(ctx);
+        return;
+      }
+
+      // --- PHASE 4: AFTERMATH — "01-01-1900 ?!" + BLINKING CURSOR (14.5s onward) ---
+      const green = '#33ff66';
+      const dimGreen = '#1f9e44';
+      const postSeconds = Math.floor(t - T.rollover); // 2, 3, 4... seconds into "1900"
+      const mins = Math.floor(postSeconds / 60) % 60;
+      const secs = postSeconds % 60;
+      const cursorOn = Math.floor(t * 2.2) % 2 === 0; // Blinks cleanly ~2x per second
+
+      drawPixelText(ctx, 'Y2K ROLLOVER DETECTED', 256, 40, 3, '#ffaa33', 'center');
+
+      ctx.strokeStyle = '#1f7a38';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(24, 84, 464, 200);
+
+      // Main message: "01-01-1900 ?!" plus blinking block cursor right beside it
+      const mainText = '01-01-1900 ?!';
+      const mainSize = 5;
+      const mainWidth = drawPixelText(ctx, mainText, 240, 140, mainSize, '#66ff88', 'center');
+
+      if (cursorOn) {
+        const cursorX = Math.round(240 + mainWidth / 2 + mainSize * 2);
+        const cursorY = 140;
+        ctx.fillStyle = '#66ff88';
+        ctx.fillRect(cursorX, cursorY, mainSize * 5, mainSize * 7);
+      }
+
+      // Sub-clock ticking in "1900"
+      drawPixelText(ctx, `TIME 00:${pad2(mins)}:${pad2(secs)}`, 256, 224, 4, green, 'center');
+
+      // Replay prompt at bottom
+      drawPixelText(ctx, '[TAP MONITOR TO REPLAY]', 256, 326, 3, dimGreen, 'center');
+
+      drawScanlines(ctx, 0.28);
+      finishScreen(ctx);
+    }
+// Smoother screen on small phones (avoids shimmering scanlines): mip-maps = pre-shrunk copies of the texture
+screenTexture.generateMipmaps = true; screenTexture.minFilter = THREE.LinearMipmapLinearFilter;
+glowTexture = new THREE.CanvasTexture(glowCanvas); glowTexture.colorSpace = THREE.SRGBColorSpace;
+
+    /* =========================================================================
+       6. GEOMETRY HELPERS (Build the 45 cm CRT monitor purely from code)
+       =========================================================================
+       Scale convention: 1 Three.js unit = 1 meter (standard for phone AR).
+       The monitor sits cleanly on the floor at y = 0 and is 0.45 m (45 cm) wide.
+    */
+
+    // Create a 2D rounded rectangle Shape (used for the outer bezel)
+    function createRoundedRectShape(width, height, radius) {
+      const hw = width / 2;
+      const hh = height / 2;
+      const r = Math.min(radius, hw, hh);
+      const shape = new THREE.Shape();
+      shape.moveTo(-hw + r, -hh);
+      shape.lineTo(hw - r, -hh);
+      shape.quadraticCurveTo(hw, -hh, hw, -hh + r);
+      shape.lineTo(hw, hh - r);
+      shape.quadraticCurveTo(hw, hh, hw - r, hh);
+      shape.lineTo(-hw + r, hh);
+      shape.quadraticCurveTo(-hw, hh, -hw, hh - r);
+      shape.lineTo(-hw, -hh + r);
+      shape.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+      return shape;
+    }
+
+    // Create a 2D rounded rectangle Path (used to punch the screen hole in the bezel)
+    function createRoundedRectPath(width, height, radius, offsetX = 0, offsetY = 0) {
+      const hw = width / 2;
+      const hh = height / 2;
+      const r = Math.min(radius, hw, hh);
+      const path = new THREE.Path();
+      path.moveTo(offsetX - hw + r, offsetY - hh);
+      path.lineTo(offsetX + hw - r, offsetY - hh);
+      path.quadraticCurveTo(offsetX + hw, offsetY - hh, offsetX + hw, offsetY - hh + r);
+      path.lineTo(offsetX + hw, offsetY + hh - r);
+      path.quadraticCurveTo(offsetX + hw, offsetY + hh, offsetX + hw - r, offsetY + hh);
+      path.lineTo(offsetX - hw + r, offsetY + hh);
+      path.quadraticCurveTo(offsetX - hw, offsetY + hh, offsetX - hw, offsetY + hh - r);
+      path.lineTo(offsetX - hw, offsetY - hh + r);
+      path.quadraticCurveTo(offsetX - hw, offsetY - hh, offsetX - hw + r, offsetY - hh);
+      return path;
+    }
+
+    // Merge several small boxes into ONE BufferGeometry (used for the `vents` mesh)
+    function mergeBoxGeometries(boxSpecs) {
+      const positions = [];
+      const normals = [];
+      const uvs = [];
+      const matrix = new THREE.Matrix4();
+      const normalMatrix = new THREE.Matrix3();
+      const posVec = new THREE.Vector3();
+      const normVec = new THREE.Vector3();
+      const quat = new THREE.Quaternion();
+      const euler = new THREE.Euler();
+      const unitScale = new THREE.Vector3(1, 1, 1);
+
+      for (const spec of boxSpecs) {
+        const box = new THREE.BoxGeometry(spec.w, spec.h, spec.d).toNonIndexed();
+        euler.set(spec.rx || 0, spec.ry || 0, spec.rz || 0);
+        quat.setFromEuler(euler);
+        matrix.compose(new THREE.Vector3(spec.x, spec.y, spec.z), quat, unitScale);
+        normalMatrix.getNormalMatrix(matrix);
+
+        const pAttr = box.attributes.position;
+        const nAttr = box.attributes.normal;
+        const uAttr = box.attributes.uv;
+
+        for (let i = 0; i < pAttr.count; i++) {
+          posVec.fromBufferAttribute(pAttr, i).applyMatrix4(matrix);
+          normVec.fromBufferAttribute(nAttr, i).applyMatrix3(normalMatrix).normalize();
+          positions.push(posVec.x, posVec.y, posVec.z);
+          normals.push(normVec.x, normVec.y, normVec.z);
+          uvs.push(uAttr.getX(i), uAttr.getY(i));
+        }
+        box.dispose();
+      }
+
+      const merged = new THREE.BufferGeometry();
+      merged.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      merged.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+      merged.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      return merged;
+    }
+
+    // Build a tiny code-drawn "MB-2000" badge texture (no brand names, no font files)
+    function createBadgeTexture() {
+      const c = document.createElement('canvas');
+      c.width = 160;
+      c.height = 36;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#9b9b9b';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = '#666666';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(2, 2, c.width - 4, c.height - 4);
+      drawPixelText(ctx, 'MB-2000', 80, 11, 2, '#222222', 'center');
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.magFilter = THREE.NearestFilter;
+      return tex;
+    }
+
+    /* =========================================================================
+       7. BUILD THE CRT MONITOR (7 separately named meshes in one group)
+       =========================================================================
+       Required named meshes: housing, bezel, screen, button, led, vents, stand.
+       Materials: plain grey MeshStandardMaterial and MeshBasicMaterial only.
+    */
+    function buildCRTMonitor() {
+      const monitorGroup = new THREE.Group();
+      monitorGroup.name = 'crt_monitor';
+
+      // Plain grey materials (no chrome, no reflections, no envMap)
+      const lightGreyMat = new THREE.MeshStandardMaterial({ color: 0xb0b0b0, roughness: 0.85, metalness: 0.0 });
+      const midGreyMat   = new THREE.MeshStandardMaterial({ color: 0x989898, roughness: 0.88, metalness: 0.0 });
+      const darkGreyMat  = new THREE.MeshStandardMaterial({ color: 0x525252, roughness: 0.90, metalness: 0.0 });
+      const buttonMat    = new THREE.MeshStandardMaterial({ color: 0x6f6f6f, roughness: 0.80, metalness: 0.0 });
+
+      // --- PART 1: housing (deep rounded CRT rear bulge) ---
+      const housingGeom = new THREE.BoxGeometry(0.43, 0.36, 0.34, 20, 20, 20);
+      const hPos = housingGeom.attributes.position;
+      const halfW = 0.215;
+      const halfH = 0.18;
+      const halfD = 0.17;
+
+      for (let i = 0; i < hPos.count; i++) {
+        let x = hPos.getX(i);
+        let y = hPos.getY(i);
+        let z = hPos.getZ(i);
+
+        // t = 0 at the front (meeting bezel), t = 1 at the very back
+        const t = THREE.MathUtils.clamp((halfD - z) / (halfD * 2), 0, 1);
+        const nx = THREE.MathUtils.clamp(x / halfW, -1, 1);
+        const ny = THREE.MathUtils.clamp(y / halfH, -1, 1);
+
+        // Softly round the four corners and taper toward the back
+        const cornerRound = 1 - 0.08 * (nx * nx) * (ny * ny);
+        const scaleX = (1 - 0.30 * Math.pow(t, 1.35)) * cornerRound;
+        const scaleY = (1 - 0.32 * Math.pow(t, 1.35)) * cornerRound;
+
+        x *= scaleX;
+        y *= scaleY;
+        y -= 0.028 * t * t; // Classic downward CRT top-back slope
+
+        // Rounded cathode-ray tube bulge protruding out the back center
+        const radialSq = nx * nx + ny * ny;
+        const rearBulge = Math.exp(-radialSq * 2.2) * 0.055 * Math.pow(t, 2.5);
+        z -= rearBulge;
+
+        hPos.setXYZ(i, x, y, z);
+      }
+      housingGeom.computeVertexNormals();
+
+      const housing = new THREE.Mesh(housingGeom, midGreyMat);
+      housing.name = 'housing';
+      housing.position.set(0, 0.285, -0.175);
+      monitorGroup.add(housing);
+
+      // --- PART 2: bezel (45 cm wide chunky front frame with screen cutout) ---
+      // Outer width 0.43 + 2 * 0.010 bevel = 0.45 m (45 cm) wide
+      const bezelShape = createRoundedRectShape(0.43, 0.37, 0.024);
+      const screenHole = createRoundedRectPath(0.344, 0.258, 0.014, 0, 0.028);
+      bezelShape.holes.push(screenHole);
+
+      const bezelGeom = new THREE.ExtrudeGeometry(bezelShape, {
+        depth: 0.045,
+        bevelEnabled: true,
+        bevelThickness: 0.012,
+        bevelSize: 0.010,
+        bevelSegments: 4,
+        curveSegments: 12
+      });
+      bezelGeom.computeVertexNormals();
+
+      const bezel = new THREE.Mesh(bezelGeom, lightGreyMat);
+      bezel.name = 'bezel';
+      bezel.position.set(0, 0.285, -0.005);
+      monitorGroup.add(bezel);
+
+      // Small made-up "MB-2000" label mounted on the bezel chin
+      const badgeMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.068, 0.016),
+        new THREE.MeshBasicMaterial({ map: createBadgeTexture() })
+      );
+      badgeMesh.name = 'label';
+      badgeMesh.position.set(0, -0.145, 0.058);
+      bezel.add(badgeMesh);
+
+      // --- PART 3: screen (slightly curved 4:3 CRT glass with CanvasTexture) ---
+      const screenW = 0.34;
+      const screenH = 0.255; // Exact 4:3 ratio matching 512x384 canvas
+      const screenGeom = new THREE.PlaneGeometry(screenW, screenH, 24, 18);
+      const sPos = screenGeom.attributes.position;
+
+      for (let i = 0; i < sPos.count; i++) {
+        const x = sPos.getX(i);
+        const y = sPos.getY(i);
+        const nx = x / (screenW / 2);
+        const ny = y / (screenH / 2);
+        // Gentle convex dome curvature like a real 1990s CRT glass tube
+        const curveZ = 0.018 * (1 - 0.55 * nx * nx - 0.55 * ny * ny);
+        sPos.setZ(i, curveZ);
+      }
+      screenGeom.computeVertexNormals();
+
+      const screenMat = new THREE.MeshBasicMaterial({ map: screenTexture, toneMapped: false }); // toneMapped:false keeps the phosphor green bright
+      const screen = new THREE.Mesh(screenGeom, screenMat);
+      screen.name = 'screen';
+      screen.position.set(0, 0.313, 0.018);
+      monitorGroup.add(screen);
+
+      // --- PART 4: button (tactile power button on bottom-right chin) ---
+      const buttonGeom = new THREE.BoxGeometry(0.024, 0.016, 0.014);
+      const button = new THREE.Mesh(buttonGeom, buttonMat);
+      button.name = 'button';
+      button.position.set(0.150, 0.140, 0.055);
+      monitorGroup.add(button);
+
+      // --- PART 5: led (small power indicator LED beside the power button) ---
+      const ledGeom = new THREE.CylinderGeometry(0.0045, 0.0045, 0.008, 12);
+      const ledMat = new THREE.MeshBasicMaterial({ color: 0x33ff66 });
+      const led = new THREE.Mesh(ledGeom, ledMat);
+      led.name = 'led';
+      led.rotation.x = Math.PI / 2;
+      led.position.set(0.118, 0.140, 0.053);
+      monitorGroup.add(led);
+
+      // --- PART 6: vents (top & side cooling slots merged into one mesh) ---
+      const ventSpecs = [];
+
+      // 6 horizontal ventilation slots along the top slope of the housing
+      for (let row = 0; row < 6; row++) {
+        const zLocal = -0.025 - row * 0.018;
+        const t = THREE.MathUtils.clamp((halfD - zLocal) / (halfD * 2), 0, 1);
+        const scaleY = 1 - 0.32 * Math.pow(t, 1.35);
+        const topY = 0.18 * scaleY - 0.028 * t * t;
+        const slotW = 0.24 * (1 - 0.25 * t);
+
+        ventSpecs.push({
+          w: slotW,
+          h: 0.004,
+          d: 0.008,
+          x: 0,
+          y: 0.285 + topY - 0.001,
+          z: -0.175 + zLocal,
+          rx: 0.20
+        });
+      }
+
+      // 5 vertical ventilation slots on both left and right sides of the housing
+      for (const side of [-1, 1]) {
+        for (let col = 0; col < 5; col++) {
+          const zLocal = -0.020 - col * 0.020;
+          const t = THREE.MathUtils.clamp((halfD - zLocal) / (halfD * 2), 0, 1);
+          const scaleX = 1 - 0.30 * Math.pow(t, 1.35);
+          const sideX = 0.215 * scaleX;
+
+          ventSpecs.push({
+            w: 0.005,
+            h: 0.11 * (1 - 0.22 * t),
+            d: 0.008,
+            x: side * (sideX - 0.001),
+            y: 0.295 - 0.02 * t,
+            z: -0.175 + zLocal,
+            ry: -side * 0.18
+          });
+        }
+      }
+
+      const ventsGeom = mergeBoxGeometries(ventSpecs);
+      const vents = new THREE.Mesh(ventsGeom, darkGreyMat);
+      vents.name = 'vents';
+      monitorGroup.add(vents);
+
+      // --- PART 7: stand (classic CRT tilt-swivel pedestal sitting on y = 0) ---
+      const standProfile = [
+        new THREE.Vector2(0.001, 0.000), // Bottom center on floor
+        new THREE.Vector2(0.155, 0.000), // Wide flat foot resting on y = 0
+        new THREE.Vector2(0.158, 0.008), // Rounded lower edge
+        new THREE.Vector2(0.146, 0.022), // Foot shoulder
+        new THREE.Vector2(0.082, 0.032), // Neck base
+        new THREE.Vector2(0.072, 0.068), // Swivel pedestal column
+        new THREE.Vector2(0.118, 0.088), // Upper cradle flare
+        new THREE.Vector2(0.118, 0.098), // Top rim tucked into monitor bottom
+        new THREE.Vector2(0.001, 0.098)  // Top cap center
+      ];
+      const standGeom = new THREE.LatheGeometry(standProfile, 32);
+      standGeom.computeVertexNormals();
+
+      const stand = new THREE.Mesh(standGeom, midGreyMat);
+      stand.name = 'stand';
+      stand.position.set(0, 0, -0.055);
+      monitorGroup.add(stand);
+
+      return {
+        monitorGroup,
+        parts: { housing, bezel, screen, button, led, vents, stand }
+      };
+    }
+
+/* ===================== 1. RENDERER, ROOM REFLECTIONS ===================== */
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: FROZEN });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.xr.enabled = true;
+const scene = new THREE.Scene();
+const BG = new THREE.Color(0x05060A);
+scene.background = BG; scene.fog = new THREE.FogExp2(0x05060A, 0.28);
+// A studio room made in code, blurred into a reflection map: this is what the chrome and glass reflect.
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.02, 40);
+const world = new THREE.Group(); scene.add(world);          // everything that moves together in AR
+
+/* ===================== 2. THE MONITOR + FINISH (beige plastic or chrome) ===================== */
+const { monitorGroup, parts } = buildCRTMonitor();
+world.add(monitorGroup);
+monitorGroup.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+parts.screen.castShadow = false;
+
+const MATS = {
+  beige: {
+    housing: new THREE.MeshPhysicalMaterial({ color: 0xb1a27a, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.45, envMap: envTex, envMapIntensity: 0.35 }),
+    bezel:   new THREE.MeshPhysicalMaterial({ color: 0xc4b792, roughness: 0.44, clearcoat: 0.3, clearcoatRoughness: 0.4, envMap: envTex, envMapIntensity: 0.4 }),
+    stand:   new THREE.MeshPhysicalMaterial({ color: 0xa89a76, roughness: 0.5, envMap: envTex, envMapIntensity: 0.35 }),
+    button:  new THREE.MeshPhysicalMaterial({ color: 0xb3a684, roughness: 0.55, envMap: envTex, envMapIntensity: 0.5 }),
+    vents:   new THREE.MeshStandardMaterial({ color: 0x1d1b17, roughness: 0.9 })
+  },
+  chrome: {
+    housing: new THREE.MeshPhysicalMaterial({ color: 0xe6e8ef, metalness: 1, roughness: 0.13, envMap: envTex, envMapIntensity: 1.35 }),
+    bezel:   new THREE.MeshPhysicalMaterial({ color: 0xf2f3f7, metalness: 1, roughness: 0.08, clearcoat: 1, envMap: envTex, envMapIntensity: 1.5 }),
+    stand:   new THREE.MeshPhysicalMaterial({ color: 0xd8dae2, metalness: 1, roughness: 0.18, envMap: envTex, envMapIntensity: 1.3 }),
+    button:  new THREE.MeshPhysicalMaterial({ color: 0x3a3c44, metalness: 0.8, roughness: 0.3, envMap: envTex, envMapIntensity: 1 }),
+    vents:   new THREE.MeshStandardMaterial({ color: 0x0c0c10, roughness: 0.6, metalness: 0.6 })
+  }
+};
+function applyFinish(name) {
+  FX.finish = name; const m = MATS[name];
+  for (const k of ['housing', 'bezel', 'stand', 'button', 'vents']) parts[k].material = m[k];
+}
+applyFinish('beige');
+
+// Glass over the screen: black, shiny, ADDED on top -> only the reflections show (the screen stays bright).
+// MeshBasicMaterial ignores lamps, so no hot spot from the screen's own light; AddOperation = reflection added on top.
+const glass = new THREE.Mesh(parts.screen.geometry, new THREE.MeshBasicMaterial({
+  color: 0x000000, envMap: envTex, combine: THREE.AddOperation, reflectivity: 0.16,
+  transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+glass.position.copy(parts.screen.position); glass.position.z += 0.0015; glass.name = 'glass';
+monitorGroup.add(glass);
+// Soft diagonal highlight streak on the glass (drawn in code)
+const streakC = document.createElement('canvas'); streakC.width = 128; streakC.height = 96;
+{ const s = streakC.getContext('2d'); const g = s.createLinearGradient(0, 0, 128, 96);
+  g.addColorStop(0.18, 'rgba(255,255,255,0)'); g.addColorStop(0.28, 'rgba(255,255,255,0.22)'); g.addColorStop(0.36, 'rgba(255,255,255,0)');
+  g.addColorStop(0.42, 'rgba(255,255,255,0.08)'); g.addColorStop(0.47, 'rgba(255,255,255,0)'); s.fillStyle = g; s.fillRect(0, 0, 128, 96); }
+const streak = new THREE.Mesh(parts.screen.geometry, new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(streakC), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+streak.position.copy(glass.position); streak.position.z += 0.0008; monitorGroup.add(streak);
+// Phosphor glow: the tiny blurry copy of the screen, a bit bigger than the glass, added on top
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.43, 0.33), new THREE.MeshBasicMaterial({ map: glowTexture, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+glow.position.copy(parts.screen.position); glow.position.z += 0.026; monitorGroup.add(glow);
+parts.led.material.toneMapped = false;
+const ledHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex('255,255,255'), color: 0x33ff66, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+ledHalo.scale.set(0.03, 0.03, 1); ledHalo.position.copy(parts.led.position); ledHalo.position.z += 0.01; monitorGroup.add(ledHalo);
+
+function radialTex(rgb) {   // a soft round blob drawn in code (used for halos and the contact shadow)
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(1, `rgba(${rgb},0)`);
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
+}
+
+/* ===================== 3. FLOOR, SHADOWS ===================== */
+const floor3D = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshStandardMaterial({ color: 0x07080d, roughness: 0.6, metalness: 0.1, envMap: envTex, envMapIntensity: 0.1 }));
+floor3D.rotation.x = -Math.PI / 2; floor3D.receiveShadow = true; world.add(floor3D);
+// In AR the real floor shows; this invisible plane only catches the monitor's shadow
+const shadowCatcher = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.ShadowMaterial({ opacity: 0.45 }));
+shadowCatcher.rotation.x = -Math.PI / 2; shadowCatcher.position.y = 0.001; shadowCatcher.receiveShadow = true; shadowCatcher.visible = false; world.add(shadowCatcher);
+const contact = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.6), new THREE.MeshBasicMaterial({ map: radialTex('0,0,0'), transparent: true, opacity: 0.75, depthWrite: false }));
+contact.rotation.x = -Math.PI / 2; contact.position.set(0, 0.002, -0.08); world.add(contact);
+
+/* ===================== 4. LIGHTS (a dark room, a warm key light, violet + pink rims, the screen's own light) ===================== */
+world.add(new THREE.HemisphereLight(0x6a5cff, 0x05060A, 0.35));
+const key = new THREE.SpotLight(0xfff1dd, 5.5, 0, 0.5, 0.75, 0);
+key.position.set(-1.1, 1.9, 1.3); key.target.position.set(0, 0.25, 0); world.add(key, key.target);
+key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004; key.shadow.camera.near = 0.5; key.shadow.camera.far = 6;
+const rimPink = new THREE.PointLight(0xff4fd8, 2.2, 3, 1); rimPink.position.set(0.55, 0.65, -0.55); world.add(rimPink);
+const rimViolet = new THREE.PointLight(0x6a5cff, 2.5, 3, 1); rimViolet.position.set(-0.6, 0.45, -0.5); world.add(rimViolet);
+const screenLight = new THREE.PointLight(0x33ff66, 1.5, 2.6, 1.2); screenLight.position.set(0, 0.31, 0.28); world.add(screenLight);
+
+/* ===================== 5. DRAMA: warped green wireframe panels + rippling floor grid =====================
+   Each panel is a grid of straight lines. A small program on the graphics card (a "shader") bends every point
+   with a few sine waves, so the grid looks like cloth in the wind. Example: p.z += sin(p.x*2.6 + time) * amp.
+   The music's kick drum makes "amp" jump; the rollover glitch tears the lines sideways in bands. */
+function gridGeometry(w, h, cols, rows, seg) {
+  const pos = [], uv = [];
+  for (let c = 0; c <= cols; c++) { const x = -w / 2 + w * c / cols;
+    for (let k = 0; k < seg; k++) { pos.push(x, -h / 2 + h * k / seg, 0, x, -h / 2 + h * (k + 1) / seg, 0); uv.push(c / cols, k / seg, c / cols, (k + 1) / seg); } }
+  for (let r = 0; r <= rows; r++) { const y = -h / 2 + h * r / rows;
+    for (let k = 0; k < seg; k++) { pos.push(-w / 2 + w * k / seg, y, 0, -w / 2 + w * (k + 1) / seg, y, 0); uv.push(k / seg, r / rows, (k + 1) / seg, r / rows); } }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  return g;
+}
+const waveVS = `
+uniform float uTime, uAmp, uGlitch, uSeed, uRadial, uScale;
+varying float vB; varying vec2 vUv;
+void main(){
+  vUv = uv; vec3 p = position; float s = uSeed; vec2 q = p.xy / uScale;
+  float d = sin(q.x*2.6 + s*3.1 + uTime*0.7) * sin(q.y*1.9 - uTime*0.5 + s)
+          + 0.6*sin((q.x+q.y)*3.7 + s*5.0 - uTime*1.1)
+          + 0.35*sin(length(q - vec2(sin(s)*0.4, cos(s)*0.5))*7.0 - uTime*2.0);
+  float m = mix(1.0, smoothstep(0.12, 0.6, length(uv-0.5)*2.0), uRadial);   // floor: flat under the monitor
+  p.z += d * uAmp * m * uScale;
+  float band = floor(uv.y*22.0) + floor(uTime*12.0)*13.0;                 // glitch: tear in horizontal bands
+  float r = fract(sin(band*91.73 + s)*43758.5);
+  p.x += (r-0.5) * uGlitch * 0.45 * uScale * step(0.55, r);
+  vB = 0.5 + 0.5*clamp(d*0.7, -1.0, 1.0);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+}`;
+const waveFS = `
+uniform vec3 uColA, uColB; uniform float uMix, uOpacity, uRadial;
+varying float vB; varying vec2 vUv;
+void main(){
+  float card = 1.0 - smoothstep(0.38, 0.5, max(abs(vUv.x-0.5), abs(vUv.y-0.5)));  // soft card edges
+  float disc = 1.0 - smoothstep(0.22, 0.5, length(vUv-0.5));                      // soft round floor
+  float edge = mix(card, disc, uRadial);
+  vec3 col = mix(uColA, uColB, uMix * vB);
+  gl_FragColor = vec4(col * (0.45 + 1.2*vB*vB), uOpacity * edge * (0.3 + 0.7*vB));
+}`;
+const panels = [];
+function makeWave(w, h, cols, rows, seg, seed, radial) {
+  const mat = new THREE.ShaderMaterial({ vertexShader: waveVS, fragmentShader: waveFS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 }, uAmp: { value: 0.08 }, uGlitch: { value: 0 }, uSeed: { value: seed }, uRadial: { value: radial ? 1 : 0 }, uScale: { value: 1 },
+      uColA: { value: new THREE.Color(0x1aff55) }, uColB: { value: new THREE.Color(0xff4fd8) }, uMix: { value: 0 }, uOpacity: { value: radial ? 0.55 : 0.7 } } });
+  const l = new THREE.LineSegments(gridGeometry(w, h, cols, rows, seg), mat); l.frustumCulled = false; panels.push(l); return l;
+}
+const backdrop = new THREE.Group(); world.add(backdrop);
+// 5 portrait "cards" of warped wireframe in an arc behind the monitor
+for (let i = 0; i < 5; i++) {
+  const a = (i - 2) * 0.5, R = 1.9;
+  const p = makeWave(0.78, 1.5, 18, 34, 40, i * 1.7 + 0.3, false);
+  p.position.set(Math.sin(a) * R, 0.85, -Math.cos(a) * R + 0.35); p.rotation.y = -a; backdrop.add(p);
+}
+const floorGrid = makeWave(5, 5, 50, 50, 50, 4.2, true);
+floorGrid.rotation.x = -Math.PI / 2; floorGrid.position.y = 0.003; backdrop.add(floorGrid);
+
+/* ===================== 6. CAMERA + ORBIT (laptop mouse, phone finger) ===================== */
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 0.6; controls.maxDistance = 3;
+controls.maxPolarAngle = Math.PI * 0.48;
+function frame3D() {
+  const portrait = stage.clientHeight > stage.clientWidth;
+  if (portrait) { camera.position.set(0.36, 0.55, 1.35); controls.target.set(0, 0.36, -0.2); }
+  else { camera.position.set(0.38, 0.42, 0.98); controls.target.set(0, 0.3, -0.12); }
+  controls.update();
+}
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h || renderer.xr.isPresenting) return;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage); resize(); frame3D();
+
+/* ===================== 7. SOUND ===================== */
+/* ===================== "REAL 1999" SOUND ENGINE (all sounds made in code, no recordings) =====================
+   Story in sound:
+     0 s      PC speaker beep + thump (the CRT switches on)
+     2-9 s    a dial-up modem connects: dial tone, keypad digits, answer tone, the famous screech, data hiss
+     8-12 s   the build: snare roll speeding up + a rising "whoosh" into midnight
+     12 s     the bug: scrambled 8-bit beeps + crash, then a 1999 trance drop (128 BPM):
+              kick on every beat, offbeat bass, "gated" supersaw chords (Em C G D), claps, a lead hook
+     ~42 s    one big final chord
+   How to read it: everything is a list of events like {t: 12, f: t0 => crash(t0)}. t = seconds on the timeline,
+   f = the function that makes the sound. The page books each event a moment before it is due. */
+function create1999Sound(ctx, out, T) {
+  const STEP = 60 / 128 / 4, BEAT = STEP * 4, BAR = STEP * 16;
+  const DROP = T.rollover, BUILD = DROP - 2 * BAR, BARS = 16, END = DROP + BARS * BAR;
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);      // MIDI note number -> Hz. Example: 69 -> 440 Hz (A4), 76 -> 659 Hz (E5)
+  const sr = ctx.sampleRate;
+
+  // ---- shared building blocks ----
+  const noise = ctx.createBuffer(1, sr * 2, sr);
+  { const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  // Reverb ("room echo"): a 2.4 s burst of noise that fades out; the convolver smears sounds with it
+  const verb = ctx.createConvolver();
+  { const L = Math.floor(sr * 2.4), b = ctx.createBuffer(2, L, sr);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / L, 3.2); }
+    verb.buffer = b; }
+  const verbOut = ctx.createGain(); verbOut.gain.value = 0.32; verb.connect(verbOut); verbOut.connect(out);
+  // Chords go through "pad"; its volume dips on every kick (the pumping 1999 trance feel, called sidechain)
+  const pad = ctx.createGain(); pad.connect(out); send(pad, 0.45);
+  // Lead goes through an echo, 3 steps later
+  const lead = ctx.createGain(); lead.gain.value = 1; lead.connect(out); send(lead, 0.3);
+  { const dl = ctx.createDelay(1), fb = ctx.createGain(), lp = ctx.createBiquadFilter();
+    dl.delayTime.value = STEP * 3; fb.gain.value = 0.28; lp.frequency.value = 2800;
+    lead.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); const w = ctx.createGain(); w.gain.value = 0.5; lp.connect(w); w.connect(out); }
+  function send(node, amt) { const s = ctx.createGain(); s.gain.value = amt; node.connect(s); s.connect(verb); }
+
+  function env(t0, a, peak, d, dest, hold = 0) {      // volume shape: rise in "a" s, stay "hold" s, fade in "d" s
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(peak, t0 + a);
+    if (hold) g.gain.setValueAtTime(peak, t0 + a + hold);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + a + hold + d); g.connect(dest); return g;
+  }
+  function osc(type, f, t0, len, dest, detune = 0) { const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t0); o.detune.value = detune;
+    o.connect(dest); o.start(t0); o.stop(t0 + len + 0.05); return o; }
+  function nz(t0, len, dest, type, f, q = 0.7) { const s = ctx.createBufferSource(); s.buffer = noise; const fl = ctx.createBiquadFilter();
+    fl.type = type; fl.frequency.setValueAtTime(f, t0); fl.Q.value = q; s.connect(fl); fl.connect(dest); s.start(t0, Math.random()); s.stop(t0 + len + 0.05); return fl; }
+
+  // ---- drums and bass ----
+  function kick(t0, v = 1) {
+    const o = osc('sine', 160, t0, 0.4, env(t0, 0.002, 0.95 * v, 0.32, out)); o.frequency.exponentialRampToValueAtTime(48, t0 + 0.09);
+    nz(t0, 0.012, env(t0, 0.001, 0.25 * v, 0.015, out), 'highpass', 3000);
+    pad.gain.setValueAtTime(0.25, t0); pad.gain.linearRampToValueAtTime(1, t0 + 0.24);   // duck the chords
+  }
+  function clap(t0, v = 1) { const g = env(t0, 0.001, 0.32 * v, 0.17, out); send(g, 0.5);
+    for (const k of [0, 0.011, 0.022]) nz(t0 + k, 0.03, g, 'bandpass', 1500, 1.2); nz(t0 + 0.03, 0.15, g, 'bandpass', 1300, 0.9); }
+  const hatC = (t0, v) => nz(t0, 0.03, env(t0, 0.001, v, 0.03, out), 'highpass', 8500);
+  const hatO = t0 => nz(t0, 0.16, env(t0, 0.002, 0.09, 0.16, out), 'highpass', 7000);
+  function crash(t0, v = 0.22) { const g = env(t0, 0.002, v, 1.8, out); send(g, 0.6); nz(t0, 1.9, g, 'highpass', 4500); }
+  function bass(m, t0) {
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 4; f.frequency.setValueAtTime(1500, t0); f.frequency.exponentialRampToValueAtTime(260, t0 + 0.12);
+    f.connect(env(t0, 0.004, 0.32, STEP * 1.4, out)); osc('sawtooth', mtof(m), t0, STEP * 1.6, f); osc('sawtooth', mtof(m), t0, STEP * 1.6, f, 9);
+    osc('sine', mtof(m - 12), t0, STEP * 1.6, env(t0, 0.004, 0.22, STEP * 1.4, out));
+  }
+  // ---- supersaw: several sawtooth waves slightly out of tune with each other = the big 1999 trance sound ----
+  function supersaw(notes, t0, len, peak, cutoff, dest, voices = [-14, 0, 14]) {
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cutoff; f.Q.value = 1.5;
+    f.connect(env(t0, 0.004, peak, len, dest));
+    voices.forEach((d, i) => { const p = ctx.createStereoPanner(); p.pan.value = voices.length > 1 ? (i / (voices.length - 1)) * 1.2 - 0.6 : 0; p.connect(f);
+      for (const m of notes) osc('sawtooth', mtof(m), t0, len + 0.1, p, d); });
+  }
+
+  // ---- the music itself (original, written for this piece) ----
+  const CHORDS = [[64, 67, 71], [60, 64, 67], [67, 71, 74], [62, 66, 69]];   // Em, C, G, D
+  const ROOTS = [40, 36, 43, 38];                                            // E2, C2, G2, D2
+  const GATE = [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0];            // which 16th-steps the chord "stabs" on
+  const HOOK = [76, 0, 0, 71, 0, 0, 76, 0, 79, 0, 78, 0, 76, 0, 74, 0,      // over Em
+                72, 0, 0, 67, 0, 0, 72, 0, 76, 0, 79, 0, 81, 0, 79, 0,      // over C
+                71, 0, 0, 67, 0, 0, 71, 0, 74, 0, 76, 0, 74, 0, 71, 0,      // over G
+                69, 0, 0, 66, 0, 0, 69, 0, 74, 0, 78, 0, 76, 0, 74, 0];     // over D
+
+  const ev = [];
+  const add = (t, f) => ev.push({ t, f });
+  // 0 s: CRT on
+  add(0.05, t0 => { osc('square', 1000, t0, 0.18, env(t0, 0.002, 0.05, 0.02, out, 0.16)); osc('sine', 55, t0, 0.7, env(t0, 0.01, 0.5, 0.6, out)); });
+  // one soft tick per clock second
+  for (let k = 0; k < 10; k++) add(T.clock + k, t0 => osc('square', 1800, t0, 0.02, env(t0, 0.001, 0.035, 0.015, out)));
+  // ---- dial-up modem (approximated from its well-known stages, synthesised here) ----
+  const mo = ctx.createGain(); mo.gain.value = 1.9; mo.connect(out);   // modem volume
+  const M = T.clock;  // starts with the clock
+  add(M + 0.0, t0 => { const g = env(t0, 0.01, 0.05, 0.05, mo, 0.5); osc('sine', 350, t0, 0.6, g); osc('sine', 440, t0, 0.6, g); });  // dial tone
+  const DTMF = { 1: [697, 1209], 5: [770, 1336], 9: [852, 1477] };          // keypad: each key = two tones at once
+  [5, 5, 5, 1, 9, 9, 9].forEach((k, i) => add(M + 0.7 + i * 0.13, t0 => { const g = env(t0, 0.004, 0.045, 0.01, mo, 0.08); for (const f of DTMF[k]) osc('sine', f, t0, 0.1, g); }));
+  add(M + 1.75, t0 => osc('sine', 2100, t0, 0.95, env(t0, 0.01, 0.04, 0.05, mo, 0.85)));                      // answer tone
+  add(M + 2.75, t0 => { const o = osc('sine', 1650, t0, 0.55, env(t0, 0.005, 0.05, 0.03, mo, 0.5));           // fast two-tone chirp
+    for (let k = 0; k < 26; k++) o.frequency.setValueAtTime(k % 2 ? 1850 : 1650, t0 + k * 0.02); });
+  add(M + 3.35, t0 => { const g = env(t0, 0.01, 0.06, 0.05, mo, 0.75); const o = osc('sine', 1000, t0, 0.85, g);  // the screech
+    const lfo = ctx.createOscillator(), d = ctx.createGain(); lfo.frequency.value = 28; d.gain.value = 180; lfo.connect(d); d.connect(o.frequency); lfo.start(t0); lfo.stop(t0 + 0.9);
+    nz(t0, 0.85, env(t0, 0.02, 0.05, 0.05, mo, 0.7), 'bandpass', 1900, 1.5); });
+  add(M + 4.25, t0 => osc('sine', 1200, t0, 0.15, env(t0, 0.003, 0.05, 0.03, mo, 0.11)));   // "bing"
+  add(M + 4.45, t0 => osc('sine', 2400, t0, 0.15, env(t0, 0.003, 0.04, 0.03, mo, 0.11)));   // "bong"
+  add(M + 4.65, t0 => {                                                                       // data hiss, then the line goes quiet
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.065, t0 + 0.1); g.gain.linearRampToValueAtTime(0.0001, t0 + 2.4); g.connect(mo);
+    const tr = ctx.createGain(); tr.gain.value = 0.6; const lfo = ctx.createOscillator(), dep = ctx.createGain(); lfo.frequency.value = 13; dep.gain.value = 0.4;
+    lfo.connect(dep); dep.connect(tr.gain); lfo.start(t0); lfo.stop(t0 + 2.5); tr.connect(g);
+    const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; const fl = ctx.createBiquadFilter(); fl.type = 'bandpass'; fl.frequency.value = 1800; fl.Q.value = 0.8;
+    s.connect(fl); fl.connect(tr); s.start(t0); s.stop(t0 + 2.5);
+  });
+  // ---- the build into midnight: kick on the beat, snare roll 8ths then 16ths, rising whoosh ----
+  for (let s = 0; s < 32; s++) {
+    const t = BUILD + s * STEP, p = s / 31;
+    if (s % 4 === 0 && s < 28) add(t, t0 => kick(t0, 0.55));
+    if (s < 16 ? s % 2 === 0 : true) add(t, t0 => { const g = env(t0, 0.001, 0.07 + 0.28 * p * p, 0.09, out); send(g, 0.4); nz(t0, 0.1, g, 'bandpass', 1200 + 2200 * p, 1); });
+  }
+  add(BUILD, t0 => { const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; const fl = ctx.createBiquadFilter(); fl.type = 'bandpass'; fl.Q.value = 2.5;
+    fl.frequency.setValueAtTime(300, t0); fl.frequency.exponentialRampToValueAtTime(9000, DROP - 0.03);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.17, DROP - 0.04); g.gain.linearRampToValueAtTime(0, DROP - 0.01);
+    s.connect(fl); fl.connect(g); g.connect(out); send(g, 0.4); s.start(t0); s.stop(DROP); });
+  // ---- midnight: the bug (8-bit beeps go haywire, a pitch dive), crash, then the drop ----
+  add(DROP, t0 => {
+    const b = ctx.createOscillator(); b.type = 'square'; b.connect(env(t0, 0.002, 0.07, 0.15, out, 0.6));
+    let r = 7; for (let k = 0; k < 26; k++) { r = (r * 9301 + 49297) % 233280; b.frequency.setValueAtTime(220 + (r / 233280) * 2600, t0 + k * 0.028); }
+    b.start(t0); b.stop(t0 + 0.8);
+    const o = osc('sawtooth', 880, t0, 0.5, env(t0, 0.002, 0.07, 0.45, out)); o.frequency.exponentialRampToValueAtTime(50, t0 + 0.45);
+    crash(t0, 0.28);
+  });
+  for (let b = 0; b < BARS; b++) {
+    const ci = b % 4, cut = Math.min(900 + b * 280, 5200);
+    for (let s = 0; s < 16; s++) {
+      const t = DROP + b * BAR + s * STEP;
+      if (s % 4 === 0) add(t, t0 => kick(t0));
+      if (s % 4 === 2 || (b >= 8 && s % 4 === 3)) add(t, t0 => bass(ROOTS[ci], t0));
+      add(t, t0 => hatC(t0, s % 4 === 2 ? 0.07 : 0.035));
+      if (b >= 4 && s % 4 === 2) add(t, t0 => hatO(t0));
+      if (b >= 4 && (s === 4 || s === 12)) add(t, t0 => clap(t0));
+      if ((b === 7 || b === 11) && s >= 12) add(t, t0 => clap(t0, 0.6));
+      if (GATE[s]) add(t, t0 => supersaw(CHORDS[ci], t0, STEP * 0.75, 0.05, cut, pad));
+      if (b >= 4) { const m = HOOK[ci * 16 + s];
+        if (m) { let h = 1; while (h < 4 && s + h < 16 && !HOOK[ci * 16 + s + h]) h++;
+          add(t, t0 => { supersaw([m], t0, h * STEP * 0.85, 0.06, 5200, lead, [-20, -8, 0, 8, 20]);
+            if (b >= 12) supersaw([m + 12], t0, h * STEP * 0.8, 0.025, 6500, lead); }); } }
+    }
+    if (b % 4 === 0 && b > 0) add(DROP + b * BAR, t0 => crash(t0, 0.12));
+  }
+  // ---- the end: one big Em chord with low E underneath ----
+  add(END, t0 => { kick(t0); crash(t0, 0.3); supersaw([52, 64, 67, 71, 76], t0, 2.6, 0.06, 3800, pad, [-18, -7, 0, 7, 18]);
+    osc('sine', mtof(28), t0, 2.2, env(t0, 0.01, 0.3, 2.0, out)); });
+
+  ev.sort((a, b) => a.t - b.t);
+  return { events: ev, END, DROP, BUILD, BEAT, BAR, STEP };
+}
+
+let actx = null, master = null, runBus = null, music = null, nextEv = 0, audioOrigin = 0;
+function initAudio() {   // nothing makes sound until the visitor taps (browsers require a tap first)
+  if (actx) return;
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  const comp = actx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = 0.002; comp.knee.value = 6;
+  comp.connect(actx.destination);
+  master = actx.createGain(); master.gain.value = FX.sound ? 0.62 : 0; master.connect(comp);
+}
+function newRun() {   // each replay gets its own volume knob and its own fresh set of sounds; the old one fades out
+  if (!actx) return;
+  if (runBus) { const old = runBus; old.gain.setTargetAtTime(0, actx.currentTime, 0.02); setTimeout(() => old.disconnect(), 400); }
+  runBus = actx.createGain(); runBus.connect(master);
+  music = create1999Sound(actx, runBus, T); nextEv = 0;
+}
+function scheduleAudio(tNow) {   // look 0.25 s ahead and book every sound that falls in that window
+  if (!music || actx.state !== 'running') return;
+  const ev = music.events, horizon = tNow + 0.25;
+  while (nextEv < ev.length && ev[nextEv].t <= horizon) { const e = ev[nextEv++]; if (e.t >= tNow - 0.05) e.f(audioOrigin + e.t); }
+}
+
+/* ===================== 8. TIMELINE PLAYBACK ===================== */
+let tNow = FROZEN ? Math.max(0, parseFloat(params.get('t')) || 0) : 0, playing = false, lastPerf = performance.now();
+function restart() {
+  tNow = 0; playing = true;
+  if (actx) { newRun(); audioOrigin = actx.currentTime + 0.06; }
+}
+// Beat pulses worked out from the time, not from the sound, so ?t= pictures match what you hear.
+// Example: 0.1 s after a kick the pulse is exp(-0.9) = 0.41, after 0.3 s it is 0.07.
+function pulse(dt) { return dt >= 0 ? Math.exp(-dt * 9) : 0; }
+function beats(t) {
+  const D = T.rollover, B = D - 2 * BAR, E = T.musicEnd; let kick = 0, clap = 0, hat = 0;
+  if (t >= B && t < B + 7 * BEAT) kick = 0.55 * pulse((t - B) % BEAT);                          // build: kick on the beat
+  if (t >= B && t < D) clap = 0.6 * ((t - B) / (2 * BAR)) * pulse((t - B) % (t < B + BAR ? 2 * STEP : STEP)); // snare roll
+  if (t >= D && t < E) { kick = pulse((t - D) % BEAT); hat = pulse((t - D - 2 * STEP + BEAT) % BEAT);
+    if (t >= D + 4 * BAR) clap = pulse((t - D - BEAT + 2 * BEAT) % (2 * BEAT)); }
+  if (t >= E) kick = Math.exp(-(t - E) * 2.5);                                                    // the final chord
+  return { kick, clap, hat };
+}
+function updateLed(t) {
+  const c = t < 0.25 ? 0x223322 : t < T.rollover ? 0x33ff66 : t < T.settle ? ((Math.floor(t * (FX.calm ? 3 : 20)) % 2) ? 0xffaa22 : 0xff3344)
+          : ((Math.floor(t * 2.2) % 2) ? 0x553311 : 0xffaa22);
+  parts.led.material.color.setHex(c); ledHalo.material.color.setHex(c);
+}
+const green = new THREE.Color(0x1aff55), red = new THREE.Color(0xff2255), cyan = new THREE.Color(0x00ddff), pink = new THREE.Color(0xff4fd8), violet = new THREE.Color(0x6a5cff);
+function applyScene(t) {
+  renderScreenAtTime(t); updateLed(t);
+  const { kick, clap: snare, hat } = beats(t);
+  const tension = THREE.MathUtils.clamp((t - T.clock) / (T.rollover - T.clock), 0, 1);
+  const inGlitch = t >= T.rollover && t < T.settle;
+  const gl = inGlitch ? 1 - 0.6 * (t - T.rollover) / (T.settle - T.rollover) : 0;
+  const after = t >= T.settle;
+  for (const p of panels) { const u = p.material.uniforms;
+    u.uTime.value = t;
+    u.uAmp.value = (0.05 + 0.1 * tension * tension + 0.16 * kick + 0.05 * snare * (t < T.rollover ? 1 : 0)) * (u.uRadial.value ? 0.3 : 1);
+    u.uGlitch.value = gl * (FX.calm ? 0.25 : 1);
+    if (inGlitch) { const flip = seededRand(Math.floor(t * (FX.calm ? 4 : 18)) + u.uSeed.value) > 0.5;
+      u.uColA.value.copy(flip ? red : cyan); u.uColB.value.copy(green); u.uMix.value = 0.8; }
+    else { u.uColA.value.copy(green); u.uColB.value.copy(after ? pink : violet); u.uMix.value = after ? 0.35 + 0.5 * snare : 0.15 * tension; }
+    u.uOpacity.value = (u.uRadial.value ? 0.5 : 0.62) * (t < 0.4 ? t / 0.4 : 1) * (0.85 + 0.35 * kick);
+  }
+  // Room lights: screen light follows the screen; at the rollover the lights stutter (not in Fewer flashes)
+  screenLight.color.copy(screenAvg); screenLight.intensity = 0.6 + 4.5 * screenBright + 1.5 * kick;
+  glow.material.opacity = 0.35 + 0.5 * screenBright;
+  let flick = 1; if (inGlitch && !FX.calm) flick = seededRand(Math.floor(t * 16)) > 0.45 ? 1 : 0.2;
+  key.intensity = 5.5 * flick * (t < 0.4 ? 0.3 + t * 1.75 : 1);
+  rimPink.intensity = (after ? 3 : 1.6) * (1 + 1.5 * snare); rimViolet.intensity = 2.5 * (1 + 0.8 * kick);
+  // A small shake at midnight (3D view only)
+  if (mode === '3d' && inGlitch && !FX.calm) { world.position.x = (seededRand(Math.floor(t * 30)) - 0.5) * 0.012 * gl; world.position.y = (seededRand(Math.floor(t * 30) + 9) - 0.5) * 0.008 * gl; }
+  else if (mode === '3d') world.position.set(0, 0, 0);
+}
+
+/* ===================== 9. MODES: '3d' (laptop / phone page), 'xr' (Android real AR), 'cam' (iPhone camera view) ===================== */
+let mode = '3d';
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isMobile = isIOS || /Android|Mobi/i.test(navigator.userAgent);
+const arui = document.getElementById('arui'), arMsg = document.getElementById('arMsg'), video = document.getElementById('cam');
+const SIZES = [[1, '45 cm'], [1.5, '68 cm'], [2, '90 cm'], [0.75, '34 cm']]; let sizeI = 0;
+function setLook(m) {   // what is visible in each mode
+  const real = m !== '3d';
+  scene.background = real ? null : BG; scene.fog = real ? null : new THREE.FogExp2(0x05060A, 0.28);
+  floor3D.visible = !real; shadowCatcher.visible = real;
+  renderer.setClearColor(0x000000, real ? 0 : 1);
+  backdrop.scale.setScalar(real ? 0.55 : 1);                 // smaller arc so it fits a real room
+  floorGrid.material.uniforms.uOpacity.value = real ? 0.35 : 0.5;
+  for (const p of panels) p.material.uniforms.uScale.value = real ? 0.55 : 1;
+}
+
+// ---- Android: WebXR immersive-ar with hit-test (finds your real floor) ----
+let xrSession = null, hitSource = null, placing = true;
+const reticle = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.2, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x33ff66, transparent: true, opacity: 0.9, toneMapped: false }));
+reticle.matrixAutoUpdate = false; reticle.visible = false; scene.add(reticle);
+async function startXR() {
+  try {
+    xrSession = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay'], domOverlay: { root: arui } });
+  } catch (e) { return startCam(); }                       // AR refused -> use camera view instead
+  mode = 'xr'; setLook('xr'); world.visible = false; placing = true; arui.classList.add('show');
+  arMsg.textContent = 'Move your phone slowly to find the floor, then tap to place the monitor';
+  renderer.xr.setReferenceSpaceType('local');
+  await renderer.xr.setSession(xrSession);
+  const viewer = await xrSession.requestReferenceSpace('viewer');
+  hitSource = await xrSession.requestHitTestSource({ space: viewer });
+  xrSession.addEventListener('select', () => {
+    if (!placing || !reticle.visible) return;
+    world.position.setFromMatrixPosition(reticle.matrix);
+    const cp = new THREE.Vector3(); camera.getWorldPosition(cp);   // turn the monitor to face you
+    world.rotation.set(0, Math.atan2(cp.x - world.position.x, cp.z - world.position.z), 0);
+    world.visible = true; placing = false; reticle.visible = false; arMsg.textContent = 'Tap Replay to see midnight again';
+    restart();
+  });
+  xrSession.addEventListener('end', () => { xrSession = null; hitSource = null; endReal(); });
+}
+function xrFrame(frame) {
+  if (!hitSource || !placing) return;
+  const hits = frame.getHitTestResults(hitSource);
+  if (hits.length) { const pose = hits[0].getPose(renderer.xr.getReferenceSpace()); reticle.visible = true; reticle.matrix.fromArray(pose.transform.matrix); }
+  else reticle.visible = false;
+}
+arui.addEventListener('beforexrselect', e => e.preventDefault());   // taps on the AR buttons are not "place" taps
+
+// ---- iPhone (and Android without AR): camera feed behind the scene, phone motion turns the view ----
+let stream = null, orient = null, alpha0 = null, camDist = 1.4;
+const zee = new THREE.Vector3(0, 0, 1), eul = new THREE.Euler(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
+function onOrient(e) { if (e.alpha == null) return; if (alpha0 === null) alpha0 = e.alpha; orient = e; }
+async function startCam() {
+  // iPhone only allows the motion question inside a tap, so ask first, before anything is awaited
+  let perm = Promise.resolve('granted');
+  if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) perm = DeviceOrientationEvent.requestPermission().catch(() => 'denied');
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }); }
+  catch (e) { alert('Camera not available. You can still turn the monitor in 3D.'); return; }
+  video.srcObject = stream; await video.play().catch(() => {});
+  if ((await perm) === 'granted') addEventListener('deviceorientation', onOrient);
+  mode = 'cam'; stage.classList.add('cam'); setLook('cam'); controls.enabled = false; arui.classList.add('show');
+  document.getElementById('arMove').style.display = 'none';
+  arMsg.textContent = 'Point your phone at the floor ahead · drag to turn it, up/down to move it';
+  alpha0 = null; world.position.set(0, 0, -camDist); world.rotation.set(0, 0, 0); world.visible = true;
+  camera.position.set(0, 1.3, 0); camera.quaternion.setFromEuler(new THREE.Euler(-0.55, 0, 0));
+  camera.fov = 62; camera.updateProjectionMatrix(); $('hint').style.display = 'none';   // phone cameras see about 62 degrees top to bottom
+  resize(); restart();
+}
+function camFrame() {
+  if (orient) { const o = orient, r = THREE.MathUtils.degToRad, sc = r(screen.orientation ? screen.orientation.angle : (window.orientation || 0));
+    eul.set(r(o.beta), r(o.alpha - alpha0), -r(o.gamma), 'YXZ'); camera.quaternion.setFromEuler(eul); camera.quaternion.multiply(q1); camera.quaternion.multiply(q0.setFromAxisAngle(zee, -sc)); }
+  world.position.set(0, 0, -camDist);
+}
+let drag = null;
+canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, rot: world.rotation.y, dist: camDist, t: performance.now() }; });
+canvas.addEventListener('pointermove', e => { if (!drag || mode !== 'cam') return;
+  world.rotation.y = drag.rot + (e.clientX - drag.x) * 0.012; camDist = THREE.MathUtils.clamp(drag.dist - (e.clientY - drag.y) * 0.008, 0.7, 3.5); });
+canvas.addEventListener('pointerup', e => {   // a short tap on the monitor = replay
+  if (!drag) return; const moved = Math.hypot(e.clientX - drag.x, e.clientY - drag.y), quick = performance.now() - drag.t < 400; drag = null;
+  if (moved > 8 || !quick) return;
+  const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster();
+  ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera);
+  if (ray.intersectObject(monitorGroup, true).length) restart();   // the whole monitor counts (Gemini's version missed the frame)
+});
+function endReal() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  removeEventListener('deviceorientation', onOrient); orient = null;
+  mode = '3d'; stage.classList.remove('cam'); arui.classList.remove('show'); setLook('3d'); controls.enabled = true;
+  world.visible = true; world.position.set(0, 0, 0); world.rotation.set(0, 0, 0); world.scale.setScalar(1); sizeI = 0;
+  document.getElementById('arSize').textContent = 'Size: 45 cm'; document.getElementById('arMove').style.display = '';
+  camera.fov = 40; camera.updateProjectionMatrix(); $('hint').style.display = '';
+  resize(); frame3D();
+}
+document.getElementById('arMove').onclick = () => { placing = true; world.visible = false; arMsg.textContent = 'Tap the floor where it should stand'; };
+document.getElementById('arSize').onclick = e => { sizeI = (sizeI + 1) % SIZES.length; world.scale.setScalar(SIZES[sizeI][0]); e.target.textContent = 'Size: ' + SIZES[sizeI][1]; };
+document.getElementById('arReplay').onclick = () => restart();
+document.getElementById('arExit').onclick = () => { if (xrSession) xrSession.end(); else endReal(); };
+
+/* ===================== 10. PAGE BUTTONS, NOTICE CARD, QR ===================== */
+function setCalm(v) { FX.calm = v; for (const b of [$('calmBtn'), $('calmBtn2')]) { b.textContent = 'Fewer flashes: ' + (v ? 'On' : 'Off'); b.classList.toggle('on', v); } }
+$('calmBtn').onclick = $('calmBtn2').onclick = () => setCalm(!FX.calm);
+$('startBtn').onclick = () => { initAudio(); actx.resume(); $('notice').style.display = 'none'; restart(); };
+$('replayBtn').onclick = () => { initAudio(); actx.resume(); $('notice').style.display = 'none'; restart(); };
+$('soundBtn').onclick = e => { FX.sound = !FX.sound; e.target.textContent = 'Sound: ' + (FX.sound ? 'On' : 'Off'); e.target.classList.toggle('on', FX.sound);
+  if (master) master.gain.setTargetAtTime(FX.sound ? 0.62 : 0, actx.currentTime, 0.03); };
+$('finishBtn').onclick = e => { applyFinish(FX.finish === 'beige' ? 'chrome' : 'beige'); e.target.textContent = 'Finish: ' + (FX.finish === 'beige' ? '1999 beige' : 'Chrome'); };
+$('fullBtn').onclick = () => (stage.requestFullscreen || stage.webkitRequestFullscreen || (() => {})).call(stage);
+// Which "in your room" button does this device get?
+(async () => {
+  const ar = $('arBtn');
+  const xrOK = navigator.xr && await navigator.xr.isSessionSupported('immersive-ar').catch(() => false);
+  if (xrOK) { ar.textContent = 'View in your room (AR)'; ar.style.display = ''; ar.onclick = () => { initAudio(); actx.resume(); $('notice').style.display = 'none'; startXR(); }; }
+  else if (isMobile && navigator.mediaDevices) { ar.textContent = 'Camera view'; ar.style.display = ''; ar.onclick = () => { initAudio(); actx.resume(); $('notice').style.display = 'none'; startCam(); }; }
+  if (!isMobile && window.qrcode) {
+    const q = qrcode(0, 'M'); q.addData(location.origin + location.pathname); q.make();
+    $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('qrBox').style.display = 'flex';
+  }
+  if (params.get('force') === 'cam') { ar.textContent = 'Camera view'; ar.style.display = ''; ar.onclick = () => { $('notice').style.display = 'none'; startCam(); }; }
+})();
+if (isMobile) $('hint').textContent = 'Tap the monitor to replay · drag to turn';
+if (FROZEN) { $('notice').style.display = 'none'; $('hint').style.display = 'none'; window.Y2K = { show: t => { tNow = t; applyScene(t); } }; }
+if (params.get('finish') === 'chrome') $('finishBtn').click();
+if (params.get('calm') === '1') setCalm(true);
+
+/* ===================== 11. MAIN LOOP (one loop for 3D, AR and camera view) ===================== */
+applyScene(tNow);
+renderer.setAnimationLoop((now, frame) => {
+  const dt = Math.min((now - lastPerf) / 1000, 0.1); lastPerf = now;
+  if (playing && !FROZEN) {
+    // With sound on, the audio clock is the master clock, so picture and music never drift apart.
+    tNow = (actx && actx.state === 'running' && runBus) ? Math.max(0, actx.currentTime - audioOrigin) : tNow + dt;
+    scheduleAudio(tNow); applyScene(tNow);
+  } else if (!FROZEN) applyScene(tNow + 0); // idle behind the notice card: still frame of the boot screen
+  if (mode === 'xr' && frame) xrFrame(frame);
+  if (mode === 'cam') camFrame(); else if (mode === '3d') controls.update();
+  renderer.render(scene, camera);
+  if (FROZEN) window.ready = true;
+});
+// Idle preview behind the notice: show the countdown at 6 s so the page doesn't look empty
+if (!FROZEN) { tNow = 6; applyScene(6); }
+</script>
 <script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

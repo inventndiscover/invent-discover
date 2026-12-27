@@ -27,9 +27,11 @@
   "credit": "steviep",
   "tab": "Invent",
   "slot": "Music + AR",
-  "title": "",
-  "about": "",
-  "how": [],
+  "title": "Millennium Bug Countdown",
+  "about": "A 1999 CRT monitor stands in your room, counts the last ten seconds of 1999 while a dial-up modem connects, rolls over to 01-01-1900 (the Y2K bug) and glitches into a 1999 trance drop. Phone AR, made in Mumbai.",
+  "how": [
+   "Monitor, screen, glitch and music are all made in code; see the steps on the page."
+  ],
   "extra": "",
   "opens": "12:30"
  },
