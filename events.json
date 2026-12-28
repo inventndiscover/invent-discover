@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-27T22:28:49+05:30",
+ "REFRESHED": "2026-12-28T22:28:48+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -411,32 +411,6 @@
    "org": "WordPress Mumbai",
    "access": "open",
    "desc": "A community conference for WordPress developers, designers and site owners."
-  },
-  {
-   "cat": "AI",
-   "area": "Mumbai",
-   "venue": "Venue to be revealed to approved attendees",
-   "fmt": "Offline",
-   "price": 0,
-   "priceNote": "Free",
-   "aud": [
-    "Developer",
-    "Student",
-    "Founder"
-   ],
-   "src": "AllEvents",
-   "org": "Codex Ambassador Mayank Raj (community event, not official OpenAI)",
-   "access": "approval",
-   "id": "codex-build-hours-dec27",
-   "title": "Codex Community Build Hours: Mumbai",
-   "tags": [
-    "Codex",
-    "AI coding"
-   ],
-   "start": "2026-12-27T14:00",
-   "end": "18:00",
-   "url": "https://allevents.in/mumbai/codex-community-build-hours-mumbai/4700031349751336",
-   "desc": "An in-person afternoon of building with the Codex coding agent, with a walkthrough, hands-on time and short lightning demos. Each attendee needs individual approval; bring a laptop."
   },
   {
    "cat": "AI",
@@ -932,54 +906,38 @@
     "category": 95
    },
    "hint": "2027-01-09"
-  },
-  {
-   "qid": "q-ai-agents-build-circle-dec27",
-   "title": "AI Agents Build Circle (Mumbai)",
-   "cat": "AI",
-   "area": "Mumbai",
-   "src": "AllEvents",
-   "url": "https://allevents.in/mumbai/ai-agents-build-circle-mumbai/4700031150854432",
-   "access": "open",
-   "why": "Page gives 27 Dec 2026, 6:30-8:30 pm IST but calls it a proposed event with no host or venue yet.",
-   "conf": {
-    "date": 60,
-    "place": 20,
-    "category": 95
-   },
-   "hint": "2026-12-27"
   }
  ],
  "RUNS": [
   {
    "src": "Luma",
-   "what": "Fetched Mumbai Meets AI pages (t7ifye5x, 5ki28vc8) and OpenClaw meetup page (c01ky1ae)",
-   "found": 3,
+   "what": "Search 'site:luma.com Mumbai AI meetup'",
+   "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 3,
-   "note": "Pages loaded but were stored copies. Two are past editions (Oct 2026, Dec 2025); the OpenClaw meetup shows no date and registration is closed. Queue items could not be dated."
+   "skip": 0,
+   "note": "Search surfaced only older Mumbai Meets AI and community pages; none newly dated, so nothing was fetched or added."
   },
   {
    "src": "AllEvents",
    "what": "Category pages: artificial-intelligence, data-science",
-   "found": 9,
+   "found": 20,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 9,
-   "note": "Pages loaded but were old stored copies (Oct 2026): ongoing courses, one HR summit; nothing matched the focus. Codex Build Hours page was refused (not surfaced by search), so it was kept as is."
+   "skip": 20,
+   "note": "Pages loaded but were old stored copies (Oct 2026): ongoing courses, expos and summits outside the focus; nothing usable."
   },
   {
    "src": "dev.events",
-   "what": "Mumbai listing, Mumbai tech and meetups pages",
-   "found": 2,
+   "what": "Mumbai listing and meetups pages",
+   "found": 5,
    "pub": 0,
    "review": 0,
    "dup": 2,
-   "skip": 0,
-   "note": "Pages loaded. DrupalAsia Connect (28-30 Jan 2027) and WordCamp Mumbai (13 Feb 2027) confirmed and already published. The meetups list is online-only events, so none were added."
+   "skip": 3,
+   "note": "Pages loaded. DrupalAsia Connect and WordCamp Mumbai already published. Principal Dev, Digital Transformation Summit and BFSI summit are outside the focus. Meetups page shows online-only events."
   },
   {
    "src": "hiddenevents",
@@ -993,13 +951,13 @@
   },
   {
    "src": "web search",
-   "what": "Mumbai AI meetup January 2027",
+   "what": "Not run beyond source searches",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Results were Meetup and older Luma pages; Meetup is blocked, nothing new could be confirmed with a date."
+   "note": "Clean-up run: removed ended items ['codex-build-hours-dec27'] and past queue items ['q-ai-agents-build-circle-dec27']; no new dated event could be confirmed."
   }
  ],
  "COMMUNITIES": [
