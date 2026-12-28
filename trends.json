@@ -1,5 +1,5 @@
 {
- "UPDATED": "2026-12-21",
+ "UPDATED": "2026-12-28",
  "SOURCE": {
   "name": "arXiv",
   "url": "https://arxiv.org/"
@@ -34,25 +34,13 @@
  ],
  "WEEKS": [
   {
-   "start": "2026-09-28",
-   "end": "2026-10-04",
-   "total": 5511,
-   "themes": {
-    "agents": 1099,
-    "reasoning": 888,
-    "multimodal": 674,
-    "robotics": 576,
-    "safety": 273
-   }
-  },
-  {
    "start": "2026-10-05",
    "end": "2026-10-11",
-   "total": 4320,
+   "total": 4323,
    "themes": {
-    "agents": 828,
+    "agents": 826,
     "reasoning": 583,
-    "multimodal": 501,
+    "multimodal": 499,
     "robotics": 518,
     "safety": 216
    }
@@ -60,11 +48,11 @@
   {
    "start": "2026-10-12",
    "end": "2026-10-18",
-   "total": 4161,
+   "total": 4163,
    "themes": {
     "agents": 873,
-    "reasoning": 594,
-    "multimodal": 475,
+    "reasoning": 596,
+    "multimodal": 476,
     "robotics": 437,
     "safety": 214
    }
@@ -72,10 +60,10 @@
   {
    "start": "2026-10-19",
    "end": "2026-10-25",
-   "total": 3548,
+   "total": 3549,
    "themes": {
     "agents": 711,
-    "reasoning": 509,
+    "reasoning": 508,
     "multimodal": 413,
     "robotics": 386,
     "safety": 178
@@ -84,10 +72,10 @@
   {
    "start": "2026-10-26",
    "end": "2026-11-01",
-   "total": 3449,
+   "total": 3465,
    "themes": {
-    "agents": 667,
-    "reasoning": 418,
+    "agents": 669,
+    "reasoning": 421,
     "multimodal": 348,
     "robotics": 352,
     "safety": 169
@@ -96,47 +84,47 @@
   {
    "start": "2026-11-02",
    "end": "2026-11-08",
-   "total": 3480,
+   "total": 3521,
    "themes": {
-    "agents": 636,
-    "reasoning": 400,
-    "multimodal": 381,
-    "robotics": 373,
+    "agents": 641,
+    "reasoning": 406,
+    "multimodal": 383,
+    "robotics": 375,
     "safety": 169
    }
   },
   {
    "start": "2026-11-09",
    "end": "2026-11-15",
-   "total": 2773,
+   "total": 2800,
    "themes": {
-    "agents": 515,
-    "reasoning": 323,
-    "multimodal": 308,
-    "robotics": 288,
-    "safety": 121
+    "agents": 520,
+    "reasoning": 327,
+    "multimodal": 309,
+    "robotics": 289,
+    "safety": 124
    }
   },
   {
    "start": "2026-11-16",
    "end": "2026-11-22",
-   "total": 3620,
+   "total": 3639,
    "themes": {
     "agents": 681,
-    "reasoning": 441,
-    "multimodal": 554,
-    "robotics": 418,
+    "reasoning": 442,
+    "multimodal": 557,
+    "robotics": 421,
     "safety": 167
    }
   },
   {
    "start": "2026-11-23",
    "end": "2026-11-29",
-   "total": 4082,
+   "total": 4088,
    "themes": {
-    "agents": 779,
-    "reasoning": 502,
-    "multimodal": 630,
+    "agents": 783,
+    "reasoning": 503,
+    "multimodal": 632,
     "robotics": 532,
     "safety": 151
    }
@@ -144,37 +132,49 @@
   {
    "start": "2026-11-30",
    "end": "2026-12-06",
-   "total": 4515,
+   "total": 4520,
    "themes": {
-    "agents": 868,
+    "agents": 869,
     "reasoning": 584,
-    "multimodal": 774,
+    "multimodal": 776,
     "robotics": 635,
-    "safety": 188
+    "safety": 191
    }
   },
   {
    "start": "2026-12-07",
    "end": "2026-12-13",
-   "total": 4013,
+   "total": 4032,
    "themes": {
-    "agents": 724,
-    "reasoning": 488,
-    "multimodal": 584,
+    "agents": 732,
+    "reasoning": 489,
+    "multimodal": 589,
     "robotics": 500,
-    "safety": 149
+    "safety": 146
    }
   },
   {
    "start": "2026-12-14",
    "end": "2026-12-20",
-   "total": 2537,
+   "total": 4034,
    "themes": {
-    "agents": 539,
-    "reasoning": 294,
-    "multimodal": 342,
-    "robotics": 334,
-    "safety": 100
+    "agents": 798,
+    "reasoning": 469,
+    "multimodal": 549,
+    "robotics": 496,
+    "safety": 155
+   }
+  },
+  {
+   "start": "2026-12-21",
+   "end": "2026-12-27",
+   "total": 2467,
+   "themes": {
+    "agents": 533,
+    "reasoning": 306,
+    "multimodal": 309,
+    "robotics": 322,
+    "safety": 123
    }
   }
  ]
