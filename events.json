@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-28T22:28:48+05:30",
+ "REFRESHED": "2026-12-29T22:28:38+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -488,6 +488,34 @@
    "org": "Mumbai Builds (Internshala Competitions)",
    "access": "approval",
    "desc": "A hybrid hackathon for undergraduate students from colleges in Mumbai, Thane, Palghar and Raigad, ending in a one-day offline finale. Teams of four can be inter-college and need a college ID at the finale."
+  },
+  {
+   "id": "ai-pm-meetup-jan16",
+   "title": "AI Product Management Meetup (ProductTank Mumbai special edition)",
+   "cat": "AI",
+   "tags": [
+    "Product",
+    "AI",
+    "Panel"
+   ],
+   "area": "Mumbai",
+   "venue": "Address shared after registration approval",
+   "start": "2027-01-16T11:00",
+   "end": "13:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free ticket shown; seats limited",
+   "aud": [
+    "Designer",
+    "Founder",
+    "Developer",
+    "Professional"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/ai-product-management-meetup/4700031368759913",
+   "org": "ProductTank Mumbai",
+   "access": "approval",
+   "desc": "A panel and live Q&A on how AI is changing product strategy, user experience and the skills product managers need, followed by networking."
   }
  ],
  "QUEUE_RAW": [
@@ -912,32 +940,32 @@
   {
    "src": "Luma",
    "what": "Search 'site:luma.com Mumbai AI meetup'",
-   "found": 0,
+   "found": 1,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search surfaced only older Mumbai Meets AI and community pages; none newly dated, so nothing was fetched or added."
+   "note": "Search surfaced mostly older Mumbai Meets AI pages. Swift Student Challenge page (q-swift-ssc-jan9) was refused as not surfaced by search, so it stays in the queue."
   },
   {
    "src": "AllEvents",
-   "what": "Category pages: artificial-intelligence, data-science",
-   "found": 20,
-   "pub": 0,
+   "what": "Category pages: artificial-intelligence, data-science, entrepreneurship",
+   "found": 26,
+   "pub": 1,
    "review": 0,
-   "dup": 0,
-   "skip": 20,
-   "note": "Pages loaded but were old stored copies (Oct 2026): ongoing courses, expos and summits outside the focus; nothing usable."
+   "dup": 9,
+   "skip": 16,
+   "note": "Pages loaded. AI page was current; data-science and entrepreneurship pages were old stored copies (Oct 2026). Added AI Product Management Meetup (confirmed on its own page). Skipped trading, finance, HR, online-only and far-off events."
   },
   {
    "src": "dev.events",
-   "what": "Mumbai listing and meetups pages",
-   "found": 5,
+   "what": "Mumbai listing and AI meetups pages",
+   "found": 6,
    "pub": 0,
    "review": 0,
    "dup": 2,
-   "skip": 3,
-   "note": "Pages loaded. DrupalAsia Connect and WordCamp Mumbai already published. Principal Dev, Digital Transformation Summit and BFSI summit are outside the focus. Meetups page shows online-only events."
+   "skip": 4,
+   "note": "Pages loaded. DrupalAsia Connect and WordCamp Mumbai already published; the AI meetups page is almost all online, non-Mumbai events and was skipped."
   },
   {
    "src": "hiddenevents",
@@ -951,13 +979,13 @@
   },
   {
    "src": "web search",
-   "what": "Not run beyond source searches",
+   "what": "Mumbai AI meetup January 2027",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Clean-up run: removed ended items ['codex-build-hours-dec27'] and past queue items ['q-ai-agents-build-circle-dec27']; no new dated event could be confirmed."
+   "note": "Returned only older community pages and Meetup links (not opened). No existing events ended or were cancelled."
   }
  ],
  "COMMUNITIES": [

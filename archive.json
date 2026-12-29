@@ -162,6 +162,35 @@
   "desc": "A curated morning session for product leaders and operators on leading teams through AI adoption, hosted at Paytm.",
   "firstSeen": "2026-10-16"
  },
+ "ai-pm-meetup-jan16": {
+  "id": "ai-pm-meetup-jan16",
+  "title": "AI Product Management Meetup (ProductTank Mumbai special edition)",
+  "cat": "AI",
+  "tags": [
+   "Product",
+   "AI",
+   "Panel"
+  ],
+  "area": "Mumbai",
+  "venue": "Address shared after registration approval",
+  "start": "2027-01-16T11:00",
+  "end": "13:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free ticket shown; seats limited",
+  "aud": [
+   "Designer",
+   "Founder",
+   "Developer",
+   "Professional"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/ai-product-management-meetup/4700031368759913",
+  "org": "ProductTank Mumbai",
+  "access": "approval",
+  "desc": "A panel and live Q&A on how AI is changing product strategy, user experience and the skills product managers need, followed by networking.",
+  "firstSeen": "2026-12-29"
+ },
  "aicd-mumbai": {
   "id": "aicd-mumbai",
   "title": "AICD Mumbai",
