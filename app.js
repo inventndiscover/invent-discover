@@ -757,6 +757,11 @@ function photoCredit(k){const c=PHOTO_CREDIT[k];if(!c)return"";
    Display: storiesBlock() shows live stories as a big card (newest) plus small cards on Home
    and Discover. Each also needs img (1280x720 jpg in media/stories/), alt and read. */
 const STORIES=[
+{id:"dot-by-dot",added:"2027-01-04T12:30:00+05:30",title:"Dot by Dot",board:"DOT BY DOT",
+  line:"Pardhan Gond painters of Madhya Pradesh fill every shape with dots and dashes you are meant to see. Newspaper halftone, Mumbai station boards and screen pixels build pictures from dots made to disappear.",
+  url:"discover/dot-by-dot/", img:"media/stories/dot-by-dot.jpg",
+  alt:"A neon leaf split down its midrib: the left half filled by hand with coral, teal, olive and blue sections of fish scales, dots, lines and dashes along curved veins, the right half built from glowing amber LED dots",
+  read:"7 min read"},
 {id:"a-fish-of-many-joints",added:"2026-12-28T12:30:00+05:30",title:"A Fish of Many Joints",board:"BRASS FISH BOT",
   line:"In Belaguntha, Odisha, Kansari artisans tie brass rings together with wire until a fish bends like a live one. Snake and fish robots are built the same way: many small links, each turning a little.",
   url:"discover/a-fish-of-many-joints/", img:"media/stories/a-fish-of-many-joints.jpg",

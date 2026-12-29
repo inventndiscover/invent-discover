@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dot by Dot</title>
+<meta name="description" content="Pardhan Gond painters of Madhya Pradesh fill every shape with dots and dashes you are meant to see. Newspapers, Mumbai station boards and screens build pictures from dots made to disappear. Rebuild one sunset four ways.">
+<link rel="canonical" href="https://inventndiscover.com/discover/dot-by-dot/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Invent + Discover">
+<meta property="og:title" content="Dot by Dot"><meta property="og:description" content="Pardhan Gond painters of Madhya Pradesh fill every shape with dots and dashes you are meant to see. Newspapers, Mumbai station boards and screens build pictures from dots made to disappear.">
+<meta property="og:url" content="https://inventndiscover.com/discover/dot-by-dot/">
+<meta property="og:image" content="https://inventndiscover.com/media/stories/dot-by-dot-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>:root {
+  --bg: #05060A;
+  --panel: #0C0E18;
+  --line: #1C2033;
+  --fg: #E6E4F2;
+  --muted: #9A97B5;
+  --violet: #A78BFA;
+  --blue: #60A5FA;
+  --pink: #F472B6;
+  --zari: #FBBF24;
+  --wine: #4A0E28;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 1.18rem; line-height: 1.65;
+  background-image:
+    linear-gradient(rgba(167,139,250,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167,139,250,.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.wrap {
+  max-width: 1000px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.col { max-width: 38rem; margin-left: auto; margin-right: auto; }
+.eyebrow { font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 6.4vw, 3.9rem); line-height: 1.04; letter-spacing: -.02em; margin: .5rem 0 1rem; text-wrap: balance; }
+h1 .glow { color: var(--pink); text-shadow: 0 0 18px rgba(244,114,182,.55); }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; letter-spacing: -.01em; margin: 0 0 1rem; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; margin: 2.4rem 0 .9rem; text-wrap: balance; }
+h3 small { display: block; font-family: var(--mono); font-weight: 400; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); margin-bottom: .35rem; }
+p { margin: 0 0 1.15rem; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.listen { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: .8rem; letter-spacing: .06em; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px 8px 10px; cursor: pointer; }
+.listen:hover { border-color: var(--violet); }
+.listen:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.switch { width: 34px; height: 18px; border-radius: 999px; background: var(--line); position: relative; transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); transition: transform .2s, background .2s; }
+.listen[aria-pressed="true"] .switch { background: rgba(244,114,182,.35); }
+.listen[aria-pressed="true"] .switch::after { transform: translateX(16px); background: var(--pink); box-shadow: 0 0 10px var(--pink); }
+.listen-note { font-size: .72rem; color: var(--muted); }
+
+figure { margin: 2.4rem 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-top: .6rem; text-align: right; }
+.wide { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.wide svg { min-width: 680px; }
+figure img { display: block; width: 100%; height: auto; border-radius: 14px; }
+figure picture { display: block; }
+
+.tldr { border: 1px solid var(--line); background: rgba(12,14,24,.85); border-radius: 14px; padding: 22px 24px; margin-bottom: 3rem; }
+.tldr ul { margin: .8rem 0 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+.tldr li { padding-left: 1.4rem; position: relative; font-size: 1.05rem; line-height: 1.5; }
+.tldr li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+.tldr li.num::before { background: var(--zari); box-shadow: 0 0 8px var(--zari); }
+.tldr strong { font-family: var(--mono); font-weight: 600; color: var(--zari); font-size: .95em; }
+
+section { margin-bottom: 2.4rem; }
+.part { display: flex; align-items: baseline; gap: 14px; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.part .tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 3px 10px; }
+.then .tag { color: var(--blue); }
+.imagine .tag { color: var(--pink); }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 2rem 0 2.6rem; padding: 0; list-style: none; }
+.steps li { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 16px; display: grid; gap: 8px; align-content: start; }
+.steps .n { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
+.steps b { font-family: var(--display); font-weight: 600; font-size: .92rem; }
+.steps p { margin: 0; font-size: .95rem; line-height: 1.4; color: var(--muted); }
+
+.timeline { list-style: none; padding: 0; margin: 1.6rem 0 2.2rem; position: relative; display: grid; gap: 14px; }
+.timeline::before { content: ""; position: absolute; left: 5.2rem; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--zari), var(--pink), var(--violet), var(--blue)); opacity: .7; }
+.timeline li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1.4rem; align-items: baseline; position: relative; }
+.timeline li::after { content: ""; position: absolute; left: calc(5.2rem - 4px); top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--pink); box-shadow: 0 0 8px var(--pink); }
+.timeline .yr { font-family: var(--mono); font-weight: 600; font-size: .9rem; color: var(--zari); text-align: right; }
+.timeline .ev { font-size: 1rem; line-height: 1.45; min-width: 0; }
+
+.turn { margin: 3.5rem auto 2.5rem; max-width: 38rem; font-family: var(--display); font-weight: 400; font-size: 1.05rem; color: var(--muted); display: flex; align-items: center; gap: 16px; }
+.turn::before, .turn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--violet), transparent); }
+
+.demo { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin: 2.2rem 0; }
+.demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 14px; }
+.demo-head .eyebrow { color: var(--pink); }
+.demo-head small { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.demo-intro { font-size: 1.02rem; line-height: 1.5; color: var(--muted); margin: 0 0 16px; max-width: 46rem; }
+#stitch { display: block; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); overflow: hidden; }
+#stitch svg { display: block; width: 100%; height: auto; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+.toolbar select { flex: 1 1 200px; min-width: 0; font-family: var(--mono); font-size: .88rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.toolbar select:focus-visible, .stepbtn:focus-visible, .modebtn:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.modes { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.modebtn { font-family: var(--mono); font-size: .78rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; cursor: pointer; }
+.modebtn[aria-pressed="true"] { color: var(--fg); border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
+.steprow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.stepbtn { font-family: var(--mono); font-size: .74rem; line-height: 1.3; text-align: left; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; cursor: pointer; min-width: 0; }
+.stepbtn span { display: block; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); margin-bottom: 2px; }
+.stepbtn[aria-current="step"] { color: var(--bg); background: var(--pink); border-color: var(--pink); }
+.stepbtn[aria-current="step"] span { color: var(--bg); }
+.stepbtn.done { color: var(--fg); border-color: rgba(244,114,182,.5); }
+.stepnote { margin: 12px 0 0; font-size: 1.02rem; line-height: 1.5; min-height: 3em; }
+@media (max-width: 640px) { .steprow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.ttable { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .95rem; line-height: 1.4; }
+.ttable th { font-family: var(--mono); font-weight: 400; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 10px 8px 0; border-bottom: 1px solid var(--line); }
+.ttable td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ttable tr:last-child td { border-bottom: 0; }
+.ttable .tnum { font-family: var(--mono); font-weight: 600; color: var(--zari); white-space: nowrap; }
+@media (max-width: 560px) { .ttable th:last-child, .ttable td:last-child { display: none; } }
+
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 2.6rem; }
+.strip.s7 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.strip.s7 .panel { grid-column: span 3; }
+.strip.s7 .panel:nth-child(n+5) { grid-column: span 2; }
+@media (max-width: 820px) { .strip.s7 .panel, .strip.s7 .panel:nth-child(n+5) { grid-column: span 6; } .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.panel { display: flex; flex-direction: column; min-width: 0; background: var(--panel); border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+.panel img { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--line); }
+.panel .art { aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; border-bottom: 2px dashed var(--line); font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(167,139,250,.04) 14px 28px); }
+.panel .art span { color: var(--pink); font-family: var(--display); font-weight: 800; font-size: 1.6rem; display: block; text-align: center; margin-bottom: 4px; letter-spacing: 0; }
+.panel p { margin: 0; padding: 12px 14px 14px; font-size: 1rem; line-height: 1.45; }
+.strip-credit { font-family: var(--mono); font-size: .72rem; color: var(--muted); text-align: right; margin: -1.8rem 0 2.6rem; }
+
+.ask { margin-top: 2.4rem; padding: 26px 24px; border-radius: 16px; text-align: center; border: 1px solid rgba(251,191,36,.35); background: radial-gradient(ellipse at top, rgba(251,191,36,.10), transparent 70%); }
+.ask p { font-family: var(--display); font-weight: 600; font-size: 1.25rem; line-height: 1.35; margin: .4rem 0 0; text-wrap: balance; }
+
+[data-read] { transition: color .3s, text-shadow .3s, border-color .3s; }
+[data-read].speaking { color: #fff; text-shadow: 0 0 12px rgba(167,139,250,.45); }
+.panel.speaking { border-color: var(--pink); }
+
+footer { border-top: 1px solid var(--line); padding-top: 1.4rem; font-family: var(--mono); font-size: .74rem; color: var(--muted); line-height: 1.7; }
+footer a { color: var(--blue); }
+footer ul { padding-left: 1.1rem; margin: .4rem 0 0; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  body { font-size: 1.08rem; }
+  .strip, .readout { grid-template-columns: 1fr; }
+  .tldr { padding: 18px; }
+  .timeline::before { left: 4.2rem; }
+  .timeline li { grid-template-columns: 3.6rem 1fr; }
+  .timeline li::after { left: calc(4.2rem - 4px); }
+}
+
+.vcstage { border-radius: 12px; border: 1px solid var(--line); background: var(--bg); padding: 6px; transition: border-color .3s, box-shadow .3s; }
+.vcstage canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; border-radius: 8px; }
+.vcstage canvas:active { cursor: grabbing; }
+.vcstage.done { border-color: rgba(245,240,230,.45); box-shadow: 0 0 24px rgba(245,240,230,.08) inset; }
+.kcount { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 12px; }
+.kcount b { white-space: nowrap; }
+.kcount b { font-family: var(--display); font-size: 1.6rem; color: var(--fg); }
+.slide { display: grid; gap: 6px; margin-top: 12px; font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+.slide input { width: 100%; accent-color: #F472B6; min-height: 32px; }
+.kbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.kbtns button { font-family: var(--mono); font-size: .8rem; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; cursor: pointer; min-height: 44px; }
+.kbtns button:hover { border-color: var(--violet); }
+.kbtns button.primary { border-color: var(--pink); color: var(--pink); }
+.kbtns button:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.eduline { margin-top: .8rem; }
+.strip.s5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.strip.s5 .panel { grid-column: span 3; }
+.strip.s5 .panel:nth-child(n+3) { grid-column: span 2; }
+@media (max-width: 820px) { .strip.s5 .panel, .strip.s5 .panel:nth-child(n+3) { grid-column: 1 / -1; } }
+
+.istage { border-radius: 12px; border: 1px solid var(--line); background: var(--bg); padding: 6px; transition: border-color .3s, box-shadow .3s; }
+.istage canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; border-radius: 8px; }
+.istage.done { border-color: rgba(232,236,244,.5); box-shadow: 0 0 24px rgba(232,236,244,.08) inset; }
+.kbtns button:disabled { opacity: .35; cursor: default; }
+.kbtns button[hidden] { display: none; }
+.tl3 td:first-child { font-family: var(--mono); font-size: .8rem; color: var(--pink); white-space: nowrap; }
+@media (max-width: 560px) { .tl3 th:last-child, .tl3 td:last-child { display: table-cell; } .modes { width: 100%; } }
+
+/* ---- Dot by Dot ---- */
+.genu { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin-top: .9rem; line-height: 1.6; }
+.genu a { color: var(--blue); }
+.svg-m { display: none; }
+@media (max-width: 600px) { .svg-d { display: none; } .svg-m { display: block; } }
+.dbd { display: grid; gap: 18px; align-items: start; }
+@media (min-width: 820px) { .dbd { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.dstage { border-radius: 12px; border: 1px solid var(--line); background: var(--bg); padding: 6px; }
+.dstage canvas { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; }
+.dmodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dmodes .modebtn { min-height: 44px; font-size: .82rem; }
+.dmodes .modebtn[aria-pressed="true"] { color: var(--fg); border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet) inset, 0 0 14px rgba(167,139,250,.35); }
+.dread { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 14px; }
+.dread b { font-family: var(--display); font-size: 1.35rem; }
+.dread span { font-family: var(--mono); font-size: .76rem; color: var(--muted); }
+.slide .ends { display: flex; justify-content: space-between; font-size: .7rem; }
+.kbtns button[aria-pressed="true"] { border-color: var(--blue); color: var(--fg); box-shadow: 0 0 12px rgba(96,165,250,.35); }
+.kbtns #dled[aria-pressed="true"] { border-color: var(--pink); box-shadow: 0 0 12px rgba(244,114,182,.35); }
+@media (max-width: 560px) { .tldr .ttable { font-size: .84rem; } .tldr .ttable td, .tldr .ttable th { padding-right: 6px; } .tl3 td:first-child { white-space: normal; font-size: .72rem; } }
+.privacy { font-family: var(--mono); font-size: .7rem; color: var(--muted); margin: 10px 0 0; }
+</style>
+<link rel="stylesheet" href="../listen.css">
+<script src="/favicon-pulse.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="col">
+    <div class="eyebrow">Discover &middot; Analog stories &middot; Monday</div>
+    <h1>Dot by <span class="glow">Dot</span></h1>
+    <div class="meta">
+      <span>About 7 minutes</span>
+      <button class="listen" id="listen" type="button" aria-pressed="false">
+        <span class="switch" aria-hidden="true"></span><span id="listen-label">Listen: off</span>
+      </button>
+      <button class="speed" id="speed" type="button" aria-label="Reading speed, click to change">1x</button>
+      <span class="listen-note" id="listen-note" hidden>Your browser can't read this page aloud.</span>
+    </div>
+    <p class="genu">Also <a href="/genuary-2027/day-04/">Genuary 2027, Day 4</a>. Piece by Mohit V. Bhardwaj &middot; <a href="https://genuary.art/themes" rel="noopener">Genuary 2027</a> prompt by Andrea Diotallevi: &ldquo;Pointillism.&rdquo;</p>
+  </header>
+
+  <figure role="img" aria-label="One leaf, five kinds of dot, side by side. By hand: the leaf outline divided into bands, filled with rows of dots and short dashes. Painter: the leaf made of blue and yellow dots. Halftone: black dots on paper on a 45 degree grid, bigger where the leaf is darker. LED board: amber bulbs, lit inside the leaf and dark outside. Pixel: a grid of red, green and blue strips, bright green inside the leaf.">
+    <picture><source media="(max-width: 600px)" srcset="hero-m.webp"><img src="hero.webp" width="1600" height="520" alt="" style="width:100%;height:auto;display:block"></picture>
+    <figcaption>Illustration: Invent + Discover. The leaf is our own pattern study, not a copy of any Gond painting.</figcaption>
+  </figure>
+
+  <aside class="tldr col" aria-label="TLDR">
+    <div class="eyebrow" data-read data-say="Too long, didn't read.">TLDR</div>
+    <ul>
+      <li data-read>Pardhan Gond painters of Madhya Pradesh draw the outline of a shape, then fill it with patterns of dots, dashes and lines. Each artist's pattern works like a signature.</li>
+      <li data-read>In 1886, Georges Seurat showed a painting made of small dots of pure colour, meant to mix in your eye. Newspapers, station boards and screens use dots too, but theirs are made to disappear.</li>
+      <li data-read>A halftone dot grows where a photo is dark. An LED on a station board is only on or off. A screen pixel mixes red, green and blue light.</li>
+      <li class="num" data-read data-say="Number to remember: 1880. On the 4th of March 1880, the New York Daily Graphic printed the first halftone photograph in a newspaper.">Number to remember: <strong>1880</strong>. On 4 March 1880, the New York Daily Graphic printed the first halftone photograph in a newspaper.</li>
+    </ul>
+    <table class="ttable tl3">
+      <thead><tr><th scope="col"></th><th scope="col">Gond painting</th><th scope="col">Halftone</th><th scope="col">LED board</th></tr></thead>
+      <tbody>
+        <tr><td>Dot placed by</td><td>An artist, by hand</td><td>A screen, from the photo</td><td>A switch</td></tr>
+        <tr><td>One dot carries</td><td>Part of a chosen pattern</td><td>How dark that spot is</td><td>On or off</td></tr>
+        <tr><td>Meant to be seen?</td><td>Yes, up close</td><td>No, it should blend</td><td>No, only the letters</td></tr>
+      </tbody>
+    </table>
+  </aside>
+
+  <section class="then col">
+    <div class="part"><span class="tag">Then</span><h2 data-read data-say="Then. Dots and dashes.">Dots and dashes</h2></div>
+    <p data-read>The Gonds are one of India's largest Adivasi communities, living across central India, in Madhya Pradesh, Chhattisgarh, Maharashtra, Andhra Pradesh and Odisha. In Gond homes, walls and floors were coated with chhui, a white clay that is also used as white paint. Brushes called koochi were made from tree-bark fibre, and sharpened twigs drew the thinnest lines. Gond women painted bold geometric patterns on floors and walls, called dighna.</p>
+    <p data-read>The painting most people now call Gond painting is mainly the work of the Pardhans, a group within the Gond community who were travelling bards and performers, telling its stories and myths. Some writers point out that the name "Gond art" hides this: the Pardhans were the singers, and the Gonds their patrons.</p>
+    <p data-read>In the early 1980s, the artist J. Swaminathan, then director of Bharat Bhavan in Bhopal, sent his students to villages to look for artists. One of them saw a painting of Hanuman on the wall of a house. Its painter was a young Pardhan, Jangarh Singh Shyam, and the student asked him to paint on paper with poster colours. Jangarh, born in 1962 in Patangarh, a village now in Dindori district, became the first Gond artist to work on paper and canvas. His own style, now called Jangarh Kalam, was for years mistaken for the whole of Gond painting.</p>
+  </section>
+
+  <figure class="col" role="img" aria-label="Filling a shape in four steps, our own drawing. Step 1, outline: a simple leaf. Step 2, divide: a midrib and curved bands. Step 3, dots: rows of yellow dots fill every other band. Step 4, dashes: short blue dashes fill the rest.">
+    <picture><source media="(max-width: 600px)" srcset="steps-m.webp"><img src="steps.webp" width="1600" height="430" alt="" loading="lazy" style="width:100%;height:auto;display:block"></picture>
+    <figcaption>Illustration: Invent + Discover, after the outline-then-fill method described by MAP Academy and the Leigh Yawkey Woodson Art Museum</figcaption>
+  </figure>
+
+  <section class="then col">
+    <p data-read>A painting begins with a clear outline of a simple form: a tree, an animal, a bird. The artist then fills it with patterns of dots, dashes and lines. MAP Academy's encyclopedia describes it as larger forms subdivided into patterns of dots and dashes.</p>
+    <ul class="steps">
+      <li><span class="n">Step 1</span><b>Outline</b><p>Draw a simple shape with a clean line.</p></li>
+      <li><span class="n">Step 2</span><b>Divide</b><p>Split it into smaller parts.</p></li>
+      <li><span class="n">Step 3</span><b>Dots</b><p>Fill some parts with dots.</p></li>
+      <li><span class="n">Step 4</span><b>Dashes</b><p>Fill others with dashes and lines.</p></li>
+    </ul>
+    <p data-read>Research on Gond motifs lists the usual fills: dots, lines, dashes and fish scales, often in strong colours. Each fill sits on a flat colour, inside a shape the artist drew.</p>
+  </section>
+
+  <figure role="img" aria-label="Six fills, our own swatches: coral with slanted dark lines; teal with cream dots; blue with cream dashes; green with dark fish scales; a coral feather of slanted lines with a dotted cream spine; sky blue with stacked waves.">
+    <picture><source media="(max-width: 600px)" srcset="motifs-m.webp"><img src="motifs.webp" width="1600" height="360" alt="" loading="lazy" style="width:100%;height:auto;display:block"></picture>
+    <figcaption>Illustration: Invent + Discover. Our own swatches of common fills, not copied from any painting</figcaption>
+  </figure>
+
+  <section class="then col">
+    <p data-read>The patterns are personal. A casual viewer recognises Gond painting by its dots and dashes; someone who knows it well can name the artist from them. The Bhopal artist Suresh Kumar Dhurwe fills his drawings with small dashes, which he links to the idea of peedi dar peedi, down the generations.</p>
+    <p data-read>Patangarh is home to more than 250 artists. In April 2023, Gond painting of Dindori received a Geographical Indication tag. Some Bhopal artists from Jangarh's circle said they had been left out of it; the Dindori collector said the tag is for all Gond artists.</p>
+  </section>
+
+  <div class="turn" aria-hidden="true">now, imagine</div>
+
+  <section class="imagine col">
+    <div class="part"><span class="tag">Imagine</span><h2 data-read data-say="Imagine. Dots made to disappear.">Dots made to disappear</h2></div>
+    <p data-read>Here the story turns. A Gond painter's dot is there to be seen: a mark of a hand, part of a pattern, a kind of signature. Most dots made by machines have the opposite job. They are meant to vanish, so that you see only the picture. The idea of dots that blend began with painters in Paris.</p>
+    <p data-read>From 1884 to 1886, Georges Seurat painted A Sunday on La Grande Jatte out of small touches of pure colour placed side by side. He and Paul Signac believed that colours mixed in the viewer's eye, which they called optical mixture, would shimmer more than paint mixed on a palette. The painting was shown at the eighth and last Impressionist exhibition, in Paris in May 1886.</p>
+    <ol class="timeline">
+      <li><span class="yr">1880</span><span class="ev" data-read>New York: the Daily Graphic prints "A Scene in Shantytown", the first halftone photograph in a newspaper.</span></li>
+      <li><span class="yr">1886</span><span class="ev" data-read>Paris: Seurat shows A Sunday on La Grande Jatte, painted in dots of pure colour.</span></li>
+      <li><span class="yr">Today</span><span class="ev" data-read>Mumbai: suburban platforms show trains on grids of LEDs, each one on or off.</span></li>
+      <li><span class="yr">Today</span><span class="ev" data-read>Your phone: millions of pixels, each made of a red, a green and a blue light.</span></li>
+    </ol>
+    <p data-read>Back to the newspaper. A printing press can do only two things at any spot: ink, or no ink. So how do you print a grey photograph? Break it into a grid of dots and make each dot bigger where the picture is darker. A spot that is 25 per cent bright, so 75 per cent dark, gets a dot covering 75 per cent of its little square. Printers usually turn the grid of black dots to 45 degrees, the angle at which the eye notices the grid least.</p>
+    <p data-read>Now walk onto a Mumbai platform. The train indicator is a grid of LEDs, and each one can only be on or off. Letters are drawn on small grids, often 5 dots wide and 7 tall: 35 LEDs for one letter. To save wires, the LEDs are joined in rows and columns, and the board lights one row at a time, so fast that you see the whole message at once. Western Railway's newer suburban indicators, at stations such as Marine Lines, Charni Road and Lower Parel, use an upgraded matrix grid display. Read one the Mumbai way: "12C 08:48 S" means a 12-coach train to Churchgate at 8:48, a slow.</p>
+    <p data-read>Your phone goes one step further. Each pixel is three tiny lights side by side: red, green and blue. All three bright looks white; all three off, black; red and green without blue, yellow. So a screen dot carries three numbers, not one.</p>
+  </section>
+
+  <div class="demo" aria-label="Try it: dot by dot">
+    <div class="demo-head">
+      <span class="eyebrow">Try it &middot; dot by dot</span>
+      <small>Everything happens in your browser</small>
+    </div>
+    <p class="demo-intro">One Mumbai sunset (plain blocks, no real buildings), rebuilt from dots four ways. Pick a <b>mode</b>, slide from <b>big dots</b> to <b>tiny dots</b> and watch the picture appear, then press <b>Step back</b> and let your eye do the mixing. Or try it on <b>your own photo</b>.</p>
+    <div class="dbd">
+      <div class="dstage"><canvas id="dots" aria-label="The sunset picture rebuilt from dots in the chosen mode."></canvas></div>
+      <div>
+        <div class="dmodes" role="group" aria-label="Mode">
+          <button type="button" class="modebtn" data-mode="0" aria-pressed="true">Painter's dots</button>
+          <button type="button" class="modebtn" data-mode="1" aria-pressed="false">Halftone</button>
+          <button type="button" class="modebtn" data-mode="2" aria-pressed="false">LED board</button>
+          <button type="button" class="modebtn" data-mode="3" aria-pressed="false">Pixels</button>
+        </div>
+        <div class="dread" aria-live="polite"><b id="dcount">40 × 40</b><span id="dtotal">1,600 dots</span></div>
+        <label class="slide" for="dsize">Dot size
+          <input type="range" id="dsize" min="0" max="100" step="1" value="48">
+          <span class="ends"><span>Big dots</span><span>Tiny dots</span></span>
+        </label>
+        <p class="stepnote" id="dnote"></p>
+        <div class="kbtns">
+          <button type="button" class="primary" id="dauto">Do it for me</button>
+          <button type="button" id="dback" aria-pressed="false">Step back</button>
+          <button type="button" id="dled" aria-pressed="false">Train text</button>
+          <button type="button" id="dphoto">Use my photo</button>
+          <button type="button" id="ddefault" hidden>Default picture</button>
+          <input type="file" id="dfile" accept="image/*" hidden>
+        </div>
+        <p class="privacy" id="dpriv">Your photo stays on this device. It is drawn into a hidden canvas on this page and never uploaded.</p>
+      </div>
+    </div>
+  </div>
+
+  <figure role="img" aria-label="One dot, five jobs. By hand, Gond painting: decided by the artist, sets a chosen pattern, the dot is made to be seen. Painter, Seurat 1886: decided by the painter, sets one pure colour, blends from afar. Halftone, newspaper 1880: decided by darkness, sets its size, disappears. LED board: decided by a switch, sets on or off, disappears. Pixel, your screen: decided by three numbers, sets red, green and blue, disappears.">
+    <picture><source media="(max-width: 600px)" srcset="compare-m.webp"><img src="compare.webp" width="1600" height="560" alt="" loading="lazy" style="width:100%;height:auto;display:block"></picture>
+  </figure>
+
+  <section class="imagine col">
+    <p data-read>Here the two kinds of dot part ways. A machine's dot carries one number from the picture underneath, and has no say in it. A halftone dot only knows how dark its spot is; an LED only knows on or off. A Gond painter's dot doesn't stand for brightness at all. It fills a shape the artist drew, in a pattern the artist chose, and it is meant to be seen up close. Seurat sits in between: his dots were placed by hand, but meant to blend.</p>
+    <p data-read>So next time a station board flicks to 12:30, or you zoom right into a photo on your phone, look for the dots. Most of them were made to disappear. The ones in a Gond painting were made to be looked at.</p>
+  </section>
+
+  <div class="col" style="margin-bottom:1rem">
+    <h3><small>Storyboard</small><span data-read data-say="MoB and Gee, in panels.">MoB &amp; Gee, in panels</span></h3>
+  </div>
+  <div class="strip s5">
+    <div class="panel" data-read data-say="Panel one. Pardhan gond painting, from madhya pradesh. MoB: That must have taken all year. Gee: Good thing it&#x27;s January."><img src="storyboard-1.webp" width="1199" height="865" loading="lazy" alt="Gee holds up a print of a large leaf; every section between its veins is filled with a different pattern of dots, dashes, lines or fish scales. MoB stares at it. Caption: Pardhan gond painting, from madhya pradesh. MoB: That must have taken all year. Gee: Good thing it&#x27;s January."></div>
+    <div class="panel" data-read data-say="Panel two. Outline first. then fill it with dots and dashes. MoB: It&#x27;s only dots! Gee: It&#x27;s a pattern. Every artist has their own."><img src="storyboard-2.webp" width="1199" height="865" loading="lazy" alt="MoB leans in with his nose almost on the print; Gee pulls him back by the collar. Caption: Outline first. then fill it with dots and dashes. MoB: It&#x27;s only dots! Gee: It&#x27;s a pattern. Every artist has their own."></div>
+    <div class="panel" data-read data-say="Panel three. Paris, 1886: seurat&#x27;s dots mix in your eye. MoB: Magic. Gee: Eyes."><img src="storyboard-3.webp" width="793" height="865" loading="lazy" alt="Gee holds a postcard of a dotted park painting; MoB backs across the room, squinting at it. Caption: Paris, 1886: seurat&#x27;s dots mix in your eye. MoB: Magic. Gee: Eyes."></div>
+    <div class="panel" data-read data-say="Panel four. Station boards use dots too: each bulb on or off. MoB: Your leaf is running the trains. Gee: My leaf would never be late."><img src="storyboard-4.webp" width="794" height="865" loading="lazy" alt="On a station platform, an amber dot board reads 12:30 F above MoB and Gee. Caption: Station boards use dots too: each bulb on or off. MoB: Your leaf is running the trains. Gee: My leaf would never be late."></div>
+    <div class="panel" data-read data-say="Panel five. How many dots make a picture? MoB: Pixels are dots too, so I&#x27;m also a Gond artist. Gee: No. MoB: Dot-ally."><img src="storyboard-5.webp" width="793" height="865" loading="lazy" alt="MoB holds his phone right up to his eye; Gee walks off. Caption: How many dots make a picture? MoB: Pixels are dots too, so I&#x27;m also a Gond artist. Gee: No. MoB: Dot-ally."></div>
+  </div>
+  <p class="strip-credit">Storyboard: MoB &amp; Gee by Mohit V. Bhardwaj, first seen on Instagram on 3 June 2019.</p>
+
+  <section class="imagine col">
+    <div class="ask">
+      <div class="eyebrow" style="color:var(--zari)">Over to you</div>
+      <p data-read data-say="Over to you. Look at a screen through a magnifying glass, then at a newspaper photo. Which dots were made to be seen, and which to disappear?">Look at a screen through a magnifying glass, then at a newspaper photo. Which dots were made to be seen, and which to disappear?</p>
+    </div>
+  </section>
+
+  <footer class="col">
+    Illustrations and demo by Invent + Discover; demo shapes drafted with Gemini and finished with Claude. Storyboard characters MoB &amp; Gee by Mohit V. Bhardwaj (Instagram, since 3 June 2019). The leaf and the sunset are our own drawings; no Gond painting is copied and no real individuals are depicted. Genuary 2027 prompt by Andrea Diotallevi: &ldquo;Pointillism.&rdquo; (<a href="https://genuary.art/themes" rel="noopener">genuary.art</a>).
+    <p class="eduline">Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.</p>
+    Sources
+    <ul>
+      <li><a href="https://imp-art.org/articles/gond-painting/" target="_blank" rel="noopener">MAP Academy, Encyclopedia of Art: Gond Painting (Pardhans, dots and dashes, chhui, koochi, Jangarh Kalam)</a></li>
+      <li><a href="https://core.ac.uk/download/43335564.pdf" target="_blank" rel="noopener">Research paper on Gond art, motifs and in-fills (Gond region: MP, Chhattisgarh, Maharashtra, Andhra Pradesh, Odisha)</a></li>
+      <li><a href="https://artsandculture.google.com/exhibit/fALC3W6Bvy1rIQ" target="_blank" rel="noopener">Dastkari Haat Samiti on Google Arts &amp; Culture: Gond Art (dighna, Bharat Bhavan)</a></li>
+      <li><a href="https://www.apap.qagoma.qld.gov.au/?p=1523" target="_blank" rel="noopener">QAGOMA, Asia Pacific Triennial essay (Pardhans as bards, Gonds as patrons; the name “Gond art”)</a></li>
+      <li><a href="https://ignca.gov.in/divisionss/janapada-sampada/tribal-art-culture/adivasi-art-culture/the-gond-of-madhya-pradesh/" target="_blank" rel="noopener">IGNCA: The Gond of Madhya Pradesh (Swaminathan, the Hanuman wall painting, first on paper and canvas)</a></li>
+      <li><a href="https://indiaartfair.in/jangarh-singh-shyam-trapped-in-crossing" target="_blank" rel="noopener">India Art Fair: Jyotindra Jain on Jangarh Singh Shyam (born 1962, Patangarh)</a></li>
+      <li><a href="https://www.knma.in/node/1957" target="_blank" rel="noopener">Kiran Nadar Museum of Art: Jangarh Singh Shyam, A Conjuror’s Archive</a></li>
+      <li><a href="https://lywam.org/wp-content/uploads/2020/06/Many-Visions-Activity-Guide.pdf" target="_blank" rel="noopener">Leigh Yawkey Woodson Art Museum: Dots, Dashes, and Lines (outline first, then fill)</a></li>
+      <li><a href="https://www.deccanherald.com/features/emergence-gond-art-2415119" target="_blank" rel="noopener">Deccan Herald: The emergence of Gond art (artists known by their dots and dashes; Suresh Kumar Dhurwe)</a></li>
+      <li><a href="https://india.mongabay.com/2024/03/converting-folklores-to-fine-art/" target="_blank" rel="noopener">Mongabay India (2024): Patangarh, over 250 artists; GI tag holders</a></li>
+      <li><a href="https://theprint.in/india/madhya-pradeshs-gond-painting-gets-gi-tag/1511637" target="_blank" rel="noopener">ThePrint / ANI (April 2023): Madhya Pradesh’s Gond painting gets GI tag</a></li>
+      <li><a href="https://ruralindiaonline.org/ur/articles/gond-art-stories-of-the-forest-and-the-land" target="_blank" rel="noopener">PARI: Gond art, stories of the forest and the land (the GI tag and Bhopal artists)</a></li>
+      <li><a href="https://metmuseum.org/toah/hd/seni/hd_seni.htm" target="_blank" rel="noopener">The Met: Georges Seurat and Neo-Impressionism (optical mixture)</a></li>
+      <li><a href="https://www.sothebys.com/en/articles/pointillism-7-things-you-need-to-know" target="_blank" rel="noopener">Sotheby’s: Pointillism, 7 things to know (eighth Impressionist exhibition, May 1886)</a></li>
+      <li><a href="https://historyofinformation.com/detail.php?id=3930" target="_blank" rel="noopener">History of Information: the Daily Graphic’s first halftone, 4 March 1880</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Stephen_H._Horgan" target="_blank" rel="noopener">Stephen H. Horgan and “A Scene in Shantytown”</a></li>
+      <li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5594839" target="_blank" rel="noopener">US patent 5594839: why black halftone screens sit at 45 degrees</a></li>
+      <li><a href="https://docs.broadcom.com/doc/AV02-3697EN" target="_blank" rel="noopener">Broadcom: Introduction to Driving LED Matrices (rows, columns, multiplexing)</a></li>
+      <li><a href="https://www.analog.com/en/resources/technical-articles/building-dot-matrix-graphic-panels-with-the-max6952-and-max6953-5x7-led-drivers.html" target="_blank" rel="noopener">Analog Devices: dot-matrix panels with 5 × 7 characters</a></li>
+      <li><a href="https://www.freepressjournal.in/mumbai/mumbai-news-western-railway-installs-smart-multilingual-train-indicators-at-key-suburban-stations-under-amrit-bharat-scheme" target="_blank" rel="noopener">Free Press Journal: Western Railway’s new matrix grid train indicators</a></li>
+      <li><a href="https://www.outlookindia.com/traveller/destinations/a-dummys-guide-to-the-mumbai-locals/" target="_blank" rel="noopener">Outlook Traveller: reading a Mumbai local indicator (12C, time, S)</a></li>
+      <li><a href="https://electronics360.globalspec.com/article/10403/how-your-computer-actually-creates-color" target="_blank" rel="noopener">Electronics360: how a screen makes colour from red, green and blue sub-pixels</a></li>
+      <li><a href="https://genuary.art/themes" target="_blank" rel="noopener">Genuary 2027 prompts (Day 4: “Pointillism.” by Andrea Diotallevi)</a></li>
+    </ul>
+  </footer>
+</div>
+<script src="/genuary-2027/day-04/art.js"></script>
+<script>
+(function () {
+  /* ---------- Try it: Dot by Dot ----------
+     The artwork lives in art.js (shared with the Genuary Day 4 page). This small script:
+     1. sizes the canvas sharply (a "devicePixelRatio" of 2 means 2 x 2 real pixels per CSS pixel),
+     2. runs the animation loop only while the demo is on screen,
+     3. connects the HTML buttons to the artwork, e.g. Halftone -> ART.set({ mode: 1 }),
+     4. keeps the buttons in step when the artwork changes (ART.onchange). */
+  var cv = document.getElementById("dots"), ctx = cv.getContext("2d");
+  var W = 0, H = 0, visible = true, tour = null;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  ART.config({ controls: false });           // the HTML buttons replace the on-canvas ones
+
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth;
+    if (!w || w === W) return;
+    W = w; H = w; cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ART.setup(ctx, W, H);
+    if (reduce) ART.draw(ctx, 0, W, H);
+  }
+  function loop(now) {
+    if (!visible || reduce) return;
+    ART.draw(ctx, now / 1000, W, H);
+    requestAnimationFrame(loop);
+  }
+
+  var NOTES = [
+    "<b>Painter's dots.</b> Only 8 pure paint colours, never mixed on the brush. The orange sky is red dots and yellow dots side by side: no single dot is orange. Step back, and your eye mixes them.",
+    "<b>Halftone.</b> Black ink only, on a grid turned 45°. Each dot grows where the picture is darker: a spot 25% bright gets a dot covering 75% of its cell.",
+    "<b>LED board.</b> Every bulb is fully on or off: brighter than 39%, it lights. That is all a station board can do, so the sunset becomes a silhouette. Try <b>Train text</b>.",
+    "<b>Pixels.</b> Each dot is three strips of light: red, green, blue. Orange (240, 140, 30) = a bright red strip, a half-lit green one, an almost dark blue one."
+  ];
+  var modeBtns = [].slice.call(document.querySelectorAll(".dmodes .modebtn"));
+  var slider = document.getElementById("dsize"), backB = document.getElementById("dback"), ledB = document.getElementById("dled");
+  var note = document.getElementById("dnote"), count = document.getElementById("dcount"), total = document.getElementById("dtotal");
+  var autoB = document.getElementById("dauto"), photoB = document.getElementById("dphoto"), defB = document.getElementById("ddefault");
+  var file = document.getElementById("dfile"), priv = document.getElementById("dpriv");
+
+  function sync(s) {
+    modeBtns.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === s.mode)); });
+    if (document.activeElement !== slider) slider.value = Math.round(s.dots * 100);
+    count.textContent = s.cols + " × " + s.cols;
+    total.textContent = (s.cols * s.cols).toLocaleString("en-IN") + " dots";
+    backB.setAttribute("aria-pressed", String(s.back)); backB.textContent = s.back ? "Step closer" : "Step back";
+    ledB.setAttribute("aria-pressed", String(s.led && s.mode === 2));
+    note.innerHTML = NOTES[s.mode];
+    defB.hidden = !s.photo;
+  }
+  ART.onchange = sync;
+
+  function stopTour() { if (tour) { clearTimeout(tour.t); tour = null; autoB.textContent = "Do it for me"; } }
+  modeBtns.forEach(function (b) { b.addEventListener("click", function () { stopTour(); ART.set({ mode: +b.dataset.mode }); }); });
+  slider.addEventListener("input", function () { stopTour(); ART.set({ dots: slider.value / 100 }); });
+  backB.addEventListener("click", function () { stopTour(); ART.set({ back: !ART.get().back }); });
+  ledB.addEventListener("click", function () {
+    stopTour(); var s = ART.get();
+    if (s.mode !== 2) ART.set({ mode: 2, led: true }); else ART.set({ led: !s.led });
+  });
+  photoB.addEventListener("click", function () { stopTour(); file.click(); });
+  file.addEventListener("change", function () {
+    var f = file.files && file.files[0]; if (!f) return;
+    var url = URL.createObjectURL(f), img = new Image();      // a local blob: address only this tab can open
+    img.onload = function () { ART.loadImage(img); URL.revokeObjectURL(url); };
+    img.onerror = function () { URL.revokeObjectURL(url); priv.textContent = "That file could not be opened as a picture. Try a JPG or PNG."; };
+    img.src = url; file.value = "";
+  });
+  defB.addEventListener("click", function () { stopTour(); ART.useDefault(); });
+
+  /* "Do it for me": a short tour. Each step is [wait in ms, what to change].
+     The dot-size steps glide by changing the slider a little at a time. */
+  function glide(from, to, ms, done) {
+    var t0 = performance.now();
+    (function step() {
+      if (!tour) return;
+      var p = Math.min(1, (performance.now() - t0) / ms);
+      ART.set({ dots: from + (to - from) * p });
+      if (p < 1) tour.t = setTimeout(step, 40); else done();
+    })();
+  }
+  autoB.addEventListener("click", function () {
+    if (tour) { stopTour(); return; }
+    tour = {}; autoB.textContent = "Stop";
+    var steps = [
+      [0, function (n) { ART.set({ mode: 0, dots: 0, back: false, led: false }); n(); }],
+      [1200, function (n) { glide(0, 1, reduce ? 10 : 3200, n); }],
+      [900, function (n) { ART.set({ back: true }); n(); }],
+      [2200, function (n) { ART.set({ back: false, dots: 0.45 }); n(); }],
+      [900, function (n) { ART.set({ mode: 1 }); n(); }],
+      [2600, function (n) { ART.set({ mode: 2, led: true }); n(); }],
+      [3800, function (n) { ART.set({ mode: 3, led: false }); n(); }],
+      [2600, function (n) { ART.set({ back: true }); n(); }],
+      [2200, function (n) { ART.set({ back: false }); stopTour(); }]
+    ];
+    var i = 0;
+    (function next() {
+      if (!tour || i >= steps.length) return;
+      var s = steps[i++];
+      tour.t = setTimeout(function () { s[1](next); }, s[0]);
+    })();
+  });
+
+  size(); sync(ART.get());
+  if (window.ResizeObserver) new ResizeObserver(size).observe(cv); else window.addEventListener("resize", size);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !visible) { visible = true; requestAnimationFrame(loop); } visible = v; }).observe(cv);
+  }
+  requestAnimationFrame(loop);
+  window.__dots = { state: ART.get };
+})();
+</script>
+<script src="../listen-engine.js" defer></script>
+<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
