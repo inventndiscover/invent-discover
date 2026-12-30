@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{{ROBOTS}}<title>Genuary 2027 Day 5: Mumbai Map Room | Invent + Discover</title>
+<meta name="description" content="Genuary 2027, day 5 (City map). Walk across Mumbai's island city, Colaba to Mahim and Sion, laid out at 1:500 on the floor of a dark room: real OpenStreetMap coast, roads, 20,977 buildings at real height lit for night, and the Western, Central and Harbour lines with glowing trains. Lift the city onto a table, point at a station to read its name. VR on Meta Quest (hands or controllers), also on laptop and phone.">
+<link rel="canonical" href="https://inventndiscover.com/genuary-2027/day-05/">
+<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 5: Mumbai Map Room | Invent + Discover">
+<meta property="og:description" content="Mumbai's island city at night at 1:500 in VR: 20,977 real OpenStreetMap buildings with lit windows, streetlights and glowing local trains.">
+<meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-05/">
+<meta property="og:image" content="https://inventndiscover.com/genuary-2027/day-05/thumb.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05060A">
+<link rel="icon" href="/favicon.svg"><script src="/favicon-pulse.js" defer></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VisualArtwork","name":"Mumbai Map Room","artMedium":"Generative code (browser, WebXR)","creator":{"@type":"Person","name":"Mohit V. Bhardwaj"},"isPartOf":{"@type":"CreativeWorkSeries","name":"Genuary 2027"},"dateCreated":"2027-01-05","url":"https://inventndiscover.com/genuary-2027/day-05/","locationCreated":{"@type":"Place","name":"Mumbai"}}</script>
+<style>
+/* ---- Shared Genuary look (copied from /genuary-2027/shared/genuary.css so the test build works on its own) ---- */
+/* Genuary 2027 on Invent + Discover: shared look for the hub and all 31 day pages.
+   Site neon theme: near-black #05060A, faint grid, violet / blue / pink glows, Geist font. */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono&display=swap');
+:root{--bg:#05060A;--ink:#e8e9ff;--dim:#9a9cc0;--violet:#6a5cff;--blue:#3fa9ff;--pink:#ff4fd8;--teal:#2EE6C8;--card:#0b0d16;--line:rgba(120,110,255,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55}
+body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px}
+a{color:var(--blue)} a:hover{color:var(--pink)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 48px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--dim)}
+.top a{color:var(--dim);text-decoration:none} .top a:hover{color:var(--ink)}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--violet);font-size:13px;color:var(--ink);background:rgba(106,92,255,.12)}
+.chip.Invent{border-color:var(--blue);background:rgba(63,169,255,.12)}
+.chip.Discover{border-color:var(--pink);background:rgba(255,79,216,.12)}
+.chip.Learn{border-color:#3ddc84;background:rgba(61,220,132,.12)}
+.chip.Tools{border-color:var(--violet)}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:18px 0 6px;text-shadow:0 0 24px rgba(106,92,255,.55)}
+.daynum{font-family:'Geist Mono',monospace;color:var(--pink);font-size:15px;letter-spacing:.08em}
+.prompt{color:var(--dim);margin:0 0 18px}
+.prompt b{color:var(--ink);font-weight:500}
+/* Art stage: square on phones (vertical layout), wide on desktop */
+.stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid rgba(106,92,255,.5);
+  box-shadow:0 0 30px rgba(106,92,255,.25);background:#000}
+@media (min-width:760px){.stage{aspect-ratio:16/9}}
+.stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.stage:fullscreen{border:0;border-radius:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 26px}
+button,.btn{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--violet);border-radius:10px;padding:8px 14px;
+  box-shadow:0 0 10px rgba(106,92,255,.35);cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--pink);box-shadow:0 0 14px rgba(255,79,216,.45);color:var(--ink)}
+button:disabled{opacity:.4;cursor:default;box-shadow:none}
+section{background:rgba(11,13,22,.85);border:1px solid rgba(106,92,255,.25);border-radius:14px;padding:18px 20px;margin:0 0 16px}
+section h2{font-size:18px;margin:0 0 8px}
+section ol{margin:0;padding-left:20px} section li{margin:4px 0}
+.made{font-size:14px;color:var(--dim)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:22px 0}
+footer{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:30px}
+.stamp{font-family:'Geist Mono',monospace;font-size:12px;opacity:.6}
+/* Day panels (optional per day: src/days/day-NN/panel.html) */
+.honest{margin:-14px 0 20px;font-size:14px;color:var(--dim)}
+.honest b{color:var(--pink);font-weight:500}
+.measures{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 20px}
+@media (min-width:760px){.measures{grid-template-columns:repeat(4,1fr)}}
+.mcard{background:var(--card);border:1px solid rgba(106,92,255,.35);border-radius:12px;padding:12px 14px;transition:border-color .3s,box-shadow .3s}
+.mcard .lbl{font-size:13px;color:var(--dim)}
+.mcard .val{font-family:'Geist Mono',monospace;font-size:26px;line-height:1.2;color:var(--ink)}
+.mcard .bar{height:4px;border-radius:2px;background:#1b1f30;margin:6px 0 8px;overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0;border-radius:2px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.mcard .hint{font-size:12px;color:var(--dim);line-height:1.4}
+.mcard.on{border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.mcard.on .val{text-shadow:0 0 12px var(--c)}
+.mcard .bar i{background:var(--c);box-shadow:0 0 8px var(--c)}
+/* Hub */
+.banner{display:inline-block;margin:6px 0 14px;padding:8px 14px;border-radius:10px;border:1px solid var(--pink);box-shadow:0 0 14px rgba(255,79,216,.4);font-family:'Geist Mono',monospace}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.filters button.on{border-color:var(--pink);box-shadow:0 0 14px rgba(255,79,216,.5)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:980px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid rgba(106,92,255,.35);border-radius:12px;overflow:hidden}
+.card:hover{border-color:var(--pink);color:var(--ink)}
+.thumb{aspect-ratio:1/1;display:grid;place-items:center;font-family:'Geist Mono',monospace;font-size:42px;color:var(--violet);
+  text-shadow:0 0 18px var(--violet);background:radial-gradient(circle at 50% 40%,rgba(106,92,255,.25),transparent 70%)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.card .meta{padding:8px 10px 10px;font-size:13px}
+.card .meta .p{display:block;color:var(--ink);font-weight:500;margin:2px 0}
+.card.locked{opacity:.45;pointer-events:none}
+.card.locked .when{color:var(--pink)}
+.card.today{border-color:var(--pink);box-shadow:0 0 16px rgba(255,79,216,.45)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- Day 5 stage: vertical on phones (3:4), wide on laptops (16:9) ---- */
+.stage{position:relative;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1px solid rgba(106,92,255,.5);
+  box-shadow:0 0 30px rgba(106,92,255,.25),0 0 60px rgba(63,169,255,.12);background:#05060A}
+@media (min-width:760px){.stage{aspect-ratio:16/9}}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.stage:fullscreen{border:0;border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-family:'Geist Mono',monospace;font-size:13px}
+/* HUD inside the stage */
+.hud{position:absolute;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;z-index:3}
+.hud.top{top:10px} .hud.bottom{bottom:10px;align-items:flex-end;justify-content:space-between}
+.hud button{pointer-events:auto;font-size:12.5px;padding:6px 11px;border-radius:999px;background:rgba(11,13,22,.82);box-shadow:none;border-color:rgba(106,92,255,.6)}
+.hud button.on{border-color:var(--pink);box-shadow:0 0 10px rgba(255,79,216,.5);background:rgba(60,20,60,.8)}
+#tpbar{display:flex;flex-wrap:wrap;gap:6px}
+#readout{pointer-events:none;background:rgba(11,13,22,.82);border:1px solid rgba(106,92,255,.45);border-radius:10px;padding:6px 10px;font-size:13px;text-align:right;max-width:58%}
+#readout span{color:var(--dim);font-size:12px}
+#pad{pointer-events:auto;position:relative;width:96px;height:96px;border-radius:50%;background:rgba(11,13,22,.6);border:1px solid rgba(106,92,255,.6);touch-action:none;flex-shrink:0;display:none}
+#knob{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(63,169,255,.7);border:2px solid #e0f2fe;pointer-events:none}
+@media (pointer:coarse){#pad{display:block}}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#vrBtn{border-color:var(--teal);box-shadow:0 0 14px rgba(46,230,200,.5);font-weight:600}
+/* Notice card over the stage until Start */
+#notice{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(5,6,10,.84);backdrop-filter:blur(3px)}
+#notice .card{max-width:500px;max-height:100%;overflow:auto;background:#0b0d16;border:1px solid var(--violet);border-radius:14px;padding:16px 18px;box-shadow:0 0 24px rgba(106,92,255,.4);font-size:14px}
+#notice h2{margin:0 0 8px;font-size:18px} #notice ul{padding-left:18px;margin:0 0 10px} #notice li{margin:5px 0}
+#notice .edu{color:var(--dim);font-size:13px;margin:8px 0 12px}
+#notice .row{display:flex;gap:8px;flex-wrap:wrap}
+#startBtn{border-color:var(--teal);box-shadow:0 0 16px rgba(46,230,200,.55);font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+.tablewrap{overflow-x:auto}
+kbd{font-family:'Geist Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+} }
+</script>
+</head>
+<body data-day="5" data-slug="genuary-2027-day-05" data-build="{{BUILD}} · b">
+<div class="wrap">
+  <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip Discover">Discover · VR</span></div>
+  <div class="daynum">DAY 5 OF 31 · TUE 5 JAN 2027</div>
+  <h1>Mumbai Map Room</h1>
+  <p class="prompt">Piece by <b>Mohit V. Bhardwaj</b> · <a href="https://genuary.art/themes" rel="noopener">Genuary 2027</a> prompt by Jos Vromans: <b>“City map.”</b></p>
+  <div class="stage" id="stage">
+    <div id="loading">Loading the city…</div>
+    <div class="hud top">
+      <button id="liftBtn">Lift city onto table</button>
+      <div id="tpbar"></div>
+    </div>
+    <div class="hud bottom">
+      <div id="pad" aria-label="Walk pad"><div id="knob"></div></div>
+      <div class="right">
+        <div id="readout">Point at a station to read its name</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button data-act="sound">Sound: on</button><button id="fullBtn">Full screen</button><button id="vrBtn" hidden>Enter VR</button></div>
+      </div>
+    </div>
+    <div id="notice">
+      <div class="card">
+        <h2>Notice before you begin</h2>
+        <ul>
+          <li><b>VR comfort:</b> moving is by teleport (point, pinch, let go) with a quick fade. Gliding with a controller stick narrows your view to keep it comfortable. Stand or sit in a clear space and take a break if you feel unwell.</li>
+          <li><b>Hands first:</b> on Meta Quest you can use your hands. Pinch to teleport, turn your left palm up for settings. Controllers work too.</li>
+          <li><b>Sound:</b> a soft room tone, chimes and whooshes, made in code. It starts only after you tap Start.</li>
+          <li><b>The map:</b> real OpenStreetMap data (© OpenStreetMap contributors), simplified to fit a room. Only 11% of buildings have a height in OSM; the rest stand as low 3-floor blocks, and some areas are less fully mapped. Window and street lights are an artistic night view, not real data. Trains are a 60× time-lapse, and Wadala Road's position comes from a stop on the line, as its station has no name point in the data.</li>
+        </ul>
+        <div class="row"><button id="startBtn">Start</button></div>
+        <p class="edu">Educational demo. Made for learning and research, not for commercial use. <span class="stamp">{{BUILD}} · b</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="settingsHelp" onclick="document.getElementById('help').scrollIntoView({behavior:'smooth'})">How to move</button>
+  </div>
+  <section id="help"><h2>How to move</h2><ul>
+    <li><b>Meta Quest, hands:</b> point and pinch at the floor, a pink ring shows where you'll land; let go to teleport. Point at a station to read its name; pinch a pink ring to jump to Colaba, Churchgate, CSMT, Dadar or Mahim. Turn your <b>left palm up</b> for settings (Lift, teleports, sound, train speed, labels).</li>
+    <li><b>Meta Quest, controllers:</b> trigger works like a pinch. Left stick glides where the left controller points, right stick turns 30°. <kbd>B</kbd>/<kbd>Y</kbd> lifts or drops the city, <kbd>A</kbd> opens settings, <kbd>X</kbd> shows the speed readout.</li>
+    <li><b>Laptop:</b> drag to look, <kbd>W A S D</kbd> to walk, click the floor or a pink ring to jump there, <kbd>L</kbd> to lift, <kbd>1</kbd>–<kbd>5</kbd> for the five teleports.</li>
+    <li><b>Phone:</b> drag to look, the walk pad to walk, tap a station to read it (tap again to go there).</li>
+  </ul></section>
+  <section><h2>About this piece</h2>
+    <p>Mumbai&#x27;s island city at night, Colaba to Mahim and Sion, laid out at 1 : 500 on the floor of a dark room, the way it looks from a plane window. All 20,977 buildings come from OpenStreetMap at their real height, with lit windows in warm, sodium and cool white; streetlights line every main road (Marine Drive becomes the Queen&#x27;s Necklace) and red aviation lights blink on the 31 towers of 150 m or more. The Western (blue), Central (orange) and Harbour (green) lines glow, trains run end to end, and each station lights up as one passes. Walk the city in a few steps, point at a station to read its name in English and Marathi, jump to Colaba, Churchgate, CSMT, Dadar or Mahim, or lift the whole city onto a table and point at a spot to stand there. Made for Meta Quest with your hands (pinch to teleport, palm up for settings), with controllers as backup; it also works on a laptop and a phone.</p>
+  </section>
+  <section><h2>How it's made</h2><ol>
+    <li>The data: two OpenStreetMap downloads (Overpass, 29–30 Dec 2026): coastline, main roads, rail tracks, stations and the 16 suburban route relations (3.3 MB), and every building in the box (24,386 shapes, 13.4 MB).</li>
+    <li>Land comes from the coastline rule in OpenStreetMap: land is always on the LEFT of a coastline line. A Python script closes the lines with the edge of the box and keeps the faces on the left side: one 73 km² piece of land.</li>
+    <li>Simplifying: points that bend a line by less than 6–8 m are dropped (Douglas–Peucker). 2,173 road ways become 996 lines, so the whole map file is 116 KB.</li>
+    <li>Lines to stations: a station belongs to a line if one of that line&#x27;s stops is within 250 m. Dadar&#x27;s two OSM points (Western and Central side) become one Dadar with two rings. Names come straight from OSM, Marathi where OSM has it.</li>
+    <li>Lon/lat to floor: x = (lon − 72.840) × 105,274 m ÷ 500, z = −(lat − 18.970) × 110,574 m ÷ 500. Example: Dadar (72.8429 E, 19.0183 N) lands 0.61 m east and 10.68 m north of the room&#x27;s centre. The 105,274 is 111,320 × cos(19°): degrees of longitude shrink away from the equator.</li>
+    <li>Lines with real width: every road and track is a flat strip of triangles, not a 1-pixel GL line. A glow strip four to eight times wider sits underneath; its brightness is (1 − |2v − 1|)^k across the strip, so it fades to nothing at the edges, with no blur pass.</li>
+    <li>Buildings: each footprint is cut down to its main corners (1.5 m tolerance), sheds under 25 m² are dropped, and the rest are packed as small whole numbers, 20,977 buildings in 545 KB. Height comes from OSM&#x27;s height tag, or floors × 3.2 m. Example: World One, 280 m, stands 56 cm on the floor. Untagged buildings (89%) stand as 3-floor blocks instead of guessed towers, and two clear tagging errors (a 500 m, 21-floor block and a &#x27;450 m above sea level&#x27; tag) fall back to their floor counts.</li>
+    <li>Night lights, all inside the shaders: every wall is a grid of 3 m × 3.2 m windows and a dice roll per window decides if it&#x27;s lit; each building picks a mood (warm white, sodium, cool white, tube light). The land is a 9 m grid with a lamp in about 3 of every 10 squares, roads get a lamp every 25 m on each side, and towers of 150 m+ get a blinking red aviation light.</li>
+    <li>No flicker in the headset: where a window or lamp would be smaller than a pixel, the pattern fades into its average glow (measured with fwidth), so both eyes always see the same thing. That&#x27;s why far parts of the city become a warm haze.</li>
+    <li>Fewer draw calls: roads, tracks, stations, labels and trains are merged or instanced, and the buildings are split into a 4 × 7 grid so the headset skips cells behind you. About 70 draw calls and 330,000 triangles for the whole room, inside the Quest 2 budget.</li>
+    <li>Train pulses: 4 per line, running to the end of the line and back, 2 each way on opposite sides of the track. Each is a comet of 14 points re-laid along the track every frame. Speed is a 60× time-lapse of a 40 km/h local.</li>
+    <li>Lift: the whole city sits in one group, so lifting is one scale (1 → 0.075) and one height (0 → 0.86 m) eased over 0.9 s. Pointing at the table and pinching divides that point by 0.075, and you stand at that spot at full size.</li>
+    <li>Hands: pinch is the WebXR &#x27;select&#x27;. Palm up means the wrist&#x27;s −Y axis (out of the palm) points up by more than 0.6. Teleports move the rig by (target − your head), so your real crouch and lean still work.</li>
+    <li>Sound is made live with Web Audio: brown noise through a 260 Hz low-pass filter for the room, 55 Hz and 82.5 Hz tones a fifth apart, a three-partial chime for station cards and a swept noise whoosh for teleports.</li>
+    <li>Layout and data format drafted with Gemini; real map data, glow, room light, sound, hands, comfort and Quest speed finished with Claude. Map data © OpenStreetMap contributors, ODbL.</li>
+  </ol></section>
+  <p class="made">Shapes drafted with Gemini, finished in code with Claude, directed and checked by Mohit (MoB).</p>
+  <section><h2>Rights &amp; Credits</h2><div class="tablewrap"><table>
+    <tr><th>Asset</th><th>Licence</th><th>Link</th><th>Date checked</th><th>Action needed</th></tr>
+    <tr><td>Genuary 2027 prompt "City map." by Jos Vromans</td><td>Credited prompt</td><td><a href="https://genuary.art/themes">genuary.art</a></td><td>30 Dec 2026</td><td>None (credit shown)</td></tr>
+    <tr><td>Map data: coastline, main roads, buildings and their heights, Western, Central and Harbour lines, station names and positions (Overpass exports, data as of 23–30 Dec 2026)</td><td>ODbL 1.0 · © OpenStreetMap contributors</td><td><a href="https://www.openstreetmap.org/copyright">openstreetmap.org/copyright</a></td><td>30 Dec 2026</td><td>None (credit shown on page, in the room and on every station card). The simplified map file is a derived database, shared under ODbL.</td></tr>
+    <tr><td>three.js r172 (3D engine, WebXR controller and hand models)</td><td>MIT</td><td><a href="https://github.com/mrdoob/three.js">github.com/mrdoob/three.js</a></td><td>30 Dec 2026</td><td>None</td></tr>
+    <tr><td>WebXR Input Profiles (controller and hand meshes, loaded by three.js)</td><td>MIT</td><td><a href="https://github.com/immersive-web/webxr-input-profiles">github.com/immersive-web/webxr-input-profiles</a></td><td>30 Dec 2026</td><td>None</td></tr>
+    <tr><td>Geist, Geist Mono, Noto Sans Devanagari fonts</td><td>SIL OFL 1.1</td><td><a href="https://fonts.google.com">fonts.google.com</a></td><td>30 Dec 2026</td><td>None</td></tr>
+    <tr><td>Room, glow, night lights (windows, streetlights, aviation lights), train pulses, cards, sound</td><td>Own work (code)</td><td>This page</td><td>30 Dec 2026</td><td>None</td></tr>
+  </table></div></section>
+  <div class="nav"><a class="btn" href="/genuary-2027/day-04/">← Day 4</a><a class="btn" href="/genuary-2027/day-06/">Day 6 →</a></div>
+  <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: Jos Vromans. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">{{BUILD}} · b</span></footer>
+</div>
+<script>
+document.getElementById('startBtn').onclick = () => { document.getElementById('notice').style.display = 'none'; window.__startSound?.(); };
+document.getElementById('fullBtn').onclick = () => { const s = document.getElementById('stage'); document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen?.(); };
+</script>
+<script type="module" src="map-room.js"></script>
+{{GOAT}}
+</body>
+</html>
