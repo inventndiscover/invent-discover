@@ -274,6 +274,33 @@
   "desc": "A one-day summit on governance, risk and compliance for AI.",
   "firstSeen": "2026-12-19"
  },
+ "beyond-content-agentic-ai-jan2": {
+  "id": "beyond-content-agentic-ai-jan2",
+  "title": "Beyond Content: The Agentic AI Revolution",
+  "cat": "AI",
+  "tags": [
+   "Agentic AI",
+   "Content",
+   "Creators"
+  ],
+  "area": "Mumbai",
+  "venue": "Waterstones, Mumbai",
+  "start": "2027-01-02T11:00",
+  "end": "13:00",
+  "fmt": "Offline",
+  "price": null,
+  "priceNote": "Price not stated on the listing",
+  "aud": [
+   "Creator",
+   "Founder"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/beyond-content-the-agentic-ai-revolution/4700031380038912",
+  "org": "Beyond Content (speakers: Blockwee, Claude Community India)",
+  "access": "open",
+  "desc": "A fireside conversation on how agentic AI is changing content production for creators, startups and brands, including video generation tools and repeatable production workflows.",
+  "firstSeen": "2026-12-30"
+ },
  "bharat-2-conclave-ai-edition": {
   "id": "bharat-2-conclave-ai-edition",
   "title": "BHARAT 2.0 Conclave: AI Edition – Bharat and the Age of Intelligence",
@@ -2802,6 +2829,33 @@
   "access": "approval",
   "desc": "MongoDB's one-day developer event on taking AI apps from pilot to production and modernising older systems, with technical sessions and time to meet the MongoDB team.",
   "firstSeen": "2026-09-30"
+ },
+ "ms-ignite-localhost-jan23": {
+  "id": "ms-ignite-localhost-jan23",
+  "title": "Microsoft Ignite //LocalHost 2027",
+  "cat": "Tech",
+  "tags": [
+   "Microsoft",
+   "Ignite",
+   "Hands-on labs"
+  ],
+  "area": "Mumbai",
+  "venue": "Microsoft India office, Mumbai",
+  "start": "2027-01-23T10:30",
+  "end": "16:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free per the listing",
+  "aud": [
+   "Developer",
+   "Student"
+  ],
+  "src": "AllEvents",
+  "url": "https://allevents.in/mumbai/microsoft-ignite-localhost-2027/4700031404150605",
+  "org": "The Global AI Community",
+  "access": "open",
+  "desc": "A local day bringing Microsoft Ignite announcements to Mumbai, with curated sessions, expert talks, open Q&A and networking.",
+  "firstSeen": "2026-12-30"
  },
  "mug-mongodb-agentic-dec20": {
   "id": "mug-mongodb-agentic-dec20",

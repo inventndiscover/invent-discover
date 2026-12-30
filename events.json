@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-29T22:28:38+05:30",
+ "REFRESHED": "2026-12-30T22:28:48+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -516,6 +516,58 @@
    "org": "ProductTank Mumbai",
    "access": "approval",
    "desc": "A panel and live Q&A on how AI is changing product strategy, user experience and the skills product managers need, followed by networking."
+  },
+  {
+   "id": "ms-ignite-localhost-jan23",
+   "title": "Microsoft Ignite //LocalHost 2027",
+   "cat": "Tech",
+   "tags": [
+    "Microsoft",
+    "Ignite",
+    "Hands-on labs"
+   ],
+   "area": "Mumbai",
+   "venue": "Microsoft India office, Mumbai",
+   "start": "2027-01-23T10:30",
+   "end": "16:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free per the listing",
+   "aud": [
+    "Developer",
+    "Student"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/microsoft-ignite-localhost-2027/4700031404150605",
+   "org": "The Global AI Community",
+   "access": "open",
+   "desc": "A local day bringing Microsoft Ignite announcements to Mumbai, with curated sessions, expert talks, open Q&A and networking."
+  },
+  {
+   "id": "beyond-content-agentic-ai-jan2",
+   "title": "Beyond Content: The Agentic AI Revolution",
+   "cat": "AI",
+   "tags": [
+    "Agentic AI",
+    "Content",
+    "Creators"
+   ],
+   "area": "Mumbai",
+   "venue": "Waterstones, Mumbai",
+   "start": "2027-01-02T11:00",
+   "end": "13:00",
+   "fmt": "Offline",
+   "price": null,
+   "priceNote": "Price not stated on the listing",
+   "aud": [
+    "Creator",
+    "Founder"
+   ],
+   "src": "AllEvents",
+   "url": "https://allevents.in/mumbai/beyond-content-the-agentic-ai-revolution/4700031380038912",
+   "org": "Beyond Content (speakers: Blockwee, Claude Community India)",
+   "access": "open",
+   "desc": "A fireside conversation on how agentic AI is changing content production for creators, startups and brands, including video generation tools and repeatable production workflows."
   }
  ],
  "QUEUE_RAW": [
@@ -939,33 +991,33 @@
  "RUNS": [
   {
    "src": "Luma",
-   "what": "Search 'site:luma.com Mumbai AI meetup'",
-   "found": 1,
+   "what": "Search 'site:luma.com Mumbai AI meetup'; opened two Mumbai Meets AI pages",
+   "found": 2,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 0,
-   "note": "Search surfaced mostly older Mumbai Meets AI pages. Swift Student Challenge page (q-swift-ssc-jan9) was refused as not surfaced by search, so it stays in the queue."
+   "skip": 2,
+   "note": "Pages loaded but were stored copies of past editions (Dec 2025, May 2026), so skipped. Queue items stay queued: their pages were not surfaced by search this run."
   },
   {
    "src": "AllEvents",
-   "what": "Category pages: artificial-intelligence, data-science, entrepreneurship",
+   "what": "Category pages: artificial-intelligence, data-science; 3 event pages",
    "found": 26,
-   "pub": 1,
+   "pub": 2,
    "review": 0,
    "dup": 9,
-   "skip": 16,
-   "note": "Pages loaded. AI page was current; data-science and entrepreneurship pages were old stored copies (Oct 2026). Added AI Product Management Meetup (confirmed on its own page). Skipped trading, finance, HR, online-only and far-off events."
+   "skip": 15,
+   "note": "AI page loaded (current). Data-science page was an old stored copy (Oct 2026). Added Microsoft Ignite //LocalHost and Beyond Content after opening their pages. Skipped invite-only Voice AI event, invite-only AEO workshop, trading, jewellery expo, and events beyond 45 days."
   },
   {
    "src": "dev.events",
-   "what": "Mumbai listing and AI meetups pages",
-   "found": 6,
+   "what": "Mumbai listing, meetups listing and AI meetups pages",
+   "found": 8,
    "pub": 0,
    "review": 0,
-   "dup": 2,
-   "skip": 4,
-   "note": "Pages loaded. DrupalAsia Connect and WordCamp Mumbai already published; the AI meetups page is almost all online, non-Mumbai events and was skipped."
+   "dup": 3,
+   "skip": 5,
+   "note": "Pages loaded (conference list current; meetup pages mostly online, non-Mumbai, and cut off). Nothing new for Mumbai."
   },
   {
    "src": "hiddenevents",
@@ -985,7 +1037,7 @@
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Returned only older community pages and Meetup links (not opened). No existing events ended or were cancelled."
+   "note": "Returned older community pages and Meetup links (not opened). No existing events ended or were cancelled."
   }
  ],
  "COMMUNITIES": [
@@ -1401,6 +1453,17 @@
    ],
    "area": "Mumbai",
    "url": "https://allevents.in/mumbai/lennys-newsletter-meetup-in-mumbai-with-free-drinks-courtesy-of-higgsfield/4700031342645813"
+  },
+  {
+   "id": "global-ai-community",
+   "name": "The Global AI Community",
+   "org": "The Global AI Community",
+   "focus": "Organises local community events around Microsoft and AI technologies, such as Ignite //LocalHost.",
+   "cats": [
+    "Tech"
+   ],
+   "area": "Mumbai",
+   "url": "https://allevents.in/mumbai/microsoft-ignite-localhost-2027/4700031404150605"
   }
  ]
 }
