@@ -3,33 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Genuary 2027 Day 10: Single line | Invent + Discover</title>
-<meta name="description" content="Genuary 2027, day 10 of 31. Prompt: &quot;Single line.&quot; A live generative artwork in your browser, made in Mumbai by Invent + Discover.">
+<title>Genuary 2027 Day 10: Ek Lakeer (One Line) | Invent + Discover</title>
+<meta name="description" content="Draw one line with your finger or mouse, without lifting. A playhead sweeps across it and plays it as a melody: the higher the line, the higher the note, always snapped to a raga (Bhupali, Yaman or Bhairav). Flat stretches hold a note, gentle slopes slide between notes like a flute&#x27;s meend, and sheer drops jump. Underneath, Mohit&#x27;s own recorded tabla bols keep the 16-beat Teentaal theka. Start from a straight line, a wave, a mountain or the Mumbai skyline, or draw your own. Your drawing stays on your device.">
 <link rel="canonical" href="https://inventndiscover.com/genuary-2027/day-10/">
-<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 10: Single line | Invent + Discover">
-<meta property="og:description" content="Genuary 2027, day 10 of 31. Prompt: &quot;Single line.&quot; A live generative artwork in your browser, made in Mumbai by Invent + Discover."><meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-10/">
+<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 10: Ek Lakeer (One Line) | Invent + Discover">
+<meta property="og:description" content="Draw one line with your finger or mouse, without lifting. A playhead sweeps across it and plays it as a melody: the higher the line, the higher the note, always snapped to a raga (Bhupali, Yaman or Bhairav). Flat stretches hold a note, gentle slopes slide between notes like a flute&#x27;s meend, and sheer drops jump. Underneath, Mohit&#x27;s own recorded tabla bols keep the 16-beat Teentaal theka. Start from a straight line, a wave, a mountain or the Mumbai skyline, or draw your own. Your drawing stays on your device."><meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-10/">
 <meta property="og:image" content="https://inventndiscover.com/genuary-2027/day-10/thumb.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg"><script src="/favicon-pulse.js" defer></script>
 <link rel="stylesheet" href="/genuary-2027/shared/genuary.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "Single line", "artMedium": "Generative code (browser)", "creator": {"@type": "Person", "name": "Mohit V. Bhardwaj"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Genuary 2027"}, "dateCreated": "2027-01-10", "url": "https://inventndiscover.com/genuary-2027/day-10/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "Ek Lakeer (One Line)", "artMedium": "Generative code (browser)", "creator": {"@type": "Person", "name": "Mohit V. Bhardwaj"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Genuary 2027"}, "dateCreated": "2027-01-10", "url": "https://inventndiscover.com/genuary-2027/day-10/"}</script>
 </head>
 <body data-day="10" data-slug="genuary-2027-day-10">
 <div class="wrap">
-  <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip Tools">Tools · Music</span></div>
+  <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip Invent">Invent · Music</span></div>
   <div class="daynum">DAY 10 OF 31 · SUN 10 JAN 2027</div>
-  <h1>Single line</h1>
+  <h1>Ek Lakeer (One Line)</h1>
   <p class="prompt">Piece by <b>Mohit V. Bhardwaj</b> · <a href="https://genuary.art/themes" rel="noopener">Genuary 2027</a> prompt by Jos Vromans: <b>“Single line.”</b></p>
   <div class="stage"><canvas aria-label="Generative artwork for Genuary 2027 day 10"></canvas></div>
   <div class="controls"><button id="pause">Pause</button><button id="save">Save PNG</button><button id="full">Full screen</button></div>
-  <section><h2>About this piece</h2><p>Coming on 10 January 2027, 12:30 IST.</p></section>
-  <section><h2>How it's made</h2><ol><li>Steps added when the piece goes live.</li></ol></section>
+<style>
+/* Day 10 only: the draw area and the controls share one canvas, so on phones the stage is tall (vertical layout). */
+@media (max-width:759px){.stage{aspect-ratio:9/18}}
+</style>
+<p class="honest"><b>Tap ▶ Sound on for sound.</b> The tabla is real: Mohit's own recorded bols. On iPhone, switch off silent mode to hear it.</p>
+  <section><h2>About this piece</h2><p>Draw one line with your finger or mouse, without lifting. A playhead sweeps across it and plays it as a melody: the higher the line, the higher the note, always snapped to a raga (Bhupali, Yaman or Bhairav). Flat stretches hold a note, gentle slopes slide between notes like a flute&#x27;s meend, and sheer drops jump. Underneath, Mohit&#x27;s own recorded tabla bols keep the 16-beat Teentaal theka. Start from a straight line, a wave, a mountain or the Mumbai skyline, or draw your own. Your drawing stays on your device.</p></section>
+  <section><h2>How it's made</h2><ol><li>Your line is kept as dots, each with an across (u) and a height (v) from 0 to 1. Going backwards is ignored, so every column has exactly one height.</li><li>Across = time: the grid is 16 columns, one per beat of Teentaal. Height = pitch: the rows are the notes of the raga over two octaves.</li><li>Snapping: height × number of gaps, rounded to the nearest whole row. Example in Bhupali (11 rows, 10 gaps): height 0.47 → 0.47 × 10 = 4.7 → row 5 = Ṡ, the upper Sa, exactly twice the frequency of Sa.</li><li>The grid uses each raga&#x27;s notes (its scale), not its full grammar: no pakad, no chalan, no rule about which notes to skip going up or down. A trained musician will hear the difference; it is a first step into the raga, not the raga itself. Time of day: Bhupali and Yaman are evening ragas, Bhairav a morning raga (shown next to the name).</li><li>Sticky snapping: the note only changes once the line is 0.62 of a row away (not 0.5), so a shaky hand near a border doesn&#x27;t flicker between two notes.</li><li>Meend or jump: at each border the line is checked just before and after. If it moved less than 0.65 of a row in 0.12 of a beat, it is a slope and the flute slides over the last half of the note; a wall, like the skyline&#x27;s, is a clean jump.</li><li>Notes are written in Bhatkhande style: lower case is komal (r = komal Re in Bhairav), M′ is tivra Ma in Yaman, a dot above means the upper octave. In Bhairav, komal Re and komal Dha are played with andolan: a slow, wide sway (1.5 times a second, ±25 cents) instead of the normal quick vibrato.</li><li>The flute is made in code: one wave with a strong fundamental and faint overtones (1, 0.20, 0.07…), breath noise with a short &quot;chiff&quot; at the start, and a gentle vibrato (5.2 times a second, ±12 cents) that fades in on long notes.</li><li>Sa is tuned to Mohit&#x27;s own tabla: his Tin and Dhin ring at about 525 Hz, so Sa = 262.6 Hz. Any note = 262.6 × 2^(semitones ÷ 12); Pa (7) = 393 Hz.</li><li>Tabla: Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha, one recorded bol per beat. Every stroke and note is booked about 0.25 s ahead on the sound card&#x27;s own clock, so they stay on time even if the screen stutters.</li><li>MIX: the middle plays both at full; slide left for the melody alone, right for the tabla alone.</li><li>Glow: the line and playhead are drawn 3 times on top of themselves (wide and faint, medium, thin and bright), with no blur effect, so it stays fast on phones. The note being played turns pink.</li><li>Grid, presets and snapping drafted with Gemini; sound, tuning, timing, glow and testing finished with Claude. The bols are human: recorded by hand on a real tabla.</li></ol></section>
   <p class="made">Shapes drafted with Gemini, finished in code with Claude, directed and checked by Mohit (MoB).</p>
   <div class="nav"><a class="btn" href="/genuary-2027/day-09/">← Day 9</a><a class="btn" href="/genuary-2027/day-11/">Day 11 →</a></div>
-  <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: Jos Vromans.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">Build 30 Dec 2026 (live)</span></footer>
+  <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: Jos Vromans.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">Build 01 Jan 2027 (live)</span></footer>
 </div>
 <script src="/genuary-2027/day-10/art.js"></script>
 <script src="/genuary-2027/shared/runner.js"></script>
+<script src="/genuary-2027/day-10/page.js"></script>
 <script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

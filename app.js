@@ -55,6 +55,11 @@ async function sendForm(data){
 
 // Demos in Invent; kind:"tutorial" cards show in Learn instead. inst:"Example" marks sample cards that only show the format; real demos have a gif (card) and video (sheet).
 const DEMOS = [
+ {id:"ek-lakeer",added:"2027-01-10",name:"Ek Lakeer (One Line)",board:"EK LAKEER",line:"Draw one line and hear it as a raga melody: height becomes the note, slopes become meend, and Mohit's own tabla keeps Teentaal underneath",cat:"Sound",status:"Prototype",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Canvas","Web Audio"],
+  gif:"media/ek-lakeer.gif",img:"media/ek-lakeer-cover.jpg",sheetImg:"media/ek-lakeer-arrival.jpg",url:"/genuary-2027/day-10/",cta:"Draw a melody",
+  credit:"Genuary 2027, Day 10: prompt “Single line.” by Jos Vromans",
+  needs:"Sound on: tap ▶ Sound on (on iPhone, turn the silent switch off). Works on a phone or a laptop. Draw one line in the grid without lifting, or start from Straight line, Wave, Mountain or Mumbai skyline; pick Bhupali, Yaman or Bhairav; TEMPO sets 60 to 160 BPM and MIX balances melody and tabla.",
+  desc:"Genuary's Day 10 prompt is “Single line.” Draw one line and a playhead reads it as a melody: the higher the line, the higher the note, always snapped to a raga (Bhupali, Yaman or Bhairav) over two octaves. Flat stretches hold a note, gentle slopes slide into the next one like a bansuri's meend, and sheer walls, like the Mumbai skyline's, jump. The flute is made in code and tuned to Mohit's own tabla, whose recorded bols play the 16-beat Teentaal theka underneath, every stroke timed on the sound card's clock. Made for Genuary 2027, Day 10."},
  {id:"mob-and-gee-live",added:"2027-01-07",name:"MoB & Gee, Live",board:"MOB & GEE LIVE",line:"Mohit's own comic characters MoB and Gee stand on your table as cardboard cut-outs and argue about chai, local trains and the monsoon. Take a side and the argument changes",cat:"AR",also:["Games"],status:"Prototype",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Three.js","WebXR","Web Audio"],
   gif:"media/mob-and-gee-live.gif",img:"media/mob-and-gee-live-cover.jpg",sheetImg:"media/mob-and-gee-live-arrival.jpg",url:"/genuary-2027/day-07/",cta:"Take a side",
   credit:"Genuary 2027, Day 7: prompt “Dialogue.” by Licia He · MoB & Gee by Mohit V. Bhardwaj, first seen on Instagram on 3 June 2019",
