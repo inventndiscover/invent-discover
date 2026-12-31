@@ -138,11 +138,18 @@
   "n": 7,
   "prompt": "Dialogue.",
   "credit": "Licia He",
-  "tab": "Discover",
+  "tab": "Invent",
   "slot": "AR",
-  "title": "",
-  "about": "",
-  "how": [],
+  "title": "MoB & Gee, Live",
+  "about": "MoB and Gee, the comic characters Mohit has drawn since 2019, stand on your table as cardboard cut-outs and argue about three very Mumbai questions: chai or coffee, local train or cab, and whether the monsoon is the best or worst season. After the third line they turn to you: side with MoB or side with Gee, and the rest of the argument changes. Six endings: sometimes one wins, sometimes they meet halfway, sometimes they are still arguing. Phone AR, made in Mumbai.",
+  "how": [
+   "Each argument is a dialogue tree stored as data: every line says who speaks, what they say and which line comes next. Line 3 has a choice instead, so your tap picks the branch.",
+   "A checker walks every topic twice (siding with MoB, then Gee) and prints to the console that each path reaches an ending.",
+   "A state machine (idle → lines → choice → lines → end) decides which buttons you see.",
+   "The cut-outs come from Mohit's own drawings: the outline is stamped 24 times in a small circle in white for the die-cut card edge; the back is kraft brown, with a soft shadow on the table.",
+   "Speech bubbles are 1024 × 384 canvas drawings on planes that turn to face you; they pop in with a spring and type out letter by letter, with pops and ticks made live in Web Audio.",
+   "AR uses WebXR hit-test on Android; on iPhone the camera feed sits behind the 3D scene and the motion sensor turns the view."
+  ],
   "extra": "",
   "opens": "12:30"
  },

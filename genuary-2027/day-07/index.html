@@ -2,34 +2,635 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Genuary 2027 Day 7: Dialogue | Invent + Discover</title>
-<meta name="description" content="Genuary 2027, day 7 of 31. Prompt: &quot;Dialogue.&quot; A live generative artwork in your browser, made in Mumbai by Invent + Discover.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Genuary 2027 Day 7: MoB &amp; Gee, Live | Invent + Discover</title>
+<meta name="description" content="Genuary 2027, day 7 (Dialogue). MoB and Gee, Mohit's own comic characters, stand on your table as cardboard cut-outs and argue about chai, local trains and the monsoon. Take a side and the argument changes. Phone AR, made in Mumbai.">
 <link rel="canonical" href="https://inventndiscover.com/genuary-2027/day-07/">
-<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 7: Dialogue | Invent + Discover">
-<meta property="og:description" content="Genuary 2027, day 7 of 31. Prompt: &quot;Dialogue.&quot; A live generative artwork in your browser, made in Mumbai by Invent + Discover."><meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-07/">
+<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 7: MoB &amp; Gee, Live | Invent + Discover">
+<meta property="og:description" content="MoB and Gee stand on your table and argue. Take a side and the argument changes.">
+<meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-07/">
 <meta property="og:image" content="https://inventndiscover.com/genuary-2027/day-07/thumb.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg"><script src="/favicon-pulse.js" defer></script>
-<link rel="stylesheet" href="/genuary-2027/shared/genuary.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "Dialogue", "artMedium": "Generative code (browser)", "creator": {"@type": "Person", "name": "Mohit V. Bhardwaj"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Genuary 2027"}, "dateCreated": "2027-01-07", "url": "https://inventndiscover.com/genuary-2027/day-07/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VisualArtwork","name":"MoB & Gee, Live","artMedium":"Generative code (browser, WebXR)","creator":{"@type":"Person","name":"Mohit V. Bhardwaj"},"isPartOf":{"@type":"CreativeWorkSeries","name":"Genuary 2027"},"dateCreated":"2027-01-07","url":"https://inventndiscover.com/genuary-2027/day-07/"}</script>
+<style>
+/* ---- Shared Genuary look (same as /genuary-2027/shared/genuary.css, copied in so the test build works on its own) ---- */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono&display=swap');
+:root{--bg:#05060A;--ink:#e8e9ff;--dim:#9a9cc0;--violet:#6a5cff;--blue:#3fa9ff;--pink:#ff4fd8;--teal:#2EE6C8;--mob:#ff9a3c;--gee:#a77bff;--card:#0b0d16;--line:rgba(120,110,255,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55}
+body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+a{color:var(--blue)} a:hover{color:var(--pink)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 48px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--dim)}
+.top a{color:var(--dim);text-decoration:none}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--teal);font-size:13px;background:rgba(46,230,200,.12)}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:18px 0 6px;text-shadow:0 0 24px rgba(106,92,255,.55)}
+.daynum{font-family:'Geist Mono',monospace;color:var(--pink);font-size:15px;letter-spacing:.08em}
+.prompt{color:var(--dim);margin:0 0 18px} .prompt b{color:var(--ink);font-weight:500}
+button,.btn{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--violet);border-radius:10px;padding:8px 14px;box-shadow:0 0 10px rgba(106,92,255,.35);cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--pink);box-shadow:0 0 14px rgba(255,79,216,.45)}
+section{background:rgba(11,13,22,.85);border:1px solid rgba(106,92,255,.25);border-radius:14px;padding:18px 20px;margin:0 0 16px}
+section h2{font-size:18px;margin:0 0 8px} section ol,section ul{margin:0;padding-left:20px} section li{margin:4px 0}
+.made{font-size:14px;color:var(--dim)} .nav{display:flex;justify-content:space-between;gap:10px;margin:22px 0}
+footer{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:30px}
+.stamp{font-family:'Geist Mono',monospace;font-size:12px;opacity:.6}
+
+/* ---- Day 7 stage: vertical on phones (3:4), wide on laptops (16:9) ---- */
+.stage{position:relative;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1px solid rgba(46,230,200,.45);
+  box-shadow:0 0 30px rgba(46,230,200,.16),0 0 60px rgba(106,92,255,.18);background:#05060A}
+@media (min-width:760px){.stage{aspect-ratio:16/9}}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.stage:fullscreen{border:0;border-radius:0;aspect-ratio:auto}
+.stage.cam{position:fixed;inset:0;width:100vw;height:100dvh;aspect-ratio:auto;border-radius:0;z-index:50;border:0}
+.stage.cam video{display:block}
+.hint{position:absolute;left:0;right:0;top:10px;text-align:center;font-family:'Geist Mono',monospace;font-size:12px;color:#aef7ea;text-shadow:0 0 8px var(--teal);pointer-events:none;opacity:.85}
+
+/* Notice card over the stage until Start is tapped */
+#notice{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(5,6,10,.82);backdrop-filter:blur(3px)}
+#notice .card{max-width:470px;max-height:100%;overflow:auto;background:#0b0d16;border:1px solid var(--violet);border-radius:14px;padding:16px 18px;box-shadow:0 0 24px rgba(106,92,255,.4);font-size:14px}
+#notice h2{margin:0 0 8px;font-size:18px} #notice ul{padding-left:18px;margin:0 0 10px} #notice li{margin:5px 0}
+#notice .edu{color:var(--dim);font-size:13px;margin:10px 0 2px}
+#startBtn{border-color:var(--teal);box-shadow:0 0 16px rgba(46,230,200,.55);font-weight:500;padding:10px 22px}
+
+/* ---- The talk panel: vertical phone buttons (topics, Next, Side with…, Replay) ---- */
+#talkHome{margin:12px 0 10px}
+#talk{display:flex;flex-direction:column;gap:8px;max-width:420px;margin:0 auto;pointer-events:auto}
+#talk .ask{text-align:center;font-size:14px;font-weight:500;color:var(--ink);padding:4px 0}
+#talk .ending{text-align:center;font-family:'Geist Mono',monospace;font-size:13px;color:var(--teal);text-shadow:0 0 8px rgba(46,230,200,.6)}
+#talk button{width:100%;padding:13px 16px;font-size:16px;font-weight:500;border-radius:12px;background:rgba(11,13,22,.9)}
+#talk button.mob{border-color:var(--mob);box-shadow:0 0 14px rgba(255,154,60,.45)}
+#talk button.gee{border-color:var(--gee);box-shadow:0 0 14px rgba(167,123,255,.5)}
+#talk button.main{border-color:var(--teal);box-shadow:0 0 14px rgba(46,230,200,.45)}
+#talk .row{display:flex;gap:8px} #talk .row button{flex:1}
+#talk button.small{padding:9px 12px;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px;justify-content:center}
+.controls button.on{border-color:var(--teal);box-shadow:0 0 12px rgba(46,230,200,.45)}
+#arBtn{border-color:var(--teal);box-shadow:0 0 14px rgba(46,230,200,.5)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Overlay used in AR (Android) and camera view (iPhone) */
+#arui{display:none;position:fixed;inset:0;z-index:60;pointer-events:none;color:#e8e9ff;font-family:Geist,system-ui,sans-serif}
+#arui.show{display:block}
+#arui .msg{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;text-align:center;font-size:14px;background:rgba(5,6,10,.72);border:1px solid rgba(46,230,200,.5);border-radius:12px;padding:8px 10px}
+#arui .bottom{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:10px;right:10px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#arui .dock{display:flex;gap:8px;justify-content:center}
+#arui .dock button{background:rgba(11,13,22,.85);flex:1;max-width:120px;padding:8px 6px}
+#arui #talk button{padding:11px 14px;font-size:15px}
+
+#qrBox{display:none;align-items:center;gap:16px}
+#qrBox .qr{background:#fff;border-radius:10px;padding:6px;line-height:0;box-shadow:0 0 18px rgba(46,230,200,.4)}
+#qrBox .qr svg{width:132px;height:132px}
+table{border-collapse:collapse;width:100%;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.tablewrap{overflow-x:auto}
+.credit{font-size:14px;color:var(--ink)}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body data-day="7" data-slug="genuary-2027-day-07">
 <div class="wrap">
-  <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip Discover">Discover · AR</span></div>
+  <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip">Invent · AR</span></div>
   <div class="daynum">DAY 7 OF 31 · THU 7 JAN 2027</div>
-  <h1>Dialogue</h1>
+  <h1>MoB &amp; Gee, Live</h1>
   <p class="prompt">Piece by <b>Mohit V. Bhardwaj</b> · <a href="https://genuary.art/themes" rel="noopener">Genuary 2027</a> prompt by Licia He: <b>“Dialogue.”</b></p>
-  <div class="stage"><canvas aria-label="Generative artwork for Genuary 2027 day 7"></canvas></div>
-  <div class="controls"><button id="pause">Pause</button><button id="save">Save PNG</button><button id="full">Full screen</button></div>
-  <section><h2>About this piece</h2><p>Coming on 7 January 2027, 12:30 IST.</p></section>
-  <section><h2>How it's made</h2><ol><li>Steps added when the piece goes live.</li></ol></section>
-  <p class="made">Shapes drafted with Gemini, finished in code with Claude, directed and checked by Mohit (MoB).</p>
+
+  <div class="stage" id="stage">
+    <video id="cam" playsinline muted></video>
+    <canvas id="c" aria-label="MoB and Gee, two cardboard cut-out characters, arguing in speech bubbles on a table"></canvas>
+    <div class="hint" id="hint">Drag to turn the table · tap a bubble to skip</div>
+    <div id="notice">
+      <div class="card">
+        <h2>Notice before you begin</h2>
+        <ul>
+          <li><b>Digital creation:</b> MoB and Gee are Mohit's own comic characters, shown here as flat cardboard cut-outs. Their arguments are made up, for fun.</li>
+          <li><b>AR:</b> place them on a clear table or floor and watch for edges, stairs and people. Camera and motion data stay on your device; nothing is stored or sent.</li>
+          <li><b>Sound:</b> soft pops and clicks, no voices. Sound plays only after you tap Start.</li>
+          <li><b>Light:</b> no flashing light.</li>
+        </ul>
+        <button id="startBtn">Start</button>
+        <p class="edu">Educational demo. Made for learning and research, not for commercial use.</p>
+        <p class="stamp">Build 31 Dec 2026 (live) · v2</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- The talk panel lives here on the page, and moves into the AR overlay in AR / camera view -->
+  <div id="talkHome"><div id="talk"></div></div>
+  <div id="caption" class="sr" aria-live="polite"></div>
+
+  <div class="controls">
+    <button id="soundBtn" class="on">Sound: On</button>
+    <button id="arBtn" style="display:none">View on your table</button>
+    <button id="fullBtn">Full screen</button>
+  </div>
+
+  <section id="qrBox"><div class="qr" id="qr"></div><div><h2>Scan with your phone for AR</h2>
+    <p style="margin:0;color:var(--dim)">Android (Chrome): MoB and Gee stand on your real table or floor (place them, Move, Size).<br>iPhone (Safari): camera view, turn your phone to look around them.</p></div></section>
+
+  <section><h2>About this piece</h2>
+    <p>Genuary's Day 7 prompt is “Dialogue.” So two old friends get one. MoB and Gee, the comic characters Mohit has drawn since 2019, stand on your table as cardboard cut-outs and argue about three very Mumbai questions: chai or coffee, local train or cab, and whether the monsoon is the best or worst season. After the third line they turn to you. Side with MoB or side with Gee, and the rest of the argument changes. There are six endings: sometimes one of them wins, sometimes they meet halfway, and sometimes they are still arguing when the chai runs out.</p>
+  </section>
+  <section><h2>How it's made</h2><ol>
+    <li>Each argument is a small <b>dialogue tree</b> stored as data. Every line says who speaks, what they say and which line comes next, for example <code>{"who":"Gee","text":"Cold coffee wakes me up faster.","next":"l3"}</code>. Line 3 has a <code>choice</code> instead of a <code>next</code>: <code>{"MoB":"m4","Gee":"g4"}</code>, so your tap picks the branch.</li>
+    <li>Before anything plays, a checker walks every topic twice (once siding with MoB, once with Gee) and prints to the console that every path reaches an ending, with no broken links and no loops.</li>
+    <li>A small <b>state machine</b> runs the show: idle → lines play → choice → lines play → end. Each state decides which buttons you see.</li>
+    <li>The cut-outs come from Mohit's own drawings (PNG with a transparent background). In code, the picture's outline is stamped 24 times in a small circle in white, which makes the die-cut card edge, then once more in grey for the card's thickness. The back is the same outline in kraft brown, flipped, and a soft shadow sits on the table.</li>
+    <li>Speech bubbles are drawn on a 1024 × 384 canvas (text 44 px, wrapped to fit) and used as a picture on a flat plane that turns to face you. The bubble pops in with a little spring, and the words type out letter by letter.</li>
+    <li>The listener turns towards the speaker, and the speaker gives a tiny hop on each new line. Pops, clicks and typing ticks are made live with Web Audio, no recordings.</li>
+    <li>AR uses WebXR hit-test on Android to find your table or floor; on iPhone the camera feed sits behind the 3D scene and the phone's motion sensor turns the view.</li>
+  </ol></section>
+  <p class="made">Shapes, dialogue tree and logic drafted with Gemini, finished in code with Claude, directed and checked by Mohit (MoB).</p>
+  <p class="credit">MoB &amp; Gee by Mohit V. Bhardwaj, first seen on Instagram on 3 June 2019 (<a href="https://www.instagram.com/facethemusicdude/" rel="noopener">@facethemusicdude</a>).</p>
+
+  <section><h2>Rights &amp; Credits</h2><div class="tablewrap"><table>
+    <tr><th>Asset</th><th>Licence</th><th>Link</th><th>Date checked</th><th>Action needed</th></tr>
+    <tr><td>MoB and Gee characters and drawings</td><td>Own work (Mohit V. Bhardwaj)</td><td><a href="https://www.instagram.com/facethemusicdude/">instagram.com/facethemusicdude</a></td><td>30 Dec 2026</td><td>None</td></tr>
+    <tr><td>Genuary 2027 prompt "Dialogue." by Licia He</td><td>Credited prompt</td><td><a href="https://genuary.art/themes">genuary.art</a></td><td>30 Dec 2026</td><td>None (credit shown)</td></tr>
+    <tr><td>Dialogue lines, cut-out finish, bubbles, table, sounds</td><td>Own work (code)</td><td>This page</td><td>30 Dec 2026</td><td>None</td></tr>
+    <tr><td>three.js r170 (3D engine, OrbitControls)</td><td>MIT</td><td><a href="https://github.com/mrdoob/three.js">github.com/mrdoob/three.js</a></td><td>30 Dec 2026</td><td>None</td></tr>
+    <tr><td>qrcode-generator 1.4.4 (laptop QR code)</td><td>MIT</td><td><a href="https://github.com/kazuhikoarase/qrcode-generator">github.com/kazuhikoarase/qrcode-generator</a></td><td>30 Dec 2026</td><td>None</td></tr>
+    <tr><td>Geist and Geist Mono fonts</td><td>SIL OFL 1.1</td><td><a href="https://fonts.google.com/specimen/Geist">fonts.google.com</a></td><td>30 Dec 2026</td><td>None</td></tr>
+  </table></div></section>
+
   <div class="nav"><a class="btn" href="/genuary-2027/day-06/">← Day 6</a><a class="btn" href="/genuary-2027/day-08/">Day 8 →</a></div>
-  <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: Licia He.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">Build 30 Dec 2026 (live)</span></footer>
+  <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: Licia He.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">Build 31 Dec 2026 (live) · v2</span></footer>
 </div>
-<script src="/genuary-2027/day-07/art.js"></script>
-<script src="/genuary-2027/shared/runner.js"></script>
+
+<!-- Overlay shown on top of the camera in AR / camera view -->
+<div id="arui"><div class="msg" id="arMsg">Move your phone slowly to find a table or the floor</div>
+  <div class="bottom"><div id="talkSlot"></div>
+    <div class="dock"><button id="arMove">Move</button><button id="arSize">Size: 25 cm</button><button id="arExit">Exit</button></div></div></div>
+
+<!-- =====================================================================
+     DIALOGUE DATA (Gemini's tree, lightly edited by Claude).
+     who: "MoB" or "Gee" · text: the bubble · next: id of the next line (null = the end)
+     choice: only on line 3, {"MoB": id, "Gee": id} · ending: a short label shown at the end
+     ===================================================================== -->
+<script id="dialogue-data" type="application/json">
+{ "topics": [
+  { "id": "chai", "title": "Chai or coffee?", "start": "l1", "lines": {
+    "l1": { "who": "MoB", "text": "Nothing beats a hot cutting chai in the evening.", "next": "l2" },
+    "l2": { "who": "Gee", "text": "Cold coffee wakes me up faster. Chai just makes me sleepy.", "next": "l3" },
+    "l3": { "who": "MoB", "text": "Sleepy? One sip of adrak chai and you're ready to run!", "choice": { "MoB": "m4", "Gee": "g4" } },
+    "m4": { "who": "MoB", "text": "Ha! See? They agree. Chai wins the evening.", "next": "m5" },
+    "m5": { "who": "Gee", "text": "Fine, fine. Two cutting chais it is. Your treat.", "next": "m6" },
+    "m6": { "who": "MoB", "text": "Deal! Corner tapri, right now.", "next": null, "ending": "MoB wins" },
+    "g4": { "who": "Gee", "text": "Aha! Coffee gets the vote. Iced and strong.", "next": "g5" },
+    "g5": { "who": "MoB", "text": "Okay, you win this round. I'm still ordering chai.", "next": "g6" },
+    "g6": { "who": "Gee", "text": "Fair enough. One chai, one coffee, same table.", "next": null, "ending": "Agree to disagree" } } },
+  { "id": "train", "title": "Local train or cab?", "start": "l1", "lines": {
+    "l1": { "who": "Gee", "text": "Take a kaali-peeli. You sit by the window and relax.", "next": "l2" },
+    "l2": { "who": "MoB", "text": "Relax in traffic? The fast local gets you there in twenty minutes!", "next": "l3" },
+    "l3": { "who": "Gee", "text": "Twenty minutes standing on one foot? I like having a seat.", "choice": { "MoB": "m4", "Gee": "g4" } },
+    "m4": { "who": "MoB", "text": "See? Speed matters. The local is the city's lifeline.", "next": "m5" },
+    "m5": { "who": "Gee", "text": "You take the train, I'll take the cab. Let's see who gets there first.", "next": "m6" },
+    "m6": { "who": "MoB", "text": "I'll be waiting at the station gate with vada pav!", "next": null, "ending": "The race is on" },
+    "g4": { "who": "Gee", "text": "Thank you! Comfort over crowd, every single time.", "next": "g5" },
+    "g5": { "who": "MoB", "text": "Alright, just today. My legs are tired anyway.", "next": "g6" },
+    "g6": { "who": "Gee", "text": "Hop in! I even got the window seat.", "next": null, "ending": "Gee wins" } } },
+  { "id": "monsoon", "title": "Monsoon: best or worst season?", "start": "l1", "lines": {
+    "l1": { "who": "MoB", "text": "Monsoon is the best! Cool breeze, sea spray and hot bhajiyas.", "next": "l2" },
+    "l2": { "who": "Gee", "text": "Wait till you step in a puddle and soak both shoes.", "next": "l3" },
+    "l3": { "who": "MoB", "text": "Just wear chappals! Nothing smells as fresh as the first rain.", "choice": { "MoB": "m4", "Gee": "g4" } },
+    "m4": { "who": "MoB", "text": "Yes! Monsoon fans unite. Grab an umbrella and come out.", "next": "m5" },
+    "m5": { "who": "Gee", "text": "Only if we walk by the sea and skip the muddy lanes.", "next": "m6" },
+    "m6": { "who": "MoB", "text": "Promise. And roasted bhutta on the way back!", "next": null, "ending": "Meet halfway" },
+    "g4": { "who": "Gee", "text": "Exactly! Rain looks great from a dry balcony, not in wet socks.", "next": "g5" },
+    "g5": { "who": "MoB", "text": "Worst season? You love the bhajiyas I bring in!", "next": "g6" },
+    "g6": { "who": "Gee", "text": "That's the bhajiyas, not the rain. Still the worst season!", "next": null, "ending": "Still arguing" } } }
+] }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ===================== 0. SETTINGS ===================== */
+const params = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+// Where are mob.png and gee.png? On the live site the page is /genuary-2027/day-07/; on a Vercel test the page is at the top.
+// Example: live -> "/genuary-2027/day-07/mob.png", test -> "./mob.png". A full path also works if the address has no trailing slash.
+const BASE = location.pathname.includes('/genuary-2027/day-07') ? '/genuary-2027/day-07/' : './';
+const SHOT = params.get('shot');                      // ?shot=chai:l2 freezes one line, fully typed (for pictures and the thumbnail)
+const COL = { MoB: '#ff9a3c', Gee: '#a77bff' };      // MoB orange overshirt, Gee purple cardigan
+
+/* ===================== 1. DIALOGUE DATA + CHECKER ===================== */
+const DATA = JSON.parse($('dialogue-data').textContent);
+function checkDialogue(data) {   // prints a PASS/FAIL report in the browser console (F12 → Console)
+  let ok = true; const fail = m => { console.error('[FAIL] ' + m); ok = false; };
+  console.log('=== DIALOGUE CHECK ===');
+  for (const t of data.topics) {
+    const L = t.lines, reached = new Set();
+    if (!L[t.start]) { fail(`${t.title}: start "${t.start}" missing`); continue; }
+    for (const [id, l] of Object.entries(L)) {
+      if (l.who !== 'MoB' && l.who !== 'Gee') fail(`${t.title} ${id}: who must be MoB or Gee`);
+      if (l.choice) { for (const s of ['MoB', 'Gee']) if (!L[l.choice[s]]) fail(`${t.title} ${id}.choice.${s} -> missing "${l.choice[s]}"`); }
+      else if (l.next === null) { if (!l.ending) fail(`${t.title} ${id}: last line needs an "ending" label`); }
+      else if (!L[l.next]) fail(`${t.title} ${id}.next -> missing "${l.next}"`);
+    }
+    for (const side of ['MoB', 'Gee']) {   // walk the whole argument, siding with MoB, then with Gee
+      let id = t.start; const seen = new Set(), path = [];
+      while (id) {
+        if (seen.has(id)) { fail(`${t.title} (${side}): loop at ${id}`); break; }
+        const l = L[id]; if (!l) { fail(`${t.title} (${side}): missing ${id}`); break; }
+        seen.add(id); reached.add(id); path.push(id); id = l.choice ? l.choice[side] : l.next;
+      }
+      if (!id) console.log(`[PASS] ${t.title} | side with ${side}: ${path.length} lines (${path.join(' → ')}) → "${L[path.at(-1)].ending}"`);
+    }
+    const lost = Object.keys(L).filter(id => !reached.has(id));
+    if (lost.length) fail(`${t.title}: lines never reached: ${lost.join(', ')}`);
+  }
+  console.log(ok ? '=== ALL DIALOGUE CHECKS PASSED ===' : '=== DIALOGUE CHECK FOUND ERRORS ===');
+  return ok;
+}
+checkDialogue(DATA);
+
+/* ===================== 2. RENDERER, SCENE, CAMERA ===================== */
+const stage = $('stage'), canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.xr.enabled = true;
+const scene = new THREE.Scene();
+const BG = new THREE.Color(0x05060A); scene.background = BG;
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 30);
+const world = new THREE.Group(); scene.add(world);   // everything that is placed in AR lives in "world": move it, everything moves
+
+/* ===================== 3. 3D-ONLY SET: neon table and floor grid (hidden in AR, where your real table is the stage) ===================== */
+function radialTex(stops) {   // a soft round blob drawn in code, used for shadows and glows. stops = [[0,'rgba(..)'],[1,'rgba(..)']]
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); for (const [o, col] of stops) gr.addColorStop(o, col);
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const set3D = new THREE.Group(); world.add(set3D);
+const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.025, 72), new THREE.MeshBasicMaterial({ color: 0x0d0f1c }));
+tableTop.position.y = -0.0125; set3D.add(tableTop);
+const rim = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.0022, 8, 120), new THREE.MeshBasicMaterial({ color: 0x8b7bff, toneMapped: false }));
+rim.rotation.x = Math.PI / 2; set3D.add(rim);
+const rimGlow = new THREE.Mesh(new THREE.RingGeometry(0.33, 0.43, 96), new THREE.MeshBasicMaterial({
+  map: (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 4; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, 'rgba(106,92,255,0)'); gr.addColorStop(.3, 'rgba(106,92,255,.55)'); gr.addColorStop(.5, 'rgba(255,79,216,.35)'); gr.addColorStop(1, 'rgba(255,79,216,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 4); return new THREE.CanvasTexture(c); })(),
+  transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+{ // ring UVs run around the ring; remap so the gradient runs from inner to outer edge
+  const uv = rimGlow.geometry.attributes.uv, pos = rimGlow.geometry.attributes.position;
+  for (let i = 0; i < uv.count; i++) { const r = Math.hypot(pos.getX(i), pos.getY(i)); uv.setXY(i, (r - 0.33) / 0.1, 0.5); }
+}
+rimGlow.rotation.x = -Math.PI / 2; rimGlow.position.y = -0.024; set3D.add(rimGlow);
+const tableGrid = new THREE.PolarGridHelper(0.34, 12, 6, 64, 0x2a2660, 0x2a2660); tableGrid.position.y = 0.0006;
+tableGrid.material.transparent = true; tableGrid.material.opacity = 0.55; set3D.add(tableGrid);
+const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.72, 24), new THREE.MeshBasicMaterial({ color: 0x0a0b14 }));
+stem.position.y = -0.385; set3D.add(stem);
+const floorGrid = new THREE.GridHelper(8, 80, 0x3a2f9a, 0x1a1840); floorGrid.position.y = -0.75;
+floorGrid.material.transparent = true; floorGrid.material.opacity = 0.5; set3D.add(floorGrid);
+const floorGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({ map: radialTex([[0, 'rgba(106,92,255,.28)'], [1, 'rgba(106,92,255,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+floorGlow.rotation.x = -Math.PI / 2; floorGlow.position.y = -0.749; set3D.add(floorGlow);
+
+/* ===================== 4. CUT-OUT STAND-UPS from Mohit's PNGs ===================== */
+// Placeholder used only if mob.png / gee.png are missing: a plain labelled shape, NOT a drawing of the character.
+function placeholderArt(who) {
+  const c = document.createElement('canvas'); c.width = 520; c.height = 1000; const g = c.getContext('2d');
+  g.fillStyle = who === 'MoB' ? '#f3c79b' : '#d4c2f5';
+  g.beginPath(); g.arc(260, 190, 150, 0, Math.PI * 2); g.fill();             // round top
+  g.beginPath(); g.roundRect(70, 330, 380, 660, 90); g.fill();               // tall body block
+  g.fillStyle = '#1b1d2a'; g.textAlign = 'center'; g.font = 'bold 110px system-ui, sans-serif'; g.fillText(who, 260, 230);
+  g.font = '42px system-ui, sans-serif'; g.fillText('PNG goes here', 260, 640);
+  return c;
+}
+// silhouette(img, colour): the same picture, every visible pixel painted one flat colour.
+// How: draw the picture, then "source-in" keeps only the pixels already there and fills them with the colour.
+function silhouette(img, w, h, colour) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  g.drawImage(img, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.fillStyle = colour; g.fillRect(0, 0, w, h); return c;
+}
+// cutout(): turns a transparent PNG into a die-cut cardboard stand-up.
+// Example: a 600 × 1200 drawing becomes a front picture with an 18 px white card border and a grey edge line,
+// plus a back picture (the same outline in kraft brown, flipped left to right because you see it from behind).
+function cardShape(img, w, h, pad, grow) {
+  // The die-cut outline: a smoothed, slightly bigger copy of the drawing's shape, so thin gaps
+  // (like between MoB's hair spikes) are filled with card, as a real cutting die would do.
+  // How: shrink the silhouette to 1/10 size and stretch it back (that blurs it), then every pixel that is
+  // at least a little covered becomes solid. Example: a 4 px gap between two spikes gets filled; a 60 px gap stays open.
+  const s = 10, sw = Math.ceil((w + pad * 2) / s), sh = Math.ceil((h + pad * 2) / s);
+  const small = document.createElement('canvas'); small.width = sw; small.height = sh; const sg = small.getContext('2d');
+  sg.imageSmoothingQuality = 'high'; sg.drawImage(img, pad / s, pad / s, w / s, h / s);
+  const big = document.createElement('canvas'); big.width = w + pad * 2; big.height = h + pad * 2; const bg = big.getContext('2d');
+  bg.imageSmoothingQuality = 'high'; bg.drawImage(small, 0, 0, big.width, big.height);
+  const d = bg.getImageData(0, 0, big.width, big.height), px = d.data;
+  for (let i = 3; i < px.length; i += 4) px[i] = px[i] > grow ? 255 : 0;            // threshold: lower "grow" = bigger card
+  bg.putImageData(d, 0, 0);
+  bg.globalCompositeOperation = 'destination-over'; bg.drawImage(img, pad, pad, w, h);   // never smaller than the drawing itself
+  return big;
+}
+function cutout(img) {
+  const H = 1024, scale = H / img.height, w = Math.round(img.width * scale), h = H;
+  const pad = Math.round(h * 0.04), W2 = w + pad * 2, H2 = h + pad * 2;
+  const shape = cardShape(img, w, h, pad, 18);
+  const tint = (src, colour) => { const c = document.createElement('canvas'); c.width = W2; c.height = H2; const g = c.getContext('2d');
+    g.drawImage(src, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = colour; g.fillRect(0, 0, W2, H2); return c; };
+  const front = document.createElement('canvas'); front.width = W2; front.height = H2; const f = front.getContext('2d');
+  const edge = tint(shape, '#bdb3a0');
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; f.drawImage(edge, Math.cos(a) * 3, Math.sin(a) * 3); }   // 1. grey cut edge (card thickness)
+  f.drawImage(tint(shape, '#fbfaf6'), 0, 0);                                                                              // 2. white card
+  f.drawImage(img, pad, pad, w, h);                                                                                       // 3. the drawing
+  const back = document.createElement('canvas'); back.width = W2; back.height = H2; const b = back.getContext('2d');
+  b.translate(W2, 0); b.scale(-1, 1); b.drawImage(front, 0, 0);      // flipped outline
+  b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = '#a98a5f'; b.fillRect(0, 0, W2, H2);
+  b.globalCompositeOperation = 'source-atop';                       // kraft fibres: faint random streaks, only inside the outline
+  let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 900; i++) { b.fillStyle = `rgba(${rnd() < .5 ? '80,60,35' : '200,175,135'},${0.05 + rnd() * 0.08})`; b.fillRect(rnd() * W2, rnd() * H2, 2 + rnd() * 40, 1 + rnd() * 2); }
+  const tex = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  return { front: tex(front), back: tex(back), aspect: W2 / H2 };
+}
+const shadowTex = radialTex([[0, 'rgba(0,0,0,.55)'], [0.55, 'rgba(0,0,0,.22)'], [1, 'rgba(0,0,0,0)']]);
+const CARD_H = 0.25; const pools = [];
+// Each character gets its own height, so their SHOULDERS line up (MoB a touch higher).
+// MoB's shoulders are 57% of the way up his picture (his spiky hair takes the top), Gee's 67%.
+// Example: Gee 25 cm tall → shoulders at 0.25 × 0.67 ≈ 16.8 cm. MoB 30 cm → 0.30 × 0.57 ≈ 17.1 cm, just above hers.
+const HEIGHTS = { MoB: 0.30, Gee: 0.25 };   // 25 cm tall, in real metres
+function buildStandUp(who, img, x, baseRot) {
+  const g = new THREE.Group(); g.position.set(x, 0, 0); g.rotation.y = baseRot; world.add(g);
+  const CH = HEIGHTS[who], { front, back, aspect } = cutout(img), W = CH * aspect;
+  const geo = new THREE.PlaneGeometry(W, CH).translate(0, CH / 2, 0);
+  // alphaTest 0.5: pixels less than half visible are not drawn at all, so the cut-out has a clean edge and no see-through box
+  const fm = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: front, alphaTest: 0.5 })); fm.position.z = 0.0012;
+  const bm = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: back, alphaTest: 0.5 })); bm.rotation.y = Math.PI; bm.position.z = -0.0012;
+  // soft shadow on the table: a dark blob, a little behind and to the side, as if a lamp is above-front-left
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.25, 0.11), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+  sh.rotation.x = -Math.PI / 2; sh.position.set(0.006, 0.0008, -0.022); g.add(sh);
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.95, 0.025), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.9 }));
+  contact.rotation.x = -Math.PI / 2; contact.position.y = 0.001; g.add(contact);
+  // 3D view only: a soft pool of the character's colour on the dark table, so the shadow has something to sit on
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), new THREE.MeshBasicMaterial({ map: radialTex([[0, who === 'MoB' ? 'rgba(255,154,60,.32)' : 'rgba(167,123,255,.36)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  pool.rotation.x = -Math.PI / 2; pool.position.y = 0.0004; pool.renderOrder = -1; g.add(pool); pools.push(pool);
+  const card = new THREE.Group(); card.add(fm, bm); g.add(card);
+  return { who, group: g, card, front: fm, base: baseRot, target: baseRot, hopT: -9, height: CH };
+}
+const chars = {};
+function loadImg(src) { return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+const ready = Promise.all(['MoB', 'Gee'].map(async who => {
+  const img = await loadImg(BASE + who.toLowerCase() + '.png' + (params.get('v') ? '?v=' + params.get('v') : ''));
+  if (!img) console.warn(`[art] ${who.toLowerCase()}.png not found: using the labelled placeholder`);
+  chars[who] = buildStandUp(who, img || placeholderArt(who), who === 'MoB' ? -0.11 : 0.1, who === 'MoB' ? 0.16 : -0.16);
+}));
+
+/* ===================== 5. SPEECH BUBBLE (canvas text on a plane that faces you) ===================== */
+const bc = document.createElement('canvas'); bc.width = 1024; bc.height = 384; const bx = bc.getContext('2d');
+const bTex = new THREE.CanvasTexture(bc); bTex.colorSpace = THREE.SRGBColorSpace; bTex.anisotropy = 4;
+bTex.generateMipmaps = true; bTex.minFilter = THREE.LinearMipmapLinearFilter;   // mipmaps keep text sharp when the bubble is small
+const bubble = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.1125), new THREE.MeshBasicMaterial({ map: bTex, transparent: true, depthWrite: false, toneMapped: false }));
+bubble.renderOrder = 10; bubble.visible = false; world.add(bubble);
+function wrap(ctx, text, maxW) {   // split text into lines that fit. Example: maxW 880 px → "Relax in traffic? The fast local gets you" / "there in twenty minutes!"
+  const out = []; let line = '';
+  for (const word of text.split(' ')) { const test = line ? line + ' ' + word : word;
+    if (ctx.measureText(test).width > maxW && line) { out.push(line); line = word; } else line = test; }
+  if (line) out.push(line); return out;
+}
+function bubblePath(ctx, x, y, w, h, r, tailX, tailH) {   // rounded box + a tail, as one outline (no seam)
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(tailX + 30, y + h); ctx.lineTo(tailX, y + h + tailH); ctx.lineTo(tailX - 30, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+let fullLines = [];
+function drawBubble(who, shown, full) {
+  const W = 1024, H = 384, col = COL[who];
+  bx.clearRect(0, 0, W, H);
+  bx.font = '600 44px Geist, system-ui, sans-serif';
+  fullLines = wrap(bx, full, 860);                                  // wrap the FULL line once, so words don't jump while typing
+  const boxH = 96 + fullLines.length * 58, y = 300 - boxH;          // short lines get a shorter bubble, always sitting on its tail
+  bubblePath(bx, 26, y, W - 52, boxH, 44, who === 'MoB' ? 340 : 684, 56);   // tail leans towards the speaker
+  bx.fillStyle = 'rgba(10,12,22,0.95)'; bx.fill();
+  bx.strokeStyle = col;                                             // neon edge: wide faint strokes under a sharp one (no blur needed)
+  for (const [lw, a] of [[26, .12], [14, .25], [5, 1]]) { bx.globalAlpha = a; bx.lineWidth = lw; bx.stroke(); }
+  bx.globalAlpha = 1;
+  bx.fillStyle = col; bx.font = 'bold 34px Geist, system-ui, sans-serif'; bx.textBaseline = 'top'; bx.fillText(who, 70, y + 22);
+  bx.fillStyle = '#f3f4ff'; bx.font = '600 44px Geist, system-ui, sans-serif';
+  let left = shown.length;                                          // type out across the pre-wrapped lines
+  fullLines.forEach((ln, i) => { const part = ln.slice(0, Math.max(0, left)); left -= ln.length + 1; bx.fillText(part, 70, y + 70 + i * 58); });
+  bTex.needsUpdate = true;
+}
+
+/* ===================== 6. SOUND (Web Audio, made in code, only after a tap) ===================== */
+let actx = null, master = null, soundOn = true;
+function initAudio() { if (actx) return; actx = new (window.AudioContext || window.webkitAudioContext)(); master = actx.createGain(); master.gain.value = 0.55; master.connect(actx.destination); }
+function tone(f0, f1, dur, type, vol, delay = 0) {   // one short note that slides from f0 to f1 Hz. Example: tone(420, 900, .09) = a "pop"
+  if (!actx || !soundOn) return; const t = actx.currentTime + delay, o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
+}
+const SFX = {
+  pop: who => { tone(who === 'MoB' ? 380 : 470, who === 'MoB' ? 760 : 940, 0.1, 'sine', 0.28); tone(1400, 900, 0.03, 'triangle', 0.05); },
+  click: () => tone(1700, 1100, 0.035, 'triangle', 0.12),
+  tick: who => tone(who === 'MoB' ? 820 : 1150, who === 'MoB' ? 780 : 1100, 0.016, 'square', 0.018),
+  choice: () => { tone(523, 523, 0.14, 'sine', 0.16); tone(784, 784, 0.2, 'sine', 0.14, 0.12); },
+  end: () => { [523, 659, 784].forEach((f, i) => tone(f, f, 0.22, 'sine', 0.14, i * 0.11)); }
+};
+
+/* ===================== 7. STATE MACHINE: idle → lines → choice → lines → end ===================== */
+const S = { phase: 'idle', topic: null, id: null, typed: 0, typeTimer: null, nextTimer: null, popT: -9, ending: '' };
+function clearTimers() { clearInterval(S.typeTimer); clearTimeout(S.nextTimer); S.typeTimer = S.nextTimer = null; }
+function setPhase(p) { if (S.phase === p) return; S.phase = p; renderTalk(); }   // buttons are rebuilt only when the phase changes
+function facing(who) {   // the listener turns towards the speaker (0.45 rad ≈ 26°); both relax when nobody speaks
+  chars.MoB.target = who === 'Gee' ? 0.45 : who === 'MoB' ? 0.08 : chars.MoB.base;
+  chars.Gee.target = who === 'MoB' ? -0.45 : who === 'Gee' ? -0.08 : chars.Gee.base;
+}
+function startTopic(t) { clearTimers(); S.topic = t; S.ending = ''; playLine(t.start); }
+function playLine(id) {
+  clearTimers(); S.id = id; const line = S.topic.lines[id]; S.typed = 0;
+  setPhase('lines'); facing(line.who);
+  const sp = chars[line.who]; sp.hopT = now();
+  bubble.position.set(sp.group.position.x * 0.4, sp.height + 0.07, 0.01); bubble.visible = true; S.popT = now();
+  drawBubble(line.who, '', line.text); SFX.pop(line.who);
+  $('caption').textContent = line.who + ': ' + line.text;           // screen readers hear every line
+  S.typeTimer = setInterval(() => {
+    S.typed++; drawBubble(line.who, line.text.slice(0, S.typed), line.text);
+    if (S.typed % 3 === 0) SFX.tick(line.who);
+    if (S.typed >= line.text.length) { clearInterval(S.typeTimer); S.typeTimer = null; lineDone(line); }
+  }, 28);
+}
+function lineDone(line) {
+  if (line.choice) { setPhase('choice'); SFX.choice(); return; }
+  const read = Math.max(1500, 900 + line.text.length * 35);          // longer lines stay up longer. Example: 50 letters → 2.65 s
+  S.nextTimer = setTimeout(() => line.next ? playLine(line.next) : finish(line), line.next ? read : 900);
+}
+function finish(line) { S.ending = line.ending; facing(null); setPhase('end'); SFX.end(); }
+function skip() {   // "Next" or a tap on the bubble: finish typing first, a second tap moves on
+  if (S.phase !== 'lines') return; const line = S.topic.lines[S.id];
+  if (S.typeTimer) { clearInterval(S.typeTimer); S.typeTimer = null; S.typed = line.text.length; drawBubble(line.who, line.text, line.text); lineDone(line); }
+  else { clearTimers(); if (line.next) playLine(line.next); else finish(line); }
+}
+function side(who) { const l = S.topic.lines[S.id]; if (S.phase === 'choice' && l.choice) playLine(l.choice[who]); }
+function toTopics() { clearTimers(); S.topic = null; bubble.visible = false; facing(null); $('caption').textContent = ''; setPhase('idle'); }
+function btn(label, cls, fn) { const b = document.createElement('button'); b.textContent = label; if (cls) b.className = cls; b.onclick = () => { startAll(); SFX.click(); fn(); }; return b; }   // a first tap on any button also closes the notice
+function renderTalk() {
+  const T = $('talk'); T.innerHTML = '';
+  const ask = txt => { const d = document.createElement('div'); d.className = 'ask'; d.textContent = txt; T.appendChild(d); };
+  if (S.phase === 'idle') { ask('Pick a topic for MoB & Gee'); for (const t of DATA.topics) T.appendChild(btn(t.title, '', () => startTopic(t))); }
+  else if (S.phase === 'lines') { const r = document.createElement('div'); r.className = 'row';
+    r.append(btn('Next ›', 'main', skip), btn('Topics', 'small', toTopics)); T.appendChild(r); }
+  else if (S.phase === 'choice') { ask('Who do you agree with?'); T.append(btn('Side with MoB', 'mob', () => side('MoB')), btn('Side with Gee', 'gee', () => side('Gee'))); }
+  else if (S.phase === 'end') { const d = document.createElement('div'); d.className = 'ending'; d.textContent = 'Ending: ' + S.ending; T.appendChild(d);
+    T.append(btn('Replay', 'main', () => startTopic(S.topic)), btn('Pick another topic', '', toTopics)); }
+}
+
+/* ===================== 8. CAMERA + ORBIT (laptop mouse, phone finger) ===================== */
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 0.35; controls.maxDistance = 1.6; controls.maxPolarAngle = Math.PI * 0.47;
+function frame3D() {
+  const portrait = stage.clientHeight > stage.clientWidth;
+  if (portrait) { camera.position.set(0.05, 0.34, 1.02); controls.target.set(0, 0.18, 0); } else { camera.position.set(0.06, 0.27, 0.86); controls.target.set(0, 0.15, 0); }
+  if (params.get('cam')) camera.position.fromArray(params.get('cam').split(',').map(Number));   // ?cam=x,y,z for checking other angles
+  controls.update();
+}
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h || renderer.xr.isPresenting) return;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage); resize(); frame3D();
+const ray = new THREE.Raycaster();
+function tapAt(cx, cy) {   // tap on the bubble or a cut-out = Next
+  const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1), camera);
+  const hits = ray.intersectObjects([bubble, chars.MoB.card, chars.Gee.card], true);
+  if (hits.length && S.phase === 'lines') { initAudio(); SFX.click(); skip(); }
+}
+
+/* ===================== 9. MODES: '3d' (page), 'xr' (Android real AR), 'cam' (iPhone camera view) ===================== */
+let mode = '3d';
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isMobile = isIOS || /Android|Mobi/i.test(navigator.userAgent);
+const arui = $('arui'), arMsg = $('arMsg'), video = $('cam');
+const SIZES = [[1, '25 cm'], [2, '50 cm'], [4, '1 m'], [0.6, '15 cm']]; let sizeI = 0;
+function setLook(m) { const real = m !== '3d'; scene.background = real ? null : BG; set3D.visible = !real; pools.forEach(p => p.visible = !real); renderer.setClearColor(0x000000, real ? 0 : 1); }
+function talkTo(real) { (real ? $('talkSlot') : $('talkHome')).appendChild($('talk')); }   // the same buttons, moved into the AR overlay
+
+// ---- Android: WebXR immersive-ar with hit-test (finds your real table or floor) ----
+let xrSession = null, hitSource = null, placing = true;
+const reticle = new THREE.Mesh(new THREE.RingGeometry(0.07, 0.085, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x2ee6c8, transparent: true, opacity: 0.9, toneMapped: false }));
+reticle.matrixAutoUpdate = false; reticle.visible = false; scene.add(reticle);
+async function startXR() {
+  try { xrSession = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay'], domOverlay: { root: arui } }); }
+  catch (e) { return startCam(); }                                 // AR refused → camera view instead
+  mode = 'xr'; setLook('xr'); world.visible = false; placing = true; arui.classList.add('show'); talkTo(true);
+  arMsg.textContent = 'Move your phone slowly over a table or the floor, then tap to place MoB & Gee';
+  renderer.xr.setReferenceSpaceType('local'); await renderer.xr.setSession(xrSession);
+  hitSource = await xrSession.requestHitTestSource({ space: await xrSession.requestReferenceSpace('viewer') });
+  xrSession.addEventListener('select', () => {
+    if (!placing) { if (S.phase === 'lines') skip(); return; }      // after placing, a tap on the scene = Next
+    if (!reticle.visible) return;
+    world.position.setFromMatrixPosition(reticle.matrix);
+    const cp = new THREE.Vector3(); camera.getWorldPosition(cp);    // turn them to face you
+    world.rotation.set(0, Math.atan2(cp.x - world.position.x, cp.z - world.position.z), 0);
+    world.visible = true; placing = false; reticle.visible = false; arMsg.textContent = 'Pick a topic · tap the scene to skip a line';
+  });
+  xrSession.addEventListener('end', () => { xrSession = null; hitSource = null; endReal(); });
+}
+function xrFrame(frame) {
+  if (!hitSource || !placing) return;
+  const hits = frame.getHitTestResults(hitSource);
+  if (hits.length) { reticle.visible = true; reticle.matrix.fromArray(hits[0].getPose(renderer.xr.getReferenceSpace()).transform.matrix); } else reticle.visible = false;
+}
+arui.addEventListener('beforexrselect', e => e.preventDefault());  // taps on the overlay buttons are not "place" taps
+
+// ---- iPhone (and Android without AR): camera feed behind the scene, phone motion turns the view ----
+let stream = null, orient = null, alpha0 = null, camDist = 0.75;
+const zee = new THREE.Vector3(0, 0, 1), eul = new THREE.Euler(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
+function onOrient(e) { if (e.alpha == null) return; if (alpha0 === null) alpha0 = e.alpha; orient = e; }
+async function startCam() {
+  // iPhone only allows the motion question inside a tap, so ask before anything is awaited
+  let perm = Promise.resolve('granted');
+  if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) perm = DeviceOrientationEvent.requestPermission().catch(() => 'denied');
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }); }
+  catch (e) { alert('Camera not available. You can still watch them in 3D.'); return; }
+  video.srcObject = stream; await video.play().catch(() => {});
+  if ((await perm) === 'granted') addEventListener('deviceorientation', onOrient);
+  mode = 'cam'; stage.classList.add('cam'); setLook('cam'); controls.enabled = false; arui.classList.add('show'); talkTo(true);
+  $('arMove').style.display = 'none'; $('hint').style.display = 'none';
+  arMsg.textContent = 'Point your phone at a table ahead · drag sideways to turn them, up/down to move them';
+  alpha0 = null; world.rotation.set(0, 0, 0); world.visible = true;
+  camera.position.set(0, 0.42, 0); camera.quaternion.setFromEuler(new THREE.Euler(-0.5, 0, 0)); camera.fov = 62; camera.updateProjectionMatrix();
+  resize();
+}
+function camFrame() {
+  if (orient) { const o = orient, r = THREE.MathUtils.degToRad, sc = r(screen.orientation ? screen.orientation.angle : (window.orientation || 0));
+    eul.set(r(o.beta), r(o.alpha - alpha0), -r(o.gamma), 'YXZ'); camera.quaternion.setFromEuler(eul); camera.quaternion.multiply(q1); camera.quaternion.multiply(q0.setFromAxisAngle(zee, -sc)); }
+  world.position.set(0, 0, -camDist);
+}
+let drag = null;
+canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, rot: world.rotation.y, dist: camDist, t: performance.now() }; });
+canvas.addEventListener('pointermove', e => { if (!drag || mode !== 'cam') return;
+  world.rotation.y = drag.rot + (e.clientX - drag.x) * 0.012; camDist = THREE.MathUtils.clamp(drag.dist - (e.clientY - drag.y) * 0.005, 0.4, 2.5); });
+canvas.addEventListener('pointerup', e => { if (!drag) return;
+  const quick = performance.now() - drag.t < 400 && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8; drag = null; if (quick) tapAt(e.clientX, e.clientY); });
+function endReal() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  removeEventListener('deviceorientation', onOrient); orient = null;
+  mode = '3d'; stage.classList.remove('cam'); arui.classList.remove('show'); setLook('3d'); controls.enabled = true; talkTo(false);
+  world.visible = true; world.position.set(0, 0, 0); world.rotation.set(0, 0, 0); world.scale.setScalar(1); sizeI = 0;
+  $('arSize').textContent = 'Size: 25 cm'; $('arMove').style.display = ''; $('hint').style.display = '';
+  camera.fov = 40; camera.updateProjectionMatrix(); resize(); frame3D();
+}
+$('arMove').onclick = () => { SFX.click(); placing = true; world.visible = false; arMsg.textContent = 'Tap the table or floor where they should stand'; };
+$('arSize').onclick = e => { SFX.click(); sizeI = (sizeI + 1) % SIZES.length; world.scale.setScalar(SIZES[sizeI][0]); e.target.textContent = 'Size: ' + SIZES[sizeI][1]; };
+$('arExit').onclick = () => { SFX.click(); if (xrSession) xrSession.end(); else endReal(); };
+
+/* ===================== 10. PAGE BUTTONS, NOTICE CARD, QR ===================== */
+const startAll = () => { initAudio(); actx.resume(); $('notice').style.display = 'none'; };
+$('startBtn').onclick = () => { startAll(); SFX.click(); };
+$('soundBtn').onclick = e => { soundOn = !soundOn; e.target.textContent = 'Sound: ' + (soundOn ? 'On' : 'Off'); e.target.classList.toggle('on', soundOn); };
+$('fullBtn').onclick = () => (stage.requestFullscreen || stage.webkitRequestFullscreen || (() => {})).call(stage);
+(async () => {   // which "on your table" button does this device get?
+  const ar = $('arBtn');
+  const xrOK = navigator.xr && await navigator.xr.isSessionSupported('immersive-ar').catch(() => false);
+  if (xrOK) { ar.textContent = 'View on your table (AR)'; ar.style.display = ''; ar.onclick = () => { startAll(); startXR(); }; }
+  else if (isMobile && navigator.mediaDevices) { ar.textContent = 'Camera view'; ar.style.display = ''; ar.onclick = () => { startAll(); startCam(); }; }
+  if (!isMobile && window.qrcode) { const q = qrcode(0, 'M'); q.addData(location.origin + location.pathname); q.make();
+    $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('qrBox').style.display = 'flex'; }
+})();
+if (isMobile) $('hint').textContent = 'Drag to turn · tap a bubble to skip';
+
+/* ===================== 11. MAIN LOOP (one loop for 3D, AR and camera view) ===================== */
+const now = () => performance.now() / 1000;
+const cp = new THREE.Vector3(), bp = new THREE.Vector3();
+await ready;
+S.phase = ''; setPhase('idle');   // buttons appear once both cut-outs are ready
+if (SHOT) {   // ?shot=train:m5 → that line, fully typed, no notice (used for pictures and thumbnails)
+  const [tid, lid] = SHOT.split(':'); const t = DATA.topics.find(x => x.id === tid);
+  $('notice').style.display = 'none'; $('hint').style.display = 'none';
+  if (t && t.lines[lid]) { S.topic = t; S.id = lid; const l = t.lines[lid]; setPhase(l.choice ? 'choice' : 'lines'); facing(l.who);
+    for (const c of Object.values(chars)) c.group.rotation.y = c.target;
+    bubble.position.set(chars[l.who].group.position.x * 0.4, chars[l.who].height + 0.07, 0.01); bubble.visible = true; S.popT = -9; drawBubble(l.who, l.text, l.text); }
+}
+const AUTO = params.get('auto');   // test only, e.g. ?auto=train:MoB (used to record the card GIF)
+if (AUTO) { const [tid, who] = AUTO.split(':'); $('notice').style.display = 'none'; $('hint').style.display = 'none';
+  startTopic(DATA.topics.find(x => x.id === tid)); setInterval(() => { if (S.phase === 'choice') side(who); }, 900); }
+if (params.get('spin')) { controls.autoRotate = true; controls.autoRotateSpeed = 0.6; }
+renderer.setAnimationLoop((ms, frame) => {
+  const t = now();
+  for (const c of Object.values(chars)) {
+    c.group.rotation.y += (c.target - c.group.rotation.y) * 0.08;                // smooth turn towards the speaker
+    const h = t - c.hopT; c.card.position.y = h < 1.2 ? 0.007 * Math.exp(-h * 5) * Math.abs(Math.sin(h * 13)) : 0;   // a tiny hop
+  }
+  if (bubble.visible) {
+    // Face the camera, but only turn left/right and tilt a little (so the bubble stays upright in AR)
+    camera.getWorldPosition(cp); bubble.getWorldPosition(bp);
+    const yaw = Math.atan2(cp.x - bp.x, cp.z - bp.z), pitch = -Math.atan2(cp.y - bp.y, Math.hypot(cp.x - bp.x, cp.z - bp.z)) * 0.7;
+    bubble.rotation.set(pitch, yaw - world.rotation.y, 0, 'YXZ');             // minus world.rotation.y: the bubble lives inside "world", which may be turned in AR
+    const p = t - S.popT, s = p > 2 ? 1 : 1 - Math.exp(-p * 9) * Math.cos(p * 16);   // spring pop: 0 → overshoots to ~1.2 → settles at 1
+    bubble.scale.setScalar(Math.max(0.01, s));
+  }
+  if (mode === 'xr' && frame) xrFrame(frame);
+  if (mode === 'cam') camFrame(); else if (mode === '3d') controls.update();
+  renderer.render(scene, camera);
+  window.ready = true;
+});
+</script>
 <script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
