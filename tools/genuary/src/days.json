@@ -157,13 +157,23 @@
   "n": 8,
   "prompt": "Sol LeWitt would NEVER.",
   "credit": "steviep",
-  "tab": "Learn",
+  "tab": "Tools",
   "slot": "Tool",
-  "title": "",
-  "about": "",
-  "how": [],
+  "title": "Rule Breaker",
+  "about": "Build a drawing rule from four parts (what, how many, from where, to where), the way the artist Sol LeWitt wrote instructions for his wall drawings. The machine draws your rule exactly, line by line. Then slide REBEL up: lines start to wobble, bend, change colour, skip, run off the wall, and finally refuse and scribble \"no\". The same rule and seed always give the same drawing, so you can save it as an A4 PNG with its rule, seed and date.",
+  "how": [
+   "A rule is four choices: WHAT (lines, arcs, squares, dots) × HOW MANY (10 to 1,000) × FROM WHERE (centre, corners, edges, random points) × TO WHERE (random points, the opposite side, the nearest neighbour). Example: \"160 straight lines from the corners to random points.\"",
+   "Seeded random: the drawing's random numbers come from one starting number, the seed. Seed 2027 always gives the same numbers in the same order (0.60…, 0.44…), so the same rule + seed redraws exactly the same picture on a phone, a laptop or A4.",
+   "Every point is stored from 0 to 1 across the wall, not in pixels. Example: the centre is (0.5, 0.5). That's why one drawing fits a thumbnail and a 1,000-pixel print.",
+   "Each mark also rolls its own rebel personality when the drawing is made, including a threshold between 0 and 1. A mark with threshold 0.30 starts disobeying at about REBEL 28 %. So the slider changes the same drawing, it doesn't make a new one.",
+   "The rule-breaking unlocks in stages: wobble from 5 %, curve from 18 %, colour from 32 %, skip from 48 %, leaving the wall from 64 % and \"no\" scribbles from 78 %. The sentence under the drawing counts the marks you can see breaking the rule.",
+   "Glow: every line is drawn 3 times on top of itself (wide and faint, medium, then thin and bright), with no blur effect. The halo gets fainter as the count rises, so 1,000 lines don't melt into a white blob.",
+   "Speed: finished marks are kept on a hidden canvas and copied each frame; while Draw animates, only the new marks are added.",
+   "Save as A4 PNG redraws the same rule and seed at 1240 × 1754 px (150 dpi) with the rule sentence, seed, Rebel level, date and credits.",
+   "Shapes, layout and rule logic drafted with Gemini; glow, rule-breaking order, fixes, A4 sheet and testing finished with Claude."
+  ],
   "extra": "",
-  "opens": "12:30"
+  "opens": "16:00"
  },
  {
   "n": 9,
