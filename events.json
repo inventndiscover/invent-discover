@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-30T22:28:48+05:30",
+ "REFRESHED": "2026-12-31T22:28:49+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -568,6 +568,31 @@
    "org": "Beyond Content (speakers: Blockwee, Claude Community India)",
    "access": "open",
    "desc": "A fireside conversation on how agentic AI is changing content production for creators, startups and brands, including video generation tools and repeatable production workflows."
+  },
+  {
+   "id": "how-founders-use-ai-jan2",
+   "title": "How Founders Use AI",
+   "cat": "Startup",
+   "tags": [
+    "AI tools",
+    "Founders"
+   ],
+   "area": "Andheri East",
+   "venue": "DevX Dynasty, Dynasty Business Park, Andheri East",
+   "start": "2027-01-02T11:00",
+   "end": "13:00",
+   "fmt": "Offline",
+   "price": 0,
+   "priceNote": "Free to attend",
+   "aud": [
+    "Founder",
+    "Developer"
+   ],
+   "src": "eChai Ventures",
+   "url": "https://echai.ventures/events/how-founders-use-ai-jan-02-2027-2",
+   "org": "eChai Ventures",
+   "access": "open",
+   "desc": "Founders and operators share the AI tools they use for coding, product, marketing, sales and operations, and what they have dropped along the way."
   }
  ],
  "QUEUE_RAW": [
@@ -991,37 +1016,37 @@
  "RUNS": [
   {
    "src": "Luma",
-   "what": "Search 'site:luma.com Mumbai AI meetup'; opened two Mumbai Meets AI pages",
-   "found": 2,
+   "what": "Searches 'site:luma.com Mumbai AI meetup' and 'site:luma.com Mumbai design'",
+   "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
-   "skip": 2,
-   "note": "Pages loaded but were stored copies of past editions (Dec 2025, May 2026), so skipped. Queue items stay queued: their pages were not surfaced by search this run."
+   "skip": 0,
+   "note": "Search surfaced only past-edition Mumbai Meets AI pages and unrelated design results; no event pages opened. Queue items stay queued."
   },
   {
    "src": "AllEvents",
-   "what": "Category pages: artificial-intelligence, data-science; 3 event pages",
+   "what": "Category pages: artificial-intelligence, data-science",
    "found": 26,
-   "pub": 2,
+   "pub": 0,
    "review": 0,
    "dup": 9,
-   "skip": 15,
-   "note": "AI page loaded (current). Data-science page was an old stored copy (Oct 2026). Added Microsoft Ignite //LocalHost and Beyond Content after opening their pages. Skipped invite-only Voice AI event, invite-only AEO workshop, trading, jewellery expo, and events beyond 45 days."
+   "skip": 17,
+   "note": "AI page loaded (current). Data-science page was an old stored copy (Oct 2026). Skipped trading, jewellery expo, invite-only, off-topic and beyond-45-day items."
   },
   {
    "src": "dev.events",
-   "what": "Mumbai listing, meetups listing and AI meetups pages",
-   "found": 8,
+   "what": "Mumbai listing and meetups listing",
+   "found": 9,
    "pub": 0,
    "review": 0,
    "dup": 3,
-   "skip": 5,
-   "note": "Pages loaded (conference list current; meetup pages mostly online, non-Mumbai, and cut off). Nothing new for Mumbai."
+   "skip": 6,
+   "note": "Both pages loaded; conference list current, meetup page mostly online/non-Mumbai and cut off. Nothing new for Mumbai."
   },
   {
    "src": "hiddenevents",
-   "what": "Search for hiddenevents.online Mumbai",
+   "what": "Search 'site:hiddenevents.online Mumbai'",
    "found": 0,
    "pub": 0,
    "review": 0,
@@ -1031,13 +1056,13 @@
   },
   {
    "src": "web search",
-   "what": "Mumbai AI meetup January 2027",
-   "found": 0,
-   "pub": 0,
+   "what": "Mumbai AI meetup January 2027; opened eChai Ventures event page",
+   "found": 1,
+   "pub": 1,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Returned older community pages and Meetup links (not opened). No existing events ended or were cancelled."
+   "note": "Added How Founders Use AI (2 Jan 2027) from its own page (loaded). No existing events ended or were cancelled."
   }
  ],
  "COMMUNITIES": [

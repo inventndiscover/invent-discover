@@ -2197,6 +2197,32 @@
   "desc": "A small, screened evening for founders and senior operators of consumer businesses at MVP stage or beyond, especially in health, D2C and e-commerce.",
   "firstSeen": "2026-09-28"
  },
+ "how-founders-use-ai-jan2": {
+  "id": "how-founders-use-ai-jan2",
+  "title": "How Founders Use AI",
+  "cat": "Startup",
+  "tags": [
+   "AI tools",
+   "Founders"
+  ],
+  "area": "Andheri East",
+  "venue": "DevX Dynasty, Dynasty Business Park, Andheri East",
+  "start": "2027-01-02T11:00",
+  "end": "13:00",
+  "fmt": "Offline",
+  "price": 0,
+  "priceNote": "Free to attend",
+  "aud": [
+   "Founder",
+   "Developer"
+  ],
+  "src": "eChai Ventures",
+  "url": "https://echai.ventures/events/how-founders-use-ai-jan-02-2027-2",
+  "org": "eChai Ventures",
+  "access": "open",
+  "desc": "Founders and operators share the AI tools they use for coding, product, marketing, sales and operations, and what they have dropped along the way.",
+  "firstSeen": "2026-12-31"
+ },
  "ibm-think-mumbai": {
   "id": "ibm-think-mumbai",
   "title": "IBM Think Mumbai 2026",
