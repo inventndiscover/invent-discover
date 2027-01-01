@@ -1,95 +1,85 @@
 {
- "REFRESHED": "2026-12-26T21:51:34+05:30",
+ "REFRESHED": "2027-01-01T21:51:58+05:30",
  "SIGNALS": [
   {
-   "id": "2136222634945790377",
-   "handle": "elonmusk",
-   "name": "Elon Musk",
-   "url": "https://x.com/elonmusk/status/2136222634945790377",
-   "posted": "2026-12-25T03:38:59+05:30",
+   "id": "2138826950118715886",
+   "handle": "fabienpenso",
+   "name": "Fabien Penso",
+   "url": "https://x.com/fabienpenso/status/2138826950118715886",
+   "posted": "2027-01-01T08:07:37+05:30",
+   "topic": "AI",
+   "kind": "Official",
+   "summary": "Fabien Penso announces Sheprd VM, a tool that lets AI agents click, type and test inside macOS and Ubuntu VMs."
+  },
+  {
+   "id": "2138758428969615707",
+   "handle": "rauchg",
+   "name": "Guillermo Rauch",
+   "url": "https://x.com/rauchg/status/2138758428969615707",
+   "posted": "2027-01-01T03:35:20+05:30",
+   "topic": "AI",
+   "kind": "Report",
+   "summary": "Guillermo Rauch says Grok 5 wrote WebGL code for a realtime visualization of a Vercel AI Gateway dataset."
+  },
+  {
+   "id": "2138741602416001386",
+   "handle": "leerob",
+   "name": "Lee Robinson",
+   "url": "https://x.com/leerob/status/2138741602416001386",
+   "posted": "2027-01-01T02:28:28+05:30",
    "topic": "Models",
    "kind": "Report",
-   "summary": "Musk says xAI chose a 1.8T looped model for Grok 4.8 after it beat a 1.7T unlooped one, with a beta expected soon after Christmas. A 3.6T looped model has begun training, about 20 days from done."
+   "summary": "Lee Robinson says Grok 5 is much better at coding and 3D work than earlier versions, and that a beta is open to try."
   },
   {
-   "id": "2136113685974421903",
-   "handle": "MistralAI",
-   "name": "Mistral AI",
-   "url": "https://x.com/MistralAI/status/2136113685974421903",
-   "posted": "2026-12-24T20:26:04+05:30",
-   "topic": "Open models",
+   "id": "2138740972381184323",
+   "handle": "ArtificialAnlys",
+   "name": "Artificial Analysis",
+   "url": "https://x.com/ArtificialAnlys/status/2138740972381184323",
+   "posted": "2027-01-01T02:25:58+05:30",
+   "topic": "Models",
+   "kind": "Report",
+   "summary": "Artificial Analysis posts its Intelligence Index results for the newly released Grok 5 beta."
+  },
+  {
+   "id": "2138737888007487986",
+   "handle": "SpaceXSI",
+   "name": "SpaceX Super Intelligence",
+   "url": "https://x.com/SpaceXSI/status/2138737888007487986",
+   "posted": "2027-01-01T02:13:42+05:30",
+   "topic": "Models",
    "kind": "Official",
-   "summary": "Mistral announces an improved Vibe coding-agent harness with no change to model weights. Its Artificial Analysis coding index rises from 31 to 42 for Nano and from 43 to 47 for Flash."
+   "summary": "SpaceX's AI group posts benchmark results for Grok 5, including a headline score of 60."
   },
   {
-   "id": "2135841878721589325",
-   "handle": "sama",
-   "name": "Sam Altman",
-   "url": "https://x.com/sama/status/2135841878721589325",
-   "posted": "2026-12-24T02:26:00+05:30",
+   "id": "2138712675957744117",
+   "handle": "dan_lahav",
+   "name": "Dan Lahav",
+   "url": "https://x.com/dan_lahav/status/2138712675957744117",
+   "posted": "2027-01-01T00:33:31+05:30",
+   "topic": "Research",
+   "kind": "Report",
+   "summary": "Dan Lahav argues frontier AI is advancing quickly in cryptanalysis and vulnerability discovery, with security implications."
+  },
+  {
+   "id": "2138675493624791205",
+   "handle": "patrickc",
+   "name": "Patrick Collison",
+   "url": "https://x.com/patrickc/status/2138675493624791205",
+   "posted": "2026-12-31T22:05:47+05:30",
    "topic": "Policy",
-   "kind": "Official",
-   "summary": "Altman says AI is now smarter than people in some important ways and needs the federal government's attention, and that OpenAI's safety commitment does not depend on regulation."
+   "kind": "Report",
+   "summary": "Patrick Collison says AI image tools refuse to work with public-domain museum artworks because of copyright filters."
   },
   {
-   "id": "2135411826674254040",
-   "handle": "MistralAI",
-   "name": "Mistral AI",
-   "url": "https://x.com/MistralAI/status/2135411826674254040",
-   "posted": "2026-12-22T21:57:08+05:30",
+   "id": "2138424656033992837",
+   "handle": "CMUAIClub",
+   "name": "CMU AI Club",
+   "url": "https://x.com/CMUAIClub/status/2138424656033992837",
+   "posted": "2026-12-31T05:29:02+05:30",
    "topic": "Open models",
    "kind": "Official",
-   "summary": "Mistral says its Mistral 5 Flash and Nano models are open-weight, so researchers can download them from Hugging Face and run them on academic hardware."
-  },
-  {
-   "id": "2135405145169047564",
-   "handle": "Figure_robot",
-   "name": "Figure",
-   "url": "https://x.com/Figure_robot/status/2135405145169047564",
-   "posted": "2026-12-22T21:30:35+05:30",
-   "topic": "Tech",
-   "kind": "Official",
-   "summary": "Figure introduces The Loop, a research facility for real-world reinforcement learning with a fleet of humanoid robots learning from experience."
-  },
-  {
-   "id": "2135145199773073510",
-   "handle": "claudeai",
-   "name": "Claude",
-   "url": "https://x.com/claudeai/status/2135145199773073510",
-   "posted": "2026-12-22T04:17:39+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Claude shared a side-by-side of Opus 5.5 and Opus 5.6 given the same prompt: a dinosaur in a forest, made in 3D software."
-  },
-  {
-   "id": "2135138004805030288",
-   "handle": "github",
-   "name": "GitHub",
-   "url": "https://x.com/github/status/2135138004805030288",
-   "posted": "2026-12-22T03:49:03+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "GitHub made Claude Opus 5.6 and Sonnet 5.6 generally available in Copilot. It describes Opus 5.6 as built for agentic coding, long-running tasks and complex knowledge work."
-  },
-  {
-   "id": "2135114759423078503",
-   "handle": "OpenAI",
-   "name": "OpenAI",
-   "url": "https://x.com/OpenAI/status/2135114759423078503",
-   "posted": "2026-12-22T02:16:41+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "OpenAI introduces GPT-6.2 Cyber, which it calls its best model for finding exploits, writing patches and red teaming fixes before release."
-  },
-  {
-   "id": "2135097194029949001",
-   "handle": "claudeai",
-   "name": "Claude",
-   "url": "https://x.com/claudeai/status/2135097194029949001",
-   "posted": "2026-12-22T01:06:53+05:30",
-   "topic": "Models",
-   "kind": "Official",
-   "summary": "Claude says Opus 5.6 is much better than Opus 5.5 at simulations and visualizations, showing one built with code that zooms from a redwood forest down to atoms."
+   "summary": "CMU AI Club announces a 2B-parameter pretraining run whose results it plans to publish openly."
   }
  ]
 }

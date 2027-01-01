@@ -1,5 +1,5 @@
 {
- "REFRESHED": "2026-12-31T22:28:49+05:30",
+ "REFRESHED": "2027-01-01T22:28:40+05:30",
  "EVENTS_RAW": [
   {
    "id": "second-nature-nmacc",
@@ -1016,33 +1016,33 @@
  "RUNS": [
   {
    "src": "Luma",
-   "what": "Searches 'site:luma.com Mumbai AI meetup' and 'site:luma.com Mumbai design'",
+   "what": "Search 'site:luma.com Mumbai AI meetup'",
    "found": 0,
    "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Search surfaced only past-edition Mumbai Meets AI pages and unrelated design results; no event pages opened. Queue items stay queued."
+   "note": "Search returned mostly past-edition Mumbai Meets AI pages and Meetup links; no event pages opened. Queue items stay queued."
   },
   {
    "src": "AllEvents",
    "what": "Category pages: artificial-intelligence, data-science",
-   "found": 26,
+   "found": 15,
    "pub": 0,
    "review": 0,
-   "dup": 9,
-   "skip": 17,
-   "note": "AI page loaded (current). Data-science page was an old stored copy (Oct 2026). Skipped trading, jewellery expo, invite-only, off-topic and beyond-45-day items."
+   "dup": 10,
+   "skip": 5,
+   "note": "AI page loaded (current, 14 items in window); data-science page was an old stored copy (Oct 2026). Skipped jewellery expo, HR summit, talk with unclear topic, Voice AI collections and Small Business AI Builder (no organiser details)."
   },
   {
    "src": "dev.events",
    "what": "Mumbai listing and meetups listing",
-   "found": 9,
+   "found": 2,
    "pub": 0,
    "review": 0,
-   "dup": 3,
-   "skip": 6,
-   "note": "Both pages loaded; conference list current, meetup page mostly online/non-Mumbai and cut off. Nothing new for Mumbai."
+   "dup": 2,
+   "skip": 0,
+   "note": "Conference listing loaded (stored copy of 31 Dec); meetups page loaded but was mostly online and cut off. Nothing new for Mumbai."
   },
   {
    "src": "hiddenevents",
@@ -1056,13 +1056,13 @@
   },
   {
    "src": "web search",
-   "what": "Mumbai AI meetup January 2027; opened eChai Ventures event page",
-   "found": 1,
-   "pub": 1,
+   "what": "Mumbai AI meetup January 2027",
+   "found": 0,
+   "pub": 0,
    "review": 0,
    "dup": 0,
    "skip": 0,
-   "note": "Added How Founders Use AI (2 Jan 2027) from its own page (loaded). No existing events ended or were cancelled."
+   "note": "Search ran; only already-known events surfaced. Event pages were not re-opened this run. No ended or cancelled events found."
   }
  ],
  "COMMUNITIES": [
