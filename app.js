@@ -55,6 +55,11 @@ async function sendForm(data){
 
 // Demos in Invent; kind:"tutorial" cards show in Learn instead. inst:"Example" marks sample cards that only show the format; real demos have a gif (card) and video (sheet).
 const DEMOS = [
+ {id:"beat-map",added:"2027-01-17",name:"Beat Map",board:"BEAT MAP",line:"A neon map of hip-hop styles plus a tabla: tap a style to hear its beat, drag two together and the systems meet",cat:"Sound",status:"Prototype",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Canvas","Web Audio"],
+  gif:"media/beat-map.gif",img:"media/beat-map-cover.jpg",sheetImg:"media/beat-map-arrival.jpg",url:"/genuary-2027/day-17/",cta:"Fuse two beats",
+  credit:"Genuary 2027, Day 17: prompt “Two different systems meet.” by P1xelboy",
+  needs:"Sound on: press Start (on iPhone, turn the silent switch off). Works on a phone or a laptop. Tap a style to hear it; drag one style onto another to fuse them; drag Tabla onto any style and pick Teentaal, Keherwa or Dadra under the map.",
+  desc:"Genuary's Day 17 prompt is “Two different systems meet.” A glowing map of hip-hop styles, from Boom Bap and Trap to the Drill family and Jersey Club, with one Indian node: Tabla. Tap a style to hear its rules as a beat, with a drum grid and rings that light up as it plays. Drag one onto another and two systems meet: a real pairing becomes the style it created (Jersey Club + Drill = Jersey Drill), any other pair becomes a new hybrid, and Tabla brings Mohit's own recorded bols in Teentaal, Keherwa or Dadra, played ek gun so the beat stays clear. Every drum is made in code. Made for Genuary 2027, Day 17."},
  {id:"ek-lakeer",added:"2027-01-10",name:"Ek Lakeer (One Line)",board:"EK LAKEER",line:"Draw one line and hear it as a raga melody: height becomes the note, slopes become meend, and Mohit's own tabla keeps Teentaal underneath",cat:"Sound",status:"Prototype",makers:["Mohit Bhardwaj"],inst:"Real",tools:["Canvas","Web Audio"],
   gif:"media/ek-lakeer.gif",img:"media/ek-lakeer-cover.jpg",sheetImg:"media/ek-lakeer-arrival.jpg",url:"/genuary-2027/day-10/",cta:"Draw a melody",
   credit:"Genuary 2027, Day 10: prompt “Single line.” by Jos Vromans",

@@ -3,33 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Genuary 2027 Day 17: Two different systems meet | Invent + Discover</title>
-<meta name="description" content="Genuary 2027, day 17 of 31. Prompt: &quot;Two different systems meet.&quot; A live generative artwork in your browser, made in Mumbai by Invent + Discover.">
+<title>Genuary 2027 Day 17: Beat Map | Invent + Discover</title>
+<meta name="description" content="Beat Map: a neon map of hip-hop styles and a tabla, in your browser. Tap a style to hear its beat; drag two together and the systems meet. Genuary 2027 Day 17, made in Mumbai.">
 <link rel="canonical" href="https://inventndiscover.com/genuary-2027/day-17/">
-<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 17: Two different systems meet | Invent + Discover">
-<meta property="og:description" content="Genuary 2027, day 17 of 31. Prompt: &quot;Two different systems meet.&quot; A live generative artwork in your browser, made in Mumbai by Invent + Discover."><meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-17/">
+<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 17: Beat Map | Invent + Discover">
+<meta property="og:description" content="Tap a hip-hop style to hear its beat. Drag two together and they fuse. Tabla included.">
+<meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-17/">
 <meta property="og:image" content="https://inventndiscover.com/genuary-2027/day-17/thumb.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg"><script src="/favicon-pulse.js" defer></script>
 <link rel="stylesheet" href="/genuary-2027/shared/genuary.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "Two different systems meet", "artMedium": "Generative code (browser)", "creator": {"@type": "Person", "name": "Mohit V. Bhardwaj"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Genuary 2027"}, "dateCreated": "2027-01-17", "url": "https://inventndiscover.com/genuary-2027/day-17/"}</script>
+<style>
+  /* Phone: tall stage (map on top, readout below). Laptop: wide stage. */
+  .stage{aspect-ratio:9/15;max-height:calc(100svh - 96px);margin:0 auto}
+  @media (min-width:760px){.stage{aspect-ratio:16/9;max-height:none}}
+  /* Notice card sits over the stage until Start is pressed */
+  #notice{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;
+    background:radial-gradient(circle at 50% 30%,rgba(106,92,255,.22),rgba(5,6,10,.94) 70%);z-index:2}
+  #notice .card{max-width:460px;background:rgba(11,13,22,.92);border:1px solid rgba(255,79,216,.55);border-radius:16px;
+    padding:20px 22px;box-shadow:0 0 26px rgba(255,79,216,.25),inset 0 0 30px rgba(106,92,255,.08)}
+  #notice h2{margin:0 0 8px;font-size:19px}
+  #notice ul{margin:0 0 12px;padding-left:18px;font-size:14px;color:var(--dim)} #notice li{margin:3px 0}
+  #notice .edu{font-size:13px;color:var(--ink);margin:0 0 14px}
+  #notice .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  #start{border-color:var(--pink);box-shadow:0 0 16px rgba(255,79,216,.5);font-weight:600;padding:10px 22px}
+  #noaudio{display:none;color:var(--pink);font-size:13px;margin-top:8px}
+  .controls{margin-bottom:10px}
+  .taals{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 26px;font-size:14px;color:var(--dim)}
+  .taals button{border-color:rgba(255,154,60,.55);box-shadow:none}
+  @media (max-width:480px){.taals{gap:6px;font-size:13px}.taals button{font-size:13px;padding:6px 9px}.taals span{width:100%}}
+  .taals button.on{border-color:#ff9a3c;box-shadow:0 0 14px rgba(255,154,60,.5);color:#fff}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VisualArtwork","name":"Beat Map","artMedium":"Generative code (browser)","creator":{"@type":"Person","name":"Mohit V. Bhardwaj"},"isPartOf":{"@type":"CreativeWorkSeries","name":"Genuary 2027"},"dateCreated":"2027-01-17","url":"https://inventndiscover.com/genuary-2027/day-17/"}</script>
 </head>
 <body data-day="17" data-slug="genuary-2027-day-17">
 <div class="wrap">
-  <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip Learn">Learn · Music</span></div>
+  <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip Invent">Invent · Music</span></div>
   <div class="daynum">DAY 17 OF 31 · SUN 17 JAN 2027</div>
-  <h1>Two different systems meet</h1>
-  <p class="prompt">Piece by <b>Mohit V. Bhardwaj</b> · <a href="https://genuary.art/themes" rel="noopener">Genuary 2027</a> prompt by P1xelboy: <b>“Two different systems meet.”</b></p>
-  <div class="stage"><canvas aria-label="Generative artwork for Genuary 2027 day 17"></canvas></div>
+  <h1>Beat Map</h1>
+  <p class="prompt">Piece by Mohit V. Bhardwaj · Genuary 2027 prompt by P1xelboy: <b>“Two different systems meet.”</b> · <a href="https://genuary.art/themes" rel="noopener">genuary.art</a></p>
+
+  <div class="stage">
+    <canvas aria-label="Beat Map: a glowing map of hip-hop styles and a tabla node. Tap to play, drag one onto another to fuse."></canvas>
+    <div id="notice">
+      <div class="card">
+        <h2>Notice before you begin</h2>
+        <ul>
+          <li>This piece plays drum beats. Start with your volume low; headphones help with the deep 808 bass.</li>
+          <li>Nodes pulse and flash softly in time with the beat.</li>
+          <li>All drums are made in code. The tabla is Mohit's own recording. No samples of other artists, no real artist names.</li>
+          <li>Tempos are typical values from producer guides; real songs vary.</li>
+        </ul>
+        <p class="edu">Educational demo. Made for learning and research, not for commercial use.</p>
+        <div class="row"><span class="stamp" id="build">Build 03 Jan 2027 (live)</span><button id="start">Start</button></div>
+        <div id="noaudio">Sound isn't available in this browser. You can still explore the map.</div>
+      </div>
+    </div>
+  </div>
   <div class="controls"><button id="pause">Pause</button><button id="save">Save PNG</button><button id="full">Full screen</button></div>
-  <section><h2>About this piece</h2><p>Coming on 17 January 2027, 12:30 IST.</p></section>
-  <section><h2>How it's made</h2><ol><li>Steps added when the piece goes live.</li></ol></section>
-  <p class="made">Shapes drafted with Gemini, finished in code with Claude, directed and checked by Mohit (MoB).</p>
+  <div class="taals" role="group" aria-label="Tabla taal"><span>Tabla taal</span>
+    <button data-taal="teentaal" class="on">Teentaal · 16</button><button data-taal="keherwa">Keherwa · 8</button><button data-taal="dadra">Dadra · 6</button></div>
+
+  <section><h2>About this piece</h2>
+    <p>Hip-hop is not one sound but a family of systems. Each style is a small set of rules: how fast, where the snare lands, what the hi-hats do, whether the bass slides. Tap a style to hear its rules. Drag one style onto another and two systems meet: sometimes they make a style that really exists (Jersey Club + Drill = Jersey Drill), sometimes something new.</p>
+    <p>The saffron node is a third system: Teentaal on tabla, played ek gun (one matra per felt beat). It meets every style, because its 16 matras fill whole bars of hip-hop: 4 bars at one bol per beat.</p>
+  </section>
+  <section><h2>How it's made</h2><ol>
+    <li>Every beat is a grid of 32 steps (two bars of sixteen). Example, Trap: snare on step 9 and 25 only, which makes 140 BPM feel like a slow 70.</li>
+    <li>Fusion rules: a real pairing plays that style; Tabla keeps the partner's kick, bass and snare and swaps the hi-hats for the theka; any other pair takes kick, bass and tempo from the style you drop onto, and snare and hats from the one you drag.</li>
+    <li>Tabla plays ek gun: one matra per felt beat. In Boom Bap (90 BPM) that is a bol on every beat, so one Teentaal cycle takes 4 bars. Trap and Drill feel half as fast as their BPM, so there a bol comes every half bar and a cycle takes 8 bars. Every other Teentaal cycle ends on a short fill (Ka Ge Na Dha).</li>
+    <li>Three taals to try, all at ek gun: Teentaal (16 matras), Keherwa (8: Dha Ge Na Ti | Na Ka Dhi Na), which sits on hip-hop's four-count like a glove, and Dadra (6: Dha Dhi Na | Dha Ti Na), which counts in threes against hip-hop's fours, so its sam lands on a bar's first beat only every 3 bars. That drift is a polyrhythm: two systems meeting and parting. Thekas are common forms; bols vary a little between gharanas.</li>
+    <li>Sound: every drum is built in the browser with Web Audio (a falling sine for the kick, filtered noise for snares and hats, a gliding sine for the 808), booked on the sound card's clock so it never drifts.</li>
+    <li>Tempos and patterns checked against producer guides and encyclopaedia entries (2 Jan 2027). Where sources disagree (Detroit, Philly Drill, Jerk) the page shows the typical range.</li>
+  </ol></section>
+  <p class="made">Map layout and beat logic drafted with Gemini, finished in code with Claude (sound, glow, timing), directed and checked by Mohit (MoB). Map idea inspired by hip-hop subgenre maps from <a href="https://www.youtube.com/@prodquak" rel="noopener">prodquak</a> on YouTube; our own layout and selection.</p>
   <div class="nav"><a class="btn" href="/genuary-2027/day-16/">← Day 16</a><a class="btn" href="/genuary-2027/day-18/">Day 18 →</a></div>
-  <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: P1xelboy.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">Build 02 Jan 2027 (live)</span></footer>
+  <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: P1xelboy.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">Build 03 Jan 2027 (live)</span></footer>
 </div>
 <script src="/genuary-2027/day-17/art.js"></script>
+<script src="/genuary-2027/day-17/sound.js"></script>
 <script src="/genuary-2027/shared/runner.js"></script>
-<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
+<script>
+// Start: sound can only begin after a tap (browser rule). Then art.js and the sound engine are wired together:
+//   setClock → art.js times steps on the sound card's clock
+//   onStep   → each step's hits are booked as sounds
+//   onPlay   → a new beat gets a short crossfade (and Lofi its warm filter)
+document.getElementById('start').onclick = () => {
+  try {
+    const ctx = BeatSound.init(); ctx.resume();
+    ART.setClock(BeatSound.now); ART.onStep(BeatSound.playStep); ART.onPlay(BeatSound.setBeat);
+  } catch (e) { document.getElementById('noaudio').style.display = 'block'; return; }
+  document.getElementById('notice').remove();
+};
+// Taal switch: tells art.js which theka the tabla plays. A change while playing waits for the next bar line.
+document.querySelectorAll('.taals button').forEach(b => b.onclick = () => {
+  ART.setTaal(b.dataset.taal);
+  document.querySelectorAll('.taals button').forEach(x => x.classList.toggle('on', x === b));
+});
+// Pause also pauses the sound (not just the picture).
+document.getElementById('pause').addEventListener('click', () => {
+  const c = BeatSound.ctx; if (!c) return; c.state === 'running' ? c.suspend() : c.resume();
+});
+</script>
+<script data-goatcounter="https://inventndiscover.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
 </html>
