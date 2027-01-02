@@ -181,9 +181,18 @@
   "credit": "Luis Fraguada",
   "tab": "Invent",
   "slot": "Music + AR",
-  "title": "",
-  "about": "",
-  "how": [],
+  "title": "Colour Ear",
+  "about": "An instrument you play with your phone camera. Point the circle at the world and the colour inside it becomes a note of a raga: the colour picks the note, lightness the octave and strength the volume. Move from colour to colour and you play a tune; hold a note as a soft drone; switch between the Major scale and Raag Bhupali. Inspired by Neil Harbisson, who hears colour through his antenna (not his scale). The camera picture never leaves your phone.",
+  "how": [
+   "20 times a second the page copies just the pixels inside the circle onto a hidden 32 × 32 canvas and averages them into one colour.",
+   "That colour is turned from RGB into hue, saturation and lightness. Example: orange rgb(255, 165, 0) has hue 38.8°.",
+   "The hue wheel is cut into equal slices, one per note, with Sa centred on red. Major: 7 slices of 51.4°, so 38.8° is Re. Raag Bhupali: 5 slices of 72°.",
+   "Sticky slices: once a note plays, the colour must pass the slice border by 6° before the next note fires. Without this, a still object on a border played 45 notes in 5 seconds; now it plays one.",
+   "Lightness picks octave 4, 5 or 6; saturation picks the volume. Very dark, very bright and grey colours stay silent, because a phone camera's pixels in the dark are mostly noise.",
+   "Each note is a plucked string made in code (Karplus–Strong): a burst of noise is played round and round, averaged a little each time, so it turns into a tone and dies away like a real string. No sound files.",
+   "Hold starts a drone: the note an octave lower, the note and its Pa, each from two slightly out-of-tune waves, through a filter that slowly opens and closes. A gentle compressor keeps every mix free of harsh peaks.",
+   "Colour sampling, note slices and the colour wheel drafted with Gemini; sticky notes, silence rules, sound, camera and testing finished with Claude."
+  ],
   "extra": "",
   "opens": "12:30"
  },

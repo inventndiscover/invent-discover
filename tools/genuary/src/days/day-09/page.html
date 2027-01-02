@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{{ROBOTS}}<title>Genuary 2027 Day 9: Colour Ear | Invent + Discover</title>
+<meta name="description" content="Genuary 2027, day 9 (Make an instrument). Colour Ear: point your phone camera at the world and hear its colours as the notes of a raga. Inspired by Neil Harbisson. Made in Mumbai.">
+<link rel="canonical" href="https://inventndiscover.com/genuary-2027/day-09/">
+<meta property="og:type" content="website"><meta property="og:title" content="Genuary 2027 Day 9: Colour Ear | Invent + Discover">
+<meta property="og:description" content="Point your phone camera at the world and hear its colours as raga notes.">
+<meta property="og:url" content="https://inventndiscover.com/genuary-2027/day-09/">
+<meta property="og:image" content="https://inventndiscover.com/genuary-2027/day-09/thumb.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg"><script src="/favicon-pulse.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VisualArtwork","name":"Colour Ear","artMedium":"Generative code (browser, camera, Web Audio)","creator":{"@type":"Person","name":"Mohit V. Bhardwaj"},"isPartOf":{"@type":"CreativeWorkSeries","name":"Genuary 2027"},"dateCreated":"2027-01-09","url":"https://inventndiscover.com/genuary-2027/day-09/"}</script>
+<style>
+/* ---- Shared Genuary look (copied in so the test build works on its own) ---- */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono&display=swap');
+:root{--bg:#05060A;--ink:#e8e9ff;--dim:#9a9cc0;--violet:#6a5cff;--blue:#3fa9ff;--pink:#ff4fd8;--teal:#2EE6C8;--card:#0b0d16;--line:rgba(120,110,255,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55}
+body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+a{color:var(--blue)} a:hover{color:var(--pink)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 48px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--dim)}
+.top a{color:var(--dim);text-decoration:none}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--teal);font-size:13px;background:rgba(46,230,200,.12)}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:18px 0 6px;text-shadow:0 0 24px rgba(106,92,255,.55)}
+.daynum{font-family:'Geist Mono',monospace;color:var(--pink);font-size:15px;letter-spacing:.08em}
+.prompt{color:var(--dim);margin:0 0 14px} .prompt b{color:var(--ink);font-weight:500}
+button,.btn{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--violet);border-radius:10px;padding:8px 14px;box-shadow:0 0 10px rgba(106,92,255,.35);cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--pink);box-shadow:0 0 14px rgba(255,79,216,.45)}
+section{background:rgba(11,13,22,.85);border:1px solid rgba(106,92,255,.25);border-radius:14px;padding:18px 20px;margin:0 0 16px}
+section h2{font-size:18px;margin:0 0 8px} section ol,section ul{margin:0;padding-left:20px} section li{margin:4px 0}
+.made{font-size:14px;color:var(--dim)} .nav{display:flex;justify-content:space-between;gap:10px;margin:22px 0}
+footer{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:30px}
+.stamp{font-family:'Geist Mono',monospace;font-size:12px;opacity:.6}
+
+
+/* ---- Stage: vertical on phones (9:16), wide on laptops (16:9) ---- */
+.stage{position:relative;width:100%;height:calc(100svh - 96px);max-height:177vw;border-radius:16px;overflow:hidden;border:1px solid rgba(255,79,216,.45);
+  box-shadow:0 0 30px rgba(255,79,216,.14),0 0 60px rgba(106,92,255,.18);background:#05060A}
+/* Phones: the stage is the screen height minus a little room for the buttons below, so it fits in one view.
+   Example: a phone 800 px tall gets a 704 px stage. Laptops: 16:9 as before. */
+@media (min-width:760px){.stage{height:auto;aspect-ratio:16/9;max-height:none}}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.stage:fullscreen{border:0;border-radius:0;aspect-ratio:auto;height:100%;max-height:none}
+
+
+/* Notice card over the stage until Start is tapped */
+#notice{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(5,6,10,.84);backdrop-filter:blur(3px)}
+#notice .card{max-width:460px;max-height:100%;overflow:auto;background:#0b0d16;border:1px solid var(--pink);border-radius:14px;padding:16px 18px;box-shadow:0 0 24px rgba(255,79,216,.35);font-size:14px}
+#notice h2{margin:0 0 8px;font-size:18px} #notice ul{padding-left:18px;margin:0 0 10px} #notice li{margin:5px 0}
+#notice .edu{color:var(--dim);font-size:13px;margin:10px 0 8px}
+#notice .go{display:flex;flex-direction:column;gap:8px}
+#notice .go button{padding:11px 14px;font-size:15px}
+#notice .go button.main{border-color:var(--pink);box-shadow:0 0 14px rgba(255,79,216,.5)}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px;justify-content:center}
+.status{font-size:14px;color:var(--dim);margin:4px 0 18px;min-height:1.4em;text-align:center}
+
+table{border-collapse:collapse;width:100%;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.tablewrap{overflow-x:auto}
+.src{font-size:13px} .src li{margin:3px 0}
+</style>
+<script src="/genuary-2027/day-09/art.js"></script>
+</head>
+<body data-day="9" data-slug="genuary-2027-day-09">
+<div class="wrap">
+  <div class="top"><a href="/genuary-2027/">← Genuary 2027 · all 31 days</a><span class="chip">Invent · Music + AR</span></div>
+  <div class="daynum">DAY 9 OF 31 · SAT 9 JAN 2027</div>
+  <h1>Colour Ear</h1>
+  <p class="prompt">Piece by <b>Mohit V. Bhardwaj</b> · <a href="https://genuary.art/themes" rel="noopener">Genuary 2027</a> prompt by Luis Fraguada: <b>“Make an instrument.”</b></p>
+
+  <div class="stage" id="stage">
+    <canvas id="hearCanvas" aria-label="Camera view with a circle in the middle; each colour it sees plays a note"></canvas>
+    <div id="notice">
+      <div class="card">
+        <h2>Notice before you begin</h2>
+        <ul>
+          <li><b>Camera:</b> the camera picture stays on your device. It is read in this tab and never recorded, saved or sent anywhere. The camera turns off when you leave the tab.</li>
+          <li>Move slowly and watch where you walk while you point the phone around.</li>
+          <li><b>Sound:</b> you hear Sa – Pa – Sa when you start. Begin with your volume low.</li>
+          <li>Phone cameras adjust colour and brightness by themselves, so the same object can play a slightly different note.</li>
+          <li>Inspired by the artist Neil Harbisson. This is not his colour-to-sound scale (see below).</li>
+        </ul>
+        <p class="edu">Educational demo. Made for learning and research, not for commercial use.</p>
+        <div class="go">
+          <button class="main" id="startCam">Start with camera</button>
+          <button id="startWheel">No camera: play the colour wheel</button>
+        </div>
+        <p class="stamp">{{BUILD}}</p>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="controls">
+    <button id="camBtn">Use colour wheel</button>
+    <button id="soundBtn">Sound: on</button>
+    <button id="saveBtn">Save PNG</button>
+    <button id="fullBtn">Full screen</button>
+  </div>
+  <p class="status" id="status">Tap Start to play. On a phone the back camera is used; on a laptop, the webcam.</p>
+
+  <section>
+    <h2>Play it</h2>
+    <ol>
+      <li>Point the circle at something colourful: a fruit bowl, a T-shirt, a book shelf, the sky. Each time the circle moves onto a new colour, a note plays (holding still on one colour is silent).</li>
+      <li>The colour picks the note (red Sa, orange-yellow Re, greens Ga …), how light it is picks the octave, and how strong it is picks the volume. Black, white and grey stay silent.</li>
+      <li>Each new note pops up in the circle. <b>Hold</b> keeps a note as a soft drone, like a tanpura; the second button switches between the Major scale and Raag Bhupali.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Inspired by Neil Harbisson</h2>
+    <p>Neil Harbisson was born completely colour-blind. In 2003, with Adam Montandon at the University of Plymouth, he built a head-mounted camera that turns colour into sound, and he has worn a colour antenna ever since. His antenna works from physics: it takes the frequency of the light and moves it down many octaves until it is a sound he can hear, so red becomes an F. His Sonochromatic Music Scale (2003) gives every one of the 360 degrees of the colour wheel its own microtone, and in 2007 the developer Peter Kese added saturation as volume. Later versions let him hear infrared and ultraviolet too.</p>
+    <p><b>Colour Ear is only inspired by that idea, and works differently.</b> We split the colour wheel into the 5 or 7 notes of a raga or scale, so any colour lands on a note you can sing; we use lightness for the octave, which his scale does not do. One part is the same idea as his antenna: stronger colour plays louder.</p>
+    <ul class="src">
+      <li><a href="https://en.wikipedia.org/wiki/Cyborg_antenna" rel="noopener">Cyborg antenna</a>, Wikipedia (scales, 2003 and 2005; Peter Kese, 2007)</li>
+      <li><a href="https://en.wikipedia.org/wiki/Eyeborg" rel="noopener">Eyeborg</a>, Wikipedia (first device with Adam Montandon, 2003)</li>
+      <li><a href="https://www.curtin.edu.au/news/the-man-who-hears-colour/" rel="noopener">The man who hears colour</a>, Curtin University (light frequency moved down to sound; red becomes F)</li>
+      <li><a href="https://education.cosmosmagazine.com/cosmos-magazine-what-colours-can-you-hear/" rel="noopener">What colours can you hear?</a>, COSMOS Magazine (interview)</li>
+      <li><a href="https://www.npr.org/transcripts/283441986" rel="noopener">What's it like to hear color?</a>, NPR TED Radio Hour</li>
+    </ul>
+    <p class="src" style="color:var(--dim)">Sources checked 2 January 2027.</p>
+  </section>
+
+  <section>
+    <h2>About this piece</h2>
+    <p>An instrument you play with your phone camera. Point the circle at the world and the colour inside it becomes a note of a raga: the colour picks the note, lightness the octave and strength the volume. Move from colour to colour and you play a tune; hold a note as a soft drone; switch between the Major scale and Raag Bhupali. Inspired by Neil Harbisson, who hears colour through his antenna (not his scale). The camera picture never leaves your phone.</p>
+  </section>
+
+  <section>
+    <h2>How it's made</h2>
+    <ul>
+      <li>20 times a second the page copies just the pixels inside the circle onto a hidden 32 × 32 canvas and averages them into one colour, then turns it from RGB into hue, saturation and lightness. Example: orange rgb(255, 165, 0) has hue 38.8°.</li>
+      <li>The hue wheel is cut into equal slices, one per note, with Sa centred on red. Major: 7 slices of 51.4°, so 38.8° is Re. Raag Bhupali: 5 slices of 72°.</li>
+      <li>Sticky slices: once a note plays, the colour must pass the slice border by 6° before the next note fires. Without this, a still object on a border played 45 notes in 5 seconds; now it plays one. Very dark, very bright and grey colours stay silent, because a phone camera's pixels in the dark are mostly noise.</li>
+      <li>Each note is a plucked string made in code (Karplus–Strong): a burst of noise is played round and round, averaged a little each time, so it turns into a tone and dies away like a real string. Hold adds a soft drone. A gentle compressor keeps every mix free of harsh peaks. No sound files.</li>
+      <li>Colour sampling, note slices and the colour wheel drafted with Gemini; sticky notes, silence rules, sound, camera and testing finished with Claude.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rights &amp; Credits</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Asset</th><th>Licence</th><th>Link</th><th>Checked</th><th>Action needed</th></tr>
+      <tr><td>Colour Ear code, sound and visuals (Gemini draft, Claude finish)</td><td>Own work, made in code</td><td>n/a</td><td>2 Jan 2027</td><td>None</td></tr>
+    </table></div>
+  </section>
+
+  <p class="made">Shapes drafted with Gemini, finished in code with Claude, directed and checked by Mohit (MoB).</p>
+  <div class="nav"><a class="btn" href="/genuary-2027/day-08/">← Day 8</a><a class="btn" href="/genuary-2027/day-10/">Day 10 →</a></div>
+  <footer>Genuary is a month of daily creative-coding prompts at <a href="https://genuary.art">genuary.art</a>. Prompt credit: Luis Fraguada.<br>Invent + Discover is an educational project. Demos are made for learning and research, not for commercial use. Names, brands and marks belong to their owners; no affiliation or endorsement is implied. Third-party assets are credited under their licences.<br><span class="stamp">{{BUILD}}</span></footer>
+</div>
+
+
+<script>
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const stage = $('stage'), status = t => $('status').textContent = t;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isMobile = isIOS || /Android|Mobi/i.test(navigator.userAgent);
+
+/* =====================================================================
+   1. SOUND (Web Audio, made in code)
+   ===================================================================== */
+let ac = null, master, dry, wet, soundOn = true, drone = null;
+const voices = [], bufferCache = {};
+const SEMITONES = { Sa: 0, Re: 2, Ga: 4, Ma: 5, Pa: 7, Dha: 9, Ni: 11 };
+const SA4 = 261.63;   // Sa of octave 4 = middle C
+// pitch = Sa × 2^(semitones ÷ 12) × 2^(octave − 4). Example: Ga, octave 5 ≈ 659 Hz.
+const pitch = (name, oct) => SA4 * Math.pow(2, (SEMITONES[name] || 0) / 12) * Math.pow(2, oct - 4);
+
+function initAudio() {
+  if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  ac = window.__ceTestContext || new AC();
+  // notes -> dry + reverb -> master -> gentle tone filter -> compressor (no harsh peaks) -> speakers
+  const comp = ac.createDynamicsCompressor();
+  comp.threshold.value = -20; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.005; comp.release.value = 0.25;
+  const tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 6000; tone.Q.value = 0.5;
+  master = ac.createGain(); master.gain.value = 1.0;
+  master.connect(tone); tone.connect(comp); comp.connect(ac.destination);
+  dry = ac.createGain(); dry.connect(master);
+  const verb = ac.createConvolver(); verb.buffer = makeRoom(2.4);
+  wet = ac.createGain(); wet.gain.value = 0.28; wet.connect(verb); verb.connect(master);
+}
+function makeRoom(sec) {   // a reverb "room": fading random noise, a bit different in each ear
+  const len = Math.round(ac.sampleRate * sec), b = ac.createBuffer(2, len, ac.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+  return b;
+}
+/* Karplus–Strong plucked string: a short list of random noise, played round and round,
+   each number replaced by the average of itself and its neighbour (times a little under 1).
+   The averaging turns noise into a tone; the "under 1" makes it fade like a real string. */
+function stringBuffer(freq) {
+  const key = Math.round(freq * 10); if (bufferCache[key]) return bufferCache[key];
+  const sr = ac.sampleRate, len = Math.round(sr * 2.6), b = ac.createBuffer(1, len, sr), out = b.getChannelData(0);
+  const N = Math.max(2, Math.round(sr / freq - 0.5));
+  const t60 = freq < 300 ? 2.4 : freq < 600 ? 2.0 : freq < 1100 ? 1.5 : 1.1;
+  const rho = Math.pow(10, -3 / (freq * t60));
+  const ring = new Float32Array(N); let prev = 0;
+  for (let i = 0; i < N; i++) { prev = prev * 0.55 + (Math.random() * 2 - 1) * 0.45; ring[i] = prev; }
+  let idx = 0, last = ring[N - 1];
+  for (let n = 0; n < len; n++) { const cur = ring[idx]; out[n] = cur; ring[idx] = rho * (0.5 * cur + 0.5 * last); last = cur; if (++idx === N) idx = 0; }
+  const fade = Math.round(sr * 0.003); for (let f = 0; f < fade; f++) out[f] *= f / fade;
+  return (bufferCache[key] = b);
+}
+function pluck(name, oct, vol, at) {
+  if (!ac || !soundOn) return;
+  const now = ac.currentTime + (at || 0);
+  const src = ac.createBufferSource(); src.buffer = stringBuffer(pitch(name, oct));
+  const body = ac.createBiquadFilter(); body.type = 'lowpass'; body.frequency.value = 2600 + vol * 1800; body.Q.value = 0.7;
+  const g = ac.createGain(); g.gain.setValueAtTime(0.22 + 0.38 * vol, now); g.gain.setTargetAtTime(0, now + 1.6, 0.25);
+  src.connect(body); body.connect(g); let last = g;
+  if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = Math.random() * 0.6 - 0.3; g.connect(p); last = p; }
+  last.connect(dry); last.connect(wet); src.start(now); src.stop(now + 2.6);
+  const v = { g }; voices.push(v); src.onended = () => { const k = voices.indexOf(v); if (k >= 0) voices.splice(k, 1); };
+  if (voices.length > 10) { const o = voices.shift(); o.g.gain.cancelScheduledValues(now); o.g.gain.setTargetAtTime(0, now, 0.05); }
+}
+// Hold drone: the note an octave lower, the note, and its Pa, each from two slightly out-of-tune saws through a slowly moving filter
+function startDrone(name, oct, vol) {
+  if (!ac) return; stopDrone();
+  const now = ac.currentTime, f = pitch(name, Math.min(5, oct));
+  const out = ac.createGain(); out.gain.value = 0; out.gain.setTargetAtTime(soundOn ? 0.09 + 0.06 * vol : 0, now, 0.6);
+  const filt = ac.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 650; filt.Q.value = 0.8;
+  const lfo = ac.createOscillator(), amt = ac.createGain(); lfo.frequency.value = 0.14; amt.gain.value = 260; lfo.connect(amt); amt.connect(filt.frequency);
+  filt.connect(out); out.connect(dry); out.connect(wet);
+  const oscs = [lfo];
+  [[f / 2, 1], [f, 0.6], [f * 1.5, 0.35]].forEach(([fr, lv]) => [-4, 4].forEach(c => {
+    const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = fr; o.detune.value = c;
+    const g = ac.createGain(); g.gain.value = lv * 0.5; o.connect(g); g.connect(filt); o.start(now); oscs.push(o); }));
+  lfo.start(now); drone = { out, oscs };
+}
+function stopDrone() {
+  if (!drone || !ac) return; const d = drone, now = ac.currentTime; drone = null;
+  d.out.gain.cancelScheduledValues(now); d.out.gain.setTargetAtTime(0, now, 0.5); d.oscs.forEach(o => o.stop(now + 3));
+}
+function soundCheck() { initAudio(); if (!ac) return; pluck('Sa', 4, 0.5, 0.15); pluck('Pa', 4, 0.5, 0.45); pluck('Sa', 5, 0.6, 0.75); }
+if (window.__ceTestContext) window.__ceSound = { init: initAudio, pluck, startDrone, stopDrone };
+
+ART.onNote((name, oct, vol) => pluck(name, oct, vol));
+ART.onHold((held, name, oct, vol) => held ? startDrone(name, oct, vol) : stopDrone());
+
+/* =====================================================================
+   2. THE CAMERA AND THE CANVAS (art.js draws; the camera goes into a hidden <video>)
+   ===================================================================== */
+const hearCanvas = $('hearCanvas'), hctx = hearCanvas.getContext('2d');
+let hw = 0, hh = 0, hearStream = null, hearVideo = null, wantCam = false;
+function sizeHear() {
+  const r = stage.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  hw = Math.round(r.width); hh = Math.round(r.height);
+  hearCanvas.width = Math.round(hw * dpr); hearCanvas.height = Math.round(hh * dpr);
+  hctx.setTransform(dpr, 0, 0, dpr, 0, 0); ART.setup(hctx, hw, hh);
+}
+const toLocal = e => { const r = hearCanvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+hearCanvas.addEventListener('pointerdown', e => { initAudio(); hearCanvas.setPointerCapture(e.pointerId); ART.pointer(...toLocal(e), 'down'); });
+hearCanvas.addEventListener('pointermove', e => ART.pointer(...toLocal(e), 'move'));
+hearCanvas.addEventListener('pointerup', e => ART.pointer(...toLocal(e), 'up'));
+hearCanvas.addEventListener('pointercancel', e => ART.pointer(...toLocal(e), 'up'));
+
+/* Asking for the back camera: facingMode "environment" = the camera on the back of a phone.
+   "ideal" = use it if there is one, otherwise any camera (a laptop only has the webcam). */
+async function startHearCam() {
+  wantCam = true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { status('This browser cannot open a camera here. Drag across the colour wheel to play.'); return; }
+  status('Asking for the camera…');
+  try {
+    hearStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 480 } } });
+    hearVideo = hearVideo || document.createElement('video');
+    hearVideo.setAttribute('playsinline', ''); hearVideo.playsInline = true; hearVideo.muted = true;
+    hearVideo.srcObject = hearStream; await hearVideo.play();
+    const tr = hearStream.getVideoTracks()[0], facing = tr && tr.getSettings ? tr.getSettings().facingMode : '';
+    ART.setVideo(hearVideo, facing === 'user' || (!facing && !isMobile));   // mirror a selfie camera
+    $('camBtn').textContent = 'Use colour wheel';
+    status('Camera on. A note plays each time the circle moves onto a new colour. The picture stays on this device.');
+  } catch (err) {
+    stopHearCam(true);
+    status(err && err.name === 'NotAllowedError' ? 'Camera not allowed. You can allow it in the browser’s site settings, or drag across the colour wheel to play.' : 'No camera found. Drag across the colour wheel to play.');
+  }
+}
+function stopHearCam(keepWish) {
+  if (!keepWish) wantCam = false;
+  if (hearStream) hearStream.getTracks().forEach(t => t.stop()); hearStream = null;
+  if (hearVideo) hearVideo.srcObject = null;
+  ART.setVideo(null); $('camBtn').textContent = 'Use camera';
+}
+$('camBtn').onclick = () => { initAudio(); if (hearStream) { stopHearCam(); status('Colour wheel. Drag across it to play.'); } else startHearCam(); };
+$('saveBtn').onclick = () => { const a = document.createElement('a'); a.download = 'colour-ear-day-09.png'; a.href = hearCanvas.toDataURL('image/png'); a.click(); };
+
+/* =====================================================================
+   3. NOTICE AND BUTTONS
+   ===================================================================== */
+function closeNotice() { $('notice').style.display = 'none'; }
+// On a phone, Start scrolls the page so the camera view sits fully on screen (no dragging needed).
+function showStage() { if (isMobile) { const y = stage.getBoundingClientRect().top + scrollY - 8; scrollTo({ top: y, behavior: 'smooth' }); setTimeout(sizeHear, 450); } }
+$('startCam').onclick = () => { soundCheck(); closeNotice(); showStage(); startHearCam(); };
+$('startWheel').onclick = () => { soundCheck(); closeNotice(); showStage(); status('Colour wheel. Drag across it to play.'); };
+$('soundBtn').onclick = e => { initAudio(); soundOn = !soundOn; e.target.textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); if (drone && ac) drone.out.gain.setTargetAtTime(soundOn ? 0.12 : 0, ac.currentTime, 0.2); };
+$('fullBtn').onclick = () => (stage.requestFullscreen || stage.webkitRequestFullscreen || (() => {})).call(stage);
+
+// Leaving the tab: cameras off and sound paused; back again: start them again
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { const w = wantCam; stopHearCam(true); wantCam = w; if (ac) ac.suspend(); }
+  else { if (ac) ac.resume(); if (wantCam && !hearStream) startHearCam(); }
+});
+addEventListener('resize', sizeHear);
+
+// Pictures and tests: ?shot=1 or ?paint=1 hides the notice card
+if (params.get('shot') || params.get('paint') || params.get('t')) closeNotice();
+
+/* =====================================================================
+   4. THE LOOP: redraw about 60 times a second
+   ===================================================================== */
+sizeHear();
+(function loop() { ART.draw(hctx, performance.now() / 1000, hw, hh); requestAnimationFrame(loop); })();
+</script>
+{{GOAT}}</body>
+</html>
